@@ -4432,3 +4432,61 @@ test("pruning windows accept three example photos, reopen lazily, remove and hid
   });
   await expect(editor.locator(".pruning-editor")).toHaveCount(0);
 });
+
+test("overview activity notes expand below the date at full row width", async ({
+  page,
+}) => {
+  await open(page, { host: "1", role: "reader" });
+  const session = new URL(page.url()).searchParams.get("session");
+  async function api(operation: string, parameters: Record<string, unknown>) {
+    const response = await page.request.post(`/__test_api/${session}`, {
+      data: { operation, parameters, role: "admin", host: true },
+    });
+    expect(response.ok()).toBe(true);
+    return response.json();
+  }
+  const plant = await api("create", {
+    table: "plants",
+    data: { name: "Notiz-Testpflanze" },
+  });
+  const note =
+    "Erste Zeile\nZweite Zeile <img src=x onerror=alert(1)> " +
+    "LangerNotiztext".repeat(30);
+  await api("create", {
+    table: "growing_windows",
+    data: {
+      plant_id: plant.id,
+      activity: "prune",
+      environment: "outdoors",
+      start_month: 1,
+      start_day: 1,
+      end_month: 12,
+      end_day: 31,
+      notes: note,
+    },
+  });
+  await page.reload();
+  const row = page
+    .locator(".overview-window")
+    .filter({ hasText: "Notiz-Testpflanze" });
+  const details = row.locator("details.window-notes");
+  await expect(details).toBeVisible();
+  await expect(details.locator("p")).not.toBeVisible();
+  await details.locator("summary").click();
+  await expect(details.locator("p")).toHaveText(note);
+  await expect(details.locator("img")).toHaveCount(0);
+  const parent = (await row.boundingBox())!,
+    box = (await details.boundingBox())!,
+    date = (await row.locator("small").boundingBox())!;
+  expect(box.width).toBeGreaterThan(parent.width - 8);
+  expect(box.y).toBeGreaterThan(date.y + date.height);
+  // The mobile navigation intentionally scrolls horizontally; check the note itself.
+  expect(box.x + box.width).toBeLessThanOrEqual(
+    (await page.viewportSize())!.width + 1,
+  );
+  expect(await details.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(
+    true,
+  );
+  await details.locator("summary").click();
+  await expect(details.locator("p")).not.toBeVisible();
+});

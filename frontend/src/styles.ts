@@ -2467,4 +2467,32 @@ export const styles = css`
     border-radius: 12px;
     background: var(--card-background-color);
   }
+  .overview-window {
+    display: grid;
+    grid-template-columns: 46px minmax(0, 1fr);
+  }
+  .overview-window .window-notes {
+    grid-column: 1/-1;
+    min-width: 0;
+    width: 100%;
+  }
+  .window-notes summary {
+    cursor: pointer;
+    padding: 10px 12px;
+    min-height: 44px;
+    border: 1px solid var(--gp-border);
+    border-radius: 10px;
+    background: var(--gp-bg);
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .window-notes summary:focus-visible {
+    outline: 2px solid var(--gp-primary);
+    outline-offset: 2px;
+  }
+  .window-notes p {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    margin: 10px 12px;
+  }
 `;

@@ -1891,7 +1891,9 @@ export class GardenPlannerPanel extends LitElement {
             windows.length
               ? windows.map(
                   (w) =>
-                    html`<div class=${`item activity ${text(w, "activity")}`}>
+                    html`<div
+                      class=${`item activity overview-window ${text(w, "activity")}`}
+                    >
                       <span class="plant-symbol">${icon("plants")}</span>
                       <div class="item-content">
                         <button
@@ -1913,6 +1915,14 @@ export class GardenPlannerPanel extends LitElement {
                         </p>
                         <small>${windowLabel(w, this.language)}</small>
                       </div>
+                      ${
+                        text(w, "notes").trim()
+                          ? html`<details class="window-notes">
+                              <summary>${this.tr("notes")}</summary>
+                              <p>${text(w, "notes")}</p>
+                            </details>`
+                          : nothing
+                      }
                     </div>`,
                 )
               : html`<p class="empty">${this.tr("noWindows")}</p>`

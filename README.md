@@ -16,7 +16,7 @@ Garden Planner ist im offiziellen HACS-Community-Katalog verfügbar. Live-Verzei
 
 [![In HACS / Marketplace öffnen](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=ClamsyHub&repository=ha-garden-planner&category=integration)
 
-**Änderungen v0.1.15:** Bis zu drei Beispielbilder pro Rückschnitt-Tätigkeitszeitraum hochladen, bearbeiten und in Pflanzen- sowie Kalenderdetails ansehen. Lokale Speicherung und Aufnahme in Export und Sicherung.
+**Änderungen v0.1.15:** Bis zu drei Beispielbilder pro Rückschnitt-Tätigkeitszeitraum hochladen, bearbeiten und in Pflanzen- sowie Kalenderdetails ansehen. Lokale Speicherung und Aufnahme in Export und Sicherung. Tätigkeitsnotizen lassen sich in der Monatsübersicht unter dem Zeitraum aufklappen.
 [Updatehinweise und Datensicherung](docs/releases/v0.1.15.md). Datenbankschema 5 bleibt unverändert. [Sprachen und Übersetzungshinweise](docs/languages.md).
 
 ## Oberfläche

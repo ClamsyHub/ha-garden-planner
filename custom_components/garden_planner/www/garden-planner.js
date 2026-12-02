@@ -11806,6 +11806,34 @@ var vr = ue`
     border-radius: 12px;
     background: var(--card-background-color);
   }
+  .overview-window {
+    display: grid;
+    grid-template-columns: 46px minmax(0, 1fr);
+  }
+  .overview-window .window-notes {
+    grid-column: 1/-1;
+    min-width: 0;
+    width: 100%;
+  }
+  .window-notes summary {
+    cursor: pointer;
+    padding: 10px 12px;
+    min-height: 44px;
+    border: 1px solid var(--gp-border);
+    border-radius: 10px;
+    background: var(--gp-bg);
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .window-notes summary:focus-visible {
+    outline: 2px solid var(--gp-primary);
+    outline-offset: 2px;
+  }
+  .window-notes p {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    margin: 10px 12px;
+  }
 `, yr = [
 	"overview",
 	"calendar",
@@ -12825,7 +12853,9 @@ var Sr = class extends pt {
             </button>
           </div>
           <p class="muted">${this.tr("recommendation")}</p>
-          ${e.length ? e.map((e) => z`<div class=${`item activity ${a(e, "activity")}`}>
+          ${e.length ? e.map((e) => z`<div
+                      class=${`item activity overview-window ${a(e, "activity")}`}
+                    >
                       <span class="plant-symbol">${$("plants")}</span>
                       <div class="item-content">
                         <button
@@ -12847,6 +12877,10 @@ var Sr = class extends pt {
                         </p>
                         <small>${N(e, this.language)}</small>
                       </div>
+                      ${a(e, "notes").trim() ? z`<details class="window-notes">
+                              <summary>${this.tr("notes")}</summary>
+                              <p>${a(e, "notes")}</p>
+                            </details>` : H}
                     </div>`) : z`<p class="empty">${this.tr("noWindows")}</p>`}
         </section>
         <section
