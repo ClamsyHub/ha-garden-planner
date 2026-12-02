@@ -235,7 +235,9 @@
     "historicalName": "Nimetus külviajal",
     "days": "päevadel",
     "rangeTo": "juurde",
-    "growRemember": "KASVATAGE JA JÄTA MEELDE"
+    "growRemember": "KASVATAGE JA JÄTA MEELDE",
+    "pruningImages": "Lõikamise näidispildid",
+    "pruningImagesLimit": "Lõikamise näidispildid (0–3)"
   },
   "host": {
     "postponeTask": "Lükka edasi",

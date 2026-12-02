@@ -235,7 +235,9 @@
     "historicalName": "Numele la semănat",
     "days": "zile",
     "rangeTo": "la",
-    "growRemember": "CREȘTE ȘI ȚINE minte"
+    "growRemember": "CREȘTE ȘI ȚINE minte",
+    "pruningImages": "Imagini exemplificative de tăiere",
+    "pruningImagesLimit": "Imagini exemplificative de tăiere (0–3)"
   },
   "host": {
     "postponeTask": "Amână",

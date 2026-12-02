@@ -2443,4 +2443,28 @@ export const styles = css`
   .weather-hints h2 {
     margin-top: 0;
   }
+  .pruning-editor {
+    grid-column: 1/-1;
+    display: grid;
+    gap: 12px;
+  }
+  .pruning-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 12px;
+    max-width: 760px;
+  }
+  .pruning-gallery figure {
+    margin: 0;
+    display: grid;
+    gap: 8px;
+    align-content: start;
+  }
+  .pruning-gallery img {
+    width: 100%;
+    max-height: 260px;
+    object-fit: contain;
+    border-radius: 12px;
+    background: var(--card-background-color);
+  }
 `;

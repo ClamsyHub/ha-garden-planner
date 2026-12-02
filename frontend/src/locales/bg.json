@@ -235,7 +235,9 @@
     "historicalName": "Име при сеитба",
     "days": "дни",
     "rangeTo": "към",
-    "growRemember": "РАСТЕТЕ И ЗАПОМНЕТЕ"
+    "growRemember": "РАСТЕТЕ И ЗАПОМНЕТЕ",
+    "pruningImages": "Примерни снимки за резитба",
+    "pruningImagesLimit": "Примерни снимки за резитба (0–3)"
   },
   "host": {
     "postponeTask": "Отложи",

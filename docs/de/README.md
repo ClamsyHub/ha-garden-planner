@@ -2,7 +2,7 @@
 
 [Projektübersicht](../../README.md) · [English](../en/README.md)
 
-## Stand dieser Dokumentation: v0.1.14
+## Stand dieser Dokumentation: v0.1.15
 
 Backend, Oberfläche und native HA-Anbindung sind implementiert. Die Integration
 registriert ihr Seitenleisten-Panel automatisch und stellt fünf Zählsensoren
@@ -209,3 +209,7 @@ Fotos können auch direkt unter **Aktuelle Kulturen → Ereignis erfassen** hoch
 ## Languages / Sprachen
 
 24 lokal mitgelieferte Sprachen; Auswahl in den Einstellungen oder automatisch über Home Assistant. [Sprachen, Auswahl und Übersetzungshinweise](../languages.md).
+
+## Rückschnitt-Beispielbilder
+
+Unter **Meine Pflanzen → Tätigkeitszeiträume → Rückschnitt** können bis zu drei Beispielbilder ergänzt und einzeln entfernt werden. Die Bilder erscheinen in Pflanzen- und Kalenderdetails. JPEG, PNG und WebP werden lokal in begrenzte PNG-Vorschauen umgewandelt; Originaldateien bleiben nicht gespeichert. [Details](../pruning-images.md).

@@ -202,6 +202,7 @@ FIELDS: dict[str, set[str]] = {
     "plants": PLANT_FIELDS | GARDEN_FIELDS,
     "varieties": (PLANT_FIELDS - {"frost_sensitive", "family"}) | {"plant_id"},
     "growing_windows": {
+        "pruning_images",
         "plant_id",
         "variety_id",
         "activity",
@@ -437,7 +438,14 @@ def validate_data(table: str, data: Any, *, internal: bool = False) -> dict[str,
             raise ValidationError(
                 "Plant family must be text of at most 200 characters."
             )
-        if key == "image_data":
+        if key == "pruning_images":
+            if not isinstance(value, list) or len(value) > 3:
+                raise ValidationError("Expected at most three pruning images.")
+            try:
+                result[key] = [validate_image(image) for image in value]
+            except ValueError as err:
+                raise ValidationError(str(err)) from err
+        elif key == "image_data":
             try:
                 result[key] = validate_image(value)
             except ValueError as err:
@@ -656,6 +664,8 @@ def validate_data(table: str, data: Any, *, internal: bool = False) -> dict[str,
     if ordered_temperatures != sorted(ordered_temperatures):
         raise ValidationError("Germination temperature bounds must be ordered.")
     if table == "growing_windows":
+        if result.get("pruning_images") and result.get("activity") != "prune":
+            raise ValidationError("Example images are only supported for pruning.")
         for prefix in ("start", "end"):
             month, day = result[f"{prefix}_month"], result[f"{prefix}_day"]
             try:

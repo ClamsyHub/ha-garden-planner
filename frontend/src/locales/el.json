@@ -235,7 +235,9 @@
     "historicalName": "Ονομασία κατά τη σπορά",
     "days": "ημέρες",
     "rangeTo": "να",
-    "growRemember": "ΜΕΓΑΛΩΣΤΕ ΚΑΙ ΘΥΜΗΘΕΙΤΕ"
+    "growRemember": "ΜΕΓΑΛΩΣΤΕ ΚΑΙ ΘΥΜΗΘΕΙΤΕ",
+    "pruningImages": "Ενδεικτικές εικόνες κλαδέματος",
+    "pruningImagesLimit": "Ενδεικτικές εικόνες κλαδέματος (0–3)"
   },
   "host": {
     "postponeTask": "Αναβολή",

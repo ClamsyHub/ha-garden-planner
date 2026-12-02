@@ -235,7 +235,9 @@
     "historicalName": "Ainm ag am cur",
     "days": "laethanta",
     "rangeTo": "chuig",
-    "growRemember": "FÁS & CUIMHNIGH"
+    "growRemember": "FÁS & CUIMHNIGH",
+    "pruningImages": "Íomhánna samplacha bearrtha",
+    "pruningImagesLimit": "Íomhánna samplacha bearrtha (0–3)"
   },
   "host": {
     "postponeTask": "chur siar",

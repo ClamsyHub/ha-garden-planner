@@ -235,7 +235,9 @@
     "historicalName": "Nimi kylvöaikana",
     "days": "päivää",
     "rangeTo": "to",
-    "growRemember": "KASVAA & MUISTA"
+    "growRemember": "KASVAA & MUISTA",
+    "pruningImages": "Leikkaamisen esimerkkikuvat",
+    "pruningImagesLimit": "Leikkaamisen esimerkkikuvat (0–3)"
   },
   "host": {
     "postponeTask": "Lykkää",

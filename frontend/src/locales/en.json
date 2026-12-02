@@ -235,7 +235,9 @@
     "historicalName": "Name at sowing time",
     "days": "days",
     "rangeTo": "to",
-    "growRemember": "GROW & REMEMBER"
+    "growRemember": "GROW & REMEMBER",
+    "pruningImages": "Pruning example images",
+    "pruningImagesLimit": "Optional: up to 3 images. Pruning only."
   },
   "host": {
     "postponeTask": "Postpone",

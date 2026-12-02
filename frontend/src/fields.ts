@@ -443,6 +443,9 @@ export function formData(
     draft.image_data !== undefined
   )
     result.image_data = draft.image_data || null;
+  if (table === "growing_windows" && draft.pruning_images !== undefined)
+    result.pruning_images =
+      draft.activity === "prune" ? draft.pruning_images : [];
   const merged = { ...original?.data, ...result };
   const temperatures = [
     "germination_min_c",

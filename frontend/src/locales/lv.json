@@ -235,7 +235,9 @@
     "historicalName": "Nosaukums sēšanas laikā",
     "days": "dienas",
     "rangeTo": "uz",
-    "growRemember": "AUG UN ATCERIES"
+    "growRemember": "AUG UN ATCERIES",
+    "pruningImages": "Apgriešanas piemēru attēli",
+    "pruningImagesLimit": "Apgriešanas piemēru attēli (0–3)"
   },
   "host": {
     "postponeTask": "Atlikt",

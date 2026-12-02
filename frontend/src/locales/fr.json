@@ -235,7 +235,9 @@
     "historicalName": "Nom au moment du semis",
     "days": "jours",
     "rangeTo": "à",
-    "growRemember": "GRANDIR ET SE SOUVENIR"
+    "growRemember": "GRANDIR ET SE SOUVENIR",
+    "pruningImages": "Exemples de taille en images",
+    "pruningImagesLimit": "Exemples de taille en images (0–3)"
   },
   "host": {
     "postponeTask": "Reporter",

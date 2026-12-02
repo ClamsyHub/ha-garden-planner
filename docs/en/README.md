@@ -178,3 +178,7 @@ Upload or capture an optional photo directly from **Current cultivations → Add
 ## Languages / Sprachen
 
 24 lokal mitgelieferte Sprachen; Auswahl in den Einstellungen oder automatisch über Home Assistant. [Sprachen, Auswahl und Übersetzungshinweise](../languages.md).
+
+## Pruning example images
+
+Under **My plants → Activity windows → Pruning**, add up to three example images and remove them individually. Images appear in plant and calendar details. JPEG, PNG and WebP files are converted locally into bounded PNG previews; originals are not retained. Images are included in backup and export. Other activities have no image upload.

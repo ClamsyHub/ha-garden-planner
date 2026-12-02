@@ -235,7 +235,9 @@
     "historicalName": "Meno v čase siatia",
     "days": "dní",
     "rangeTo": "do",
-    "growRemember": "RASTÚŤ A PAMÄTAŤ"
+    "growRemember": "RASTÚŤ A PAMÄTAŤ",
+    "pruningImages": "Ukážkové obrázky rezu",
+    "pruningImagesLimit": "Ukážkové obrázky rezu (0–3)"
   },
   "host": {
     "postponeTask": "Odložiť",

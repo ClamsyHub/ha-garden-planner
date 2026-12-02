@@ -4332,3 +4332,103 @@ test("navigation labels stay aligned for every language at desktop and phone wid
     scale: "css",
   });
 });
+
+test("pruning windows accept three example photos, reopen lazily, remove and hide for other activities", async ({
+  page,
+}) => {
+  await open(page, { demo: "1" });
+  await page.locator("garden-planner-panel").evaluate((element) => {
+    const panel = element as HTMLElement & {
+      tables: { plants: { id: string }[] };
+      startEditor: (table: string, record: undefined, seed: object) => void;
+    };
+    panel.startEditor("growing_windows", undefined, {
+      plant_id: panel.tables.plants[0]!.id,
+      activity: "prune",
+      environment: "outdoors",
+      start_month: 1,
+      start_day: 15,
+      end_month: 2,
+      end_day: 28,
+    });
+  });
+  const editor = page.locator("#editor-dialog");
+  await expect(
+    editor.getByRole("heading", { name: /Rückschnitt-Beispielbilder/ }),
+  ).toBeVisible();
+  const png = await page.evaluate(() => {
+    const canvas = document.createElement("canvas");
+    canvas.width = canvas.height = 32;
+    const ctx = canvas.getContext("2d")!;
+    ctx.fillStyle = "#478b35";
+    ctx.fillRect(0, 0, 32, 32);
+    return canvas.toDataURL("image/png").split(",")[1]!;
+  });
+  const files = Array.from({ length: 3 }, (_, i) => ({
+    name: `prune-${i}.png`,
+    mimeType: "image/png",
+    buffer: Buffer.from(png, "base64"),
+  }));
+  const upload = editor.getByLabel("Bild hochladen", { exact: true });
+  await upload.setInputFiles([...files, files[0]!]);
+  await expect(editor.getByRole("alert")).toContainText("bis zu 3 Bilder");
+  await upload.setInputFiles(files);
+  await expect(editor.locator(".pruning-gallery img")).toHaveCount(3);
+  await expect(upload).toBeDisabled();
+  await editor.getByRole("button", { name: "Speichern", exact: true }).click();
+  await expect(editor).not.toBeVisible();
+  await page.locator("garden-planner-panel").evaluate((element) => {
+    const panel = element as HTMLElement & {
+      tables: { growing_windows: { id: string; data: { activity: string } }[] };
+      selected: object;
+    };
+    panel.selected = {
+      kind: "window",
+      id: panel.tables.growing_windows.find((w) => w.data.activity === "prune")!
+        .id,
+    };
+  });
+  await expect(
+    page.locator("#detail-dialog garden-journal-photo img"),
+  ).toHaveCount(3);
+  await page
+    .locator("#detail-dialog")
+    .getByRole("button", { name: "Schließen", exact: true })
+    .click();
+  await page.reload();
+  await expect(page.getByText("Dein Garten wird geladen …")).toHaveCount(0);
+  await page.locator("garden-planner-panel").evaluate((element) => {
+    const panel = element as HTMLElement & {
+      tables: {
+        growing_windows: {
+          data: { activity: string };
+          pruning_image_count?: number;
+        }[];
+      };
+      startEditor: (table: string, record: object) => void;
+    };
+    const record = panel.tables.growing_windows.find(
+      (w) => w.data.activity === "prune" && w.pruning_image_count === 3,
+    )!;
+    if (!record) throw new Error("Missing pruning image count");
+    panel.startEditor("growing_windows", record);
+  });
+  await expect(editor.locator(".pruning-gallery img")).toHaveCount(3);
+  await editor
+    .getByRole("button", { name: "Bild entfernen 2", exact: true })
+    .click();
+  await expect(editor.locator(".pruning-gallery img")).toHaveCount(2);
+  await editor.getByRole("button", { name: "Speichern", exact: true }).click();
+  await expect(editor).not.toBeVisible();
+  await page.locator("garden-planner-panel").evaluate((element) => {
+    const panel = element as HTMLElement & {
+      tables: { plants: { id: string }[] };
+      startEditor: (table: string, record: undefined, seed: object) => void;
+    };
+    panel.startEditor("growing_windows", undefined, {
+      plant_id: panel.tables.plants[0]!.id,
+      activity: "care",
+    });
+  });
+  await expect(editor.locator(".pruning-editor")).toHaveCount(0);
+});

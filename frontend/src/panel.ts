@@ -802,8 +802,9 @@ export class GardenPlannerPanel extends LitElement {
   }
   private startEditor(table: Table, record?: Entity, seed: Data = {}): void {
     if (
-      (table === "cultivations" || table === "cultivation_events") &&
-      record?.image_present
+      ((table === "cultivations" || table === "cultivation_events") &&
+        record?.image_present) ||
+      (table === "growing_windows" && !!record?.pruning_image_count)
     ) {
       void this.editJournal(record, table);
       return;
@@ -844,6 +845,15 @@ export class GardenPlannerPanel extends LitElement {
   private changeField(key: string, value: Json): void {
     if (!this.editor) return;
     let draft = { ...this.editor.draft, [key]: value };
+    if (
+      this.editor.table === "growing_windows" &&
+      key === "activity" &&
+      value !== "prune"
+    ) {
+      draft.pruning_images = [];
+      this.imageGeneration++;
+      this.imageLoading = false;
+    }
     if (
       key === "plant_id" &&
       (!this.editor.record || this.editor.table === "seed_lots")
@@ -1209,6 +1219,107 @@ export class GardenPlannerPanel extends LitElement {
           >${icon("plants")}</span
         >`;
   }
+  private async uploadPruningImages(event: Event): Promise<void> {
+    const input = event.target as HTMLInputElement;
+    const files = Array.from(input.files || []);
+    if (
+      !files.length ||
+      !this.editor ||
+      this.editor.table !== "growing_windows" ||
+      this.editor.draft.activity !== "prune" ||
+      this.busy ||
+      this.imageLoading ||
+      !this.editable
+    )
+      return;
+    const current = this.editor.draft.pruning_images;
+    const images = Array.isArray(current) ? current : [];
+    if (images.length + files.length > 3) {
+      this.error = this.tr("pruningImagesLimit");
+      input.value = "";
+      return;
+    }
+    const generation = ++this.imageGeneration,
+      connection = this.connectionGeneration;
+    this.imageLoading = true;
+    this.error = "";
+    try {
+      const previews = [];
+      for (const file of files) previews.push(await imagePreview(file));
+      if (
+        generation === this.imageGeneration &&
+        connection === this.connectionGeneration &&
+        this.editor?.draft.activity === "prune" &&
+        this.editable
+      )
+        this.changeField("pruning_images", [...images, ...previews]);
+    } catch {
+      if (generation === this.imageGeneration)
+        this.error = this.tr("imageInvalid");
+    } finally {
+      if (generation === this.imageGeneration) this.imageLoading = false;
+      input.value = "";
+    }
+  }
+  private pruningGallery(window: Entity): TemplateResult | typeof nothing {
+    if (text(window, "activity") !== "prune") return nothing;
+    const stored = window.data.pruning_images;
+    const count = Math.min(
+      3,
+      window.pruning_image_count ?? (Array.isArray(stored) ? stored.length : 0),
+    );
+    return count
+      ? html`<section aria-label=${this.tr("pruningImages")}>
+          <h4>${this.tr("pruningImages")}</h4>
+          <div class="pruning-gallery">
+            ${Array.from({ length: count }, (_, index) => html`<garden-journal-photo .api=${this.api} .record=${window} .table=${"growing_windows"} .imageIndex=${index} .language=${this.language}></garden-journal-photo>`)}
+          </div>
+        </section>`
+      : nothing;
+  }
+  private renderPruningImageEditor(): TemplateResult | typeof nothing {
+    const editor = this.editor;
+    if (
+      editor?.table !== "growing_windows" ||
+      editor.draft.activity !== "prune"
+    )
+      return nothing;
+    const value = editor.draft.pruning_images;
+    const images = Array.isArray(value) ? value : [];
+    return html`<section class="pruning-editor">
+      <h3>${this.tr("pruningImages")} (${images.length}/3)</h3>
+      <div class="pruning-gallery">
+        ${images.map(
+          (image, index) =>
+            html`<figure>
+              <img
+                src=${String(image)}
+                alt=${`${this.tr("imagePreview")} ${index + 1}`}
+              /><button
+                type="button"
+                ?disabled=${this.busy || this.imageLoading}
+                @click=${() =>
+                  this.changeField(
+                    "pruning_images",
+                    images.filter((_, i) => i !== index),
+                  )}
+              >
+                ${this.tr("removeImage")} ${index + 1}
+              </button>
+            </figure>`,
+        )}
+      </div>
+      <label
+        >${this.tr("uploadImage")}<input
+          type="file"
+          multiple
+          accept="image/jpeg,image/png,image/webp"
+          ?disabled=${this.busy || this.imageLoading || images.length >= 3}
+          @change=${this.uploadPruningImages} /></label
+      ><small>${this.tr("pruningImagesLimit")} · ${this.tr("imageHint")}</small
+      >${this.imageLoading ? html`<p role="status">${this.tr("imageProcessing")}</p>` : nothing}
+    </section>`;
+  }
   private renderImageEditor(): TemplateResult | typeof nothing {
     const editor = this.editor;
     if (
@@ -1289,7 +1400,7 @@ export class GardenPlannerPanel extends LitElement {
                 ${editor.table === "tasks" ? html`<p class="notice">${this.tr("repeatHint")}</p>` : nothing}
                 ${editor.table === "seed_lots" ? html`<p class="notice">${this.tr("seedLotHint")}</p>` : nothing}
                 ${editor.table === "cultivation_journal" ? html`<p class="notice">${this.tr("journalHint")}</p>` : nothing}
-                ${this.renderImageEditor()}
+                ${this.renderImageEditor()} ${this.renderPruningImageEditor()}
                 <div class="form-grid">
                   ${this.fieldList(editor).map((field) => this.renderField(field))}
                 </div>
@@ -2460,7 +2571,8 @@ export class GardenPlannerPanel extends LitElement {
     table:
       | "cultivations"
       | "cultivation_journal"
-      | "cultivation_events" = "cultivation_journal",
+      | "cultivation_events"
+      | "growing_windows" = "cultivation_journal",
   ): Promise<void> {
     if (!this.api || !this.editable || this.busy) return;
     const api = this.api,
@@ -3825,6 +3937,7 @@ export class GardenPlannerPanel extends LitElement {
             !omit.includes(key) &&
             key !== "seed_state" &&
             key !== "image_data" &&
+            key !== "pruning_images" &&
             value !== undefined &&
             value !== null &&
             value !== "" &&
@@ -3925,6 +4038,7 @@ export class GardenPlannerPanel extends LitElement {
                         </details>`
                       : nothing
                   }
+                  ${this.pruningGallery(window)}
                   ${this.editable ? html`<button type="button" @click=${() => this.startEditor("growing_windows", window)}>${icon("edit")}${this.tr("editWindow")}</button>` : nothing}
                 </section>
                 <section
@@ -4346,6 +4460,7 @@ export class GardenPlannerPanel extends LitElement {
                       · ${windowLabel(w, this.language)}
                     </h3>
                     ${text(w, "notes") ? html`<p style="white-space: pre-wrap">${text(w, "notes")}</p>` : nothing}
+                    ${this.pruningGallery(w)}
                   </div>
                   ${
                     this.editable

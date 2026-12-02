@@ -182,6 +182,8 @@ class Database:
         }
         if "image_present" in row.keys():
             record["image_present"] = bool(row["image_present"])
+        if "pruning_image_count" in row.keys():
+            record["pruning_image_count"] = int(row["pruning_image_count"] or 0)
         return record
 
     def list_records(
@@ -231,6 +233,12 @@ class Database:
                 "id, revision, created_at, updated_at, "
                 "json_remove(data, '$.image_data') AS data, "
                 "(json_type(data, '$.image_data') = 'text') AS image_present"
+            )
+        if table == "growing_windows" and not include_images:
+            columns = (
+                "id, revision, created_at, updated_at, "
+                "json_remove(data, '$.pruning_images') AS data, "
+                "json_array_length(data, '$.pruning_images') AS pruning_image_count"
             )
         records = [
             self._record(row)

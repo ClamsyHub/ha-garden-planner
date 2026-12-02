@@ -7,6 +7,7 @@ import { t } from "./i18n";
 export class JournalPhoto extends LitElement {
   static properties = {
     table: { attribute: false },
+    imageIndex: { attribute: false },
     api: { attribute: false },
     record: { attribute: false },
     language: { attribute: false },
@@ -14,7 +15,12 @@ export class JournalPhoto extends LitElement {
     failed: { state: true },
     loading: { state: true },
   };
-  declare table: "cultivations" | "cultivation_journal" | "cultivation_events";
+  declare table:
+    | "cultivations"
+    | "cultivation_journal"
+    | "cultivation_events"
+    | "growing_windows";
+  imageIndex = 0;
   declare api?: PlannerApi;
   declare record?: Entity;
   declare language: Language;
@@ -111,7 +117,11 @@ export class JournalPhoto extends LitElement {
       });
       if (token !== this.generation || api !== this.api || !this.isConnected)
         return;
-      const image = text(full, "image_data");
+      const images = full.data.pruning_images;
+      const image =
+        this.table === "growing_windows" && Array.isArray(images)
+          ? String(images[this.imageIndex] || "")
+          : text(full, "image_data");
       if (!image.startsWith("data:image/png;base64,"))
         throw new Error("missing_image");
       this.image = image;

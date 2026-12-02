@@ -235,7 +235,9 @@
     "historicalName": "Navn ved såtidspunkt",
     "days": "dage",
     "rangeTo": "til",
-    "growRemember": "Voks & HUSK"
+    "growRemember": "Voks & HUSK",
+    "pruningImages": "Eksempelbilleder til beskæring",
+    "pruningImagesLimit": "Eksempelbilleder til beskæring (0–3)"
   },
   "host": {
     "postponeTask": "Udsæt",

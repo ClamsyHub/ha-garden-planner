@@ -196,6 +196,7 @@ class PlannerService:
                     "include_images",
                     params["table"]
                     not in {
+                        "growing_windows",
                         "cultivation_journal",
                         "cultivations",
                         "cultivation_events",

@@ -235,7 +235,9 @@
     "historicalName": "Jméno v době setí",
     "days": "dní",
     "rangeTo": "do",
-    "growRemember": "RŮSTE A PAMATUJTE SI"
+    "growRemember": "RŮSTE A PAMATUJTE SI",
+    "pruningImages": "Ukázkové obrázky řezu",
+    "pruningImagesLimit": "Ukázkové obrázky řezu (0–3)"
   },
   "host": {
     "postponeTask": "Odložit",

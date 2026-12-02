@@ -235,7 +235,9 @@
     "historicalName": "Nombre al momento de la siembra",
     "days": "dias",
     "rangeTo": "a",
-    "growRemember": "CRECER Y RECORDAR"
+    "growRemember": "CRECER Y RECORDAR",
+    "pruningImages": "Imágenes de ejemplo de poda",
+    "pruningImagesLimit": "Imágenes de ejemplo de poda (0–3)"
   },
   "host": {
     "postponeTask": "posponer",

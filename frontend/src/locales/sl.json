@@ -235,7 +235,9 @@
     "historicalName": "Ime ob času setve",
     "days": "dni",
     "rangeTo": "do",
-    "growRemember": "RASTITE & ZAPOMNITE SE"
+    "growRemember": "RASTITE & ZAPOMNITE SE",
+    "pruningImages": "Primeri obrezovanja na slikah",
+    "pruningImagesLimit": "Primeri obrezovanja na slikah (0–3)"
   },
   "host": {
     "postponeTask": "Odloži",

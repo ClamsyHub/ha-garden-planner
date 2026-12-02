@@ -3,6 +3,7 @@ export type Json =
 export type Data = Record<string, Json | undefined>;
 export interface Entity {
   image_present?: boolean;
+  pruning_image_count?: number;
   id: string;
   revision: number;
   created_at: string;

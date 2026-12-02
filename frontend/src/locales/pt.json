@@ -235,7 +235,9 @@
     "historicalName": "Nome na época da semeadura",
     "days": "dias",
     "rangeTo": "para",
-    "growRemember": "CRESCER E LEMBRAR"
+    "growRemember": "CRESCER E LEMBRAR",
+    "pruningImages": "Imagens de exemplo de poda",
+    "pruningImagesLimit": "Imagens de exemplo de poda (0–3)"
   },
   "host": {
     "postponeTask": "Adiar",

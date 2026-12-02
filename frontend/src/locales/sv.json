@@ -235,7 +235,9 @@
     "historicalName": "Namn vid såtid",
     "days": "dagar",
     "rangeTo": "till",
-    "growRemember": "VÄX & KOM IHÅG"
+    "growRemember": "VÄX & KOM IHÅG",
+    "pruningImages": "Exempelbilder för beskärning",
+    "pruningImagesLimit": "Exempelbilder för beskärning (0–3)"
   },
   "host": {
     "postponeTask": "skjuta upp",

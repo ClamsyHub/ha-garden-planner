@@ -235,7 +235,9 @@
     "historicalName": "Naam bij zaaitijd",
     "days": "dagen",
     "rangeTo": "aan",
-    "growRemember": "GROEI & HERINNER"
+    "growRemember": "GROEI & HERINNER",
+    "pruningImages": "Voorbeeldafbeeldingen voor snoeien",
+    "pruningImagesLimit": "Voorbeeldafbeeldingen voor snoeien (0–3)"
   },
   "host": {
     "postponeTask": "Uitstellen",

@@ -235,7 +235,9 @@
     "historicalName": "Ime u vrijeme sjetve",
     "days": "dana",
     "rangeTo": "do",
-    "growRemember": "RASTITE I ZAPAMTITE"
+    "growRemember": "RASTITE I ZAPAMTITE",
+    "pruningImages": "Primjeri rezidbe na slikama",
+    "pruningImagesLimit": "Primjeri rezidbe na slikama (0–3)"
   },
   "host": {
     "postponeTask": "odgoditi",

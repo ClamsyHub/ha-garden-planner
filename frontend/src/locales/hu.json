@@ -235,7 +235,9 @@
     "historicalName": "Név vetéskor",
     "days": "napokon",
     "rangeTo": "hogy",
-    "growRemember": "NÖVEKEDJ ÉS EMLÉKEZZ"
+    "growRemember": "NÖVEKEDJ ÉS EMLÉKEZZ",
+    "pruningImages": "Metszési mintaképek",
+    "pruningImagesLimit": "Metszési mintaképek (0–3)"
   },
   "host": {
     "postponeTask": "Elhalasztani",

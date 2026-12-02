@@ -235,7 +235,9 @@
     "numberRange": "Bitte prüfe die Zahlenbereiche und gültigen Kalendertage.",
     "busy": "Wird gespeichert …",
     "new": "Neu",
-    "historicalName": "Name zum Zeitpunkt der Aussaat"
+    "historicalName": "Name zum Zeitpunkt der Aussaat",
+    "pruningImages": "Rückschnitt-Beispielbilder",
+    "pruningImagesLimit": "Optional: bis zu 3 Bilder. Nur für Rückschnitt."
   },
   "host": {
     "postponeTask": "Verschieben",

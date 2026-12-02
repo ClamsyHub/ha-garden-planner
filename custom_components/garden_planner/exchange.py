@@ -88,7 +88,9 @@ def import_csv(files: Any) -> dict[str, Any]:
                 (GARDEN_FIELDS | {"image_data", "frost_sensitive", "family"})
                 if table == "plants"
                 else (
-                    {"image_data"}
+                    {"pruning_images"}
+                    if table == "growing_windows"
+                    else {"image_data"}
                     if table in {"varieties", "cultivation_events"}
                     else {"plant_count", "image_data", "outdoors", "frost_sensitive"}
                     if table == "cultivations"

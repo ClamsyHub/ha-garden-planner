@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.15 — 2026-12-02
+
+- Add up to three locally stored example images to pruning activity windows, including editing, lazy galleries and data exchange. Other activities retain their existing forms.
+
 ## 0.1.14 — 2026-11-25
 
 - Align multiline navigation labels and preserve technical identifiers in translated text.

@@ -235,7 +235,9 @@
     "historicalName": "Isem fil-ħin taż-żriegħ",
     "days": "jiem",
     "rangeTo": "biex",
-    "growRemember": "IKBER U FTAkar"
+    "growRemember": "IKBER U FTAkar",
+    "pruningImages": "Stampi ta’ eżempji taż-żbir",
+    "pruningImagesLimit": "Stampi ta’ eżempji taż-żbir (0–3)"
   },
   "host": {
     "postponeTask": "Posponi",

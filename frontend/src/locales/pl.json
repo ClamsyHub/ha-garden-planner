@@ -235,7 +235,9 @@
     "historicalName": "Imię w czasie siewu",
     "days": "dni",
     "rangeTo": "do",
-    "growRemember": "ROZWIJAJ SIĘ I PAMIĘTAJ"
+    "growRemember": "ROZWIJAJ SIĘ I PAMIĘTAJ",
+    "pruningImages": "Przykładowe zdjęcia przycinania",
+    "pruningImagesLimit": "Przykładowe zdjęcia przycinania (0–3)"
   },
   "host": {
     "postponeTask": "Odłóż",

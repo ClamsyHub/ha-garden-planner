@@ -235,7 +235,9 @@
     "historicalName": "Nome al momento della semina",
     "days": "giorni",
     "rangeTo": "a",
-    "growRemember": "CRESCI E RICORDA"
+    "growRemember": "CRESCI E RICORDA",
+    "pruningImages": "Immagini di esempio della potatura",
+    "pruningImagesLimit": "Immagini di esempio della potatura (0–3)"
   },
   "host": {
     "postponeTask": "Rimandare",
