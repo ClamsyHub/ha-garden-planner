@@ -5698,7 +5698,7 @@ function re(e, t) {
 		name: typeof t.attributes.friendly_name == "string" ? t.attributes.friendly_name : e
 	})).filter(({ id: e, name: t }) => `${e} ${t}`.toLocaleLowerCase().includes(n)).sort((e, t) => e.name.localeCompare(t.name) || e.id.localeCompare(t.id));
 }
-// ../../../../Users/martinaumiller/GitHub_Aussaatkalender_HomeAssistant/frontend/node_modules/@lit/reactive-element/css-tag.js
+// node_modules/@lit/reactive-element/css-tag.js
 var ie = globalThis, ae = ie.ShadowRoot && (ie.ShadyCSS === void 0 || ie.ShadyCSS.nativeShadow) && "adoptedStyleSheets" in Document.prototype && "replace" in CSSStyleSheet.prototype, oe = Symbol(), se = /* @__PURE__ */ new WeakMap(), ce = class {
 	constructor(e, t, n) {
 		if (this._$cssResult$ = !0, n !== oe) throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");
@@ -5952,7 +5952,7 @@ var De = class extends HTMLElement {
 	firstUpdated(e) {}
 };
 De.elementStyles = [], De.shadowRootOptions = { mode: "open" }, De[Ce("elementProperties")] = /* @__PURE__ */ new Map(), De[Ce("finalized")] = /* @__PURE__ */ new Map(), Se?.({ ReactiveElement: De }), (ye.reactiveElementVersions ??= []).push("2.1.2");
-// ../../../../Users/martinaumiller/GitHub_Aussaatkalender_HomeAssistant/frontend/node_modules/lit-html/lit-html.js
+// node_modules/lit-html/lit-html.js
 var Oe = globalThis, ke = (e) => e, Ae = Oe.trustedTypes, je = Ae ? Ae.createPolicy("lit-html", { createHTML: (e) => e }) : void 0, Me = "$lit$", Ne = `lit$${Math.random().toFixed(9).slice(2)}$`, Pe = "?" + Ne, Fe = `<${Pe}>`, Ie = document, Le = () => Ie.createComment(""), Re = (e) => e === null || typeof e != "object" && typeof e != "function", ze = Array.isArray, Be = (e) => ze(e) || typeof e?.[Symbol.iterator] == "function", Ve = "[ 	\n\f\r]", He = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, Ue = /-->/g, We = />/g, Ge = RegExp(`>|${Ve}(?:([^\\s"'>=/]+)(${Ve}*=${Ve}*(?:[^ \t\n\f\r"'\`<>=]|("|')|))|$)`, "g"), Ke = /'/g, qe = /"/g, Je = /^(?:script|style|textarea|title)$/i, Ye = (e) => (t, ...n) => ({
 	_$litType$: e,
 	strings: t,
@@ -6222,7 +6222,7 @@ var dt = (e, t, n) => {
 pt._$litElement$ = !0, pt.finalized = !0, ft.litElementHydrateSupport?.({ LitElement: pt });
 var mt = ft.litElementPolyfillSupport;
 mt?.({ LitElement: pt }), (ft.litElementVersions ??= []).push("4.2.2");
-// ../../../../Users/martinaumiller/GitHub_Aussaatkalender_HomeAssistant/frontend/node_modules/lit-html/directive.js
+// node_modules/lit-html/directive.js
 var ht = {
 	ATTRIBUTE: 1,
 	CHILD: 2,
@@ -8625,7 +8625,7 @@ function ln(e, t, n, r) {
 	if (a.temperature_c !== void 0 && a.temperature_c !== null && !a.measurement_kind || a.sensor_entity_id && !a.measurement_kind) throw Error("invalid_data");
 	return i;
 }
-// ../../../../Users/martinaumiller/GitHub_Aussaatkalender_HomeAssistant/frontend/node_modules/fflate/esm/browser.js
+// node_modules/fflate/esm/browser.js
 var G = Uint8Array, K = Uint16Array, un = Int32Array, dn = new G([
 	0,
 	0,
