@@ -11837,6 +11837,51 @@ var vr = ue`
     overflow-wrap: anywhere;
     margin: 10px 12px;
   }
+  .overview-task {
+    display: grid;
+    grid-template-columns: 49px minmax(0, 1fr);
+    gap: 12px;
+  }
+  .overview-task .date-tile {
+    justify-self: start;
+  }
+  .overview-task .item-content,
+  .overview-task .task-notes {
+    width: 100%;
+    min-width: 0;
+  }
+  .overview-task .task-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .overview-task .task-actions .badge {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .overview-task .item-content {
+    display: contents;
+  }
+  .overview-task .item-content h3 {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+    margin: 0;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .overview-task .item-content > small,
+  .overview-task .task-notes,
+  .overview-task .task-actions {
+    grid-column: 1/-1;
+  }
+  .overview-task .item-content > small {
+    display: block;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
 `, yr = [
 	"overview",
 	"calendar",
@@ -13703,29 +13748,42 @@ var Sr = class extends pt {
       </div>
       ${t.length ? H : this.empty("noResults")}`;
 	}
+	overviewTaskTitle(e) {
+		let n = a(e, "title"), r = a(e, "activity"), i = t.map((e) => `: ${v(e, r)}`).find((e) => n.endsWith(e) && n.slice(0, -e.length).trim());
+		return i ? n.slice(0, -i.length).trimEnd() : n;
+	}
 	renderTasks(e = !0) {
 		let t = this.tables.tasks.filter((t) => e || !t.data.completed).sort((e, t) => a(e, "date").localeCompare(a(t, "date")));
-		return z`${t.length ? (e ? t : t.slice(0, 6)).map((e) => z`<article
-                class="item task-card"
-                id=${`task-${e.id}`}
+		return z`${t.length ? (e ? t : t.slice(0, 6)).map((t) => z`<article
+                class=${`item task-card ${e ? "" : "overview-task"}`}
+                id=${`task-${t.id}`}
                 tabindex="-1"
               >
                 <div class="date-tile">
-                  <strong>${a(e, "date").slice(8)}</strong
+                  <strong>${a(t, "date").slice(8)}</strong
                   ><small
-                    >${M(Number(a(e, "date").slice(0, 4)), Number(a(e, "date").slice(5, 7)), this.language, !0)}</small
+                    >${M(Number(a(t, "date").slice(0, 4)), Number(a(t, "date").slice(5, 7)), this.language, !0)}</small
                   >
                 </div>
                 <div class="item-content">
-                  <h3>${a(e, "title")}</h3>
+                  <h3>
+                    ${e ? a(t, "title") : this.overviewTaskTitle(t)}
+                  </h3>
                   <small
-                    >${this.lab(a(e, "activity"))} ·
-                    ${j(e, this.language)}</small
-                  >${a(e, "notes") ? z`<p>${a(e, "notes")}</p>` : H}${e.data.completed ? z`<span class="badge">${this.tr("completed")}</span>` : H}
+                    >${this.lab(a(t, "activity"))} ·
+                    ${j(t, this.language)}</small
+                  >${e && a(t, "notes") ? z`<p>${a(t, "notes")}</p>` : H}${t.data.completed ? z`<span class="badge">${this.tr("completed")}</span>` : H}
                 </div>
-                ${!e.data.completed && (e.data.personal_generated || this.editable) ? z`<button aria-label=${`${this.tr("postponeTask")}: ${a(e, "title")}`} ?disabled=${this.busy} @click=${() => this.openPostpone(e)}>${this.tr("postponeTask")}</button>` : H}
-                ${e.data.personal_generated ? z`<span class="badge">${this.tr("personalTask")}</span><button class="icon" aria-label=${this.tr(e.data.completed ? "undoTask" : "taskDone")} ?disabled=${this.busy} @click=${() => this.toggleTask(e)}>${$("check")}</button>` : this.editable ? z`<button class="icon" aria-label=${this.tr(e.data.completed ? "undoTask" : "taskDone")} ?disabled=${this.busy} @click=${() => this.toggleTask(e)}>${$("check")}</button><button @click=${() => this.startEditor("tasks", e)}>${this.tr("edit")}</button>` : H}
+                ${!e && a(t, "notes").trim() ? z`<details class="window-notes task-notes">
+                        <summary>${this.tr("notes")}</summary>
+                        <p>${a(t, "notes")}</p>
+                      </details>` : H}
+                ${e ? this.renderTaskActions(t) : z`<div class="task-actions">${this.renderTaskActions(t)}</div>`}
               </article>`) : z`<p class="empty">${this.tr("noTasks")}</p>`}`;
+	}
+	renderTaskActions(e) {
+		return z`${!e.data.completed && (e.data.personal_generated || this.editable) ? z`<button aria-label=${`${this.tr("postponeTask")}: ${a(e, "title")}`} ?disabled=${this.busy} @click=${() => this.openPostpone(e)}>${this.tr("postponeTask")}</button>` : H}
+    ${e.data.personal_generated ? z`<span class="badge">${this.tr("personalTask")}</span><button class="icon" aria-label=${this.tr(e.data.completed ? "undoTask" : "taskDone")} ?disabled=${this.busy} @click=${() => this.toggleTask(e)}>${$("check")}</button>` : this.editable ? z`<button class="icon" aria-label=${this.tr(e.data.completed ? "undoTask" : "taskDone")} ?disabled=${this.busy} @click=${() => this.toggleTask(e)}>${$("check")}</button><button @click=${() => this.startEditor("tasks", e)}>${this.tr("edit")}</button>` : H}`;
 	}
 	calendarWindows() {
 		let e = new Set(this.filteredPlants(!0).map((e) => e.id));

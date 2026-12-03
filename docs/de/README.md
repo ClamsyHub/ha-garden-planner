@@ -2,7 +2,7 @@
 
 [Projektübersicht](../../README.md) · [English](../en/README.md)
 
-## Stand dieser Dokumentation: v0.1.15
+## Stand dieser Dokumentation: v0.1.16
 
 Backend, Oberfläche und native HA-Anbindung sind implementiert. Die Integration
 registriert ihr Seitenleisten-Panel automatisch und stellt fünf Zählsensoren
@@ -213,3 +213,7 @@ Fotos können auch direkt unter **Aktuelle Kulturen → Ereignis erfassen** hoch
 ## Rückschnitt-Beispielbilder
 
 Unter **Meine Pflanzen → Tätigkeitszeiträume → Rückschnitt** können bis zu drei Beispielbilder ergänzt und einzeln entfernt werden. Die Bilder erscheinen in Pflanzen- und Kalenderdetails. JPEG, PNG und WebP werden lokal in begrenzte PNG-Vorschauen umgewandelt; Originaldateien bleiben nicht gespeichert. [Details](../pruning-images.md).
+
+## Nächste Gartenarbeiten
+
+In der Übersicht steht der Titel rechts neben dem Datum. Tätigkeit und Zeitraum folgen über die ganze Breite. Notizen lassen sich darunter aufklappen; Verschieben, persönlicher Aufgabenhinweis und Erledigen stehen zuletzt. Eine bereits separat angezeigte Tätigkeit wird im Titel nicht nochmals wiederholt. Gespeicherte Titel und Benachrichtigungen werden nicht verändert.

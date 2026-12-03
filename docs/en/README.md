@@ -182,3 +182,7 @@ Upload or capture an optional photo directly from **Current cultivations → Add
 ## Pruning example images
 
 Under **My plants → Activity windows → Pruning**, add up to three example images and remove them individually. Images appear in plant and calendar details. JPEG, PNG and WebP files are converted locally into bounded PNG previews; originals are not retained. Images are included in backup and export. Other activities have no image upload.
+
+## Upcoming garden work
+
+Overview task headings sit beside the date tile. Activity and date range span the entry width, followed by expandable notes and task controls. Duplicate activity suffixes are omitted from overview headings only; stored titles and notifications stay unchanged.

@@ -2222,10 +2222,7 @@ test("generated work displays its full period in overview and task list", async 
     },
   });
   await page.reload();
-  const card = page
-    .locator(".task-card")
-    .filter({ hasText: "Kiwi: Rückschnitt" })
-    .first();
+  const card = page.locator(".task-card").filter({ hasText: "Kiwi" }).first();
   await expect(card).toContainText("Rückschnitt · 15.01.2027 bis 28.02.2027");
   await expect(card).toContainText("Notiz zum Rückschnitt");
   await navigate(page, "Aktuelle Kulturen");
@@ -2253,7 +2250,8 @@ test("task completion requires an explicit confirmation and cancel preserves the
   await open(page, { demo: "1", host: "1", role: "reader" });
   const card = page
     .locator(".task-card")
-    .filter({ hasText: "Blattkultur · Beispiel: Direktsaat" })
+    .filter({ hasText: "Blattkultur · Beispiel" })
+    .filter({ hasText: "Direktsaat" })
     .first();
   await expect(card).toBeVisible();
   let writes = 0;
@@ -4509,5 +4507,101 @@ test("overview activity notes expand below the date at full row width", async ({
   if (testInfo.project.name.startsWith("mobile-"))
     await details.locator("summary").tap();
   else await details.locator("summary").click();
+  await expect(details.locator("p")).not.toBeVisible();
+});
+
+test("upcoming garden work notes expand across the whole entry below the period", async ({
+  page,
+}, testInfo) => {
+  await open(page, { host: "1", role: "admin" });
+  const session = new URL(page.url()).searchParams.get("session");
+  const note =
+    "Erste Zeile\nZweite Zeile <img src=x onerror=alert(1)> " +
+    "LangeAufgabennotiz".repeat(25);
+  for (const [title, notes] of [
+    ["Notizgartenarbeit: Pflege", note],
+    ["OhneNotiz", ""],
+  ]) {
+    const response = await page.request.post(`/__test_api/${session}`, {
+      data: {
+        operation: "create",
+        role: "admin",
+        host: true,
+        parameters: {
+          table: "tasks",
+          data: { title, notes, date: "2026-11-06", activity: "care" },
+        },
+      },
+    });
+    expect(response.ok()).toBe(true);
+  }
+  await page.reload();
+  const row = page.locator(".overview-task").filter({
+    has: page.getByRole("heading", {
+      name: "Notizgartenarbeit",
+      exact: true,
+    }),
+  });
+  const details = row.locator("details.task-notes");
+  await expect(details).toBeVisible();
+  await expect(details.locator("p")).not.toBeVisible();
+  await expect(
+    page
+      .locator(".overview-task")
+      .filter({
+        has: page.getByRole("heading", { name: "OhneNotiz", exact: true }),
+      })
+      .locator("details.task-notes"),
+  ).toHaveCount(0);
+  const toggle = async () => {
+    const summary = details.locator("summary");
+    await summary.evaluate((el) =>
+      el.scrollIntoView({ block: "center", behavior: "instant" }),
+    );
+    if (testInfo.project.name.startsWith("mobile-")) await summary.tap();
+    else await summary.click();
+  };
+  await toggle();
+  await expect(details.locator("p")).toHaveText(note);
+  await expect(details.locator("img")).toHaveCount(0);
+  const box = (await details.boundingBox())!,
+    parent = (await row.boundingBox())!,
+    date = (await row.locator(".item-content small").boundingBox())!;
+  const content = (await row.locator(".item-content small").boundingBox())!;
+  const actions = (await row.locator(".task-actions").boundingBox())!;
+  expect(content.width).toBeGreaterThan(parent.width - 4);
+  const heading = (await row.locator("h3").boundingBox())!,
+    tile = (await row.locator(".date-tile").boundingBox())!;
+  expect(heading.x).toBeGreaterThanOrEqual(tile.x + tile.width);
+  expect(heading.y).toBeLessThan(tile.y + tile.height);
+  await expect(row.locator("h3")).toHaveText("Notizgartenarbeit");
+  await expect(row.locator(".item-content small")).toContainText("Pflege");
+
+  expect(actions.y).toBeGreaterThanOrEqual(box.y + box.height);
+  await expect(
+    row.locator(".task-actions").getByRole("button", {
+      name: "Verschieben: Notizgartenarbeit: Pflege",
+      exact: true,
+    }),
+  ).toBeVisible();
+  await row
+    .locator(".task-actions")
+    .getByRole("button", { name: "Als erledigt markieren", exact: true })
+    .click();
+  await expect(page.locator("#complete-task-dialog")).toBeVisible();
+  await page
+    .locator("#complete-task-dialog")
+    .getByRole("button", { name: "Abbrechen", exact: true })
+    .click();
+  await expect(row).toBeVisible();
+  expect(box.width).toBeGreaterThan(parent.width - 4);
+  expect(box.y).toBeGreaterThan(date.y + date.height);
+  expect(box.x + box.width).toBeLessThanOrEqual(
+    (await page.viewportSize())!.width + 1,
+  );
+  expect(await details.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(
+    true,
+  );
+  await toggle();
   await expect(details.locator("p")).not.toBeVisible();
 });

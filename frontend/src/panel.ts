@@ -3048,6 +3048,17 @@ export class GardenPlannerPanel extends LitElement {
       </div>
       ${!rows.length ? this.empty("noResults") : nothing}`;
   }
+  private overviewTaskTitle(task: Entity): string {
+    const title = text(task, "title");
+    const activity = text(task, "activity");
+    const suffix = languages
+      .map((language) => `: ${label(language, activity)}`)
+      .find(
+        (value) =>
+          title.endsWith(value) && title.slice(0, -value.length).trim(),
+      );
+    return suffix ? title.slice(0, -suffix.length).trimEnd() : title;
+  }
   private renderTasks(all = true): TemplateResult {
     const tasks = this.tables.tasks
       .filter((task) => all || !task.data.completed)
@@ -3057,7 +3068,7 @@ export class GardenPlannerPanel extends LitElement {
         ? (all ? tasks : tasks.slice(0, 6)).map(
             (task) =>
               html`<article
-                class="item task-card"
+                class=${`item task-card ${all ? "" : "overview-task"}`}
                 id=${`task-${task.id}`}
                 tabindex="-1"
               >
@@ -3068,18 +3079,31 @@ export class GardenPlannerPanel extends LitElement {
                   >
                 </div>
                 <div class="item-content">
-                  <h3>${text(task, "title")}</h3>
+                  <h3>
+                    ${all ? text(task, "title") : this.overviewTaskTitle(task)}
+                  </h3>
                   <small
                     >${this.lab(text(task, "activity"))} ·
                     ${taskDateLabel(task, this.language)}</small
-                  >${text(task, "notes") ? html`<p>${text(task, "notes")}</p>` : nothing}${task.data.completed ? html`<span class="badge">${this.tr("completed")}</span>` : nothing}
+                  >${all && text(task, "notes") ? html`<p>${text(task, "notes")}</p>` : nothing}${task.data.completed ? html`<span class="badge">${this.tr("completed")}</span>` : nothing}
                 </div>
-                ${!task.data.completed && (task.data.personal_generated || this.editable) ? html`<button aria-label=${`${this.tr("postponeTask")}: ${text(task, "title")}`} ?disabled=${this.busy} @click=${() => this.openPostpone(task)}>${this.tr("postponeTask")}</button>` : nothing}
-                ${task.data.personal_generated ? html`<span class="badge">${this.tr("personalTask")}</span><button class="icon" aria-label=${this.tr(task.data.completed ? "undoTask" : "taskDone")} ?disabled=${this.busy} @click=${() => this.toggleTask(task)}>${icon("check")}</button>` : this.editable ? html`<button class="icon" aria-label=${this.tr(task.data.completed ? "undoTask" : "taskDone")} ?disabled=${this.busy} @click=${() => this.toggleTask(task)}>${icon("check")}</button><button @click=${() => this.startEditor("tasks", task)}>${this.tr("edit")}</button>` : nothing}
+                ${
+                  !all && text(task, "notes").trim()
+                    ? html`<details class="window-notes task-notes">
+                        <summary>${this.tr("notes")}</summary>
+                        <p>${text(task, "notes")}</p>
+                      </details>`
+                    : nothing
+                }
+                ${all ? this.renderTaskActions(task) : html`<div class="task-actions">${this.renderTaskActions(task)}</div>`}
               </article>`,
           )
         : html`<p class="empty">${this.tr("noTasks")}</p>`
     }`;
+  }
+  private renderTaskActions(task: Entity): TemplateResult {
+    return html`${!task.data.completed && (task.data.personal_generated || this.editable) ? html`<button aria-label=${`${this.tr("postponeTask")}: ${text(task, "title")}`} ?disabled=${this.busy} @click=${() => this.openPostpone(task)}>${this.tr("postponeTask")}</button>` : nothing}
+    ${task.data.personal_generated ? html`<span class="badge">${this.tr("personalTask")}</span><button class="icon" aria-label=${this.tr(task.data.completed ? "undoTask" : "taskDone")} ?disabled=${this.busy} @click=${() => this.toggleTask(task)}>${icon("check")}</button>` : this.editable ? html`<button class="icon" aria-label=${this.tr(task.data.completed ? "undoTask" : "taskDone")} ?disabled=${this.busy} @click=${() => this.toggleTask(task)}>${icon("check")}</button><button @click=${() => this.startEditor("tasks", task)}>${this.tr("edit")}</button>` : nothing}`;
   }
   private calendarWindows(): Entity[] {
     const ids = new Set(this.filteredPlants(true).map((p) => p.id));

@@ -2498,4 +2498,49 @@ export const styles = css`
     overflow-wrap: anywhere;
     margin: 10px 12px;
   }
+  .overview-task {
+    display: grid;
+    grid-template-columns: 49px minmax(0, 1fr);
+    gap: 12px;
+  }
+  .overview-task .date-tile {
+    justify-self: start;
+  }
+  .overview-task .item-content,
+  .overview-task .task-notes {
+    width: 100%;
+    min-width: 0;
+  }
+  .overview-task .task-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .overview-task .task-actions .badge {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .overview-task .item-content {
+    display: contents;
+  }
+  .overview-task .item-content h3 {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+    margin: 0;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .overview-task .item-content > small,
+  .overview-task .task-notes,
+  .overview-task .task-actions {
+    grid-column: 1/-1;
+  }
+  .overview-task .item-content > small {
+    display: block;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
 `;

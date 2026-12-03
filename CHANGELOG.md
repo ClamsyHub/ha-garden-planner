@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.16 — 2026-12-03
+
+- Expand upcoming-work notes across the whole entry, below the activity and full date range.
+- Place task headings beside the date tile, omit a duplicated activity suffix in overview headings and move task controls below notes. Stored titles and notification content stay intact.
+
 ## 0.1.15 — 2026-12-03
 
 - Show activity-window notes as full-width, accessible expandable sections below dates in the monthly overview.
