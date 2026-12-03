@@ -3462,6 +3462,8 @@ test("manual tasks can be postponed and recur once after confirmed completion", 
     .locator("#complete-task-dialog")
     .getByRole("button", { name: "Ja, als erledigt markieren", exact: true })
     .click();
+  // Closing confirms the awaited save and recurrence transaction have completed.
+  await expect(page.locator("#complete-task-dialog")).not.toBeVisible();
   const records = await page.request.post(`/__test_api/${session}`, {
     data: { operation: "list", parameters: { table: "tasks" }, role: "admin" },
   });
