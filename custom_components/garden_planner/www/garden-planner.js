@@ -10069,6 +10069,9 @@ var vr = ue`
   .task-card {
     scroll-margin-top: 130px;
   }
+  .task-card .item-content {
+    overflow-wrap: anywhere;
+  }
   .reminder-save-status {
     min-height: 20px;
     margin: 8px 0;

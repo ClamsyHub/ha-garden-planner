@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.15 — 2026-12-02
+## 0.1.15 — 2026-12-03
 
 - Show activity-window notes as full-width, accessible expandable sections below dates in the monthly overview.
 - Add up to three locally stored example images to pruning activity windows, including editing, lazy galleries and data exchange. Other activities retain their existing forms.

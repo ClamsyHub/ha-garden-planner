@@ -4435,7 +4435,7 @@ test("pruning windows accept three example photos, reopen lazily, remove and hid
 
 test("overview activity notes expand below the date at full row width", async ({
   page,
-}) => {
+}, testInfo) => {
   await open(page, { host: "1", role: "reader" });
   const session = new URL(page.url()).searchParams.get("session");
   async function api(operation: string, parameters: Record<string, unknown>) {
@@ -4472,7 +4472,14 @@ test("overview activity notes expand below the date at full row width", async ({
   const details = row.locator("details.window-notes");
   await expect(details).toBeVisible();
   await expect(details.locator("p")).not.toBeVisible();
-  await details.locator("summary").click();
+  await details
+    .locator("summary")
+    .evaluate((el) =>
+      el.scrollIntoView({ block: "center", behavior: "instant" }),
+    );
+  if (testInfo.project.name.startsWith("mobile-"))
+    await details.locator("summary").tap();
+  else await details.locator("summary").click();
   await expect(details.locator("p")).toHaveText(note);
   await expect(details.locator("img")).toHaveCount(0);
   const parent = (await row.boundingBox())!,
@@ -4480,13 +4487,25 @@ test("overview activity notes expand below the date at full row width", async ({
     date = (await row.locator("small").boundingBox())!;
   expect(box.width).toBeGreaterThan(parent.width - 8);
   expect(box.y).toBeGreaterThan(date.y + date.height);
-  // The mobile navigation intentionally scrolls horizontally; check the note itself.
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true);
+  // The note also stays within its own full-width grid row.
   expect(box.x + box.width).toBeLessThanOrEqual(
     (await page.viewportSize())!.width + 1,
   );
   expect(await details.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(
     true,
   );
-  await details.locator("summary").click();
+  await details
+    .locator("summary")
+    .evaluate((el) =>
+      el.scrollIntoView({ block: "center", behavior: "instant" }),
+    );
+  if (testInfo.project.name.startsWith("mobile-"))
+    await details.locator("summary").tap();
+  else await details.locator("summary").click();
   await expect(details.locator("p")).not.toBeVisible();
 });
