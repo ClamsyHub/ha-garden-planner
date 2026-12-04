@@ -3550,6 +3550,10 @@ async function saveBedPlacement(plan: Locator): Promise<void> {
   await plan
     .getByRole("button", { name: "Belegung speichern", exact: true })
     .click();
+  // The modal already closes when entering placement mode. Wait for the
+  // placement controls to disappear only after the save response arrives.
+  await expect(plan.locator(".placement-controls")).toHaveCount(0);
+  await expect(plan.getByText("Gespeichert.", { exact: true })).toBeVisible();
 }
 test("bed planner saves a scaled U bed, crop rows and succession without losing history", async ({
   page,
@@ -3586,6 +3590,8 @@ test("bed planner saves a scaled U bed, crop rows and succession without losing 
     .selectOption(bed.id);
   await plan.getByText("Beetform & Maße", { exact: true }).click();
   await plan.getByRole("button", { name: "U-Form", exact: true }).click();
+  await plan.getByLabel("Breite (cm)", { exact: true }).fill("230");
+  await plan.getByLabel("Breite (cm)", { exact: true }).press("Tab");
   await plan
     .getByRole("button", { name: "Beetform speichern", exact: true })
     .click();
