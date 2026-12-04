@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.17 — 2026-12-04
+
+- Keep scaled bed outlines and cut-outs within their metric bounds, fixing rejected saves when resizing e.g. 300 cm to 230 cm.
+- Restore the normal path to adding plantings after saving the bed shape; preserve existing placements and strict server geometry validation.
+
 ## 0.1.16 — 2026-12-03
 
 - Expand upcoming-work notes across the whole entry, below the activity and full date range.

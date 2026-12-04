@@ -16,8 +16,8 @@ Garden Planner ist im offiziellen HACS-Community-Katalog verfügbar. Live-Verzei
 
 [![In HACS / Marketplace öffnen](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=ClamsyHub&repository=ha-garden-planner&category=integration)
 
-**Änderungen v0.1.16:** „Nächste Gartenarbeiten“ mit Titel neben dem Datum, Tätigkeit und Zeitraum über die volle Breite, aufklappbaren Notizen und den Bedienelementen darunter. Doppelte Tätigkeiten entfallen nur in der angezeigten Überschrift.
-[Updatehinweise und Datensicherung](docs/releases/v0.1.16.md). Datenbankschema 5 bleibt unverändert. [Sprachen und Übersetzungshinweise](docs/languages.md).
+**Änderungen v0.1.17:** Beetformen lassen sich zuverlässig verkleinern, z. B. von 300 auf 230 cm. Ein Rundungsfehler an den Eckpunkten wird verhindert; nach dem Speichern kann die Belegung wieder angelegt werden.
+[Updatehinweise und Datensicherung](docs/releases/v0.1.17.md). Datenbankschema 5 bleibt unverändert. [Sprachen und Übersetzungshinweise](docs/languages.md).
 
 ## Oberfläche
 

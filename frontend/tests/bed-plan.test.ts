@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import { emptyTables, type Entity } from "../src/types";
 import {
   preset,
+  resizeLayout,
   usable,
   warnings,
   toData,
@@ -41,6 +42,46 @@ const planting = (plant = "a", patch: Partial<Planting> = {}): Planting => ({
   ...patch,
 });
 describe("metric bed planning", () => {
+  it("keeps resized 230 × 150 cm contours within strict server bounds", () => {
+    const original: Layout = {
+      ...layout,
+      height_cm: 150,
+      outline: preset("rectangle", 300, 150),
+      holes: [
+        [
+          [210, 30],
+          [240, 30],
+          [240, 60],
+          [210, 60],
+        ],
+      ],
+    };
+    // The old coordinate * (new / old) expression produced 230.00000000000003.
+    expect(300 * (230 / 300)).toBeGreaterThan(230);
+    const resized = resizeLayout(original, "width_cm", 230);
+    expect(resized.outline).toEqual(preset("rectangle", 230, 150));
+    expect(resized.holes[0]?.[0]).toEqual([161, 30]);
+    expect(original.outline).toEqual(preset("rectangle", 300, 150));
+    expect(original.holes[0]?.[0]).toEqual([210, 30]);
+    for (const shape of ["rectangle", "circle", "triangle", "u"]) {
+      let bed: Layout = { ...original, outline: preset(shape, 300, 150) };
+      for (const [key, value] of [
+        ["width_cm", 230],
+        ["height_cm", 113],
+        ["width_cm", 300],
+        ["height_cm", 150],
+      ] as const) {
+        bed = resizeLayout(bed, key, value);
+        for (const [x, y] of [...bed.outline, ...bed.holes.flat()]) {
+          expect(x).toBeGreaterThanOrEqual(0);
+          expect(x).toBeLessThanOrEqual(bed.width_cm);
+          expect(y).toBeGreaterThanOrEqual(0);
+          expect(y).toBeLessThanOrEqual(bed.height_cm);
+        }
+      }
+    }
+  });
+
   it("represents concave U shapes, circles, triangles and cut-outs", () => {
     expect(
       usable([150, 150], { ...layout, outline: preset("u", 300, 200) }),
