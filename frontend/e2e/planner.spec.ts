@@ -3541,7 +3541,7 @@ test("cultivation event photos upload, survive editing and reload, and can be re
   await expect(event.locator("garden-journal-photo")).toHaveCount(0);
 });
 
-async function saveBedPlacement(plan: Locator): Promise<void> {
+async function submitBedPlacement(plan: Locator): Promise<void> {
   const next = plan.getByRole("button", {
     name: "Im Beet platzieren",
     exact: false,
@@ -3550,6 +3550,13 @@ async function saveBedPlacement(plan: Locator): Promise<void> {
   await plan
     .getByRole("button", { name: "Belegung speichern", exact: true })
     .click();
+}
+async function saveBedPlacement(plan: Locator): Promise<void> {
+  await submitBedPlacement(plan);
+  // The modal already closes when entering placement mode. Wait for the
+  // placement controls to disappear only after the save response arrives.
+  await expect(plan.locator(".placement-controls")).toHaveCount(0);
+  await expect(plan.getByText("Gespeichert.", { exact: true })).toBeVisible();
 }
 test("bed planner saves a scaled U bed, crop rows and succession without losing history", async ({
   page,
@@ -3586,6 +3593,8 @@ test("bed planner saves a scaled U bed, crop rows and succession without losing 
     .selectOption(bed.id);
   await plan.getByText("Beetform & Maße", { exact: true }).click();
   await plan.getByRole("button", { name: "U-Form", exact: true }).click();
+  await plan.getByLabel("Breite (cm)", { exact: true }).fill("230");
+  await plan.getByLabel("Breite (cm)", { exact: true }).press("Tab");
   await plan
     .getByRole("button", { name: "Beetform speichern", exact: true })
     .click();
@@ -3779,7 +3788,7 @@ test("bed plan shows stored neighbors and rotation and rejects stale editor save
   await page
     .getByRole("button", { name: "Aktualisieren", exact: true })
     .click();
-  await saveBedPlacement(plan);
+  await submitBedPlacement(plan);
   await expect(plan.getByRole("alert")).toContainText("inzwischen geändert");
   expect(
     (await api("get", { table: "bed_plantings", id: next.id })).data.notes,
@@ -3895,7 +3904,7 @@ test("bed plan free polygons and cut-outs are drawn with metric pointer input", 
     await plan.getByLabel(label!, { exact: true }).fill(value!);
     await plan.getByLabel(label!, { exact: true }).press("Tab");
   }
-  await saveBedPlacement(plan);
+  await submitBedPlacement(plan);
   await expect(plan.getByRole("alert")).toContainText("außerhalb");
   await plan.getByRole("button", { name: "Abbrechen", exact: true }).click();
 });
