@@ -24,6 +24,7 @@ import { formatDate, activeInMonth, windowLabel } from "./dates";
 import { occupancySuggestions } from "./bed-periods";
 import {
   layoutData,
+  resizeLayout,
   plantingData,
   toData,
   preset,
@@ -370,16 +371,8 @@ export class BedPlanner extends LitElement {
   private shapeChange(key: keyof Layout, value: number): void {
     const l = structuredClone(this.layout);
     if (key === "width_cm" || key === "height_cm") {
-      const ratio = value / Number(l[key]);
-      l.outline = l.outline.map((p) =>
-        key === "width_cm" ? [p[0] * ratio, p[1]] : [p[0], p[1] * ratio],
-      );
-      l.holes = l.holes.map((h) =>
-        h.map((p) =>
-          key === "width_cm" ? [p[0] * ratio, p[1]] : [p[0], p[1] * ratio],
-        ),
-      );
-      l[key] = value;
+      this.markLayout(resizeLayout(l, key, value));
+      return;
     } else if (key === "rotation_years" || key === "neighbor_distance_cm")
       l[key] = value;
     this.markLayout(l);

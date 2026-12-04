@@ -32,6 +32,28 @@ export const plantingData = (e: Entity): Planting =>
   e.data as unknown as Planting;
 export const toData = (value: Layout | Planting): Data =>
   structuredClone(value) as unknown as Data;
+/** Resize metric contours without floating-point overshoot at the bed edge. */
+export function resizeLayout(
+  layout: Layout,
+  key: "width_cm" | "height_cm",
+  value: number,
+): Layout {
+  const axis = key === "width_cm" ? 0 : 1;
+  const scale = (point: Point): Point => {
+    const result: Point = [...point];
+    result[axis] = Math.min(
+      value,
+      Math.max(0, (point[axis] / layout[key]) * value),
+    );
+    return result;
+  };
+  return {
+    ...structuredClone(layout),
+    [key]: value,
+    outline: layout.outline.map(scale),
+    holes: layout.holes.map((hole) => hole.map(scale)),
+  };
+}
 export function inside([x, y]: Point, polygon: Point[]): boolean {
   let result = false;
   for (let i = 0, j = polygon.length - 1; i < polygon.length; j = i++) {
