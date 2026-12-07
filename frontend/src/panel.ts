@@ -29,9 +29,13 @@ import { repeat } from "lit/directives/repeat.js";
 import { live } from "lit/directives/live.js";
 import { guard } from "lit/directives/guard.js";
 import "./journal-photo";
+import { ImageViewer } from "./image-viewer";
+import "./ai-plants";
+import "./ai-settings";
 import { BedPlanner } from "./bed-plan";
 import { harvestRows, type HarvestBy } from "./harvest";
 import { imagePreview } from "./image";
+import { aiFailure } from "./ai-feedback";
 import { PlannerApi } from "./api";
 import {
   activeInMonth,
@@ -181,6 +185,7 @@ export class GardenPlannerPanel extends LitElement {
     neighborQuery: { state: true },
     seedDraft: { state: true },
     imageLoading: { state: true },
+    editorAiLoading: { state: true },
     matrixQuery: { state: true },
     postponedTask: { state: true },
     postponeDate: { state: true },
@@ -272,6 +277,7 @@ export class GardenPlannerPanel extends LitElement {
   private harvestVariety = "";
   private harvestLocation = "";
   private imageLoading = false;
+  private editorAiLoading = false;
   private imageGeneration = 0;
   private matrixQuery = "";
   private cultureScope = "current";
@@ -546,6 +552,7 @@ export class GardenPlannerPanel extends LitElement {
     this.boundConnection = this.hass?.connection;
     this.boundUser = this.hass?.user?.id ?? "";
     this.api = this.hass?.user ? new PlannerApi(this.hass) : undefined;
+    this.renderRoot.querySelector<ImageViewer>("garden-image-viewer")?.close();
     this.tables = emptyTables();
     this.personalReminders = null;
     this.reminderConfirmed = null;
@@ -642,6 +649,9 @@ export class GardenPlannerPanel extends LitElement {
           "code" in error &&
           error.code === "unauthorized"
         ) {
+          this.renderRoot
+            .querySelector<ImageViewer>("garden-image-viewer")
+            ?.close();
           this.tables = emptyTables();
           this.personalReminders = null;
           this.completing = null;
@@ -811,6 +821,7 @@ export class GardenPlannerPanel extends LitElement {
     }
     this.imageGeneration++;
     this.imageLoading = false;
+    this.editorAiLoading = false;
     this.sensorOpen = false;
     this.sensorIndex = -1;
     this.error = "";
@@ -853,6 +864,7 @@ export class GardenPlannerPanel extends LitElement {
       draft.pruning_images = [];
       this.imageGeneration++;
       this.imageLoading = false;
+      this.editorAiLoading = false;
     }
     if (
       key === "plant_id" &&
@@ -1171,7 +1183,10 @@ export class GardenPlannerPanel extends LitElement {
     this.imageLoading = true;
     this.error = "";
     try {
-      const data = await imagePreview(file);
+      const data = await imagePreview(
+        file,
+        ["plants", "varieties"].includes(this.editor.table),
+      );
       if (
         generation === this.imageGeneration &&
         connection === this.connectionGeneration &&
@@ -1210,6 +1225,8 @@ export class GardenPlannerPanel extends LitElement {
     const image = text(record, "image_data");
     return image.startsWith("data:image/png;base64,")
       ? html`<img
+          role="button"
+          tabindex="0"
           class=${className}
           src=${image}
           alt=${text(record, "name") || text(record, "title") || this.tr("imagePreview")}
@@ -1277,6 +1294,99 @@ export class GardenPlannerPanel extends LitElement {
         </section>`
       : nothing;
   }
+  private async generateEditorImage(kind: "plant" | "prune") {
+    const editor = this.editor;
+    if (
+      !editor ||
+      !this.api ||
+      !this.editable ||
+      this.busy ||
+      this.imageLoading
+    )
+      return;
+    const images = Array.isArray(editor.draft.pruning_images)
+      ? editor.draft.pruning_images
+      : [];
+    if (kind === "prune" && images.length >= 3) {
+      this.error = this.tr("pruningImagesLimit");
+      return;
+    }
+    const generation = ++this.imageGeneration,
+      connection = this.connectionGeneration;
+    this.imageLoading = true;
+    this.editorAiLoading = true;
+    this.error = "";
+    const draft = structuredClone(editor.draft);
+    // Never transmit existing image data for regeneration.
+    delete draft.image_data;
+    delete draft.pruning_images;
+    try {
+      const result = await this.api.command<{ url: string }>(
+        "ai_editor_image",
+        kind === "plant"
+          ? { kind, plant: draft }
+          : { kind, plant_id: String(draft.plant_id || ""), window: draft },
+      );
+      if (
+        !["/api/", "/media/", "/ai_task/"].some((prefix) =>
+          result.url.startsWith(prefix),
+        )
+      )
+        throw Error("Invalid image URL");
+      const response = await this.hass!.fetchWithAuth!(result.url);
+      if (!response.ok) throw Error("Image download failed");
+      const blob = await response.blob();
+      const image = await imagePreview(
+        new File([blob], "ai-image.png", { type: blob.type }),
+        kind === "plant",
+      );
+      if (
+        generation === this.imageGeneration &&
+        connection === this.connectionGeneration &&
+        this.editor === editor &&
+        this.editable
+      ) {
+        this.changeField(
+          kind === "plant" ? "image_data" : "pruning_images",
+          kind === "plant" ? image : [...images, image],
+        );
+        const marker =
+          this.language === "de"
+            ? kind === "plant"
+              ? "KI-generiertes Pflanzenbild"
+              : "KI-Rückschnittskizze; Schnittpositionen prüfen"
+            : kind === "plant"
+              ? "AI-generated plant image"
+              : "AI pruning diagram; verify cut positions";
+        const source = String(draft.source || "");
+        if (!source.includes(marker))
+          this.changeField(
+            "source",
+            [source, marker].filter(Boolean).join(" · "),
+          );
+      }
+    } catch (error) {
+      if (generation === this.imageGeneration && this.editor === editor)
+        this.error = aiFailure(error, this.language);
+    } finally {
+      if (generation === this.imageGeneration) {
+        this.imageLoading = false;
+        this.editorAiLoading = false;
+      }
+    }
+  }
+  private editorAiButton(kind: "plant" | "prune") {
+    return html`<button
+        type="button"
+        ?disabled=${this.busy || this.imageLoading}
+        @click=${() => this.generateEditorImage(kind)}
+      >
+        ✧
+        ${this.language === "de" ? (kind === "plant" ? "Pflanzenbild mit KI erzeugen (API-Kosten)" : "Rückschnittskizze mit KI ergänzen (API-Kosten)") : kind === "plant" ? "Generate plant image with AI (API costs)" : "Add AI pruning diagram (API costs)"}</button
+      ><small class="muted"
+        >${this.language === "de" ? (kind === "plant" ? "Das neue Bild wird als Vorschau angezeigt und ersetzt das bisherige Bild erst beim Speichern." : "Die neue Skizze wird erst mit Speichern übernommen. Vorhandene Schnittskizzen bleiben erhalten; zum Ersetzen zuerst das gewünschte Bild entfernen.") : kind === "plant" ? "The new image is previewed and replaces the existing image only when saved." : "The new diagram is applied only when saved. Existing diagrams are retained; remove an image first to replace it."}</small
+      >${this.editorAiLoading ? html`<p role="status">${this.language === "de" ? "Das KI-Bild wird erzeugt. Bitte warten und das Formular geöffnet lassen." : "Generating the AI image. Please wait and keep the form open."}</p>` : nothing}`;
+  }
   private renderPruningImageEditor(): TemplateResult | typeof nothing {
     const editor = this.editor;
     if (
@@ -1288,11 +1398,14 @@ export class GardenPlannerPanel extends LitElement {
     const images = Array.isArray(value) ? value : [];
     return html`<section class="pruning-editor">
       <h3>${this.tr("pruningImages")} (${images.length}/3)</h3>
+      ${images.length < 3 ? this.editorAiButton("prune") : nothing}
       <div class="pruning-gallery">
         ${images.map(
           (image, index) =>
             html`<figure>
               <img
+                role="button"
+                tabindex="0"
                 src=${String(image)}
                 alt=${`${this.tr("imagePreview")} ${index + 1}`}
               /><button
@@ -1334,17 +1447,28 @@ export class GardenPlannerPanel extends LitElement {
     )
       return nothing;
     return html`<section class="image-editor">
-      ${typeof editor.draft.image_data === "string" && editor.draft.image_data ? html`<img class="plant-photo" src=${editor.draft.image_data} alt=${this.tr("imagePreview")} />` : nothing}
-      <div>
-        <label
-          >${this.tr("uploadImage")}<input
+      ${typeof editor.draft.image_data === "string" && editor.draft.image_data ? html`<img role="button" tabindex="0" class="plant-photo" src=${editor.draft.image_data} alt=${this.tr("imagePreview")} />` : nothing}
+      <div class="image-editor-controls">
+        <div class="image-upload-action">
+          <button
+            type="button"
+            ?disabled=${this.busy || this.imageLoading}
+            @click=${() => this.renderRoot.querySelector<HTMLInputElement>("#editor-image-upload")?.click()}
+          >
+            ${icon("plus")}${this.tr("uploadImage")}</button
+          ><input
+            id="editor-image-upload"
             type="file"
+            hidden
+            aria-label=${this.tr("uploadImage")}
             accept="image/jpeg,image/png,image/webp"
             ?disabled=${this.busy || this.imageLoading}
             @change=${this.uploadImage}
-        /></label>
+          />
+        </div>
         ${["cultivation_journal", "cultivation_events"].includes(editor.table) ? html`<label class="camera-input">${this.tr("takePhoto")}<input class="camera-file" type="file" accept="image/jpeg,image/png,image/webp" capture="environment" ?disabled=${this.busy || this.imageLoading} @change=${this.uploadImage} /></label>` : nothing}
         <small class="muted">${this.tr("imageHint")}</small>
+        ${editor.table === "plants" ? html`<div class="image-ai-action">${this.editorAiButton("plant")}</div>` : nothing}
         ${this.imageLoading ? html`<p role="status">${this.tr("imageProcessing")}</p>` : nothing}
         ${editor.draft.image_data ? html`<button type="button" ?disabled=${this.busy || this.imageLoading} @click=${() => this.changeField("image_data", null)}>${this.tr("removeImage")}</button>` : nothing}
       </div>
@@ -1401,9 +1525,14 @@ export class GardenPlannerPanel extends LitElement {
                 ${editor.table === "seed_lots" ? html`<p class="notice">${this.tr("seedLotHint")}</p>` : nothing}
                 ${editor.table === "cultivation_journal" ? html`<p class="notice">${this.tr("journalHint")}</p>` : nothing}
                 ${this.renderImageEditor()} ${this.renderPruningImageEditor()}
-                <div class="form-grid">
-                  ${this.fieldList(editor).map((field) => this.renderField(field))}
-                </div>
+                <fieldset
+                  ?disabled=${this.editorAiLoading}
+                  style="border:0;padding:0;margin:0"
+                >
+                  <div class="form-grid">
+                    ${this.fieldList(editor).map((field) => this.renderField(field))}
+                  </div>
+                </fieldset>
               </div>
               <div class="dialog-foot">
                 <button
@@ -5094,6 +5223,15 @@ export class GardenPlannerPanel extends LitElement {
     };
     return html`<section class="panel">
       <h2>${this.tr("integrationSettings")}</h2>
+      <garden-ai-settings
+        .hass=${this.hass}
+        .draft=${draft}
+        .language=${this.language}
+        @ai-settings-change=${(event: CustomEvent) => {
+          for (const [key, value] of Object.entries(event.detail))
+            set(key as keyof HostSettings, value as string);
+        }}
+      ></garden-ai-settings>
       <section class="weather-settings">
         <h3>${this.tr("weatherHints")}</h3>
         <p class="muted">${this.tr("weatherSettingsHint")}</p>
@@ -5405,7 +5543,7 @@ export class GardenPlannerPanel extends LitElement {
                         @planner-changed=${() => this.refresh()}
                       ></garden-bed-planner>`
                     : this.page === "plants"
-                      ? html`${this.renderFilters()}${
+                      ? html`${this.editable && this.capabilities?.ai_plants ? html`<garden-ai-plants .api=${this.api} .hass=${this.hass} .language=${this.language} @planner-changed=${() => this.refresh()}></garden-ai-plants>` : nothing}${this.renderFilters()}${
                           !this.tables.plants.length
                             ? this.empty(
                                 "emptyPlants",
@@ -5457,6 +5595,7 @@ export class GardenPlannerPanel extends LitElement {
         </div>
         <div class="dialog-body">
           <p>${this.tr("deleteBody")}</p>
+          ${this.deleting?.table === "plants" ? html`<p class="notice">${this.language === "de" ? "Eigene Tätigkeitszeiträume, Sorten und Nachbarschaftsverknüpfungen werden mit entfernt. Bei verknüpften Kulturen, Aufgaben, Beetbelegungen oder Saatgutbeständen bleibt das Löschen gesperrt; archiviere die Pflanze, um diese Daten zu erhalten." : "Owned activity periods, varieties and neighbor links are removed too. Linked cultures, tasks, bed placements or seed stock block deletion; archive the plant to preserve those records."}</p>` : nothing}
           ${this.error ? html`<p class="notice error" role="alert">${this.error}</p>` : nothing}
         </div>
         <div class="dialog-foot">
@@ -5476,6 +5615,7 @@ export class GardenPlannerPanel extends LitElement {
           </button>
         </div>
       </dialog>
+      <garden-image-viewer .language=${this.language}></garden-image-viewer>
       <div role="status" aria-live="polite">
         ${this.toast ? html`<div class="toast">${this.toast}</div>` : nothing}
       </div>`;

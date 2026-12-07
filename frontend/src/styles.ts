@@ -1782,6 +1782,13 @@ export const styles = css`
     padding: 8px 0;
     margin-bottom: 16px;
   }
+  img[role="button"] {
+    cursor: zoom-in;
+  }
+  img[role="button"]:focus-visible {
+    outline: 3px solid var(--gp-green);
+    outline-offset: 3px;
+  }
   .plant-photo,
   .profile-photo,
   .variety-photo {
@@ -1797,6 +1804,10 @@ export const styles = css`
   .profile-photo {
     width: 180px;
     height: 220px;
+    object-fit: contain;
+    padding: 6px;
+    box-sizing: border-box;
+    border: 1px solid var(--divider-color);
   }
   .variety-photo {
     width: 54px;
@@ -1817,7 +1828,7 @@ export const styles = css`
   }
   .catalog-card-heading {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 16px;
     min-width: 0;
   }
@@ -1888,16 +1899,33 @@ export const styles = css`
   }
   .image-editor {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 16px;
     padding: 16px;
     margin-bottom: 20px;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
     border: 1px solid var(--gp-border);
     border-radius: 14px;
   }
   .image-editor > div {
     min-width: 0;
     flex: 1;
+  }
+  .image-editor-controls button {
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    justify-content: flex-start;
+  }
+  .image-ai-action {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--gp-border);
+  }
+  .image-editor-controls small {
+    overflow-wrap: anywhere;
   }
   .image-editor input {
     max-width: 100%;

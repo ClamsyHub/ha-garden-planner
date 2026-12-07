@@ -112,6 +112,7 @@ export const emptyTables = (): Tables => ({
 });
 
 export interface Capabilities {
+  ai_plants?: boolean;
   weather?: boolean;
   can_edit: boolean;
   can_manage: boolean;
@@ -127,6 +128,13 @@ export interface NotificationRoute {
   target: string;
 }
 export interface HostSettings {
+  ai_entity?: string;
+  ai_image_entity?: string;
+  region_country?: string;
+  region_postal_code?: string;
+  region_locality?: string;
+  region_subdivision?: string;
+  region_environment?: string;
   weather_entity?: string;
   weather_hours?: number;
   frost_warning_c?: number;

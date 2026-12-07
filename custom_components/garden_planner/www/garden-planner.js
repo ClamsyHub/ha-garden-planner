@@ -6197,7 +6197,7 @@ var dt = (e, t, n) => {
 		r._$litPart$ = i = new rt(t.insertBefore(Le(), e), e, void 0, n ?? {});
 	}
 	return i._$AI(e), i;
-}, ft = globalThis, pt = class extends De {
+}, ft = globalThis, U = class extends De {
 	constructor() {
 		super(...arguments), this.renderOptions = { host: this }, this._$Do = void 0;
 	}
@@ -6219,21 +6219,21 @@ var dt = (e, t, n) => {
 		return V;
 	}
 };
-pt._$litElement$ = !0, pt.finalized = !0, ft.litElementHydrateSupport?.({ LitElement: pt });
-var mt = ft.litElementPolyfillSupport;
-mt?.({ LitElement: pt }), (ft.litElementVersions ??= []).push("4.2.2");
+U._$litElement$ = !0, U.finalized = !0, ft.litElementHydrateSupport?.({ LitElement: U });
+var pt = ft.litElementPolyfillSupport;
+pt?.({ LitElement: U }), (ft.litElementVersions ??= []).push("4.2.2");
 // node_modules/lit-html/directive.js
-var ht = {
+var mt = {
 	ATTRIBUTE: 1,
 	CHILD: 2,
 	PROPERTY: 3,
 	BOOLEAN_ATTRIBUTE: 4,
 	EVENT: 5,
 	ELEMENT: 6
-}, gt = (e) => (...t) => ({
+}, ht = (e) => (...t) => ({
 	_$litDirective$: e,
 	values: t
-}), _t = class {
+}), gt = class {
 	constructor(e) {}
 	get _$AU() {
 		return this._$AM._$AU;
@@ -6247,9 +6247,9 @@ var ht = {
 	update(e, t) {
 		return this.render(...t);
 	}
-}, { I: vt } = lt, yt = (e) => e, bt = (e) => e.strings === void 0, xt = () => document.createComment(""), St = (e, t, n) => {
+}, { I: _t } = lt, vt = (e) => e, yt = (e) => e.strings === void 0, bt = () => document.createComment(""), xt = (e, t, n) => {
 	let r = e._$AA.parentNode, i = t === void 0 ? e._$AB : t._$AA;
-	if (n === void 0) n = new vt(r.insertBefore(xt(), i), r.insertBefore(xt(), i), e, e.options);
+	if (n === void 0) n = new _t(r.insertBefore(bt(), i), r.insertBefore(bt(), i), e, e.options);
 	else {
 		let t = n._$AB.nextSibling, a = n._$AM, o = a !== e;
 		if (o) {
@@ -6259,21 +6259,21 @@ var ht = {
 		if (t !== i || o) {
 			let e = n._$AA;
 			for (; e !== t;) {
-				let t = yt(e).nextSibling;
-				yt(r).insertBefore(e, i), e = t;
+				let t = vt(e).nextSibling;
+				vt(r).insertBefore(e, i), e = t;
 			}
 		}
 	}
 	return n;
-}, Ct = (e, t, n = e) => (e._$AI(t, n), e), wt = {}, Tt = (e, t = wt) => e._$AH = t, Et = (e) => e._$AH, Dt = (e) => {
+}, St = (e, t, n = e) => (e._$AI(t, n), e), Ct = {}, wt = (e, t = Ct) => e._$AH = t, Tt = (e) => e._$AH, Et = (e) => {
 	e._$AR(), e._$AA.remove();
-}, Ot = (e, t, n) => {
+}, Dt = (e, t, n) => {
 	let r = /* @__PURE__ */ new Map();
 	for (let i = t; i <= n; i++) r.set(e[i], i);
 	return r;
-}, kt = gt(class extends _t {
+}, Ot = ht(class extends gt {
 	constructor(e) {
-		if (super(e), e.type !== ht.CHILD) throw Error("repeat() can only be used in text expressions");
+		if (super(e), e.type !== mt.CHILD) throw Error("repeat() can only be used in text expressions");
 	}
 	dt(e, t, n) {
 		let r;
@@ -6289,39 +6289,39 @@ var ht = {
 		return this.dt(e, t, n).values;
 	}
 	update(e, [t, n, r]) {
-		let i = Et(e), { values: a, keys: o } = this.dt(t, n, r);
+		let i = Tt(e), { values: a, keys: o } = this.dt(t, n, r);
 		if (!Array.isArray(i)) return this.ut = o, a;
 		let s = this.ut ??= [], c = [], l, u, d = 0, f = i.length - 1, p = 0, m = a.length - 1;
 		for (; d <= f && p <= m;) if (i[d] === null) d++;
 		else if (i[f] === null) f--;
-		else if (s[d] === o[p]) c[p] = Ct(i[d], a[p]), d++, p++;
-		else if (s[f] === o[m]) c[m] = Ct(i[f], a[m]), f--, m--;
-		else if (s[d] === o[m]) c[m] = Ct(i[d], a[m]), St(e, c[m + 1], i[d]), d++, m--;
-		else if (s[f] === o[p]) c[p] = Ct(i[f], a[p]), St(e, i[d], i[f]), f--, p++;
-		else if (l === void 0 && (l = Ot(o, p, m), u = Ot(s, d, f)), l.has(s[d])) {
+		else if (s[d] === o[p]) c[p] = St(i[d], a[p]), d++, p++;
+		else if (s[f] === o[m]) c[m] = St(i[f], a[m]), f--, m--;
+		else if (s[d] === o[m]) c[m] = St(i[d], a[m]), xt(e, c[m + 1], i[d]), d++, m--;
+		else if (s[f] === o[p]) c[p] = St(i[f], a[p]), xt(e, i[d], i[f]), f--, p++;
+		else if (l === void 0 && (l = Dt(o, p, m), u = Dt(s, d, f)), l.has(s[d])) {
 			if (l.has(s[f])) {
 				let t = u.get(o[p]), n = t === void 0 ? null : i[t];
 				if (n === null) {
-					let t = St(e, i[d]);
-					Ct(t, a[p]), c[p] = t;
-				} else c[p] = Ct(n, a[p]), St(e, i[d], n), i[t] = null;
+					let t = xt(e, i[d]);
+					St(t, a[p]), c[p] = t;
+				} else c[p] = St(n, a[p]), xt(e, i[d], n), i[t] = null;
 				p++;
-			} else Dt(i[f]), f--;
-		} else Dt(i[d]), d++;
+			} else Et(i[f]), f--;
+		} else Et(i[d]), d++;
 		for (; p <= m;) {
-			let t = St(e, c[m + 1]);
-			Ct(t, a[p]), c[p++] = t;
+			let t = xt(e, c[m + 1]);
+			St(t, a[p]), c[p++] = t;
 		}
 		for (; d <= f;) {
 			let e = i[d++];
-			e !== null && Dt(e);
+			e !== null && Et(e);
 		}
-		return this.ut = o, Tt(e, c), V;
+		return this.ut = o, wt(e, c), V;
 	}
-}), At = gt(class extends _t {
+}), kt = ht(class extends gt {
 	constructor(e) {
-		if (super(e), e.type !== ht.PROPERTY && e.type !== ht.ATTRIBUTE && e.type !== ht.BOOLEAN_ATTRIBUTE) throw Error("The `live` directive is not allowed on child or event bindings");
-		if (!bt(e)) throw Error("`live` bindings can only contain a single expression");
+		if (super(e), e.type !== mt.PROPERTY && e.type !== mt.ATTRIBUTE && e.type !== mt.BOOLEAN_ATTRIBUTE) throw Error("The `live` directive is not allowed on child or event bindings");
+		if (!yt(e)) throw Error("`live` bindings can only contain a single expression");
 	}
 	render(e) {
 		return e;
@@ -6329,16 +6329,16 @@ var ht = {
 	update(e, [t]) {
 		if (t === V || t === H) return t;
 		let n = e.element, r = e.name;
-		if (e.type === ht.PROPERTY) {
+		if (e.type === mt.PROPERTY) {
 			if (t === n[r]) return V;
-		} else if (e.type === ht.BOOLEAN_ATTRIBUTE) {
+		} else if (e.type === mt.BOOLEAN_ATTRIBUTE) {
 			if (!!t === n.hasAttribute(r)) return V;
-		} else if (e.type === ht.ATTRIBUTE && n.getAttribute(r) === t + "") return V;
-		return Tt(e), t;
+		} else if (e.type === mt.ATTRIBUTE && n.getAttribute(r) === t + "") return V;
+		return wt(e), t;
 	}
-}), jt = {}, Mt = gt(class extends _t {
+}), At = {}, jt = ht(class extends gt {
 	constructor() {
-		super(...arguments), this.ot = jt;
+		super(...arguments), this.ot = At;
 	}
 	render(e, t) {
 		return t();
@@ -6349,7 +6349,7 @@ var ht = {
 		} else if (this.ot === t) return V;
 		return this.ot = Array.isArray(t) ? Array.from(t) : t, this.render(t, n);
 	}
-}), Nt = class extends pt {
+}), Mt = class extends U {
 	static {
 		this.properties = {
 			table: { attribute: !1 },
@@ -6378,6 +6378,7 @@ var ht = {
       width: 100%;
       height: 100%;
       object-fit: contain;
+      cursor: zoom-in;
     }
     div {
       padding: 16px;
@@ -6432,6 +6433,8 @@ var ht = {
 	}
 	render() {
 		return this.image ? z`<img
+          role="button"
+          tabindex="0"
           src=${this.image}
           alt=${a(this.record, "title") || _(this.language, "imagePreview")}
         />` : z`<div role="status">
@@ -6439,2914 +6442,137 @@ var ht = {
         </div>`;
 	}
 };
-customElements.define("garden-journal-photo", Nt);
-// src/bed-periods.ts
-function Pt(e, t, n) {
-	if (!Number.isInteger(e) || e < 1900 || e > 9998) return;
-	let r = new Date(Date.UTC(e, t - 1, n));
-	return r.getUTCFullYear() === e && r.getUTCMonth() === t - 1 && r.getUTCDate() === n ? r.toISOString().slice(0, 10) : void 0;
-}
-function Ft(e, t) {
-	let n = Number(e.data.start_month), r = Number(e.data.start_day), i = Number(e.data.end_month), a = Number(e.data.end_day), o = Pt(t, n, r), s = Pt(t + +(i < n || i === n && a < r), i, a);
-	return o && s ? {
-		start: o,
-		end: s
-	} : void 0;
-}
-function It(e, t, n) {
-	let r = n.filter((t) => t.data.plant_id === e), i = r.filter((e) => e.data.activity === "direct" || e.data.activity === "transplant"), a = r.filter((e) => e.data.activity === "harvest"), o = /* @__PURE__ */ new Map();
-	for (let e of i) {
-		let n = Ft(e, t);
-		if (n) for (let r of a) for (let i of [
-			t - 1,
-			t,
-			t + 1
-		]) {
-			let t = Ft(r, i);
-			if (!t || t.end < n.end) continue;
-			let a = (Date.parse(t.end + "T12:00:00Z") - Date.parse(n.start + "T12:00:00Z")) / 864e5;
-			if (a < 0 || a > 366) continue;
-			let s = n.start + ":" + t.end, c = o.get(s) ?? {
-				start: n.start,
-				end: t.end,
-				activities: [],
-				sources: []
-			};
-			c.activities = [.../* @__PURE__ */ new Set([...c.activities, String(e.data.activity)])], c.sources = [.../* @__PURE__ */ new Set([
-				...c.sources,
-				e.id,
-				r.id
-			])], o.set(s, c);
-		}
-	}
-	return [...o.values()].sort((e, t) => e.start.localeCompare(t.start) || e.end.localeCompare(t.end));
-}
-// src/bed-geometry.ts
-var Lt = (e) => e.data, U = (e) => e.data, Rt = (e) => structuredClone(e);
-function zt(e, t, n) {
-	let r = t === "width_cm" ? 0 : 1, i = (i) => {
-		let a = [...i];
-		return a[r] = Math.min(n, Math.max(0, i[r] / e[t] * n)), a;
-	};
-	return {
-		...structuredClone(e),
-		[t]: n,
-		outline: e.outline.map(i),
-		holes: e.holes.map((e) => e.map(i))
-	};
-}
-function Bt([e, t], n) {
-	let r = !1;
-	for (let i = 0, a = n.length - 1; i < n.length; a = i++) {
-		let o = n[i], s = n[a], c = (s[0] - o[0]) * (t - o[1]) - (s[1] - o[1]) * (e - o[0]);
-		if (Math.abs(c) < 1e-7 && e >= Math.min(o[0], s[0]) - 1e-7 && e <= Math.max(o[0], s[0]) + 1e-7 && t >= Math.min(o[1], s[1]) - 1e-7 && t <= Math.max(o[1], s[1]) + 1e-7) return !0;
-		o[1] > t != s[1] > t && e < (s[0] - o[0]) * (t - o[1]) / (s[1] - o[1]) + o[0] && (r = !r);
-	}
-	return r;
-}
-var Vt = (e, t) => Bt(e, t.outline) && !t.holes.some((t) => Bt(e, t)), Ht = (e) => Array.from({ length: e.plant_count }, (t, n) => [e.x_cm + n % e.columns * e.spacing_cm, e.y_cm + Math.floor(n / e.columns) * e.row_spacing_cm]), Ut = (e, t) => e.start_date <= t.end_date && t.start_date <= e.end_date;
-function Wt(e, t, n) {
-	return e === "circle" ? Array.from({ length: 48 }, (e, r) => [Math.round((t / 2 + t / 2 * Math.cos(r * Math.PI / 24)) * 10) / 10, Math.round((n / 2 + n / 2 * Math.sin(r * Math.PI / 24)) * 10) / 10]) : e === "triangle" ? [
-		[t / 2, 0],
-		[t, n],
-		[0, n]
-	] : e === "u" ? [
-		[0, 0],
-		[t, 0],
-		[t, n],
-		[t * 2 / 3, n],
-		[t * 2 / 3, n / 3],
-		[t / 3, n / 3],
-		[t / 3, n],
-		[0, n]
-	] : [
-		[0, 0],
-		[t, 0],
-		[t, n],
-		[0, n]
-	];
-}
-function Gt(e) {
-	return Math.abs(e.reduce((t, n, r) => {
-		let i = e[(r + 1) % e.length];
-		return t + n[0] * i[1] - i[0] * n[1];
-	}, 0)) / 2;
-}
-var Kt = (e) => [e.outline, ...e.holes].filter((e) => e.length).map((e) => "M" + e.map((e) => e.join(",")).join(" L") + " Z").join(" ");
-function qt(e, t) {
-	return String(e.plants.find((e) => e.id === t)?.data.name ?? t);
-}
-function Jt(e, t) {
-	let n = t.plants.find((t) => t.id === e.plant_id)?.data.family;
-	return String(e.state === "planned" ? n ?? "" : e.family_snapshot ?? "").trim().toLowerCase();
-}
-function Yt(e, t, n) {
-	let r = [], i = t.map((e) => ({
-		id: e.id,
-		p: U(e)
-	}));
-	for (let { id: t, p: a } of i) Ht(a).some((t) => !Vt(t, e)) && r.push({
-		kind: "outside",
-		ids: [t],
-		detail: qt(n, a.plant_id)
-	}), Jt(a, n) || r.push({
-		kind: "unknownFamily",
-		ids: [t],
-		detail: qt(n, a.plant_id)
-	});
-	for (let t = 0; t < i.length; t++) for (let a = t + 1; a < i.length; a++) {
-		let o = i[t], s = i[a], c = `${qt(n, o.p.plant_id)} / ${qt(n, s.p.plant_id)}`;
-		if (Ut(o.p, s.p)) {
-			let t = Ht(o.p), i = Ht(s.p), a = Infinity;
-			for (let e of t) for (let t of i) a = Math.min(a, Math.hypot(e[0] - t[0], e[1] - t[1]));
-			if (a < Math.max(o.p.spacing_cm, s.p.spacing_cm) && r.push({
-				kind: "spacing",
-				ids: [o.id, s.id],
-				detail: c + ` (${Math.round(a)} cm)`
-			}), t.some((e) => i.some((t) => Math.abs(e[0] - t[0]) < (o.p.spacing_cm + s.p.spacing_cm) / 2 && Math.abs(e[1] - t[1]) < (o.p.row_spacing_cm + s.p.row_spacing_cm) / 2)) && r.push({
-				kind: "overlap",
-				ids: [o.id, s.id],
-				detail: c
-			}), a <= e.neighbor_distance_cm) {
-				let e = n.plants.find((e) => e.id === o.p.plant_id)?.data;
-				for (let [t, n] of [["neighbor_good_ids", "good"], ["neighbor_bad_ids", "bad"]]) Array.isArray(e?.[t]) && e[t].includes(s.p.plant_id) && r.push({
-					kind: n,
-					ids: [o.id, s.id],
-					detail: c
-				});
-			}
-		}
-		let l = o.p.end_date < s.p.start_date ? o : s.p.end_date < o.p.start_date ? s : null, u = l === o ? s : o;
-		if (l && l.p.state !== "planned" && Jt(l.p, n) && Jt(l.p, n) === Jt(u.p, n)) {
-			let t = /* @__PURE__ */ new Date(l.p.end_date + "T12:00:00Z");
-			t.setUTCFullYear(t.getUTCFullYear() + e.rotation_years), u.p.start_date < t.toISOString().slice(0, 10) && r.push({
-				kind: "rotation",
-				ids: [o.id, s.id],
-				detail: c + ` · ${Jt(o.p, n)} · ${l.p.end_date}`
-			});
-		}
-	}
-	return r;
-}
-function Xt(e, t) {
-	let n = /* @__PURE__ */ new Map();
-	for (let t of e) {
-		let e = U(t);
-		if (e.state !== "planned") continue;
-		let r = e.plant_id + ":" + (e.variety_id ?? ""), i = n.get(r) ?? {
-			plant_id: e.plant_id,
-			variety_id: e.variety_id ?? "",
-			count: 0,
-			seeds: null,
-			buy: !1
+customElements.define("garden-journal-photo", Mt);
+// src/image-viewer.ts
+var Nt = class extends U {
+	constructor(...e) {
+		super(...e), this.language = "de", this.image = "", this.description = "", this.positions = [], this.activate = (e) => {
+			let t = e.composedPath();
+			if (t.some((e) => e instanceof HTMLElement && e.localName === "garden-image-viewer")) return;
+			let n = t.find((e) => e instanceof HTMLImageElement);
+			n && n.src.startsWith("data:image/png;base64,") && (e instanceof KeyboardEvent && !["Enter", " "].includes(e.key) || (e.preventDefault(), e.stopPropagation(), this.open(n)));
 		};
-		i.count += e.plant_count, n.set(r, i);
 	}
-	for (let e of n.values()) {
-		let n = t.seed_lots.filter((t) => t.data.plant_id === e.plant_id && (!e.variety_id || t.data.variety_id === e.variety_id)), r = n.filter((e) => e.data.unit === "seeds");
-		r.length && (e.seeds = r.reduce((e, t) => e + Number(t.data.quantity), 0));
-		let i = t.plants.find((t) => t.id === e.plant_id)?.data.seed_state;
-		e.buy = i === "buy" || e.seeds !== null && e.seeds < e.count || !n.length && i !== "available" && i !== "unneeded";
-	}
-	return [...n.values()];
-}
-// src/bed-plan.ts
-var Zt = c.bed, Qt = l.bed, $t = class extends pt {
 	static {
 		this.properties = {
-			api: { attribute: !1 },
-			tables: { attribute: !1 },
-			editable: { type: Boolean },
-			language: { attribute: !1 },
-			today: { attribute: !1 },
-			bed: { state: !0 },
-			year: { state: !0 },
-			month: { state: !0 },
-			layoutDraft: { state: !0 },
-			draft: { state: !0 },
-			selected: { state: !0 },
-			tool: { state: !0 },
-			drawing: { state: !0 },
-			corner: { state: !0 },
-			busy: { state: !0 },
-			message: { state: !0 },
-			error: { state: !0 },
-			zoom: { state: !0 },
-			showSpacing: { state: !0 },
-			layoutDirty: { state: !0 },
-			draftDirty: { state: !0 },
-			dialogOpen: { state: !0 },
-			periodChoice: { state: !0 }
+			language: {},
+			image: { state: !0 },
+			description: { state: !0 }
 		};
-	}
-	get placementActive() {
-		return !!this.draft && !this.dialogOpen;
-	}
-	get suggestions() {
-		return this.draft ? It(this.draft.plant_id, this.year, this.tables.growing_windows) : [];
-	}
-	openEditor() {
-		this.dialogReturn = this.draft ? structuredClone(this.draft) : void 0, this.dialogOpen = !0;
-	}
-	cancelEditor() {
-		this.busy || (this.dialogOpen = !1, this.dialogReturn ? (this.draft = this.dialogReturn, this.dialogReturn = void 0, this.tool = "place") : this.cancelPlacement(), this.error = "");
-	}
-	cancelPlacement() {
-		this.dialogOpen = !1, this.draft = void 0, this.selected = "", this.editingRecord = void 0, this.draftDirty = !1, this.dialogReturn = void 0, this.tool = "select", this.error = "";
-	}
-	beginPlacement() {
-		let e = this.draft;
-		e && (!e.plant_id || !/^\d{4}-\d{2}-\d{2}$/.test(e.start_date) || !/^\d{4}-\d{2}-\d{2}$/.test(e.end_date) || e.end_date < e.start_date || !Number.isInteger(e.plant_count) || e.plant_count < 1 || e.plant_count > 200 || !Number.isInteger(e.columns) || e.columns < 1 || e.columns > e.plant_count ? this.error = this.t("invalidPeriod") : (this.dialogOpen = !1, this.dialogReturn = void 0, this.tool = "place", this.month = 0, this.year = Number(e.start_date.slice(0, 4)), this.error = "", this.updateComplete.then(() => this.renderRoot.querySelector(".viewport")?.scrollIntoView({ block: "center" }))));
-	}
-	applyPeriod(e = this.periodChoice) {
-		let t = this.suggestions[e];
-		this.draft && t && (this.draft = {
-			...this.draft,
-			start_date: t.start,
-			end_date: t.end
-		}, this.draftDirty = !0, this.periodTouched = !0);
-	}
-	updated() {
-		let e = this.renderRoot.querySelector("#bed-planting-dialog");
-		this.dialogOpen && this.draft && !e?.open ? e?.showModal() : this.dialogOpen && this.draft || !e?.open || e.close();
-	}
-	planningWarnings() {
-		let e = this.layout, t = this.warningMemo;
-		if (t && t.tables === this.tables && t.layout === e && t.draft === this.draft && t.selected === this.selected && t.dialog === this.dialogOpen) return t.result;
-		let n = this.entries;
-		this.placementActive && this.draft && (n = [...n.filter((e) => e.id !== this.selected), {
-			id: this.selected || "draft",
-			revision: 1,
-			created_at: "",
-			updated_at: "",
-			data: Rt(this.draft)
-		}]);
-		let r = Yt(e, n, this.tables);
-		return this.warningMemo = {
-			tables: this.tables,
-			layout: e,
-			draft: this.draft,
-			selected: this.selected,
-			dialog: this.dialogOpen,
-			result: r
-		}, r;
-	}
-	constructor() {
-		super(), this.bed = "", this.year = 0, this.month = 0, this.selected = "", this.dialogOpen = !1, this.periodChoice = 0, this.periodTouched = !1, this.tool = "select", this.drawing = [], this.corner = -1, this.busy = !1, this.message = "", this.error = "", this.zoom = 1, this.showSpacing = !0, this.layoutDirty = !1, this.draftDirty = !1, this.generation = 0, this.beforeUnload = (e) => {
-			this.hasUnsavedChanges && (e.preventDefault(), e.returnValue = "");
-		}, this.escapeDrawing = (e) => {
-			e.key === "Escape" && this.isDrawing && !e.defaultPrevented && (e.preventDefault(), e.stopPropagation(), this.cancelDrawing());
-		}, this.tables = s(), this.editable = !1, this.language = "de", this.today = "";
-	}
-	t(e) {
-		return d(this.language, "bed", e) ?? (this.language === "de" ? Zt : Qt)[e];
-	}
-	get hasUnsavedChanges() {
-		return this.layoutDirty || this.draftDirty || this.drawing.length > 0 || this.busy;
-	}
-	get record() {
-		return this.tables.bed_layouts.find((e) => e.data.location_id === this.bed);
-	}
-	get layout() {
-		return this.layoutDraft ?? (this.record ? Lt(this.record) : {
-			location_id: this.bed,
-			width_cm: 300,
-			height_cm: 150,
-			outline: Wt("rectangle", 300, 150),
-			holes: [],
-			rotation_years: 3,
-			neighbor_distance_cm: 100
-		});
-	}
-	get entries() {
-		return this.tables.bed_plantings.filter((e) => e.data.layout_id === this.record?.id);
-	}
-	inYear(e) {
-		let t = U(e);
-		return t.start_date <= `${this.year}-12-31` && t.end_date >= `${this.year}-01-01`;
-	}
-	get season() {
-		return this.entries.filter((e) => this.inYear(e)).sort((e, t) => String(e.data.start_date).localeCompare(String(t.data.start_date)));
-	}
-	get displayed() {
-		return this.placementActive && this.draft ? this.entries.filter((e) => Ut(U(e), this.draft)) : this.season.filter((e) => !this.month || this.inMonth(U(e), this.month));
-	}
-	inMonth(e, t) {
-		let n = `${this.year}-${String(t).padStart(2, "0")}-01`, r = new Date(Date.UTC(this.year, t, 0)).toISOString().slice(0, 10);
-		return e.start_date <= r && e.end_date >= n;
-	}
-	willUpdate(e) {
-		(e.has("api") || !this.editable && e.has("editable")) && (this.generation++, this.draft = void 0, this.dialogOpen = !1, this.layoutDraft = void 0, this.draftDirty = this.layoutDirty = !1, this.drawing = [], this.busy = !1, this.tool = "select"), !this.year && this.today && (this.year = Number(this.today.slice(0, 4)) + +(Number(this.today.slice(5, 7)) >= 10)), this.bed ||= this.tables.locations.find((e) => !e.data.archived)?.id ?? "";
-	}
-	connectedCallback() {
-		super.connectedCallback(), window.addEventListener("beforeunload", this.beforeUnload), this.addEventListener("keydown", this.escapeDrawing);
-	}
-	disconnectedCallback() {
-		window.removeEventListener("beforeunload", this.beforeUnload), this.removeEventListener("keydown", this.escapeDrawing), super.disconnectedCallback(), this.generation++;
-	}
-	reset() {
-		return this.hasUnsavedChanges && !window.confirm(this.t("dirty")) ? !1 : (this.layoutDraft = void 0, this.dialogOpen = !1, this.draft = void 0, this.selected = "", this.layoutDirty = this.draftDirty = !1, this.drawing = [], this.tool = "select", this.corner = -1, this.message = this.error = "", !0);
-	}
-	date(e) {
-		return A(e, this.language);
-	}
-	name(e, t = "plants") {
-		return a(this.tables[t].find((t) => t.id === e), "name");
-	}
-	markLayout(e) {
-		this.layoutDirty || (this.layoutBase = this.record ? structuredClone(this.record) : void 0), this.layoutDraft = e, this.layoutDirty = !0;
-	}
-	shapeChange(e, t) {
-		let n = structuredClone(this.layout);
-		e === "width_cm" || e === "height_cm" ? this.markLayout(zt(n, e, t)) : ((e === "rotation_years" || e === "neighbor_distance_cm") && (n[e] = t), this.markLayout(n));
-	}
-	usePreset(e) {
-		this.markLayout({
-			...structuredClone(this.layout),
-			outline: Wt(e, this.layout.width_cm, this.layout.height_cm),
-			holes: []
-		}), this.corner = -1;
-	}
-	get isDrawing() {
-		return [
-			"outline",
-			"freehand",
-			"hole"
-		].includes(this.tool);
-	}
-	cancelDrawing() {
-		this.drawing = [], this.drag = void 0, this.tool = "select", this.corner = -1, this.message = "";
-	}
-	drawingGuidance() {
-		if (!this.editable || !this.isDrawing) return H;
-		let e = this.tool === "freehand" ? "freehand" : this.tool === "hole" ? "hole" : "draw", t = this.tool === "freehand" ? "freehandStep" : this.tool === "hole" ? "holeStep" : "outlineStep";
-		return z`<section
-      class="drawing-guidance"
-      role="region"
-      tabindex="-1"
-      aria-label=${this.t("drawingActive")}
-    >
-      <h3 role="status">${this.t("drawingActive")}: ${this.t(e)}</h3>
-      <ol>
-        <li>${this.t(t)}</li>
-        <li><strong>${this.t("applyStep")}</strong></li>
-        <li>${this.t("saveDrawingStep")}</li>
-      </ol>
-      <div class="buttons">
-        <button
-          class="primary"
-          @click=${this.finishDraw}
-          ?disabled=${this.drawing.length < 3 || this.busy}
-        >
-          ${this.t("finish")}</button
-        ><button
-          @click=${() => {
-			this.drawing = this.drawing.slice(0, -1);
-		}}
-          ?disabled=${!this.drawing.length || this.busy}
-        >
-          ${this.t("undo")}</button
-        ><button @click=${this.cancelDrawing} ?disabled=${this.busy}>
-          ${this.t("cancelDrawing")}
-        </button>
-      </div>
-      <p class="muted">${this.t("cancelDrawingHint")}</p>
-    </section>`;
-	}
-	startDraw(e) {
-		this.tool === e ? this.cancelDrawing() : (this.tool = e, this.message = "", this.drawing = [], this.corner = -1, this.updateComplete.then(() => {
-			if (this.tool !== e || !this.isDrawing) return;
-			let t = this.renderRoot.querySelector(".drawing-guidance");
-			t?.scrollIntoView({ block: "center" }), t?.focus({ preventScroll: !0 });
-		}));
-	}
-	finishDraw() {
-		if (this.drawing.length > 3 && this.drawing[0][0] === this.drawing.at(-1)[0] && this.drawing[0][1] === this.drawing.at(-1)[1] && (this.drawing = this.drawing.slice(0, -1)), this.drawing.length < 3) return;
-		let e = structuredClone(this.layout);
-		this.tool === "hole" ? e.holes.push(this.drawing) : e.outline = this.drawing, this.markLayout(e), this.tool = "select", this.drawing = [], this.message = this.t("drawingApplied"), this.updateComplete.then(() => {
-			if (this.isDrawing || !this.layoutDirty) return;
-			let e = this.renderRoot.querySelector(".shape-save");
-			e?.scrollIntoView({ block: "center" }), e?.querySelector("button")?.focus({ preventScroll: !0 });
-		});
-	}
-	point(e) {
-		let t = this.renderRoot.querySelector(".map"), n = t.createSVGPoint();
-		n.x = e.clientX, n.y = e.clientY;
-		let r = n.matrixTransform(t.getScreenCTM().inverse());
-		return [Math.round(Math.max(0, Math.min(this.layout.width_cm, r.x))), Math.round(Math.max(0, Math.min(this.layout.height_cm, r.y)))];
-	}
-	select(e, t = !0) {
-		this.busy || this.draftDirty && e.id === this.selected || (!this.draftDirty || e.id === this.selected || window.confirm(this.t("dirty"))) && (this.selected = e.id, this.editingRecord = structuredClone(e), this.draft = structuredClone(U(e)), this.draftDirty = !1, this.periodTouched = !0, this.periodChoice = 0, this.dialogReturn = void 0, this.dialogOpen = t, this.tool = t ? "select" : "place");
-	}
-	pointerDown(e) {
-		if (this.busy) return;
-		let t = this.point(e), n = e.target;
-		this.isDrawing && (e.preventDefault(), this.renderRoot.querySelector(".drawing-guidance")?.focus({ preventScroll: !0 }));
-		let r = n.closest("[data-entry]")?.getAttribute("data-entry");
-		if (this.placementActive && this.editable && this.tool !== "pan" && this.draft) {
-			r === (this.selected || "draft") ? (this.drag = {
-				kind: "plant",
-				index: 0,
-				start: t,
-				origin: [this.draft.x_cm, this.draft.y_cm]
-			}, e.currentTarget.setPointerCapture(e.pointerId)) : (this.draft = {
-				...this.draft,
-				x_cm: t[0],
-				y_cm: t[1]
-			}, this.draftDirty = !0);
-			return;
-		}
-		if (this.tool === "select" && r) {
-			let n = this.entries.find((e) => e.id === r);
-			n && this.select(n, !this.editable), this.editable && this.draft && (this.drag = {
-				kind: "plant",
-				index: 0,
-				start: t,
-				origin: [this.draft.x_cm, this.draft.y_cm]
-			}, e.currentTarget.setPointerCapture(e.pointerId));
-			return;
-		}
-		if (!this.editable) return;
-		if (this.tool === "place" && this.draft) {
-			this.draft = {
-				...this.draft,
-				x_cm: t[0],
-				y_cm: t[1]
-			}, this.draftDirty = !0, this.tool = "select";
-			return;
-		}
-		if (this.tool === "outline" || this.tool === "hole") {
-			this.drawing = [...this.drawing, t];
-			return;
-		}
-		if (this.tool === "freehand") {
-			this.drawing = [t], this.drag = {
-				kind: "freehand",
-				index: 0,
-				start: t,
-				origin: t
-			}, e.currentTarget.setPointerCapture(e.pointerId);
-			return;
-		}
-		let i = n.closest("[data-vertex]")?.getAttribute("data-vertex");
-		i != null && (this.corner = Number(i), this.drag = {
-			kind: "corner",
-			index: this.corner,
-			start: t,
-			origin: t
-		}, e.currentTarget.setPointerCapture(e.pointerId));
-	}
-	pointerMove(e) {
-		if (!this.drag || !this.editable) return;
-		let t = this.point(e);
-		if (this.drag.kind === "plant" && this.draft) this.draft = {
-			...this.draft,
-			x_cm: Math.max(0, this.drag.origin[0] + t[0] - this.drag.start[0]),
-			y_cm: Math.max(0, this.drag.origin[1] + t[1] - this.drag.start[1])
-		}, this.draftDirty = !0;
-		else if (this.drag.kind === "corner") {
-			let e = structuredClone(this.layout);
-			e.outline[this.drag.index] = t, this.markLayout(e);
-		} else if (this.drawing.length < 256) {
-			let e = this.drawing.at(-1);
-			Math.hypot(e[0] - t[0], e[1] - t[1]) >= Math.max(this.layout.width_cm, this.layout.height_cm) / 60 && (this.drawing = [...this.drawing, t]);
-		}
-	}
-	pointerUp() {
-		this.drag = void 0, this.requestUpdate();
-	}
-	newPlanting() {
-		if (!this.record) {
-			this.error = this.t("saveBedFirst");
-			return;
-		}
-		if (this.draftDirty && !window.confirm(this.t("dirty"))) return;
-		let e = this.tables.plants.find((e) => !e.data.archived);
-		if (!e) this.error = this.t("choosePlant");
-		else {
-			if (this.selected = "", this.editingRecord = void 0, this.draft = {
-				layout_id: this.record.id,
-				plant_id: e.id,
-				start_date: "",
-				end_date: "",
-				x_cm: Math.round(this.layout.width_cm / 2),
-				y_cm: Math.round(this.layout.height_cm / 2),
-				plant_count: 1,
-				columns: 1,
-				spacing_cm: Number(e.data.spacing_cm) || 30,
-				row_spacing_cm: Number(e.data.row_spacing_cm) || 40,
-				state: "planned",
-				notes: ""
-			}, this.periodChoice = 0, this.periodTouched = !1, this.dialogReturn = void 0, this.dialogOpen = !0, this.suggestions.length === 1) {
-				let e = this.suggestions[0];
-				this.draft = {
-					...this.draft,
-					start_date: e.start,
-					end_date: e.end
-				};
-			}
-			this.draftDirty = !0;
-		}
-	}
-	field(e, t) {
-		if (this.draft) {
-			if (this.draft = {
-				...this.draft,
-				[e]: t === "" && e.endsWith("_id") ? null : t
-			}, (e === "start_date" || e === "end_date") && (this.periodTouched = !0), e === "plant_id") {
-				let e = this.tables.plants.find((e) => e.id === t);
-				if (this.draft.variety_id = null, this.draft.cultivation_id = null, delete this.draft.family_snapshot, this.draft.spacing_cm = Number(e?.data.spacing_cm) || 30, this.draft.row_spacing_cm = Number(e?.data.row_spacing_cm) || 40, this.periodChoice = 0, !this.periodTouched) {
-					let e = this.suggestions;
-					this.draft = {
-						...this.draft,
-						start_date: e.length === 1 ? e[0].start : "",
-						end_date: e.length === 1 ? e[0].end : ""
-					};
-				}
-			}
-			e === "variety_id" && (this.draft.cultivation_id = null), e === "plant_count" && (this.draft.columns = Math.min(this.draft.columns, this.draft.plant_count)), this.draftDirty = !0;
-		}
-	}
-	async save(e, t, n) {
-		if (!this.api || !this.editable || this.busy) return;
-		let r = this.api, i = this.generation;
-		this.busy = !0, this.error = this.message = "";
-		try {
-			let a = Rt(t);
-			delete a.family_snapshot;
-			let o = await r.command(n ? "update" : "create", n ? {
-				table: e,
-				id: n.id,
-				revision: n.revision,
-				data: a
-			} : {
-				table: e,
-				data: a
-			});
-			if (i !== this.generation || !this.editable) return;
-			this.tables = {
-				...this.tables,
-				[e]: [...this.tables[e].filter((e) => e.id !== o.id), o]
-			}, e === "bed_layouts" ? (this.layoutDraft = void 0, this.layoutDirty = !1) : (this.draft = void 0, this.dialogOpen = !1, this.selected = "", this.draftDirty = !1), this.message = this.t("saved"), this.dispatchEvent(new CustomEvent("planner-changed", {
-				bubbles: !0,
-				composed: !0
-			}));
-		} catch (e) {
-			i === this.generation && (this.error = this.t("error") + " " + y(this.language, e));
-		} finally {
-			i === this.generation && (this.busy = !1);
-		}
-	}
-	savePlanting() {
-		this.draft && (Ht(this.draft).every((e) => Vt(e, this.layout)) ? this.save("bed_plantings", this.draft, this.editingRecord) : this.error = this.t("outside"));
-	}
-	async removePlanting() {
-		let e = this.editingRecord;
-		if (!e || !this.api || this.busy || !this.editable || !window.confirm(this.t("confirmRemove"))) return;
-		let t = this.api, n = this.generation;
-		this.busy = !0;
-		try {
-			if (await t.command("delete", {
-				table: "bed_plantings",
-				id: e.id,
-				revision: e.revision
-			}), n !== this.generation) return;
-			this.tables = {
-				...this.tables,
-				bed_plantings: this.tables.bed_plantings.filter((t) => t.id !== e.id)
-			}, this.draft = void 0, this.dialogOpen = !1, this.selected = "", this.draftDirty = !1, this.dispatchEvent(new CustomEvent("planner-changed", {
-				bubbles: !0,
-				composed: !0
-			}));
-		} catch (e) {
-			n === this.generation && (this.error = y(this.language, e));
-		} finally {
-			n === this.generation && (this.busy = !1);
-		}
-	}
-	async deleteLayout() {
-		let e = this.record;
-		if (!e || this.entries.length || !this.api || !this.editable || this.busy || !window.confirm(this.t("confirmLayout"))) return;
-		let t = this.api, n = this.generation;
-		this.busy = !0;
-		try {
-			if (await t.command("delete", {
-				table: "bed_layouts",
-				id: e.id,
-				revision: e.revision
-			}), n !== this.generation) return;
-			this.tables = {
-				...this.tables,
-				bed_layouts: this.tables.bed_layouts.filter((t) => t.id !== e.id)
-			}, this.layoutDraft = void 0, this.layoutDirty = !1, this.dispatchEvent(new CustomEvent("planner-changed", {
-				bubbles: !0,
-				composed: !0
-			}));
-		} catch (e) {
-			n === this.generation && (this.error = y(this.language, e));
-		} finally {
-			n === this.generation && (this.busy = !1);
-		}
-	}
-	drawEntries() {
-		let e = this.displayed.filter((e) => e.id !== this.selected || !this.placementActive);
-		return this.placementActive && this.draft && (!this.month || this.inMonth(this.draft, this.month)) && e.push({
-			id: this.selected || "draft",
-			revision: 1,
-			created_at: "",
-			updated_at: "",
-			data: Rt(this.draft)
-		}), e;
-	}
-	map() {
-		let e = this.layout, t = this.drawEntries(), n = new Set(t.map((e) => e.id)), r = this.planningWarnings().filter((e) => (e.kind === "good" || e.kind === "bad") && e.ids.every((e) => n.has(e)) && (!this.placementActive || e.ids.includes(this.selected || "draft"))), i = Math.max(e.width_cm, e.height_cm) * .055, a = Math.max(e.width_cm, e.height_cm) / 65, o = Array.from({ length: 7 }, (e, t) => t / 6);
-		return z`<div class="viewport">
-      <svg
-        class="map ${this.editable && this.tool !== "pan" ? "drawing" : ""}"
-        style=${`width:${this.zoom * 100}%;min-width:${320 * this.zoom}px`}
-        viewBox=${`${-i} ${-i} ${e.width_cm + 2 * i} ${e.height_cm + 2 * i}`}
-        aria-label=${this.t("scale")}
-        @pointerdown=${this.pointerDown}
-        @pointermove=${this.pointerMove}
-        @pointerup=${this.pointerUp}
-        @pointercancel=${this.pointerUp}
-      >
-        <defs>
-          <pattern
-            id="bed-grid"
-            width="10"
-            height="10"
-            patternUnits="userSpaceOnUse"
-          >
-            <path
-              d="M10 0H0V10"
-              fill="none"
-              stroke="var(--divider-color,#d0d9cc)"
-              stroke-width=".4"
-            />
-          </pattern>
-        </defs>
-        <rect
-          x="0"
-          y="0"
-          width=${e.width_cm}
-          height=${e.height_cm}
-          fill="url(#bed-grid)"
-        />
-        <path
-          d=${Kt(e)}
-          fill="var(--gp-accent,#3e8254)"
-          fill-opacity=".14"
-          fill-rule="evenodd"
-          stroke="var(--gp-accent,#3e8254)"
-          stroke-width="2"
-          vector-effect="non-scaling-stroke"
-        />
-        ${o.map((t) => B`<text x=${t * e.width_cm} y=${-i / 3} text-anchor="middle" font-size=${i * .3}>${Math.round(t * e.width_cm)}</text><text x=${-i / 3} y=${t * e.height_cm} text-anchor="end" font-size=${i * .3}>${Math.round(t * e.height_cm)}</text>`)}
-        ${r.map((e) => {
-			let n = U(t.find((t) => t.id === e.ids[0])), r = U(t.find((t) => t.id === e.ids[1]));
-			return B`<line x1=${n.x_cm} y1=${n.y_cm} x2=${r.x_cm} y2=${r.y_cm} stroke=${e.kind === "good" ? "#32834b" : "#c04437"} stroke-width="2" stroke-dasharray="5 3" vector-effect="non-scaling-stroke" pointer-events="none"><title>${this.t(e.kind === "good" ? "good" : "bad")}: ${e.detail}</title></line>`;
-		})}
-        ${t.map((e) => {
-			let t = U(e), n = `hsl(${this.tables.plants.findIndex((e) => e.id === t.plant_id) * 47 % 360} 45% 42%)`, i = r.filter((t) => t.ids.includes(e.id)), o = i.some((e) => e.kind === "bad") ? "bad" : i.some((e) => e.kind === "good") ? "good" : "unknown", s = o === "bad" ? "#c04437" : o === "good" ? "#32834b" : n;
-			return B`<g data-neighbor-status=${o} data-entry=${e.id} tabindex="0" role="button" aria-label=${`${this.name(t.plant_id)} · ${t.plant_count} · ${this.date(t.start_date)} – ${this.date(t.end_date)}`} @keydown=${(t) => {
-				if (t.key === "Enter" || t.key === " ") {
-					t.preventDefault();
-					let n = this.entries.find((t) => t.id === e.id);
-					n && this.select(n);
-				}
-			}} style="cursor:grab"><title>${this.name(t.plant_id)} · ${this.date(t.start_date)} – ${this.date(t.end_date)} · ${t.notes ?? ""}</title><rect x=${t.x_cm - a * 3} y=${t.y_cm - a * 3} width=${(Math.min(t.columns, t.plant_count) - 1) * t.spacing_cm + a * 6} height=${(Math.ceil(t.plant_count / t.columns) - 1) * t.row_spacing_cm + a * 6} fill="transparent"/>${Ht(t).map(([e, r]) => B`${this.showSpacing ? B`<ellipse cx=${e} cy=${r} rx=${t.spacing_cm / 2} ry=${t.row_spacing_cm / 2} fill=${n} fill-opacity=".12" stroke=${s} stroke-opacity=${o === "unknown" ? ".45" : "1"} stroke-dasharray=${t.state === "planned" ? "3 3" : "none"} stroke-width="1" vector-effect="non-scaling-stroke"/>` : H}<circle cx=${e} cy=${r} r=${a * .65} fill=${s} stroke=${s} stroke-width="2" vector-effect="non-scaling-stroke"/>`)}<text x=${t.x_cm} y=${t.y_cm - a * 1.5} font-size=${a * 1.2} fill="var(--primary-text-color,#222)">${this.name(t.plant_id)} (${t.plant_count})${o === "bad" ? " ✕" : o === "good" ? " ✓" : ""}</text></g>`;
-		})}
-        ${this.editable && this.tool === "select" && !this.placementActive ? e.outline.map(([e, t], n) => B`<circle data-vertex=${n} cx=${e} cy=${t} r=${a * .65} fill=${n === this.corner ? "#efaa30" : "white"} stroke="#3e8254" stroke-width="2" vector-effect="non-scaling-stroke"><title>${this.t("selectedCorner")} ${n + 1}</title></circle>`) : H}
-        ${this.drawing.length ? B`<polyline points=${this.drawing.map((e) => e.join(",")).join(" ")} fill="none" stroke="#cf792b" stroke-width="3" vector-effect="non-scaling-stroke"/>${this.drawing.map(([e, t]) => B`<circle cx=${e} cy=${t} r=${a / 2} fill="#cf792b"/>`)}` : H}
-      </svg>
-    </div>`;
-	}
-	number(e, t, n, r = 0, i = 1e4) {
-		return z`<label
-      >${this.t(e)}<input
-        type="number"
-        min=${r}
-        max=${i}
-        step="1"
-        .value=${String(t)}
-        ?disabled=${!this.editable || this.busy || this.isDrawing}
-        @change=${(e) => {
-			let t = e.target, a = Number(t.value);
-			t.value !== "" && Number.isFinite(a) && a >= r && a <= i ? n(a) : t.reportValidity();
-		}}
-    /></label>`;
-	}
-	plantReference() {
-		let e = this.draft;
-		if (!e) return H;
-		let t = this.tables.plants.find((t) => t.id === e.plant_id);
-		if (!t) return H;
-		let n = this.tables.growing_windows.filter((t) => t.data.plant_id === e.plant_id), r = Array.from({ length: 12 }, (e, t) => new Intl.DateTimeFormat(this.language, {
-			month: "short",
-			timeZone: "UTC"
-		}).format(new Date(Date.UTC(this.year, t, 1))));
-		return z`<details class="plant-reference">
-      <summary>${this.t("plantReference")}</summary>
-      ${a(t, "image_data") ? z`<img src=${a(t, "image_data")} alt=${a(t, "name")} />` : H}
-      <h4>${a(t, "name")}</h4>
-      <p class="muted">
-        ${a(t, "botanical_name")} ·
-        ${a(t, "family") || this.t("unknown")}
-      </p>
-      <p>
-        ${this.t("spacing")}: ${t.data.spacing_cm ?? "—"} ·
-        ${this.t("rows")}: ${t.data.row_spacing_cm ?? "—"}
-      </p>
-      ${a(t, "description") ? z`<p>${a(t, "description")}</p>` : H}
-      <dl class="plant-facts">
-        ${[
-			"germination_optimal_min_c",
-			"germination_optimal_max_c",
-			"germination_days_min",
-			"germination_days_max",
-			"depth_cm",
-			"duration_days_min",
-			"duration_days_max",
-			"light",
-			"water",
-			"frost",
-			"care"
-		].filter((e) => a(t, e)).map((e) => z`<div>
-                <dt>${v(this.language, e)}</dt>
-                <dd>${a(t, e)}</dd>
-              </div>`)}
-      </dl>
-      <div class="mini-year">${r.map((e) => z`<span>${e}</span>`)}</div>
-      ${n.length ? n.map((e) => z`<div class="plant-period">
-                  <strong>${v(this.language, a(e, "activity"))}</strong>
-                  · ${N(e, this.language)}
-                  <div class="mini-year">
-                    ${r.map((t, n) => z`<span class=${O(e, this.year, n + 1) ? "active" : ""} title=${`${t} · ${N(e, this.language)}`}></span>`)}
-                  </div>
-                  ${a(e, "notes") ? z`<small>${a(e, "notes")}</small>` : H}
-                </div>`) : z`<p>${this.t("noPlantPeriods")}</p>`}
-    </details>`;
-	}
-	periodSuggestions() {
-		let e = this.suggestions;
-		return z`<section class="period-suggestions">
-      <strong>${this.t("periodProposal")}</strong>
-      <p>
-        ${this.t(e.length === 0 ? "periodMissing" : e.length > 1 ? "periodAmbiguous" : "periodHint")}
-      </p>
-      ${e.length ? z`<label
-                >${this.t("periodChoice")}<select
-                  aria-label=${this.t("periodChoice")}
-                  .value=${String(this.periodChoice)}
-                  ?disabled=${!this.editable || this.busy}
-                  @change=${(e) => {
-			this.periodChoice = Number(e.target.value);
-		}}
-                >
-                  ${e.map((e, t) => z`<option value=${t}>${e.activities.map((e) => v(this.language, e)).join(" / ")} · ${this.date(e.start)} – ${this.date(e.end)}</option>`)}
-                </select></label
-              ><button
-                type="button"
-                @click=${() => this.applyPeriod()}
-                ?disabled=${!this.editable || this.busy}
-              >
-                ${this.t("usePeriod")}
-              </button>` : H}
-    </section>`;
-	}
-	editor() {
-		let e = this.draft;
-		return z`<dialog
-      id="bed-planting-dialog"
-      aria-labelledby="bed-planting-title"
-      @cancel=${(e) => {
-			e.preventDefault(), this.cancelEditor();
-		}}
-    >
-      ${this.dialogOpen && e ? z`<section class="editor">
-              <header class="editor-header">
-                <h3 id="bed-planting-title">${this.t("configure")}</h3>
-                <button
-                  aria-label=${this.t("closeDialog")}
-                  @click=${this.cancelEditor}
-                  ?disabled=${this.busy}
-                >
-                  ×
-                </button>
-              </header>
-              <div class="editor-body">
-                ${this.error ? z`<p class="error" role="alert">${this.error}</p>` : H}
-                <div class="fields">
-                  <label
-                    >${this.t("plant")}<select
-                      aria-label=${this.t("plant")}
-                      .value=${At(e.plant_id)}
-                      ?disabled=${!this.editable || this.busy}
-                      @change=${(e) => this.field("plant_id", e.target.value)}
-                    >
-                      ${this.tables.plants.filter((t) => !t.data.archived || t.id === e.plant_id).map((e) => z`<option value=${e.id}>${a(e, "name")}</option>`)}
-                    </select></label
-                  >
-                  <label
-                    >${this.t("variety")}<select
-                      aria-label=${this.t("variety")}
-                      .value=${At(e.variety_id ?? "")}
-                      ?disabled=${!this.editable || this.busy}
-                      @change=${(e) => this.field("variety_id", e.target.value)}
-                    >
-                      <option value="">${this.t("none")}</option>
-                      ${this.tables.varieties.filter((t) => t.data.plant_id === e.plant_id).map((e) => z`<option value=${e.id}>${a(e, "name")}</option>`)}
-                    </select></label
-                  >
-                  ${this.number("count", e.plant_count, (e) => this.field("plant_count", e), 1, 200)}${this.number("columns", e.columns, (e) => this.field("columns", e), 1, e.plant_count)}
-                </div>
-                ${this.periodSuggestions()}
-                <div class="fields">
-                  ${[["start", "start_date"], ["end", "end_date"]].map(([t, n]) => z`<label
-                        >${this.t(t)}<input
-                          type="date"
-                          required
-                          .value=${At(e[n])}
-                          ?disabled=${!this.editable || this.busy}
-                          @change=${(e) => this.field(n, e.target.value)}
-                      /></label>`)}
-                </div>
-                ${this.plantReference()}
-                <details class="advanced-fields">
-                  <summary>${this.t("advanced")}</summary>
-                  <div class="fields">
-                    ${this.number("spacing", e.spacing_cm, (e) => this.field("spacing_cm", e), 1, 1e3)}${this.number("rows", e.row_spacing_cm, (e) => this.field("row_spacing_cm", e), 1, 1e3)}${this.number("x", e.x_cm, (e) => this.field("x_cm", e))}${this.number("y", e.y_cm, (e) => this.field("y_cm", e))}
-                    <label
-                      >${this.t("state")}<select
-                        aria-label=${this.t("state")}
-                        .value=${At(e.state)}
-                        ?disabled=${!this.editable || this.busy}
-                        @change=${(e) => this.field("state", e.target.value)}
-                      >
-                        ${[
-			"planned",
-			"planted",
-			"completed"
-		].map((e) => z`<option value=${e}>${this.t(e)}</option>`)}
-                      </select></label
-                    >
-                    <label
-                      >${this.t("cultivation")}<select
-                        aria-label=${this.t("cultivation")}
-                        .value=${At(e.cultivation_id ?? "")}
-                        ?disabled=${!this.editable || this.busy}
-                        @change=${(e) => this.field("cultivation_id", e.target.value)}
-                      >
-                        <option value="">${this.t("none")}</option>
-                        ${this.tables.cultivations.filter((t) => t.data.plant_id === e.plant_id && (t.data.variety_id ?? "") === (e.variety_id ?? "") && t.data.location_id === this.bed).map((t) => z`<option value=${t.id}>${a(t, "date")} · ${this.name(e.plant_id)}</option>`)}
-                      </select></label
-                    >
-                  </div>
-                </details>
-                <label
-                  >${this.t("notes")}<textarea
-                    maxlength="20000"
-                    .value=${e.notes ?? ""}
-                    ?disabled=${!this.editable || this.busy}
-                    @input=${(e) => this.field("notes", e.target.value)}
-                  ></textarea>
-                </label>
-              </div>
-              <footer class="editor-footer">
-                ${this.selected && this.editable ? z`<button class="danger" @click=${this.removePlanting} ?disabled=${this.busy}>${this.t("remove")}</button>` : H}<button
-                  @click=${this.cancelEditor}
-                  ?disabled=${this.busy}
-                >
-                  ${this.t("cancel")}</button
-                >${this.editable ? z`<button class="primary" @click=${this.beginPlacement} ?disabled=${this.busy}>${this.t("placeContinue")} →</button>` : H}
-              </footer>
-            </section>` : H}
-    </dialog>`;
-	}
-	neighborFeedback() {
-		let e = new Set(this.drawEntries().map((e) => e.id)), t = this.selected || "draft", n = this.planningWarnings().filter((n) => (n.kind === "good" || n.kind === "bad") && n.ids.every((t) => e.has(t)) && (!this.placementActive || n.ids.includes(t))), r = n.filter((e) => e.kind === "good"), i = n.filter((e) => e.kind === "bad");
-		return z`<div
-      class=${`neighbor-feedback ${i.length ? "has-bad" : r.length ? "has-good" : ""}`}
-      role="status"
-      aria-label=${this.t("neighborsNow")}
-    >
-      ${i.length ? z`<p class="warning"><strong>✕ ${this.t("knownBad")}:</strong> ${i.map((e) => e.detail).join("; ")}</p>` : H}
-      ${r.length ? z`<p class="good"><strong>✓ ${this.t("knownGood")}:</strong> ${r.map((e) => e.detail).join("; ")}</p>` : H}
-      ${!i.length && !r.length ? z`<p class="muted">${this.t("unknownNeighbors")}</p>` : H}
-    </div>`;
-	}
-	placementControls() {
-		let e = this.draft;
-		return !this.placementActive || !e ? H : z`<section
-      class="placement-controls"
-      aria-label=${this.t("placeStep")}
-    >
-      <strong
-        >${this.name(e.plant_id)} · ${e.plant_count} ·
-        ${this.date(e.start_date)} – ${this.date(e.end_date)}</strong
-      ><small>${this.t("placeHelp")}</small
-      >${this.neighborFeedback()}${Ht(e).every((e) => Vt(e, this.layout)) ? H : z`<p class="warning">${this.t("outside")}</p>`}
-      <div class="buttons">
-        <button
-          aria-label=${this.t("changeDetails")}
-          title=${this.t("changeDetails")}
-          @click=${this.openEditor}
-          ?disabled=${this.busy}
-        >
-          ✎</button
-        ><button
-          class="primary"
-          @click=${this.savePlanting}
-          ?disabled=${this.busy || this.layoutDirty}
-        >
-          ${this.t("save")}</button
-        ><button
-          aria-label=${this.t("cancel")}
-          title=${this.t("cancel")}
-          @click=${this.cancelPlacement}
-          ?disabled=${this.busy}
-        >
-          ×
-        </button>
-      </div>
-    </section>`;
-	}
-	warningList() {
-		let e = this.entries;
-		this.draft && (e = [...e.filter((e) => e.id !== this.selected), {
-			id: this.selected || "draft",
-			revision: 1,
-			created_at: "",
-			updated_at: "",
-			data: Rt(this.draft)
-		}]);
-		let t = this.drag ? [] : this.planningWarnings().filter((t) => t.ids.some((t) => e.some((e) => e.id === t && this.inYear(e)))), n = {
-			outside: "outside",
-			spacing: "spacingWarning",
-			overlap: "overlapWarning",
-			good: "good",
-			bad: "bad",
-			rotation: "rotation",
-			unknownFamily: "unknownFamily"
-		};
-		return z`<section class="box">
-      <h3>${this.t("hints")}</h3>
-      <p class="muted">${this.t("hintHelp")}</p>
-      ${t.length ? z`<ul class="warnings">
-              ${t.slice(0, 100).map((e) => z`<li class=${e.kind === "good" ? "good" : e.kind === "unknownFamily" ? "muted" : "warning"}><strong>${this.t(n[e.kind])}</strong>: ${e.detail.replace(/\d{4}-\d{2}-\d{2}/g, (e) => this.date(e))}</li>`)}
-            </ul>` : z`<p>${this.t("noWarnings")}</p>`}${this.historyWarnings()}
-    </section>`;
-	}
-	historyWarnings() {
-		let e = new Set(this.entries.filter((e) => e.data.state !== "planned").map((e) => e.data.cultivation_id)), t = this.tables.cultivations.filter((t) => t.data.location_id === this.bed && t.data.initial_status !== "planned" && !e.has(t.id)), n = [], r = !1;
-		for (let e of t) {
-			let t = e.data.snapshot, i = String(t?.plant?.family ?? "").trim().toLowerCase();
-			if (!i) {
-				r = !0;
-				continue;
-			}
-			let o = this.tables.cultivation_events.filter((t) => t.data.cultivation_id === e.id).sort((e, t) => a(e, "date").localeCompare(a(t, "date"))).filter((e) => ["completed", "failed"].includes(a(e, "status"))).at(-1), s = o ? a(o, "date") : this.today, c = /* @__PURE__ */ new Date(s + "T12:00:00Z");
-			c.setUTCFullYear(c.getUTCFullYear() + this.layout.rotation_years);
-			for (let t of this.season) {
-				let r = U(t);
-				String(r.state === "planned" ? this.tables.plants.find((e) => e.id === r.plant_id)?.data.family ?? "" : r.family_snapshot ?? "").trim().toLowerCase() === i && r.start_date >= s && r.start_date < c.toISOString().slice(0, 10) && n.push(`${this.name(r.plant_id)} · ${i} · ${a(e, "date")} – ${s}`);
-			}
-		}
-		return z`${n.length ? z`<h4>${this.t("rotationHistory")}</h4>
-            <ul>
-              ${n.slice(0, 40).map((e) => z`<li class="warning">${this.t("rotation")}: ${e}</li>`)}
-            </ul>` : H}${r ? z`<p class="muted">${this.t("historyUnknown")}</p>` : H}`;
-	}
-	render() {
-		if (!this.tables.locations.length) return z`<p class="box">${this.t("newBed")}</p>`;
-		let e = this.layout, t = Array.from({ length: 12 }, (e, t) => new Intl.DateTimeFormat(this.language, {
-			month: "short",
-			timeZone: "UTC"
-		}).format(new Date(Date.UTC(this.year, t, 1)))), n = Xt(this.tables.bed_plantings.filter((e) => this.inYear(e)), this.tables);
-		return z`<div class="controls">
-        <label
-          >${this.t("bed")}<select
-            aria-label=${this.t("bed")}
-            .value=${At(this.bed)}
-            ?disabled=${this.busy}
-            @change=${(e) => {
-			let t = e.target.value;
-			this.reset() ? this.bed = t : this.requestUpdate();
-		}}
-          >
-            ${this.tables.locations.filter((e) => !e.data.archived || e.id === this.bed).map((e) => z`<option value=${e.id}>${a(e, "name")}</option>`)}
-          </select></label
-        ><label
-          >${this.t("year")}<input
-            type="number"
-            min="1900"
-            max="9998"
-            .value=${At(String(this.year))}
-            ?disabled=${this.busy}
-            @change=${(e) => {
-			let t = Number(e.target.value);
-			t >= 1900 && t <= 9998 && this.reset() && (this.year = t);
-		}} /></label
-        ><label
-          >${this.t("month")}<select
-            aria-label=${this.t("month")}
-            .value=${String(this.month)}
-            @change=${(e) => {
-			this.month = Number(e.target.value);
-		}}
-          >
-            <option value="0">${this.t("allYear")}</option>
-            ${t.map((e, t) => z`<option value=${t + 1}>${e}</option>`)}
-          </select></label
-        >
-      </div>
-      <p class="muted">${this.t("shortHelp")}</p>
-      ${this.editable ? H : z`<p class="box">${this.t("readOnly")}</p>`}${this.error && !this.dialogOpen ? z`<p class="error" role="alert">${this.error}</p>` : H}${this.message || this.busy ? z`<p role="status">${this.busy ? this.t("saving") : this.message}</p>` : H}
-      <div class="workspace">
-        <section class="box canvas">
-          <div class="toolbar">
-            ${this.editable && !this.placementActive ? z`<button class="primary" @click=${this.newPlanting} ?disabled=${!this.record || this.busy || this.layoutDirty || this.isDrawing}>＋ ${this.t("add")}</button>` : H}
-            <strong>${this.name(this.bed, "locations")}</strong
-            ><span
-              >${this.t("area")}:
-              ${((Gt(e.outline) - e.holes.reduce((e, t) => e + Gt(t), 0)) / 1e4).toLocaleString(this.language, { maximumFractionDigits: 2 })}
-              m²</span
-            ><label
-              >${this.t("zoom")}<input
-                aria-label=${this.t("zoom")}
-                type="range"
-                min="0.5"
-                max="3"
-                step="0.25"
-                .value=${String(this.zoom)}
-                @input=${(e) => {
-			this.zoom = Number(e.target.value);
-		}}
-            /></label>
-          </div>
-          ${this.editable ? z`<button
-                  @click=${() => {
-			this.tool = this.tool === "pan" ? "select" : "pan";
-		}}
-                  aria-pressed=${this.tool === "pan"}
-                  ?disabled=${this.isDrawing || this.busy}
-                >
-                  ${this.t("pan")}
-                </button>` : H}${this.drawingGuidance()}
-          ${this.editable && !this.isDrawing ? z`<div class="shape-save"><button class="primary" @click=${() => this.save("bed_layouts", e, this.layoutDraft ? this.layoutBase : this.record)} ?disabled=${this.busy || this.draftDirty || !this.layoutDirty && !!this.record}>${this.t("saveShape")}</button>${this.layoutDirty ? z`<span role="status">${this.t("unsavedShape")}</span>` : H}</div>` : H}
-          ${this.map()} ${this.placementControls()}
-          <p class="neighbor-legend">${this.t("neighborLegend")}</p>
-          ${this.placementActive ? H : this.neighborFeedback()}
-          <p class="muted">
-            ${this.t(this.tool === "select" ? "moveHint" : "drawHint")}
-          </p>
-          <label class="check"
-            ><input
-              type="checkbox"
-              .checked=${this.showSpacing}
-              @change=${(e) => {
-			this.showSpacing = e.target.checked;
-		}}
-            />${this.t("showSpacing")}</label
-          >
-          ${this.editable ? z`<details>
-                  <summary>${this.t("shape")}</summary>
-                  <div class="fields">
-                    ${this.number("width", e.width_cm, (e) => this.shapeChange("width_cm", e), 20)}${this.number("height", e.height_cm, (e) => this.shapeChange("height_cm", e), 20)}${this.number("years", e.rotation_years, (e) => this.shapeChange("rotation_years", e), 1, 10)}${this.number("distance", e.neighbor_distance_cm, (e) => this.shapeChange("neighbor_distance_cm", e), 10, 1e3)}
-                  </div>
-                  <div class="buttons">
-                    ${[
-			"rectangle",
-			"circle",
-			"triangle",
-			"u"
-		].map((e) => z`<button @click=${() => this.usePreset(e)} ?disabled=${this.busy || this.isDrawing}>${this.t(e)}</button>`)}<button
-                      @click=${() => this.startDraw("outline")}
-                      aria-pressed=${this.tool === "outline"}
-                      ?disabled=${this.busy}
-                    >
-                      ${this.t("draw")}</button
-                    ><button
-                      @click=${() => this.startDraw("freehand")}
-                      aria-pressed=${this.tool === "freehand"}
-                      ?disabled=${this.busy}
-                    >
-                      ${this.t("freehand")}</button
-                    ><button
-                      @click=${() => this.startDraw("hole")}
-                      aria-pressed=${this.tool === "hole"}
-                      ?disabled=${this.busy}
-                    >
-                      ${this.t("hole")}</button
-                    ><button
-                      @click=${() => {
-			this.markLayout({
-				...structuredClone(e),
-				holes: []
-			});
-		}}
-                      ?disabled=${!e.holes.length || this.busy}
-                    >
-                      ${this.t("clearHoles")}
-                    </button>
-                  </div>
-                  ${this.corner >= 0 && e.outline[this.corner] ? z`<div class="fields">
-                            ${this.number("cornerX", e.outline[this.corner][0], (t) => {
-			let n = structuredClone(e);
-			n.outline[this.corner][0] = t, this.markLayout(n);
-		})}${this.number("cornerY", e.outline[this.corner][1], (t) => {
-			let n = structuredClone(e);
-			n.outline[this.corner][1] = t, this.markLayout(n);
-		})}
-                          </div>
-                          <button
-                            ?disabled=${e.outline.length <= 3 || this.busy}
-                            @click=${() => {
-			let t = structuredClone(e);
-			t.outline.splice(this.corner, 1), this.markLayout(t), this.corner = -1;
-		}}
-                          >
-                            ${this.t("deleteCorner")}
-                          </button>` : H}
-                  ${this.record && !this.entries.length ? z`<button class="danger" @click=${this.deleteLayout} ?disabled=${this.busy}>${this.t("deleteLayout")}</button>` : H}
-                </details> ` : H}${this.record ? H : z`<p class="muted">${this.t("newPlan")}</p>`}
-        </section>
-      </div>
-      <section class="box">
-        <h3>${this.t("timeline")} · ${this.year}</h3>
-        ${this.season.length ? z`<div class="timeline-scroll">
-                <table>
-                  <thead>
-                    <tr>
-                      <th>${this.t("plant")}</th>
-                      ${t.map((e, t) => z`<th>
-                            <button
-                              @click=${() => {
-			this.month = this.month === t + 1 ? 0 : t + 1;
-		}}
-                              aria-pressed=${this.month === t + 1}
-                            >
-                              ${e}
-                            </button>
-                          </th>`)}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    ${this.season.map((e) => {
-			let n = U(e);
-			return z`<tr>
-                        <th>
-                          <button @click=${() => this.select(e)}>
-                            ${this.name(n.plant_id)} (${n.plant_count})</button
-                          ><small
-                            >${this.date(n.start_date)} –
-                            ${this.date(n.end_date)}<br />${this.t(n.state)}</small
-                          >
-                        </th>
-                        ${t.map((r, i) => z`<td><button aria-label=${`${this.name(n.plant_id)} · ${t[i]}`} class=${this.inMonth(n, i + 1) ? "bar" : "blank"} @click=${() => this.select(e)} title=${n.notes ?? ""}>${this.inMonth(n, i + 1) ? "●" : "·"}</button></td>`)}
-                      </tr>`;
-		})}
-                  </tbody>
-                </table>
-              </div>` : z`<p>${this.t("empty")}</p>`}
-      </section>
-      ${this.warningList()}
-      <section class="box">
-        <h3>${this.t("seedTitle")}</h3>
-        <p class="muted">${this.t("seedHelp")}</p>
-        <div class="timeline-scroll">
-          <table>
-            <thead>
-              <tr>
-                <th>${this.t("plant")}</th>
-                <th>${this.t("variety")}</th>
-                <th>${this.t("need")}</th>
-                <th>${this.t("stock")}</th>
-                <th>${this.t("state")}</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${n.map((e) => z`<tr>
-                    <th>${this.name(e.plant_id)}</th>
-                    <td>${this.name(e.variety_id, "varieties") || "—"}</td>
-                    <td>${e.count}</td>
-                    <td>${e.seeds ?? this.t("unknown")}</td>
-                    <td class=${e.buy ? "warning" : ""}>
-                      ${this.t(e.buy ? "buy" : "enough")}
-                    </td>
-                  </tr>`)}
-            </tbody>
-          </table>
-        </div>
-      </section>
-      ${this.editor()}`;
 	}
 	static {
 		this.styles = ue`
     :host {
-      display: block;
-      color: var(--primary-text-color, #263c2c);
-      font: inherit;
-      --bed-line: var(--divider-color, #dce3d9);
-    }
-    * {
-      box-sizing: border-box;
-    }
-    button,
-    input,
-    select,
-    textarea {
-      font: inherit;
-      color: inherit;
-      max-width: 100%;
-      border: 1px solid var(--bed-line);
-      background: var(--card-background-color, #fff);
-      border-radius: 10px;
-    }
-    button {
-      min-height: 42px;
-      padding: 8px 12px;
-      cursor: pointer;
-    }
-    button:disabled {
-      opacity: 0.5;
-      cursor: default;
-    }
-    .primary {
-      background: var(--gp-accent, #326c49);
-      color: white;
-    }
-    .danger,
-    .error {
-      color: var(--error-color, #bd4141);
-    }
-    input,
-    select,
-    textarea {
-      width: 100%;
-      padding: 10px;
-      min-height: 44px;
-      min-width: 0;
-    }
-    select {
-      appearance: none;
-      height: 44px;
-      padding-right: 32px;
-      background-image:
-        linear-gradient(45deg, transparent 50%, currentColor 50%),
-        linear-gradient(135deg, currentColor 50%, transparent 50%);
-      background-position:
-        calc(100% - 17px) 50%,
-        calc(100% - 12px) 50%;
-      background-size: 5px 5px;
-      background-repeat: no-repeat;
-    }
-    input[type="date"] {
-      appearance: none;
-      min-width: 0;
-      text-align: left;
-    }
-    label {
-      display: grid;
-      gap: 7px;
-      font-weight: 600;
-      min-width: 0;
-    }
-    small,
-    .muted {
-      font-weight: 400;
-      color: var(--secondary-text-color, #69766b);
-      line-height: 1.5;
-    }
-    small {
-      display: block;
-    }
-    .controls {
-      display: grid;
-      grid-template-columns: minmax(180px, 2fr) minmax(100px, 1fr) minmax(
-          140px,
-          1fr
-        );
-      gap: 12px;
+      display: contents;
     }
     dialog {
-      width: min(720px, calc(100vw - 24px));
-      max-width: calc(100vw - 24px);
-      max-height: calc(100dvh - 24px);
-      padding: 0;
-      border: 1px solid var(--bed-line);
-      border-radius: 20px;
-      background: var(--card-background-color, #fff);
-      color: inherit;
-    }
-    dialog::backdrop {
-      background: rgb(0 0 0 / 0.45);
-    }
-    .editor {
-      display: flex;
-      flex-direction: column;
-      max-height: calc(100dvh - 30px);
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      width: 100dvw;
+      height: 100vh;
+      height: 100dvh;
+      max-width: none;
+      max-height: none;
       margin: 0;
       padding: 0;
       border: 0;
-    }
-    .editor-header,
-    .editor-footer {
-      flex: 0 0 auto;
-      padding: 14px 18px;
-      background: var(--card-background-color, #fff);
-    }
-    .editor-header {
-      border-bottom: 1px solid var(--bed-line);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .editor-header h3 {
-      margin: 0;
-    }
-    .editor-body {
-      overflow: auto;
-      overflow-wrap: anywhere;
-      padding: 0 18px 14px;
-      min-height: 0;
-    }
-    .editor-footer {
-      border-top: 1px solid var(--bed-line);
-      display: flex;
-      gap: 8px;
-      justify-content: flex-end;
-      flex-wrap: wrap;
-    }
-    .plant-facts {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-      font-size: 13px;
-    }
-    .plant-facts dt {
-      color: var(--secondary-text-color, #68776a);
-    }
-    .plant-facts dd {
-      margin: 2px 0;
-    }
-    .plant-reference {
-      border: 1px solid var(--bed-line);
-      padding: 10px;
-      border-radius: 12px;
-    }
-    .plant-reference img {
-      width: 64px;
-      height: 64px;
-      object-fit: cover;
-      border-radius: 12px;
-      float: left;
-      margin-right: 12px;
-    }
-    .mini-year {
-      display: grid;
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-      gap: 2px;
-      margin: 6px 0;
-    }
-    .mini-year span {
-      text-align: center;
-      font-size: 11px;
-      min-height: 16px;
-    }
-    .mini-year .active {
-      background: var(--gp-accent, #326c49);
-      border-radius: 3px;
-    }
-    .period-suggestions {
-      background: var(
-        --secondary-background-color,
-        var(--card-background-color, #f5f8f2)
-      );
-      border-radius: 12px;
-      padding: 12px;
-      margin-top: 12px;
-    }
-    .period-suggestions p {
-      margin: 6px 0;
-      font-size: 13px;
-    }
-    .canvas:has(.placement-controls) .viewport {
-      max-height: 48dvh;
-    }
-    .placement-controls {
-      position: sticky;
-      bottom: 8px;
-      z-index: 8;
-      border: 2px solid var(--gp-accent, #326c49);
-      background: var(--card-background-color, #fff);
-      border-radius: 14px;
-      padding: 10px;
-      margin: 12px 0;
-      box-shadow: 0 4px 18px rgb(0 0 0 / 0.12);
-    }
-    .placement-controls .buttons {
-      flex-wrap: nowrap;
-      margin: 8px 0 0;
-    }
-    .placement-controls .primary {
-      flex: 1;
-    }
-    .placement-controls small {
-      line-height: 1.3;
-    }
-    .neighbor-feedback {
-      border-left: 4px solid var(--bed-line);
-      padding: 8px 12px;
-      margin: 8px 0;
-    }
-    .neighbor-feedback p {
-      margin: 4px 0;
-    }
-    .neighbor-feedback.has-bad {
-      border-color: #c04437;
-      background: rgb(192 68 55 / 0.08);
-    }
-    .neighbor-feedback.has-good {
-      border-color: #32834b;
-    }
-    .neighbor-legend {
-      font-size: 13px;
-      color: var(--secondary-text-color, #68776a);
-    }
-    .workspace {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: 16px;
-    }
-    .box {
-      border: 1px solid var(--bed-line);
-      background: var(--card-background-color, #fff);
-      padding: 18px;
-      border-radius: 20px;
-      margin: 0 0 18px;
-      min-width: 0;
-    }
-    h3 {
-      margin: 0 0 14px;
-    }
-    h4 {
-      margin-bottom: 8px;
-    }
-    .drawing-guidance {
-      border: 2px solid var(--gp-accent, #326c49);
-      border-radius: 14px;
-      padding: 14px;
-      margin: 12px 0;
-      background: var(
-        --secondary-background-color,
-        var(--card-background-color, #f1f7ee)
-      );
-    }
-    .drawing-guidance ol {
-      padding-left: 22px;
-      line-height: 1.6;
-      margin: 8px 0;
-    }
-    .drawing-guidance h3 {
-      margin-bottom: 8px;
-    }
-    .drawing-guidance p {
-      margin-bottom: 0;
-    }
-    .shape-save {
-      display: flex;
-      gap: 12px;
-      align-items: center;
-      flex-wrap: wrap;
-      margin: 12px 0;
-    }
-    button[aria-pressed="true"] {
-      box-shadow: inset 0 0 0 2px var(--gp-accent, #326c49);
-    }
-    .toolbar,
-    .buttons {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .toolbar {
-      justify-content: space-between;
-    }
-    .toolbar label {
-      grid-template-columns: auto minmax(80px, 120px);
-      align-items: center;
-    }
-    .toolbar input {
-      padding: 0;
-    }
-    .viewport {
-      overflow: auto;
-      max-height: 65vh;
-      border-radius: 12px;
-      background: var(--secondary-background-color, #f4f7f1);
-      margin-top: 14px;
+      background: #101614;
+      color: #fff;
+      box-sizing: border-box;
+      overflow: hidden;
       overscroll-behavior: contain;
     }
-    .map {
-      display: block;
-      max-width: none;
-      touch-action: pan-x pan-y;
-      min-height: 180px;
-    }
-    .map.drawing {
-      touch-action: none;
-    }
-    .map:has([data-vertex]:active),
-    .map:has([data-entry]:active) {
-      touch-action: none;
-    }
-    .map text {
-      user-select: none;
-      pointer-events: none;
-    }
-    .fields {
+    dialog[open] {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-      margin: 14px 0;
+      grid-template-rows: 1fr auto;
     }
-    .wide {
-      grid-column: 1/-1;
+    dialog::backdrop {
+      background: #101614;
     }
-    .check {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 400;
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      object-fit: contain;
+      cursor: zoom-out;
     }
-    .check input {
-      width: 20px;
-      min-height: 20px;
-    }
-    .buttons {
-      margin: 12px 0;
-    }
-    details {
-      margin: 18px 0;
-    }
-    summary {
+    button {
+      position: absolute;
+      top: max(12px, env(safe-area-inset-top));
+      right: max(12px, env(safe-area-inset-right));
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 1px solid #fff9;
+      background: #152019dd;
+      color: #fff;
+      font-size: 30px;
       cursor: pointer;
-      font-weight: 700;
-      padding: 12px 0;
     }
-    .timeline-scroll {
-      overflow: auto;
-      max-height: 500px;
+    button:focus-visible {
+      outline: 3px solid #a6dfb4;
+      outline-offset: 3px;
     }
-    table {
-      border-collapse: separate;
-      border-spacing: 0;
-      min-width: 600px;
-      width: 100%;
-    }
-    th,
-    td {
-      text-align: left;
-      padding: 8px;
-      border-bottom: 1px solid var(--bed-line);
-    }
-    thead th {
-      position: sticky;
-      top: 0;
-      z-index: 2;
-      background: var(--card-background-color, #fff);
-    }
-    tr > th:first-child {
-      position: sticky;
-      left: 0;
-      z-index: 1;
-      min-width: 145px;
-      max-width: 230px;
-      background: var(--card-background-color, #fff);
-    }
-    thead th:first-child {
-      z-index: 3;
-    }
-    .bar {
-      background: var(--gp-accent, #3e8254);
-      color: white;
-      width: 100%;
-      padding: 6px;
-    }
-    .blank {
-      opacity: 0.35;
-      width: 100%;
-      padding: 6px;
-    }
-    .warning {
-      color: var(--error-color, #aa4b30);
-    }
-    .good {
-      color: var(--success-color, #30834e);
-    }
-    .warnings {
-      padding-left: 20px;
-      line-height: 1.7;
-    }
-    input:focus-visible,
-    button:focus-visible,
-    select:focus-visible,
-    [tabindex]:focus-visible {
-      outline: 3px solid var(--primary-color, #39845a);
-      outline-offset: 2px;
-    }
-
-    @media (max-width: 550px) {
-      .controls {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-      .controls > label:first-child {
-        grid-column: 1/-1;
-      }
-      .box {
-        padding: 12px;
-      }
-      .toolbar {
-        align-items: flex-start;
-      }
-      .fields {
-        gap: 9px;
-      }
-      button {
-        min-height: 44px;
-      }
-      .map {
-        min-height: 160px;
-      }
-      tr > th:first-child {
-        min-width: 125px;
-        max-width: 150px;
-      }
+    p {
+      font: 14px/1.5 system-ui;
+      margin: 0;
+      padding: 8px 16px max(8px, env(safe-area-inset-bottom));
+      text-align: center;
     }
   `;
 	}
-};
-customElements.define("garden-bed-planner", $t);
-// src/harvest.ts
-function en(e, t, n, r = {}) {
-	let i = new Map(t.map((e) => [e.id, e])), o = /* @__PURE__ */ new Map();
-	for (let t of e) {
-		if (t.data.entry_kind !== "harvest") continue;
-		let e = t.data.harvest_context;
-		if (!e) continue;
-		let s = a(t, "date").slice(0, 4);
-		if (r.year && s !== r.year || r.plant && e.plant_id !== r.plant || r.variety && (e.variety_id || "_") !== r.variety || r.location && (e.location_id || "_") !== r.location) continue;
-		let c = a(t, "cultivation_id"), l = String(e.plant_name || "—"), u = String(e.variety_name || "—"), d = String(e.location_name || "—"), f = n === "year" ? s : n === "plant" ? String(e.plant_id) : n === "variety" ? JSON.stringify([e.plant_id, e.variety_id]) : n === "location" ? String(e.location_id || "_") : c, p = n === "year" ? s : n === "plant" ? l : n === "variety" ? `${l} · ${u}` : n === "location" ? d : `${l} · ${a(i.get(c), "date")}`, m = o.get(f) ?? {
-			label: p,
-			mg: 0,
-			pieces: 0,
-			harvests: 0,
-			mass: /* @__PURE__ */ new Set(),
-			counts: /* @__PURE__ */ new Set()
-		}, h = Number(t.data.amount);
-		if (!(!Number.isFinite(h) || h <= 0)) {
-			if (t.data.unit === "pieces") m.pieces += h, m.counts.add(c);
-			else if (t.data.unit === "g" || t.data.unit === "kg") m.mg += Math.round(h * (t.data.unit === "kg" ? 1e6 : 1e3)), m.mass.add(c);
-			else continue;
-			m.harvests++, o.set(f, m);
-		}
+	connectedCallback() {
+		super.connectedCallback();
+		let e = this.getRootNode();
+		e instanceof ShadowRoot && (this.root = e, e.addEventListener("click", this.activate, !0), e.addEventListener("keydown", this.activate, !0));
 	}
-	let s = (e) => {
-		if (!e.size) return null;
-		let t = 0;
-		for (let n of e) {
-			let e = i.get(n)?.data.plant_count;
-			if (typeof e != "number" || !Number.isInteger(e) || e <= 0) return null;
-			t += e;
-		}
-		return t;
-	};
-	return [...o].map(([e, t]) => {
-		let n = s(t.mass), r = s(t.counts);
-		return {
-			key: e,
-			label: t.label,
-			kg: t.mg / 1e6,
-			pieces: t.pieces,
-			harvests: t.harvests,
-			kgPerPlant: n === null ? null : t.mg / 1e6 / n,
-			piecesPerPlant: r === null ? null : t.pieces / r,
-			massPlantCount: n,
-			piecePlantCount: r
-		};
-	}).sort((e, t) => e.label.localeCompare(t.label));
-}
-// src/image.ts
-async function tn(e) {
-	if (![
-		"image/jpeg",
-		"image/png",
-		"image/webp"
-	].includes(e.type) || e.size > 12582912) throw Error("invalid_image");
-	let t = URL.createObjectURL(e);
-	try {
-		let e = new Image();
-		if (e.src = t, await e.decode(), !e.naturalWidth || !e.naturalHeight || e.naturalWidth * e.naturalHeight > 4e7) throw Error("invalid_image");
-		let n = 512;
-		for (; n >= 64;) {
-			let t = Math.min(1, n / Math.max(e.naturalWidth, e.naturalHeight)), r = document.createElement("canvas");
-			r.width = Math.max(1, Math.round(e.naturalWidth * t)), r.height = Math.max(1, Math.round(e.naturalHeight * t));
-			let i = r.getContext("2d");
-			if (!i) throw Error("invalid_image");
-			i.drawImage(e, 0, 0, r.width, r.height);
-			let a = r.toDataURL("image/png");
-			if (a.startsWith("data:image/png;base64,") && a.length <= 109250) return a;
-			n = Math.floor(n * .8);
-		}
-		throw Error("invalid_image");
-	} finally {
-		URL.revokeObjectURL(t);
+	disconnectedCallback() {
+		this.root?.removeEventListener("click", this.activate, !0), this.root?.removeEventListener("keydown", this.activate, !0), this.close(), super.disconnectedCallback();
 	}
-}
-// src/api.ts
-var nn = class {
-	constructor(e) {
-		this.hass = e, this.connection = e.connection;
+	async open(e) {
+		this.source = e, this.positions = [];
+		let t = e;
+		for (; t;) t instanceof HTMLElement && this.positions.push({
+			node: t,
+			top: t.scrollTop,
+			left: t.scrollLeft
+		}), t = t.parentNode ?? (t instanceof ShadowRoot ? t.host : null);
+		e.focus({ preventScroll: !0 }), this.image = e.src, this.description = e.alt, await this.updateComplete, this.isConnected && e.isConnected && this.renderRoot.querySelector("dialog")?.showModal();
 	}
-	command(e, t = {}) {
-		if (this.hass.fetchWithAuth && [
-			"export",
-			"preview_import",
-			"import",
-			"list",
-			"history"
-		].includes(e)) return this.hass.fetchWithAuth("/api/garden_planner/exchange", {
-			method: "POST",
-			headers: { "Content-Type": "application/json" },
-			body: JSON.stringify({
-				operation: e,
-				parameters: t
-			})
-		}).then(async (e) => {
-			let t = await e.json();
-			if (!e.ok) throw t;
-			return t;
-		});
-		let n = {
-			type: "garden_planner/command",
-			operation: e,
-			parameters: t
-		};
-		return this.connection.sendMessagePromise ? this.connection.sendMessagePromise(n) : this.hass.callWS(n);
+	close() {
+		this.renderRoot.querySelector("dialog")?.close(), this.image = "", this.source?.isConnected && this.source.focus({ preventScroll: !0 });
+		for (let { node: e, top: t, left: n } of this.positions) e.isConnected && (e.scrollTop = t, e.scrollLeft = n);
+		this.source = void 0, this.positions = [];
 	}
-	async load() {
-		let e = await Promise.all(i.map((e) => this.command("list", { table: e })));
-		return Object.fromEntries(i.map((t, n) => [t, e[n]]));
-	}
-	subscribe(e) {
-		return this.hass.connection.subscribeMessage(e, { type: "garden_planner/subscribe" });
-	}
-}, rn = [
-	"name",
-	"botanical_name",
-	"category",
-	"description",
-	"notes",
-	"site",
-	"light",
-	"water",
-	"frost",
-	"care",
-	"source",
-	"source_url"
-], an = [
-	"germination_min_c",
-	"germination_optimal_min_c",
-	"germination_optimal_max_c",
-	"germination_max_c",
-	"germination_days_min",
-	"germination_days_max",
-	"depth_cm",
-	"spacing_cm",
-	"row_spacing_cm",
-	"duration_days_min",
-	"duration_days_max"
-], on = (e, t) => e.map((e) => ({
-	value: e,
-	label: v(t, e)
-})), sn = (e, t) => e.map((e) => ({
-	value: e.id,
-	label: a(e, "name") || a(e, "title") || _(t, "untitled")
-}));
-function W(e) {
-	return an.includes(e) || [
-		"quantity",
-		"temperature_c",
-		"start_day",
-		"end_day",
-		"plant_count",
-		"amount",
-		"purchase_year",
-		"germination_percent"
-	].includes(e) ? {
-		key: e,
-		type: "number",
-		min: e.endsWith("_c") ? void 0 : 0,
-		step: e.includes("days") || e.endsWith("_day") || ["plant_count", "purchase_year"].includes(e) ? "1" : "any"
-	} : {
-		key: e,
-		type: [
-			"description",
-			"notes",
-			"care",
-			"regional_notes"
-		].includes(e) ? "textarea" : "text",
-		required: e === "name" || e === "title"
-	};
-}
-function cn(e, t, n, r, i) {
-	let o = (e, t, n = !1) => ({
-		key: e,
-		type: "select",
-		options: e === "unit" || e === "entry_kind" ? t.map((t) => ({
-			value: t,
-			label: _(r, (e === "unit" ? "unit_" : "kind_") + t)
-		})) : on(t, r),
-		required: n
-	}), s = (e, t, n = !1, i = !1) => ({
-		key: e,
-		type: "select",
-		options: sn(t, r),
-		required: n,
-		disabled: i
-	}), c = (e, t) => e.filter((e) => !e.data.archived || e.id === t), l = String(t.plant_id ?? ""), u = s("plant_id", c(n.plants, l), !0, i && [
-		"varieties",
-		"growing_windows",
-		"cultivations"
-	].includes(e)), d = s("variety_id", c(n.varieties.filter((e) => a(e, "plant_id") === l), String(t.variety_id ?? "")), !1, i && e === "cultivations"), f = s("location_id", c(n.locations, String(t.location_id ?? ""))), p = [W("temperature_c"), o("measurement_kind", [
-		"substrate",
-		"soil",
-		"air"
-	])];
-	return e === "seed_lots" ? [
-		u,
-		d,
-		{
-			key: "lot_label",
-			required: !0
-		},
-		{
-			key: "quantity",
-			label: "stockQuantity",
-			type: "number",
-			min: 0,
-			max: 1e6,
-			step: t.unit === "seeds" ? "1" : "any",
-			required: !0
-		},
-		o("unit", [
-			"seeds",
-			"g",
-			"packets"
-		], !0),
-		{
-			key: "purchase_year",
-			type: "number",
-			min: 1900,
-			max: 9999,
-			step: "1"
-		},
-		{
-			key: "best_before",
-			type: "date"
-		},
-		{
-			key: "opened_on",
-			type: "date"
-		},
-		{
-			key: "germination_percent",
-			type: "number",
-			min: 0,
-			max: 100,
-			step: "any"
-		},
-		{
-			key: "germination_tested_on",
-			type: "date"
-		},
-		W("storage_location"),
-		W("notes")
-	] : e === "cultivation_journal" ? [
-		{
-			key: "date",
-			type: "date",
-			required: !0
-		},
-		{
-			...o("entry_kind", [
-				"observation",
-				"germination",
-				"growth",
-				"pest",
-				"harvest"
-			], !0),
-			disabled: i
-		},
-		{
-			...W("title"),
-			required: !1
-		},
-		...t.entry_kind === "harvest" ? [{
-			key: "amount",
-			type: "number",
-			min: t.unit === "pieces" ? 1 : t.unit === "g" ? .001 : 1e-6,
-			max: 1e5,
-			step: t.unit === "pieces" ? "1" : t.unit === "g" ? ".001" : ".000001",
-			required: !0
-		}, o("unit", [
-			"g",
-			"kg",
-			"pieces"
-		], !0)] : [],
-		{
-			...W("notes"),
-			wide: !0
-		}
-	] : e === "plants" || e === "varieties" ? [
-		...e === "varieties" ? [u] : [],
-		...rn.map((e) => e === "category" ? {
-			key: e,
-			type: "select",
-			options: on([.../* @__PURE__ */ new Set([
-				"vegetables",
-				"herbs",
-				"flowers",
-				"fruit",
-				"other",
-				...n.plants.map((e) => a(e, "category")).filter(Boolean)
-			])], r)
-		} : W(e)),
-		...e === "plants" ? an.map((e) => ({
-			...W(e),
-			rowStart: ["depth_cm", "spacing_cm"].includes(e)
-		})) : [],
-		...e === "plants" ? [{
-			key: "family",
-			type: "text"
-		}, {
-			key: "frost_sensitive",
-			type: "checkbox"
-		}] : []
-	] : e === "growing_windows" ? [
-		{
-			...u,
-			wide: !0
-		},
-		o("activity", [
-			"indoors",
-			"direct",
-			"prick_out",
-			"transplant",
-			"care",
-			"fertilize",
-			"prune",
-			"harvest",
-			"other"
-		], !0),
-		o("environment", [
-			"outdoors",
-			"greenhouse",
-			"cold_frame",
-			"indoors"
-		], !0),
-		{
-			...o("method", [
-				"direct",
-				"indoors",
-				"transplant"
-			]),
-			wide: !0
-		},
-		...["start", "end"].flatMap((e) => [{
-			key: `${e}_month`,
-			type: "select",
-			required: !0,
-			options: Array.from({ length: 12 }, (e, t) => ({
-				value: String(t + 1),
-				label: M(2e3, t + 1, r).replace(/\s*2000/, "")
-			}))
-		}, {
-			key: `${e}_day`,
-			type: "number",
-			min: 1,
-			max: 31,
-			step: "1",
-			required: !0
-		}]),
-		...[
-			"notes",
-			"regional_notes",
-			"source",
-			"source_url"
-		].map(W)
-	] : e === "locations" ? [...[
-		"name",
-		"location_type",
-		"light",
-		"soil",
-		"description",
-		"notes",
-		"sensor_entity_id"
-	].map(W), o("measurement_kind", [
-		"air",
-		"soil",
-		"substrate"
-	])] : e === "cultivations" ? [
-		u,
-		d,
-		{
-			key: "date",
-			type: "date",
-			required: !0
-		},
-		o("method", [
-			"direct",
-			"indoors",
-			"transplant"
-		], !0),
-		f,
-		W("quantity"),
-		{
-			key: "plant_count",
-			type: "number",
-			min: 1,
-			max: 1e6,
-			step: "1"
-		},
-		{
-			key: "outdoors",
-			type: "checkbox",
-			label: "cultureOutdoors"
-		},
-		{
-			key: "frost_sensitive",
-			type: "checkbox"
-		},
-		...p,
-		o("initial_status", ["sown", "planned"], !0),
-		W("notes"),
-		...[
-			"result",
-			"germination_result",
-			"harvest_result"
-		].map((e) => o(e, [
-			"unknown",
-			"successful",
-			"partial",
-			"failed"
-		]))
-	] : e === "cultivation_events" ? t.origin === "initial" ? [W("notes")] : [
-		{
-			key: "date",
-			type: "date",
-			required: !0
-		},
-		o("status", [
-			"planned",
-			"sown",
-			"germinated",
-			"pricked_out",
-			"planted_out",
-			"growing",
-			"harvesting",
-			"completed",
-			"failed"
-		], !0),
-		W("notes")
-	] : [
-		W("title"),
-		{
-			key: "date",
-			type: "date",
-			required: !0
-		},
-		{
-			key: "repeat_every_days",
-			type: "number",
-			min: 1,
-			max: 366,
-			step: "1"
-		},
-		{
-			key: "repeat_until",
-			type: "date"
-		},
-		o("activity", [
-			"indoors",
-			"direct",
-			"prick_out",
-			"transplant",
-			"care",
-			"fertilize",
-			"prune",
-			"harvest",
-			"other"
-		], !0),
-		s("plant_id", n.plants),
-		s("cultivation_id", n.cultivations.map((e) => ({
-			...e,
-			data: { name: `${a(n.plants.find((t) => t.id === a(e, "plant_id")), "name")} · ${a(e, "date")}` }
-		}))),
-		f,
-		W("notes")
-	];
-}
-function ln(e, t, n = {}) {
-	return {
-		...{
-			plants: { category: "vegetables" },
-			growing_windows: {
-				activity: "direct",
-				environment: "outdoors",
-				start_month: 1,
-				start_day: 1,
-				end_month: 1,
-				end_day: 31
-			},
-			cultivations: {
-				date: b(t),
-				method: "direct",
-				initial_status: "sown",
-				result: "unknown"
-			},
-			cultivation_events: {
-				date: b(t),
-				status: "germinated"
-			},
-			tasks: {
-				date: b(t),
-				activity: "care"
-			},
-			seed_lots: {
-				quantity: 0,
-				unit: "seeds"
-			},
-			cultivation_journal: {
-				date: b(t),
-				entry_kind: "observation",
-				unit: "kg"
-			}
-		}[e],
-		...n
-	};
-}
-function un(e, t, n, r) {
-	let i = {};
-	for (let e of n) {
-		if (e.disabled) continue;
-		let n = t[e.key];
-		if (n === "" || n == null) {
-			if (e.required) throw Error("invalid_data");
-			r && r.data[e.key] !== void 0 && (i[e.key] = null);
-		} else i[e.key] = e.type === "number" || e.key.endsWith("_month") ? Number(n) : n;
-	}
-	e === "cultivation_journal" && !r && (i.cultivation_id = t.cultivation_id), e === "cultivation_events" && !r && (i.cultivation_id = t.cultivation_id), [
-		"plants",
-		"varieties",
-		"cultivation_journal",
-		"cultivations",
-		"cultivation_events"
-	].includes(e) && t.image_data !== void 0 && (i.image_data = t.image_data || null), e === "growing_windows" && t.pruning_images !== void 0 && (i.pruning_images = t.activity === "prune" ? t.pruning_images : []);
-	let a = {
-		...r?.data,
-		...i
-	}, o = [
-		"germination_min_c",
-		"germination_optimal_min_c",
-		"germination_optimal_max_c",
-		"germination_max_c"
-	].map((e) => a[e]).filter((e) => typeof e == "number");
-	if (o.some((e, t) => !Number.isFinite(e) || t > 0 && e < o[t - 1])) throw Error("invalid_data");
-	for (let [e, t] of [["germination_days_min", "germination_days_max"], ["duration_days_min", "duration_days_max"]]) if (typeof a[e] == "number" && typeof a[t] == "number" && Number(a[e]) > Number(a[t])) throw Error("invalid_data");
-	if (e === "growing_windows") {
-		for (let e of ["start", "end"]) if (!T(2e3, Number(a[`${e}_month`]), Number(a[`${e}_day`]))) throw Error("invalid_data");
-	}
-	if (a.temperature_c !== void 0 && a.temperature_c !== null && !a.measurement_kind || a.sensor_entity_id && !a.measurement_kind) throw Error("invalid_data");
-	return i;
-}
-// node_modules/fflate/esm/browser.js
-var G = Uint8Array, K = Uint16Array, dn = Int32Array, fn = new G([
-	0,
-	0,
-	0,
-	0,
-	0,
-	0,
-	0,
-	0,
-	1,
-	1,
-	1,
-	1,
-	2,
-	2,
-	2,
-	2,
-	3,
-	3,
-	3,
-	3,
-	4,
-	4,
-	4,
-	4,
-	5,
-	5,
-	5,
-	5,
-	0,
-	0,
-	0,
-	0
-]), pn = new G([
-	0,
-	0,
-	0,
-	0,
-	1,
-	1,
-	2,
-	2,
-	3,
-	3,
-	4,
-	4,
-	5,
-	5,
-	6,
-	6,
-	7,
-	7,
-	8,
-	8,
-	9,
-	9,
-	10,
-	10,
-	11,
-	11,
-	12,
-	12,
-	13,
-	13,
-	0,
-	0
-]), mn = new G([
-	16,
-	17,
-	18,
-	0,
-	8,
-	7,
-	9,
-	6,
-	10,
-	5,
-	11,
-	4,
-	12,
-	3,
-	13,
-	2,
-	14,
-	1,
-	15
-]), hn = function(e, t) {
-	for (var n = new K(31), r = 0; r < 31; ++r) n[r] = t += 1 << e[r - 1];
-	for (var i = new dn(n[30]), r = 1; r < 30; ++r) for (var a = n[r]; a < n[r + 1]; ++a) i[a] = a - n[r] << 5 | r;
-	return {
-		b: n,
-		r: i
-	};
-}, gn = hn(fn, 2), _n = gn.b, vn = gn.r;
-_n[28] = 258, vn[258] = 28;
-for (var yn = hn(pn, 0), bn = yn.b, xn = yn.r, Sn = new K(32768), q = 0; q < 32768; ++q) {
-	var Cn = (q & 43690) >> 1 | (q & 21845) << 1;
-	Cn = (Cn & 52428) >> 2 | (Cn & 13107) << 2, Cn = (Cn & 61680) >> 4 | (Cn & 3855) << 4, Sn[q] = ((Cn & 65280) >> 8 | (Cn & 255) << 8) >> 1;
-}
-for (var J = (function(e, t, n) {
-	for (var r = e.length, i = 0, a = new K(t); i < r; ++i) e[i] && ++a[e[i] - 1];
-	var o = new K(t);
-	for (i = 1; i < t; ++i) o[i] = o[i - 1] + a[i - 1] << 1;
-	var s;
-	if (n) {
-		s = new K(1 << t);
-		var c = 15 - t;
-		for (i = 0; i < r; ++i) if (e[i]) for (var l = i << 4 | e[i], u = t - e[i], d = o[e[i] - 1]++ << u, f = d | (1 << u) - 1; d <= f; ++d) s[Sn[d] >> c] = l;
-	} else for (s = new K(r), i = 0; i < r; ++i) e[i] && (s[i] = Sn[o[e[i] - 1]++] >> 15 - e[i]);
-	return s;
-}), wn = new G(288), q = 0; q < 144; ++q) wn[q] = 8;
-for (var q = 144; q < 256; ++q) wn[q] = 9;
-for (var q = 256; q < 280; ++q) wn[q] = 7;
-for (var q = 280; q < 288; ++q) wn[q] = 8;
-for (var Tn = new G(32), q = 0; q < 32; ++q) Tn[q] = 5;
-var En = /*#__PURE__*/ J(wn, 9, 0), Dn = /*#__PURE__*/ J(wn, 9, 1), On = /*#__PURE__*/ J(Tn, 5, 0), kn = /*#__PURE__*/ J(Tn, 5, 1), An = function(e) {
-	for (var t = e[0], n = 1; n < e.length; ++n) e[n] > t && (t = e[n]);
-	return t;
-}, Y = function(e, t, n) {
-	var r = t / 8 | 0;
-	return (e[r] | e[r + 1] << 8) >> (t & 7) & n;
-}, jn = function(e, t) {
-	var n = t / 8 | 0;
-	return (e[n] | e[n + 1] << 8 | e[n + 2] << 16) >> (t & 7);
-}, Mn = function(e) {
-	return (e + 7) / 8 | 0;
-}, Nn = function(e, t, n) {
-	return (t == null || t < 0) && (t = 0), (n == null || n > e.length) && (n = e.length), new G(e.subarray(t, n));
-}, Pn = [
-	"unexpected EOF",
-	"invalid block type",
-	"invalid length/literal",
-	"invalid distance",
-	"stream finished",
-	"no stream handler",
-	,
-	"no callback",
-	"invalid UTF-8 data",
-	"extra field too long",
-	"date not in range 1980-2099",
-	"filename too long",
-	"stream finishing",
-	"invalid zip data"
-], X = function(e, t, n) {
-	var r = Error(t || Pn[e]);
-	if (r.code = e, Error.captureStackTrace && Error.captureStackTrace(r, X), !n) throw r;
-	return r;
-}, Fn = function(e, t, n, r) {
-	var i = e.length, a = r ? r.length : 0;
-	if (!i || t.f && !t.l) return n || new G(0);
-	var o = !n, s = o || t.i != 2, c = t.i;
-	o && (n = new G(i * 3));
-	var l = function(e) {
-		var t = n.length;
-		if (e > t) {
-			var r = new G(Math.max(t * 2, e));
-			r.set(n), n = r;
-		}
-	}, u = t.f || 0, d = t.p || 0, f = t.b || 0, p = t.l, m = t.d, h = t.m, g = t.n, _ = i * 8;
-	do {
-		if (!p) {
-			u = Y(e, d, 1);
-			var v = Y(e, d + 1, 3);
-			if (d += 3, !v) {
-				var y = Mn(d) + 4, b = e[y - 4] | e[y - 3] << 8, x = y + b;
-				if (x > i) {
-					c && X(0);
-					break;
-				}
-				s && l(f + b), n.set(e.subarray(y, x), f), t.b = f += b, t.p = d = x * 8, t.f = u;
-				continue;
-			}
-			if (v == 1) p = Dn, m = kn, h = 9, g = 5;
-			else if (v == 2) {
-				var S = Y(e, d, 31) + 257, C = Y(e, d + 10, 15) + 4, w = S + Y(e, d + 5, 31) + 1;
-				d += 14;
-				for (var T = new G(w), E = new G(19), D = 0; D < C; ++D) E[mn[D]] = Y(e, d + D * 3, 7);
-				d += C * 3;
-				for (var O = An(E), ee = (1 << O) - 1, k = J(E, O, 1), D = 0; D < w;) {
-					var A = k[Y(e, d, ee)];
-					d += A & 15;
-					var y = A >> 4;
-					if (y < 16) T[D++] = y;
-					else {
-						var j = 0, M = 0;
-						for (y == 16 ? (M = 3 + Y(e, d, 3), d += 2, j = T[D - 1]) : y == 17 ? (M = 3 + Y(e, d, 7), d += 3) : y == 18 && (M = 11 + Y(e, d, 127), d += 7); M--;) T[D++] = j;
-					}
-				}
-				var N = T.subarray(0, S), P = T.subarray(S);
-				h = An(N), g = An(P), p = J(N, h, 1), m = J(P, g, 1);
-			} else X(1);
-			if (d > _) {
-				c && X(0);
-				break;
-			}
-		}
-		s && l(f + 131072);
-		for (var te = (1 << h) - 1, F = (1 << g) - 1, ne = d;; ne = d) {
-			var j = p[jn(e, d) & te], I = j >> 4;
-			if (d += j & 15, d > _) {
-				c && X(0);
-				break;
-			}
-			if (j || X(2), I < 256) n[f++] = I;
-			else if (I == 256) {
-				ne = d, p = null;
-				break;
-			} else {
-				var L = I - 254;
-				if (I > 264) {
-					var D = I - 257, R = fn[D];
-					L = Y(e, d, (1 << R) - 1) + _n[D], d += R;
-				}
-				var re = m[jn(e, d) & F], ie = re >> 4;
-				re || X(3), d += re & 15;
-				var P = bn[ie];
-				if (ie > 3) {
-					var R = pn[ie];
-					P += jn(e, d) & (1 << R) - 1, d += R;
-				}
-				if (d > _) {
-					c && X(0);
-					break;
-				}
-				s && l(f + 131072);
-				var ae = f + L;
-				if (f < P) {
-					var oe = a - P, se = Math.min(P, ae);
-					for (oe + f < 0 && X(3); f < se; ++f) n[f] = r[oe + f];
-				}
-				for (; f < ae; ++f) n[f] = n[f - P];
-			}
-		}
-		t.l = p, t.p = ne, t.b = f, t.f = u, p && (u = 1, t.m = h, t.d = m, t.n = g);
-	} while (!u);
-	return f != n.length && o ? Nn(n, 0, f) : n.subarray(0, f);
-}, In = function(e, t, n) {
-	n <<= t & 7;
-	var r = t / 8 | 0;
-	e[r] |= n, e[r + 1] |= n >> 8;
-}, Ln = function(e, t, n) {
-	n <<= t & 7;
-	var r = t / 8 | 0;
-	e[r] |= n, e[r + 1] |= n >> 8, e[r + 2] |= n >> 16;
-}, Rn = function(e, t) {
-	for (var n = [], r = 0; r < e.length; ++r) e[r] && n.push({
-		s: r,
-		f: e[r]
-	});
-	var i = n.length, a = n.slice();
-	if (!i) return {
-		t: Gn,
-		l: 0
-	};
-	if (i == 1) {
-		var o = new G(n[0].s + 1);
-		return o[n[0].s] = 1, {
-			t: o,
-			l: 1
-		};
-	}
-	n.sort(function(e, t) {
-		return e.f - t.f;
-	}), n.push({
-		s: -1,
-		f: 25001
-	});
-	var s = n[0], c = n[1], l = 0, u = 1, d = 2;
-	for (n[0] = {
-		s: -1,
-		f: s.f + c.f,
-		l: s,
-		r: c
-	}; u != i - 1;) s = n[n[l].f < n[d].f ? l++ : d++], c = n[l != u && n[l].f < n[d].f ? l++ : d++], n[u++] = {
-		s: -1,
-		f: s.f + c.f,
-		l: s,
-		r: c
-	};
-	for (var f = a[0].s, r = 1; r < i; ++r) a[r].s > f && (f = a[r].s);
-	var p = new K(f + 1), m = zn(n[u - 1], p, 0);
-	if (m > t) {
-		var r = 0, h = 0, g = m - t, _ = 1 << g;
-		for (a.sort(function(e, t) {
-			return p[t.s] - p[e.s] || e.f - t.f;
-		}); r < i; ++r) {
-			var v = a[r].s;
-			if (p[v] > t) h += _ - (1 << m - p[v]), p[v] = t;
-			else break;
-		}
-		for (h >>= g; h > 0;) {
-			var y = a[r].s;
-			p[y] < t ? h -= 1 << t - p[y]++ - 1 : ++r;
-		}
-		for (; r >= 0 && h; --r) {
-			var b = a[r].s;
-			p[b] == t && (--p[b], ++h);
-		}
-		m = t;
-	}
-	return {
-		t: new G(p),
-		l: m
-	};
-}, zn = function(e, t, n) {
-	return e.s == -1 ? Math.max(zn(e.l, t, n + 1), zn(e.r, t, n + 1)) : t[e.s] = n;
-}, Bn = function(e) {
-	for (var t = e.length; t && !e[--t];);
-	for (var n = new K(++t), r = 0, i = e[0], a = 1, o = function(e) {
-		n[r++] = e;
-	}, s = 1; s <= t; ++s) if (e[s] == i && s != t) ++a;
-	else {
-		if (!i && a > 2) {
-			for (; a > 138; a -= 138) o(32754);
-			a > 2 && (o(a > 10 ? a - 11 << 5 | 28690 : a - 3 << 5 | 12305), a = 0);
-		} else if (a > 3) {
-			for (o(i), --a; a > 6; a -= 6) o(8304);
-			a > 2 && (o(a - 3 << 5 | 8208), a = 0);
-		}
-		for (; a--;) o(i);
-		a = 1, i = e[s];
-	}
-	return {
-		c: n.subarray(0, r),
-		n: t
-	};
-}, Vn = function(e, t) {
-	for (var n = 0, r = 0; r < t.length; ++r) n += e[r] * t[r];
-	return n;
-}, Hn = function(e, t, n) {
-	var r = n.length, i = Mn(t + 2);
-	e[i] = r & 255, e[i + 1] = r >> 8, e[i + 2] = e[i] ^ 255, e[i + 3] = e[i + 1] ^ 255;
-	for (var a = 0; a < r; ++a) e[i + a + 4] = n[a];
-	return (i + 4 + r) * 8;
-}, Un = function(e, t, n, r, i, a, o, s, c, l, u) {
-	In(t, u++, n), ++i[256];
-	for (var d = Rn(i, 15), f = d.t, p = d.l, m = Rn(a, 15), h = m.t, g = m.l, _ = Bn(f), v = _.c, y = _.n, b = Bn(h), x = b.c, S = b.n, C = new K(19), w = 0; w < v.length; ++w) ++C[v[w] & 31];
-	for (var w = 0; w < x.length; ++w) ++C[x[w] & 31];
-	for (var T = Rn(C, 7), E = T.t, D = T.l, O = 19; O > 4 && !E[mn[O - 1]]; --O);
-	var ee = l + 5 << 3, k = Vn(i, wn) + Vn(a, Tn) + o, A = Vn(i, f) + Vn(a, h) + o + 14 + 3 * O + Vn(C, E) + 2 * C[16] + 3 * C[17] + 7 * C[18];
-	if (c >= 0 && ee <= k && ee <= A) return Hn(t, u, e.subarray(c, c + l));
-	var j, M, N, P;
-	if (In(t, u, 1 + (A < k)), u += 2, A < k) {
-		j = J(f, p, 0), M = f, N = J(h, g, 0), P = h;
-		var te = J(E, D, 0);
-		In(t, u, y - 257), In(t, u + 5, S - 1), In(t, u + 10, O - 4), u += 14;
-		for (var w = 0; w < O; ++w) In(t, u + 3 * w, E[mn[w]]);
-		u += 3 * O;
-		for (var F = [v, x], ne = 0; ne < 2; ++ne) for (var I = F[ne], w = 0; w < I.length; ++w) {
-			var L = I[w] & 31;
-			In(t, u, te[L]), u += E[L], L > 15 && (In(t, u, I[w] >> 5 & 127), u += I[w] >> 12);
-		}
-	} else j = En, M = wn, N = On, P = Tn;
-	for (var w = 0; w < s; ++w) {
-		var R = r[w];
-		if (R > 255) {
-			var L = R >> 18 & 31;
-			Ln(t, u, j[L + 257]), u += M[L + 257], L > 7 && (In(t, u, R >> 23 & 31), u += fn[L]);
-			var re = R & 31;
-			Ln(t, u, N[re]), u += P[re], re > 3 && (Ln(t, u, R >> 5 & 8191), u += pn[re]);
-		} else Ln(t, u, j[R]), u += M[R];
-	}
-	return Ln(t, u, j[256]), u + M[256];
-}, Wn = /*#__PURE__*/ new dn([
-	65540,
-	131080,
-	131088,
-	131104,
-	262176,
-	1048704,
-	1048832,
-	2114560,
-	2117632
-]), Gn = /*#__PURE__*/ new G(0), Kn = function(e, t, n, r, i, a) {
-	var o = a.z || e.length, s = new G(r + o + 5 * (1 + Math.ceil(o / 7e3)) + i), c = s.subarray(r, s.length - i), l = a.l, u = (a.r || 0) & 7;
-	if (t) {
-		u && (c[0] = a.r >> 3);
-		for (var d = Wn[t - 1], f = d >> 13, p = d & 8191, m = (1 << n) - 1, h = a.p || new K(32768), g = a.h || new K(m + 1), _ = Math.ceil(n / 3), v = 2 * _, y = function(t) {
-			return (e[t] ^ e[t + 1] << _ ^ e[t + 2] << v) & m;
-		}, b = new dn(25e3), x = new K(288), S = new K(32), C = 0, w = 0, T = a.i || 0, E = 0, D = a.w || 0, O = 0; T + 2 < o; ++T) {
-			var ee = y(T), k = T & 32767, A = g[ee];
-			if (h[k] = A, g[ee] = k, D <= T) {
-				var j = o - T;
-				if ((C > 7e3 || E > 24576) && (j > 423 || !l)) {
-					u = Un(e, c, 0, b, x, S, w, E, O, T - O, u), E = C = w = 0, O = T;
-					for (var M = 0; M < 286; ++M) x[M] = 0;
-					for (var M = 0; M < 30; ++M) S[M] = 0;
-				}
-				var N = 2, P = 0, te = p, F = k - A & 32767;
-				if (j > 2 && ee == y(T - F)) for (var ne = Math.min(f, j) - 1, I = Math.min(32767, T), L = Math.min(258, j); F <= I && --te && k != A;) {
-					if (e[T + N] == e[T + N - F]) {
-						for (var R = 0; R < L && e[T + R] == e[T + R - F]; ++R);
-						if (R > N) {
-							if (N = R, P = F, R > ne) break;
-							for (var re = Math.min(F, R - 2), ie = 0, M = 0; M < re; ++M) {
-								var ae = T - F + M & 32767, oe = ae - h[ae] & 32767;
-								oe > ie && (ie = oe, A = ae);
-							}
-						}
-					}
-					k = A, A = h[k], F += k - A & 32767;
-				}
-				if (P) {
-					b[E++] = 268435456 | vn[N] << 18 | xn[P];
-					var se = vn[N] & 31, ce = xn[P] & 31;
-					w += fn[se] + pn[ce], ++x[257 + se], ++S[ce], D = T + N, ++C;
-				} else b[E++] = e[T], ++x[e[T]];
-			}
-		}
-		for (T = Math.max(T, D); T < o; ++T) b[E++] = e[T], ++x[e[T]];
-		u = Un(e, c, l, b, x, S, w, E, O, T - O, u), l || (a.r = u & 7 | c[u / 8 | 0] << 3, u -= 7, a.h = g, a.p = h, a.i = T, a.w = D);
-	} else {
-		for (var T = a.w || 0; T < o + l; T += 65535) {
-			var le = T + 65535;
-			le >= o && (c[u / 8 | 0] = l, le = o), u = Hn(c, u + 1, e.subarray(T, le));
-		}
-		a.i = o;
-	}
-	return Nn(s, 0, r + Mn(u) + i);
-}, qn = /*#__PURE__*/ (function() {
-	for (var e = /* @__PURE__ */ new Int32Array(256), t = 0; t < 256; ++t) {
-		for (var n = t, r = 9; --r;) n = (n & 1 && -306674912) ^ n >>> 1;
-		e[t] = n;
-	}
-	return e;
-})(), Jn = function() {
-	var e = -1;
-	return {
-		p: function(t) {
-			for (var n = e, r = 0; r < t.length; ++r) n = qn[n & 255 ^ t[r]] ^ n >>> 8;
-			e = n;
-		},
-		d: function() {
-			return ~e;
-		}
-	};
-}, Yn = function(e, t, n, r, i) {
-	if (!i && (i = { l: 1 }, t.dictionary)) {
-		var a = t.dictionary.subarray(-32768), o = new G(a.length + e.length);
-		o.set(a), o.set(e, a.length), e = o, i.w = a.length;
-	}
-	return Kn(e, t.level == null ? 6 : t.level, t.mem == null ? i.l ? Math.ceil(Math.max(8, Math.min(13, Math.log(e.length))) * 1.5) : 20 : 12 + t.mem, n, r, i);
-}, Xn = function(e, t) {
-	var n = {};
-	for (var r in e) n[r] = e[r];
-	for (var r in t) n[r] = t[r];
-	return n;
-}, Zn = function(e, t) {
-	return e[t] | e[t + 1] << 8;
-}, Qn = function(e, t) {
-	return (e[t] | e[t + 1] << 8 | e[t + 2] << 16 | e[t + 3] << 24) >>> 0;
-}, $n = function(e, t) {
-	return Qn(e, t) + Qn(e, t + 4) * 4294967296;
-}, Z = function(e, t, n) {
-	for (; n; ++t) e[t] = n, n >>>= 8;
-};
-function er(e, t) {
-	return Yn(e, t || {}, 0, 0);
-}
-var tr = /* @__PURE__ */ function() {
-	function e(e, t) {
-		typeof e == "function" && (t = e, e = {}), this.ondata = t;
-		var n = e && e.dictionary && e.dictionary.subarray(-32768);
-		this.s = {
-			i: 0,
-			b: n ? n.length : 0
-		}, this.o = new G(32768), this.p = new G(0), n && this.o.set(n);
-	}
-	return e.prototype.e = function(e) {
-		if (this.ondata || X(5), this.d && X(4), !this.p.length) this.p = e;
-		else if (e.length) {
-			var t = new G(this.p.length + e.length);
-			t.set(this.p), t.set(e, this.p.length), this.p = t;
-		}
-	}, e.prototype.c = function(e) {
-		this.s.i = +(this.d = e || !1);
-		var t = this.s.b, n = Fn(this.p, this.s, this.o);
-		this.ondata(Nn(n, t, this.s.b), this.d), this.o = Nn(n, this.s.b - 32768), this.s.b = this.o.length, this.p = Nn(this.p, this.s.p / 8 | 0), this.s.p &= 7;
-	}, e.prototype.push = function(e, t) {
-		this.e(e), this.c(t);
-	}, e;
-}(), nr = function(e, t, n, r) {
-	for (var i in e) {
-		var a = e[i], o = t + i, s = r;
-		Array.isArray(a) && (s = Xn(r, a[1]), a = a[0]), ArrayBuffer.isView(a) ? n[o] = [a, s] : (n[o += "/"] = [new G(0), s], nr(a, o, n, r));
-	}
-}, rr = typeof TextEncoder < "u" && /*#__PURE__*/ new TextEncoder(), ir = typeof TextDecoder < "u" && /*#__PURE__*/ new TextDecoder();
-try {
-	ir.decode(Gn, { stream: !0 });
-} catch {}
-var ar = function(e) {
-	for (var t = "", n = 0;;) {
-		var r = e[n++], i = (r > 127) + (r > 223) + (r > 239);
-		if (n + i > e.length) return {
-			s: t,
-			r: Nn(e, n - 1)
-		};
-		i ? i == 3 ? (r = ((r & 15) << 18 | (e[n++] & 63) << 12 | (e[n++] & 63) << 6 | e[n++] & 63) - 65536, t += String.fromCharCode(55296 | r >> 10, 56320 | r & 1023)) : i & 1 ? t += String.fromCharCode((r & 31) << 6 | e[n++] & 63) : t += String.fromCharCode((r & 15) << 12 | (e[n++] & 63) << 6 | e[n++] & 63) : t += String.fromCharCode(r);
+	render() {
+		let e = this.language === "de";
+		return z`<dialog
+      aria-label=${e ? "Bild in Bildschirmgröße" : "Full-screen image"}
+      @cancel=${(e) => {
+			e.preventDefault(), this.close();
+		}}
+      @click=${() => this.close()}
+      @wheel=${(e) => e.preventDefault()}
+    >
+      ${this.image ? z`<img src=${this.image} alt=${this.description} />` : z``}
+      <button
+        type="button"
+        aria-label=${e ? "Bildansicht schließen" : "Close image viewer"}
+        @click=${() => this.close()}
+      >
+        ×
+      </button>
+      <p>
+        ${e ? "Zum Zurückkehren erneut auf das Bild tippen oder Escape drücken." : "Tap the image again or press Escape to return."}
+      </p>
+    </dialog>`;
 	}
 };
-function or(e, t) {
-	if (t) {
-		for (var n = new G(e.length), r = 0; r < e.length; ++r) n[r] = e.charCodeAt(r);
-		return n;
-	}
-	if (rr) return rr.encode(e);
-	for (var i = e.length, a = new G(e.length + (e.length >> 1)), o = 0, s = function(e) {
-		a[o++] = e;
-	}, r = 0; r < i; ++r) {
-		if (o + 5 > a.length) {
-			var c = new G(o + 8 + (i - r << 1));
-			c.set(a), a = c;
-		}
-		var l = e.charCodeAt(r);
-		l < 128 || t ? s(l) : l < 2048 ? (s(192 | l >> 6), s(128 | l & 63)) : l > 55295 && l < 57344 ? (l = 65536 + (l & 1047552) | e.charCodeAt(++r) & 1023, s(240 | l >> 18), s(128 | l >> 12 & 63), s(128 | l >> 6 & 63), s(128 | l & 63)) : (s(224 | l >> 12), s(128 | l >> 6 & 63), s(128 | l & 63));
-	}
-	return Nn(a, 0, o);
-}
-function sr(e, t) {
-	if (t) {
-		for (var n = "", r = 0; r < e.length; r += 16384) n += String.fromCharCode.apply(null, e.subarray(r, r + 16384));
-		return n;
-	}
-	if (ir) return ir.decode(e);
-	var i = ar(e), a = i.s, n = i.r;
-	return n.length && X(8), a;
-}
-var cr = function(e, t, n, r, i, a, o) {
-	var s = i == 4294967295, c = a == 4294967295, l = o == 4294967295, u = t + n, d = s + c + l;
-	if (r && d) {
-		for (; t + 4 < u; t += 4 + Zn(e, t + 2)) if (Zn(e, t) == 1) return [
-			s ? $n(e, t + 4 + 8 * c) : i,
-			c ? $n(e, t + 4) : a,
-			l ? $n(e, t + 4 + 8 * (c + s)) : o,
-			1
-		];
-		r < 2 && X(13);
-	}
-	return [
-		i,
-		a,
-		o,
-		0
-	];
-}, lr = function(e) {
-	var t = 0;
-	if (e) for (var n in e) {
-		var r = e[n].length;
-		r > 65535 && X(9), t += r + 4;
-	}
-	return t;
-}, ur = function(e, t, n, r, i, a, o, s) {
-	var c = r.length, l = n.extra, u = s && s.length, d = lr(l);
-	Z(e, t, o == null ? 67324752 : 33639248), t += 4, o != null && (e[t++] = 20, e[t++] = n.os), e[t] = 20, t += 2, e[t++] = n.flag << 1 | (a < 0 && 8), e[t++] = i && 8, e[t++] = n.compression & 255, e[t++] = n.compression >> 8;
-	var f = new Date(n.mtime == null ? Date.now() : n.mtime), p = f.getFullYear() - 1980;
-	if ((p < 0 || p > 119) && X(10), Z(e, t, p << 25 | f.getMonth() + 1 << 21 | f.getDate() << 16 | f.getHours() << 11 | f.getMinutes() << 5 | f.getSeconds() >> 1), t += 4, a != -1 && (Z(e, t, n.crc), Z(e, t + 4, a < 0 ? -a - 2 : a), Z(e, t + 8, n.size)), Z(e, t + 12, c), Z(e, t + 14, d), t += 16, o != null && (Z(e, t, u), Z(e, t + 6, n.attrs), Z(e, t + 10, o), t += 14), e.set(r, t), t += c, d) for (var m in l) {
-		var h = l[m], g = h.length;
-		Z(e, t, +m), Z(e, t + 2, g), e.set(h, t + 4), t += 4 + g;
-	}
-	return u && (e.set(s, t), t += u), t;
-}, dr = function(e, t, n, r, i) {
-	Z(e, t, 101010256), Z(e, t + 8, n), Z(e, t + 10, n), Z(e, t + 12, r), Z(e, t + 16, i);
-};
-function fr(e, t) {
-	t ||= {};
-	var n = {}, r = [];
-	nr(e, "", n, t);
-	var i = 0, a = 0;
-	for (var o in n) {
-		var s = n[o], c = s[0], l = s[1], u = l.level == 0 ? 0 : 8, d = or(o), f = d.length, p = l.comment, m = p && or(p), h = m && m.length, g = lr(l.extra);
-		f > 65535 && X(11);
-		var _ = u ? er(c, l) : c, v = _.length, y = Jn();
-		y.p(c), r.push(Xn(l, {
-			size: c.length,
-			crc: y.d(),
-			c: _,
-			f: d,
-			m,
-			u: f != o.length || m && p.length != h,
-			o: i,
-			compression: u
-		})), i += 30 + f + g + v, a += 76 + 2 * (f + g) + (h || 0) + v;
-	}
-	for (var b = new G(a + 22), x = i, S = a - i, C = 0; C < r.length; ++C) {
-		var d = r[C];
-		ur(b, d.o, d, d.f, d.u, d.c.length);
-		var w = 30 + d.f.length + lr(d.extra);
-		b.set(d.c, d.o + w), ur(b, i, d, d.f, d.u, d.c.length, d.o, d.m), i += 16 + w + (d.m ? d.m.length : 0);
-	}
-	return dr(b, i, r.length, S, x), b;
-}
-var pr = /* @__PURE__ */ function() {
-	function e() {}
-	return e.prototype.push = function(e, t) {
-		this.ondata(null, e, t);
-	}, e.compression = 0, e;
-}(), mr = /* @__PURE__ */ function() {
-	function e() {
-		var e = this;
-		this.i = new tr(function(t, n) {
-			e.ondata(null, t, n);
-		});
-	}
-	return e.prototype.push = function(e, t) {
-		try {
-			this.i.push(e, t);
-		} catch (e) {
-			this.ondata(e, null, t);
-		}
-	}, e.compression = 8, e;
-}(), hr = /* @__PURE__ */ function() {
-	function e(e) {
-		this.onfile = e, this.k = [], this.o = { 0: pr }, this.p = Gn;
-	}
-	return e.prototype.push = function(e, t) {
-		var n = this;
-		if (this.onfile || X(5), this.p || X(4), this.c > 0) {
-			var r = Math.min(this.c, e.length), i = e.subarray(0, r);
-			if (this.c -= r, this.d ? this.d.push(i, !this.c) : this.k[0].push(i), e = e.subarray(r), e.length) return this.push(e, t);
-		} else {
-			var a = 0, o = 0, s = void 0, c = void 0;
-			this.p.length ? e.length ? (c = new G(this.p.length + e.length), c.set(this.p), c.set(e, this.p.length)) : c = this.p : c = e;
-			for (var l = c.length, u = this.c, d = u && this.d, f = function() {
-				var e = Qn(c, o);
-				if (e == 67324752) {
-					a = 1, s = o, p.d = null, p.c = 0;
-					var t = Zn(c, o + 6), r = Zn(c, o + 8), i = t & 2048, d = t & 8, f = Zn(c, o + 26), m = Zn(c, o + 28);
-					if (l > o + 30 + f + m) {
-						var h = [];
-						p.k.unshift(h), a = 2;
-						var g = Qn(c, o + 18), _ = Qn(c, o + 22), v = sr(c.subarray(o + 30, o += 30 + f), !i), y = cr(c, o, m, 2, g, _, 0), b = y[0], x = y[1], S = y[3];
-						d && (b = -1 - S), o += m, p.c = b;
-						var C, w = {
-							name: v,
-							compression: r,
-							start: function() {
-								if (w.ondata || X(5), !b) w.ondata(null, Gn, !0);
-								else {
-									var e = n.o[r];
-									e || w.ondata(X(14, "unknown compression type " + r, 1), null, !1), C = b < 0 ? new e(v) : new e(v, b, x), C.ondata = function(e, t, n) {
-										w.ondata(e, t, n);
-									};
-									for (var t = 0, i = h; t < i.length; t++) {
-										var a = i[t];
-										C.push(a, !1);
-									}
-									n.k[0] == h && n.c ? n.d = C : C.push(Gn, !0);
-								}
-							},
-							terminate: function() {
-								C && C.terminate && C.terminate();
-							}
-						};
-						b >= 0 && (w.size = b, w.originalSize = x), p.onfile(w);
-					}
-					return "break";
-				}
-				if (u) {
-					if (e == 134695760) return s = o += 12 + (u == -2 && 8), a = 3, p.c = 0, "break";
-					if (e == 33639248) return s = o -= 4, a = 3, p.c = 0, "break";
-				}
-			}, p = this; o < l - 4 && f() !== "break"; ++o);
-			if (this.p = Gn, u < 0) {
-				var m = a ? c.subarray(0, s - 12 - (u == -2 && 8) - (Qn(c, s - 16) == 134695760 && 4)) : c.subarray(0, o);
-				d ? d.push(m, !!a) : this.k[+(a == 2)].push(m);
-			}
-			if (a & 2) return this.push(c.subarray(o), t);
-			this.p = c.subarray(o);
-		}
-		t && (this.c && X(13), this.p = null);
-	}, e.prototype.register = function(e) {
-		this.o[e.compression] = e;
-	}, e;
-}();
-function gr(e, t, n) {
-	let r = URL.createObjectURL(new Blob([e], { type: n })), i = document.createElement("a");
-	i.href = r, i.download = t, i.click(), setTimeout(() => URL.revokeObjectURL(r), 1e3);
-}
-function _r(e) {
-	return fr(Object.fromEntries(Object.entries(e).map(([e, t]) => [e, [or(t), { mtime: /* @__PURE__ */ new Date("2000-01-01T00:00:00Z") }]])), { level: 6 });
-}
-function vr(e) {
-	if (e.byteLength > 20971520) throw Error("invalid_file");
-	let t = /* @__PURE__ */ new Set(["metadata.json", ...i.map((e) => `${e}.csv`)]), n = {}, r = 0, a, o = new hr((e) => {
-		if (!t.has(e.name) || e.name in n || (e.originalSize ?? 0) > 20971520) {
-			a = /* @__PURE__ */ Error("invalid_file"), e.terminate();
-			return;
-		}
-		n[e.name] = "";
-		let i = [];
-		e.ondata = (t, o, s) => {
-			if (t) a = /* @__PURE__ */ Error("invalid_file"), e.terminate();
-			else if (r += o.byteLength, r > 20971520) a = /* @__PURE__ */ Error("invalid_file"), e.terminate();
-			else if (i.push(o), s) {
-				let t = new Uint8Array(i.reduce((e, t) => e + t.byteLength, 0)), r = 0;
-				for (let e of i) t.set(e, r), r += e.byteLength;
-				n[e.name] = sr(t);
-			}
-		}, e.start();
-	});
-	if (o.register(mr), o.push(e, !0), a) throw Error("invalid_file");
-	if (Object.keys(n).length === t.size) return n;
-	let s = JSON.parse(n["metadata.json"] ?? "null"), c = {
-		"seed_lots.csv": 4,
-		"cultivation_journal.csv": 4,
-		"bed_layouts.csv": 5,
-		"bed_plantings.csv": 5
-	};
-	if (!s || typeof s.schema_version != "number" || [...t].some((e) => !(e in n) && !(s.schema_version < (c[e] ?? 1)))) throw Error("invalid_file");
-	return n;
-}
+customElements.define("garden-image-viewer", Nt);
 // src/styles.ts
-var yr = ue`
+var Pt = ue`
   :host {
     display: block;
     color: var(--primary-text-color, #263b30);
@@ -11129,6 +8355,13 @@ var yr = ue`
     padding: 8px 0;
     margin-bottom: 16px;
   }
+  img[role="button"] {
+    cursor: zoom-in;
+  }
+  img[role="button"]:focus-visible {
+    outline: 3px solid var(--gp-green);
+    outline-offset: 3px;
+  }
   .plant-photo,
   .profile-photo,
   .variety-photo {
@@ -11144,6 +8377,10 @@ var yr = ue`
   .profile-photo {
     width: 180px;
     height: 220px;
+    object-fit: contain;
+    padding: 6px;
+    box-sizing: border-box;
+    border: 1px solid var(--divider-color);
   }
   .variety-photo {
     width: 54px;
@@ -11164,7 +8401,7 @@ var yr = ue`
   }
   .catalog-card-heading {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 16px;
     min-width: 0;
   }
@@ -11235,16 +8472,33 @@ var yr = ue`
   }
   .image-editor {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 16px;
     padding: 16px;
     margin-bottom: 20px;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
     border: 1px solid var(--gp-border);
     border-radius: 14px;
   }
   .image-editor > div {
     min-width: 0;
     flex: 1;
+  }
+  .image-editor-controls button {
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    justify-content: flex-start;
+  }
+  .image-ai-action {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--gp-border);
+  }
+  .image-editor-controls small {
+    overflow-wrap: anywhere;
   }
   .image-editor input {
     max-width: 100%;
@@ -11890,7 +9144,3603 @@ var yr = ue`
     min-width: 0;
     overflow-wrap: anywhere;
   }
-`, br = [
+`, Ft = class {
+	constructor(e) {
+		this.hass = e, this.connection = e.connection;
+	}
+	command(e, t = {}) {
+		if (this.hass.fetchWithAuth && [
+			"export",
+			"preview_import",
+			"import",
+			"list",
+			"history"
+		].includes(e)) return this.hass.fetchWithAuth("/api/garden_planner/exchange", {
+			method: "POST",
+			headers: { "Content-Type": "application/json" },
+			body: JSON.stringify({
+				operation: e,
+				parameters: t
+			})
+		}).then(async (e) => {
+			let t = await e.json();
+			if (!e.ok) throw t;
+			return t;
+		});
+		let n = {
+			type: "garden_planner/command",
+			operation: e,
+			parameters: t
+		};
+		return this.connection.sendMessagePromise ? this.connection.sendMessagePromise(n) : this.hass.callWS(n);
+	}
+	async load() {
+		let e = await Promise.all(i.map((e) => this.command("list", { table: e })));
+		return Object.fromEntries(i.map((t, n) => [t, e[n]]));
+	}
+	subscribe(e) {
+		return this.hass.connection.subscribeMessage(e, { type: "garden_planner/subscribe" });
+	}
+};
+// src/image.ts
+async function It(e, t = !1) {
+	if (![
+		"image/jpeg",
+		"image/png",
+		"image/webp"
+	].includes(e.type) || e.size > 12582912) throw Error("invalid_image");
+	let n = URL.createObjectURL(e);
+	try {
+		let e = new Image();
+		if (e.src = n, await e.decode(), !e.naturalWidth || !e.naturalHeight || e.naturalWidth * e.naturalHeight > 4e7) throw Error("invalid_image");
+		let r = t ? 1024 : 512, i = 22 + Math.ceil((t ? 512 : 80) * 1024 / 3) * 4;
+		for (; r >= 64;) {
+			let t = Math.min(1, r / Math.max(e.naturalWidth, e.naturalHeight)), n = document.createElement("canvas");
+			n.width = Math.max(1, Math.round(e.naturalWidth * t)), n.height = Math.max(1, Math.round(e.naturalHeight * t));
+			let a = n.getContext("2d");
+			if (!a) throw Error("invalid_image");
+			a.imageSmoothingEnabled = !0, a.imageSmoothingQuality = "high", a.drawImage(e, 0, 0, n.width, n.height);
+			let o = n.toDataURL("image/png");
+			if (o.startsWith("data:image/png;base64,") && o.length <= i) return o;
+			r = Math.floor(r * .8);
+		}
+		throw Error("invalid_image");
+	} finally {
+		URL.revokeObjectURL(n);
+	}
+}
+// src/ai-feedback.ts
+var Lt = {
+	outdoors: "Freiland",
+	greenhouse: "Gewächshaus",
+	cold_frame: "Frühbeet",
+	indoors: "Vorziehen",
+	good: "guter Nachbar",
+	bad: "ungünstiger Nachbar",
+	neutral: "neutral",
+	established: "als gesichert eingestuft",
+	practical: "praktische Einschätzung",
+	traditional: "traditionelle Empfehlung",
+	uncertain: "unsicher"
+};
+function Rt(e, t) {
+	return t === "de" ? e.replace(/^(outdoors|greenhouse|cold_frame|indoors):/gm, (e, t) => `${Lt[t]}:`).replace(/— (good|bad|neutral) \/ (established|practical|traditional|uncertain):/g, (e, t, n) => `— ${Lt[t]} / ${Lt[n]}:`) : e;
+}
+function zt(e, t) {
+	let n = e && typeof e == "object" && "message" in e ? String(e.message) : "", r = t === "de";
+	return /Plant details are incomplete/i.test(n) ? r ? "Für ein eindeutiges Pflanzenbild fehlen noch Angaben. Bitte ergänze Pflanzenname und einen eindeutigen botanischen Namen (Gattung und Art) und versuche es danach erneut." : "More details are needed for an unambiguous plant image. Add a plant name and precise botanical name (genus and species), then try again." : /Pruning guidance is incomplete/i.test(n) ? r ? "Für die Schnittskizze fehlen konkrete Schnittanweisungen. Bitte beschreibe in den Notizen, welche Triebe wo gekürzt oder entfernt werden sollen, und versuche es danach erneut." : "Specific pruning instructions are missing. Describe in the notes which shoots to cut or remove and where, then try again." : /already running|bereits.*(Anfrage|läuft)/i.test(n) ? r ? "Eine KI-Anfrage läuft bereits. Bitte warte, bis sie abgeschlossen ist, und versuche es danach erneut." : "An AI request is already running. Wait for it to finish, then try again." : /expired|settings changed/i.test(n) ? r ? "Diese Vorschau ist abgelaufen oder die Einstellungen wurden geändert. Bitte bereite die Pflanze erneut vor." : "This preview expired or settings changed. Prepare the plant again." : /available AI task|AI task first|image-capable|Einrichtung/i.test(n) ? r ? "Bitte prüfe die eingerichtete KI-Aufgabe in den Garden-Planner-Einstellungen und ihre Verfügbarkeit in Home Assistant." : "Check the configured AI task in Garden Planner settings and its availability in Home Assistant." : /image|Bild/i.test(n) ? r ? "Das Bild konnte nicht fertiggestellt werden. Die Vorschau bleibt erhalten. Bitte versuche die Bilderzeugung erneut oder verwirf den Bildwunsch ausdrücklich." : "The image could not be completed. The preview remains available. Retry image generation or explicitly discard the image request." : /germination|temperature|numeric|range/i.test(n) ? r ? "Der KI-Vorschlag enthält unplausible Temperatur- oder Zahlenbereiche. Bitte prüfe die Angaben oder bereite die Pflanze erneut vor." : "The AI suggestion contains implausible temperature or numeric ranges. Review the values or prepare the plant again." : r ? "Die KI-Anfrage konnte nicht abgeschlossen werden. Es wurde keine Pflanze angelegt. Prüfe Einrichtung und Angaben und versuche es erneut." : "The AI request could not be completed. No plant was created. Check setup and inputs, then try again.";
+}
+// src/ai-plants.ts
+var Bt = class extends U {
+	constructor(...e) {
+		super(...e), this.language = "de", this.environments = [
+			"outdoors",
+			"greenhouse",
+			"cold_frame",
+			"indoors"
+		], this.imageProblems = [], this.discardedImages = [], this.editing = !1, this.fieldEdits = /* @__PURE__ */ new Set(), this.busy = !1, this.preparing = !1, this.query = "", this.error = "", this.images = { pruning: {} };
+	}
+	static {
+		this.properties = {
+			api: { attribute: !1 },
+			hass: { attribute: !1 },
+			language: {},
+			environments: { state: !0 },
+			imageProblems: { state: !0 },
+			editing: { state: !0 },
+			fieldEdits: { state: !0 },
+			busy: { state: !0 },
+			preparing: { state: !0 },
+			identification: { state: !0 },
+			profile: { state: !0 },
+			error: { state: !0 },
+			images: { state: !0 },
+			query: { state: !0 },
+			config: { state: !0 }
+		};
+	}
+	static {
+		this.styles = [Pt, ue`
+      :host {
+        min-height: 0;
+      }
+    `];
+	}
+	tr(e, t) {
+		return this.language === "de" ? e : t;
+	}
+	async run(e) {
+		if (!this.busy) {
+			this.busy = !0, this.error = "";
+			try {
+				await e();
+			} catch (e) {
+				this.error = zt(e, this.language);
+			} finally {
+				this.busy = !1;
+			}
+		}
+	}
+	async open() {
+		this.renderRoot.querySelector("dialog")?.showModal(), await this.run(async () => {
+			this.config = await this.api.command("ai_config");
+		});
+	}
+	async identify() {
+		await this.run(async () => {
+			this.profile = void 0, this.identification = void 0, this.images = { pruning: {} }, this.imageProblems = [], this.discardedImages = [], this.editing = !1;
+			let e = await this.api.command("ai_identify", { query: this.query });
+			this.identification = e, this.fieldEdits = /* @__PURE__ */ new Set();
+		});
+	}
+	async prepare(e) {
+		this.preparing = !0, await this.updateComplete, this.renderRoot.querySelector("[data-ai-progress]")?.scrollIntoView({ block: "nearest" });
+		try {
+			if (this.profile = await this.api.command("ai_prepare", {
+				token: this.identification.token,
+				candidate: e,
+				environments: this.environments
+			}), this.config?.ai_image_entity) {
+				let e = this.profile.windows.flatMap((e, t) => e.activity === "prune" ? [t] : []);
+				this.imageProblems = e.map((e) => `prune:${e}`);
+				for (let t of e) await this.performImage("prune", t);
+			}
+		} finally {
+			this.preparing = !1;
+		}
+	}
+	async generateImage(e, t) {
+		this.busy || await this.run(() => this.performImage(e, t));
+	}
+	async performImage(e, t) {
+		let n = e === "plant" ? "plant" : `prune:${t}`;
+		this.imageProblems = [.../* @__PURE__ */ new Set([...this.imageProblems, n])], this.discardedImages = this.discardedImages.filter((e) => e !== n);
+		let r = await this.api.command("ai_image", {
+			token: this.profile.token,
+			kind: e,
+			profile: this.reviewed(),
+			...t === void 0 ? {} : { index: t }
+		});
+		if (![
+			"/api/",
+			"/media/",
+			"/ai_task/"
+		].some((e) => r.url.startsWith(e))) throw Error("Invalid image URL");
+		let i = await this.hass.fetchWithAuth(r.url);
+		if (!i.ok) throw Error("Image download failed");
+		let a = await i.blob(), o = await It(new File([a], "ai-image.png", { type: a.type }), e === "plant");
+		this.images = e === "plant" ? {
+			...this.images,
+			plant: o
+		} : {
+			...this.images,
+			pruning: {
+				...this.images.pruning,
+				[String(t)]: o
+			}
+		}, this.imageProblems = this.imageProblems.filter((e) => e !== n);
+	}
+	discardImage(e) {
+		if (this.discardedImages = [.../* @__PURE__ */ new Set([...this.discardedImages, e])], this.imageProblems = this.imageProblems.filter((t) => t !== e), e === "plant") this.images = {
+			...this.images,
+			plant: void 0
+		};
+		else {
+			let t = { ...this.images.pruning };
+			delete t[e.split(":")[1]], this.images = {
+				...this.images,
+				pruning: t
+			};
+		}
+	}
+	updateNeighbors(e, t) {
+		this.profile = {
+			...this.profile,
+			neighbors: {
+				...this.profile.neighbors,
+				[e]: t.split("\n").map((e) => e.trim()).filter(Boolean)
+			}
+		};
+	}
+	reviewed() {
+		let e = this.profile;
+		return {
+			plant: e.plant,
+			windows: e.windows,
+			neighbors: e.neighbors,
+			warnings: Rt(e.warnings, this.language)
+		};
+	}
+	updateField(e, t, n) {
+		let r = structuredClone(this.profile), i = n === void 0 ? r.plant : r.windows[n];
+		if (t === void 0 ? delete i[e] : i[e] = t, this.profile = r, n !== void 0 && e === "notes") {
+			let e = { ...this.images.pruning };
+			delete e[String(n)], this.images.pruning[String(n)] && (this.imageProblems = [.../* @__PURE__ */ new Set([...this.imageProblems, `prune:${n}`])]), this.images = {
+				...this.images,
+				pruning: e
+			};
+		}
+	}
+	values(e, t) {
+		return z`${(t === void 0 ? [
+			[this.tr("Pflanze", "Plant"), [
+				"name",
+				"botanical_name",
+				"family",
+				"category",
+				"description"
+			]],
+			[this.tr("Standort & Pflege", "Site & care"), [
+				"site",
+				"light",
+				"water",
+				"frost",
+				"frost_sensitive",
+				"care",
+				"notes"
+			]],
+			[this.tr("Keimung", "Germination"), [
+				"germination_min_c",
+				"germination_optimal_min_c",
+				"germination_optimal_max_c",
+				"germination_max_c",
+				"germination_days_min",
+				"germination_days_max"
+			]],
+			[this.tr("Saattiefe", "Sowing depth"), ["depth_cm"]],
+			[this.tr("Pflanz- & Reihenabstand", "Plant & row spacing"), ["spacing_cm", "row_spacing_cm"]],
+			[this.tr("Kulturdauer", "Time to first harvest"), ["duration_days_min", "duration_days_max"]],
+			[this.tr("Quellen", "Sources"), ["source", "source_url"]]
+		] : [
+			[this.tr("Tätigkeit & Umgebung", "Activity & environment"), [
+				"activity",
+				"environment",
+				"method"
+			]],
+			[this.tr("Zeitraum", "Period"), [
+				"start_month",
+				"start_day",
+				"end_month",
+				"end_day"
+			]],
+			[this.tr("Hinweise", "Guidance"), [
+				"notes",
+				"regional_notes",
+				"source",
+				"source_url"
+			]]
+		]).map(([n, r]) => z`<section>
+          ${n ? z`<h4>${n}</h4>` : H}
+          <div class="form-grid">
+            ${r.filter((t) => e[t] !== null && e[t] !== void 0).map((n) => {
+			let r = e[n], i = v(this.language, n), a = `${t ?? "plant"}:${n}`, o = [
+				"botanical_name",
+				"activity",
+				"environment",
+				"method"
+			].includes(n), s = !o && (this.editing || this.fieldEdits.has(a)), c = () => {
+				let e = new Set(this.fieldEdits);
+				e.has(a) ? e.delete(a) : e.add(a), this.fieldEdits = e;
+			}, l;
+			return l = typeof r == "boolean" ? z`<input
+                    aria-label=${i}
+                    type="checkbox"
+                    .checked=${r}
+                    ?disabled=${this.busy}
+                    @change=${(e) => this.updateField(n, e.target.checked, t)}
+                  />` : typeof r == "number" ? z`<input
+                    aria-label=${i}
+                    type="number"
+                    step=${n.includes("day") || n.includes("month") ? "1" : "any"}
+                    .value=${String(r)}
+                    ?disabled=${this.busy}
+                    @change=${(e) => {
+				let r = e.target.value;
+				this.updateField(n, r === "" ? void 0 : Number(r), t);
+			}}
+                  />` : n === "category" ? z`<select
+                    aria-label=${i}
+                    .value=${String(r)}
+                    ?disabled=${this.busy}
+                    @change=${(e) => this.updateField(n, e.target.value, t)}
+                  >
+                    ${[
+				"vegetables",
+				"herbs",
+				"flowers",
+				"fruit",
+				"other"
+			].map((e) => z`<option value=${e} ?selected=${r === e}>${v(this.language, e)}</option>`)}
+                  </select>` : [
+				"name",
+				"family",
+				"source",
+				"source_url"
+			].includes(n) ? z`<input
+                    type="text"
+                    aria-label=${i}
+                    .value=${String(r)}
+                    ?disabled=${this.busy}
+                    @change=${(e) => this.updateField(n, e.target.value, t)}
+                  />` : z`<textarea
+                    aria-label=${i}
+                    rows="3"
+                    .value=${String(r)}
+                    ?disabled=${this.busy}
+                    @change=${(e) => this.updateField(n, e.target.value, t)}
+                  ></textarea>`, z`<div
+                  style="min-width:0;padding:10px;border-bottom:1px solid var(--divider-color)"
+                >
+                  <div
+                    style="display:flex;align-items:center;justify-content:space-between;gap:8px"
+                  >
+                    <strong>${i}</strong
+                    >${o ? H : z`<button type="button" aria-label=${`${this.tr("Bearbeiten", "Edit")}: ${i}`} ?disabled=${this.busy} @click=${c}>${this.fieldEdits.has(a) ? "✓" : "✎"}</button>`}
+                  </div>
+                  ${s ? l : z`<p style="margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere">${typeof r == "boolean" ? r ? this.tr("Ja", "Yes") : this.tr("Nein", "No") : [
+				"category",
+				"activity",
+				"environment",
+				"method"
+			].includes(n) ? v(this.language, String(r)) : String(r)}</p>`}
+                </div>`;
+		})}
+          </div>
+        </section>`)}`;
+	}
+	render() {
+		let e = this.profile;
+		return z`<button
+        aria-label=${this.tr("Pflanze mit KI vorbereiten", "Prepare plant with AI")}
+        style="margin-bottom:16px"
+        @click=${this.open}
+      >
+        ✧ ${this.tr("Pflanze mit KI vorbereiten", "Prepare plant with AI")}
+      </button>
+      <dialog
+        aria-label=${this.tr("Pflanze mit KI vorbereiten", "Prepare plant with AI")}
+        @cancel=${(e) => {
+			this.busy && e.preventDefault();
+		}}
+        style="width:min(900px, calc(100vw - 24px));max-height:90dvh"
+      >
+        <div class="dialog-head">
+          <h2>
+            ${this.tr("Pflanze mit KI vorbereiten", "Prepare plant with AI")}
+          </h2>
+          <button
+            ?disabled=${this.busy}
+            aria-label=${this.tr("Schließen", "Close")}
+            @click=${() => this.renderRoot.querySelector("dialog")?.close()}
+          >
+            ×
+          </button>
+        </div>
+        <div class="dialog-body">
+          <p class="notice">
+            ${this.tr("Die KI liefert einen Vorschlag. Prüfe Pflanzenart, regionale Zeiträume, Nachbarn und Schnittanleitungen vor dem Speichern. Unpassende Angaben bleiben leer. API-Aufrufe können Kosten verursachen.", "AI creates a suggestion. Review species, regional periods, neighbors and pruning guidance before saving. Irrelevant fields remain empty. API calls may incur costs.")}
+          </p>
+          ${this.config ? z`<p>
+                    ${this.config.region_country} ·
+                    ${this.config.region_postal_code}
+                    ${this.config.region_locality} ·
+                    ${this.config.region_subdivision}
+                  </p>
+                  ${!this.config.ai_entity || !this.config.region_country || !this.config.region_locality ? z`<p class="notice">${this.tr("Bitte zuerst unter Einstellungen → KI-Pflanzenanlage & Gartenregion eine KI-Aufgabe, Land und Ort speichern. Dort findest du über ⓘ auch die Einrichtungsanleitung. Ein Administrator muss diese Einstellungen vornehmen.", "First save an AI task, country and locality in Settings → AI plant creation & garden region. The ⓘ help explains setup. An administrator must configure these settings.")}</p>` : H}` : H}
+          <fieldset
+            ?disabled=${this.busy || !!this.profile}
+            style="border:0;padding:0;margin:16px 0"
+          >
+            <legend>
+              ${this.tr("Anbaubedingungen für diese Pflanze", "Growing environments for this plant")}
+            </legend>
+            <div class="form-grid">
+              ${[
+			["outdoors", this.tr("Freiland", "Outdoors")],
+			["greenhouse", this.tr("Gewächshaus", "Greenhouse")],
+			["cold_frame", this.tr("Frühbeet", "Cold frame")],
+			["indoors", this.tr("Vorziehen", "Starting indoors")]
+		].map(([e, t]) => z`<label class="check"
+                    ><input
+                      type="checkbox"
+                      .checked=${this.environments.includes(e)}
+                      @change=${(t) => {
+			this.environments = t.target.checked ? [...this.environments, e] : this.environments.filter((t) => t !== e);
+		}}
+                    />${t}</label
+                  >`)}
+            </div>
+          </fieldset>
+          <form
+            @submit=${(e) => {
+			e.preventDefault(), this.identify();
+		}}
+          >
+            <label
+              >${this.tr("Pflanzenname", "Plant name")}<input
+                minlength="2"
+                maxlength="120"
+                required
+                ?disabled=${this.busy}
+                .value=${this.query}
+                @input=${(e) => {
+			this.query = e.target.value;
+		}}
+                placeholder=${this.tr("z. B. Schnittknoblauch", "e.g. garlic chives")} /></label
+            ><button
+              style="margin-top:12px"
+              ?disabled=${this.busy || !this.environments.length || !this.config?.ai_entity || !this.config?.region_country || !this.config?.region_locality}
+            >
+              ${this.tr("Pflanze suchen", "Find plant")}
+            </button>
+          </form>
+
+          ${this.error ? z`<p role="alert" class="notice error">${this.error}</p>` : H}
+          ${this.identification && (!e || this.preparing) ? z`<p>${this.identification.message}</p>
+                  <p class="notice">
+                    <strong
+                      >${this.tr("Bitte die gewünschte Pflanze anklicken – auch bei nur einem Treffer. Erst danach werden die Daten und gegebenenfalls Schnittskizzen vorbereitet (API-Kosten).", "Click the plant you want, even for a single match. Only then will data and any pruning diagrams be prepared (API costs).")}</strong
+                    >
+                  </p>
+                  ${this.identification.candidates.map((e, t) => z`<button style="display:block;width:100%;margin:8px 0;text-align:left;white-space:normal" ?disabled=${this.busy} @click=${() => this.run(() => this.prepare(t))}><strong>→ ${e.name}</strong> (${e.botanical_name}) — ${e.description}</button>`)}` : H}
+          ${this.busy ? z`<p data-ai-progress role="status" aria-live="polite" class="notice">${this.preparing ? this.imageProblems.length ? this.tr("Rückschnittskizzen werden erzeugt und zugeordnet … ", "Generating and assigning pruning diagrams … ") : this.tr("Daten werden vorbereitet … ", "Preparing data … ") : this.tr("Daten werden geladen … ", "Loading data … ")}${this.tr("Pflanzenprofil, Tätigkeiten je gewählter Umgebung und Nachbarn werden getrennt vorbereitet. Das benötigt mehrere KI-Aufrufe und kann einige Minuten dauern. Bitte nicht erneut starten.", "Preparing the plant profile, activities for each selected environment, and neighbors separately. This uses several AI calls and may take a few minutes. Please do not restart.")}</p>` : H}
+          ${this.imageProblems.length && !this.busy ? z`<p class="notice" role="status">
+                    ${this.busy ? this.tr("Bild wird erzeugt und für die Speicherung vorbereitet. Bitte warten.", "Generating and preparing image for storage. Please wait.") : this.tr("Ein angefordertes Bild fehlt. Erneut erzeugen oder den Bildwunsch ausdrücklich verwerfen, bevor du speicherst.", "A requested image is missing. Retry or explicitly discard the image request before saving.")}
+                  </p>
+                  ${this.imageProblems.map((e) => z`<button
+                        ?disabled=${this.busy}
+                        @click=${() => this.discardImage(e)}
+                      >
+                        ${this.tr("Bildwunsch verwerfen", "Discard image request")}:
+                        ${e === "plant" ? this.tr("Pflanzenbild", "Plant image") : this.tr("Schnittskizze", "Pruning diagram")}
+                      </button>`)}` : H}
+          ${e ? z`<h2>${e.plant.name}</h2>
+                  <button
+                    ?disabled=${this.busy}
+                    @click=${() => {
+			this.editing = !this.editing;
+		}}
+                  >
+                    ${this.editing ? this.tr("Korrektur abschließen", "Finish corrections") : this.tr("Vorschlag vor dem Speichern korrigieren", "Correct suggestion before saving")}
+                  </button>
+                  <p><em>${e.plant.botanical_name}</em></p>
+                  ${this.values(e.plant)}
+                  <h3>${this.tr("Pflanzenbild", "Plant image")}</h3>
+                  ${this.busy && this.imageProblems.some((e) => e.startsWith("prune:")) ? z`<p class="notice" role="status">${this.tr("Bitte noch etwas Geduld: Die Rückschnitt-Skizzen werden gerade erstellt. Sobald alle Bilder fertig sind, kannst du das Pflanzenbild erzeugen.", "Please wait: pruning diagrams are still being generated. You can generate the plant image once all diagrams are ready.")}</p>` : H}
+                  ${this.images.plant ? z`<img
+                            role="button"
+                            tabindex="0"
+                            style="width:180px;max-width:100%;border-radius:16px"
+                            src=${this.images.plant}
+                            alt=${this.tr("Fotorealistisches KI-Pflanzenbild", "Photorealistic AI plant image")}
+                          /><button
+                            ?disabled=${this.busy}
+                            @click=${() => {
+			this.discardImage("plant");
+		}}
+                          >
+                            ${this.tr("Bild verwerfen", "Discard image")}
+                          </button>` : H}
+                  <button
+                    type="button"
+                    ?disabled=${this.busy || !this.config?.ai_image_entity}
+                    @click=${() => this.generateImage("plant")}
+                  >
+                    ${this.tr("Pflanzenbild erzeugen (API-Kosten)", "Generate plant image (API costs)")}
+                  </button>
+                  <h3>${this.tr("Tätigkeitszeiträume", "Activity periods")}</h3>
+                  ${e.windows.some((e) => e.activity === "prune") && !this.config?.ai_image_entity ? z`<p class="notice">${this.tr("Für automatische Rückschnittskizzen bitte zuerst eine bildfähige AI Task in den Einstellungen auswählen.", "Select an image-capable AI Task in settings for automatic pruning diagrams.")}</p>` : H}
+                  ${e.windows.map((e, t) => z`<section class="panel" style="margin-bottom:12px">
+                        <h4>
+                          ${v(this.language, String(e.activity))} ·
+                          ${e.start_day}.${e.start_month}. –
+                          ${e.end_day}.${e.end_month}.
+                        </h4>
+                        <p style="white-space:pre-wrap">${e.notes}</p>
+                        <details>
+                          <summary>
+                            ${this.tr("Alle Angaben anzeigen", "Show all fields")}
+                          </summary>
+                          ${this.values(e, t)}
+                        </details>
+                        ${e.activity === "prune" ? z`<p class="muted">
+                                  ${this.tr("Schnittskizzen sind KI-Illustrationen. Schnittpositionen fachlich prüfen.", "Pruning diagrams are AI illustrations. Verify cut positions.")}
+                                </p>
+                                ${this.images.pruning[String(t)] ? z`<img
+                                          role="button"
+                                          tabindex="0"
+                                          style="width:240px;max-width:100%"
+                                          src=${this.images.pruning[String(t)]}
+                                          alt=${this.tr("KI-Rückschnittskizze", "AI pruning diagram")}
+                                        /><button
+                                          ?disabled=${this.busy}
+                                          @click=${() => {
+			let e = { ...this.images.pruning };
+			delete e[String(t)], this.discardedImages = [.../* @__PURE__ */ new Set([...this.discardedImages, `prune:${t}`])], this.images = {
+				...this.images,
+				pruning: e
+			};
+		}}
+                                        >
+                                          ${this.tr("Bild verwerfen", "Discard image")}
+                                        </button>` : H}<button
+                                  ?disabled=${this.busy || !this.config?.ai_image_entity}
+                                  @click=${() => this.generateImage("prune", t)}
+                                >
+                                  ${this.tr("Schnittskizze erzeugen (API-Kosten)", "Generate pruning diagram (API costs)")}
+                                </button>` : H}
+                      </section>`)}
+                  <h3>${this.tr("Pflanzennachbarn", "Plant neighbors")}</h3>
+                  ${["good", "bad"].map((t) => {
+			let n = t === "good" ? this.tr("Gute Nachbarn", "Good neighbors") : this.tr("Schlechte Nachbarn", "Bad neighbors"), r = `neighbors:${t}`;
+			return z`<section>
+                      <div style="display:flex;align-items:center;gap:12px">
+                        <strong>${n}</strong
+                        ><button
+                          type="button"
+                          aria-label=${`${this.tr("Bearbeiten", "Edit")}: ${n}`}
+                          ?disabled=${this.busy}
+                          @click=${() => {
+				let e = new Set(this.fieldEdits);
+				e.has(r) ? e.delete(r) : e.add(r), this.fieldEdits = e;
+			}}
+                        >
+                          ✎
+                        </button>
+                      </div>
+                      ${this.editing || this.fieldEdits.has(r) ? z`<label>${n} (${this.tr("ein Name pro Zeile", "one name per line")})<textarea .value=${e.neighbors[t].join("\n")} @change=${(e) => this.updateNeighbors(t, e.target.value)}></textarea></label>` : z`<p>${e.neighbors[t].join(", ") || "—"}</p>`}
+                    </section>`;
+		})}
+                  <p class="muted">
+                    ${this.tr("Eindeutig passende Katalogeinträge werden gegenseitig verknüpft; weitere Namen werden als freie Nachbarn ergänzt.", "Unambiguous catalog matches are linked reciprocally; additional names are saved as external neighbors.")}
+                  </p>
+                  ${e.warnings ? z`<details class="notice">
+                          <summary>
+                            ${this.tr("KI-Prüfhinweise & Begründungen anzeigen", "Show AI review notes & reasoning")}
+                          </summary>
+                          <p>
+                            ${this.tr("Hier stehen zusätzliche Hinweise zu Anbauumgebungen, Unsicherheiten und die Begründungen der Nachbar-Empfehlungen. Dies sind KI-Einschätzungen, keine unabhängig geprüften Nachweise. Beim Speichern werden diese Hinweise in den Pflanzennotizen aufbewahrt.", "These notes explain growing environments, uncertainties and neighbor recommendations. They are AI assessments, not independently verified evidence. They are retained in the plant notes when saved.")}
+                          </p>
+                          <p style="white-space:pre-wrap">
+                            ${Rt(e.warnings, this.language)}
+                          </p>
+                        </details>` : H}` : H}
+        </div>
+        <div class="dialog-foot">
+          <button
+            ?disabled=${this.busy}
+            @click=${() => this.renderRoot.querySelector("dialog")?.close()}
+          >
+            ${this.tr("Abbrechen", "Cancel")}</button
+          >${e ? z`<button
+                  class="primary"
+                  ?disabled=${this.busy || this.imageProblems.length > 0}
+                  @click=${() => this.run(async () => {
+			await this.api.command("ai_commit", {
+				token: e.token,
+				confirm: !0,
+				discard_images: this.discardedImages,
+				profile: this.reviewed(),
+				images: {
+					...this.images.plant ? { plant: this.images.plant } : {},
+					pruning: this.images.pruning
+				}
+			}), this.profile = void 0, this.identification = void 0, this.images = { pruning: {} }, this.renderRoot.querySelector("dialog")?.close(), this.dispatchEvent(new CustomEvent("planner-changed", {
+				bubbles: !0,
+				composed: !0
+			}));
+		})}
+                >
+                  ${this.tr("Geprüften Vorschlag als Pflanze anlegen", "Create plant from reviewed suggestion")}
+                </button>` : H}
+        </div>
+      </dialog>
+      <garden-image-viewer .language=${this.language}></garden-image-viewer>`;
+	}
+};
+customElements.define("garden-ai-plants", Bt);
+// src/countries.json
+var Vt = /* @__PURE__ */ "AD.AE.AF.AG.AI.AL.AM.AO.AQ.AR.AS.AT.AU.AW.AX.AZ.BA.BB.BD.BE.BF.BG.BH.BI.BJ.BL.BM.BN.BO.BQ.BR.BS.BT.BV.BW.BY.BZ.CA.CC.CD.CF.CG.CH.CI.CK.CL.CM.CN.CO.CR.CU.CV.CW.CX.CY.CZ.DE.DJ.DK.DM.DO.DZ.EC.EE.EG.EH.ER.ES.ET.FI.FJ.FK.FM.FO.FR.GA.GB.GD.GE.GF.GG.GH.GI.GL.GM.GN.GP.GQ.GR.GS.GT.GU.GW.GY.HK.HM.HN.HR.HT.HU.ID.IE.IL.IM.IN.IO.IQ.IR.IS.IT.JE.JM.JO.JP.KE.KG.KH.KI.KM.KN.KP.KR.KW.KY.KZ.LA.LB.LC.LI.LK.LR.LS.LT.LU.LV.LY.MA.MC.MD.ME.MF.MG.MH.MK.ML.MM.MN.MO.MP.MQ.MR.MS.MT.MU.MV.MW.MX.MY.MZ.NA.NC.NE.NF.NG.NI.NL.NO.NP.NR.NU.NZ.OM.PA.PE.PF.PG.PH.PK.PL.PM.PN.PR.PS.PT.PW.PY.QA.RE.RO.RS.RU.RW.SA.SB.SC.SD.SE.SG.SH.SI.SJ.SK.SL.SM.SN.SO.SR.SS.ST.SV.SX.SY.SZ.TC.TD.TF.TG.TH.TJ.TK.TL.TM.TN.TO.TR.TT.TV.TW.TZ.UA.UG.UM.US.UY.UZ.VA.VC.VE.VG.VI.VN.VU.WF.WS.YE.YT.ZA.ZM.ZW".split(".");
+// src/ai-settings.ts
+function Ht(e, t) {
+	return {
+		postal: ![
+			"AE",
+			"HK",
+			"MO",
+			"QA"
+		].includes(e),
+		postalLabel: e === "IE" ? "Eircode (optional)" : e === "US" ? "ZIP code" : t ? "Postleitzahl" : "Postal code",
+		regionLabel: [
+			"US",
+			"AU",
+			"BR",
+			"IN",
+			"MX"
+		].includes(e) ? t ? "Bundesstaat / Region" : "State / region" : [
+			"CA",
+			"IT",
+			"ES",
+			"ZA"
+		].includes(e) ? t ? "Provinz / Region" : "Province / region" : "Region (optional)"
+	};
+}
+var Ut = class extends U {
+	constructor(...e) {
+		super(...e), this.language = "de";
+	}
+	static {
+		this.properties = {
+			hass: { attribute: !1 },
+			draft: { attribute: !1 },
+			language: {}
+		};
+	}
+	static {
+		this.styles = [Pt, ue`
+      :host {
+        min-height: 0;
+      }
+    `];
+	}
+	change(e, t) {
+		this.dispatchEvent(new CustomEvent("ai-settings-change", {
+			detail: { [e]: t },
+			bubbles: !0,
+			composed: !0
+		}));
+	}
+	render() {
+		let e = this.language === "de", t = (t, n) => e ? t : n, n = this.draft;
+		if (!n) return H;
+		let r = new Intl.DisplayNames([this.language], { type: "region" }), i = Ht(n.region_country ?? "", e), a = Object.entries(this.hass?.states ?? {}).filter(([e]) => e.startsWith("ai_task.")), o = (e, t) => z`<label
+        >${t}<input
+          aria-label=${t}
+          maxlength="120"
+          .value=${String(n[e] ?? "")}
+          @input=${(t) => this.change(e, t.target.value)}
+      /></label>`, s = (e, r) => z`<label
+        >${r}<select
+          .value=${n[e] ?? ""}
+          @change=${(t) => this.change(e, t.target.value)}
+        >
+          <option value="">
+            ${t("Nicht eingerichtet", "Not configured")}
+          </option>
+          ${a.filter(([, t]) => !!(Number(t.attributes.supported_features) & (e === "ai_entity" ? 1 : 4))).map(([t, r]) => z`<option value=${t} .selected=${n[e] === t}>${String(r.attributes.friendly_name ?? t)} (${t})</option>`)}
+        </select></label
+      >`;
+		return z`<section style="margin-bottom:24px">
+      <h3>
+        ${t("KI-Pflanzenanlage & Gartenregion", "AI plant creation & garden region")}
+      </h3>
+      <details class="notice">
+        <summary
+          aria-label=${t("Hilfe zur KI-Einrichtung", "AI setup help")}
+          style="cursor:pointer"
+        >
+          ⓘ ${t("Wie richte ich die KI ein?", "How do I set up AI?")}
+        </summary>
+        <ol>
+          <li>
+            ${t("Home Assistant → Einstellungen → Geräte & Dienste → Integration hinzufügen → OpenAI. API-Schlüssel eines OpenAI-API-Kontos mit aktiviertem Guthaben hinterlegen.", "Home Assistant → Settings → Devices & services → Add integration → OpenAI. Enter an API key from an OpenAI API account with billing enabled.")}
+          </li>
+          <li>
+            ${t("In der OpenAI-Integration eine KI-Aufgabe (AI Task) hinzufügen und ein Modell für Text / strukturierte Daten auswählen. Ein Conversation Agent allein reicht nicht aus.", "Add an AI Task in the OpenAI integration and choose a model for text / structured data. A conversation agent alone is insufficient.")}
+          </li>
+          <li>
+            ${t("Für Bilder optional eine bildfähige AI Task konfigurieren. Die verfügbaren Funktionen hängen von Home-Assistant-Version, Anbieter und Modell ab.", "For images, optionally configure an image-capable AI Task. Available features depend on Home Assistant version, provider and model.")}
+          </li>
+          <li>
+            ${t("Die Aufgaben unten auswählen, Gartenregion ausfüllen und die Home-Assistant-Einstellungen speichern. Anschließend unter Meine Pflanzen → Pflanze mit KI vorbereiten starten.", "Choose the tasks below, enter your garden region and save the Home Assistant settings. Then open My plants → Prepare plant with AI.")}
+          </li>
+        </ol>
+        <p>
+          ${t("API-Aufrufe und Bilder können Kosten verursachen; ein ChatGPT-Abonnement enthält kein API-Guthaben. Es werden Pflanzenname, Gartenregion und Namen vorhandener Pflanzen an den gewählten Anbieter übertragen, keine Adresse, Benutzer oder Sensorwerte. Vorschläge und Schnittskizzen fachlich prüfen. Ohne KI bleibt die manuelle Anlage verfügbar.", "API calls and images may incur costs; a ChatGPT subscription does not include API credits. The plant name, garden region and existing plant names are sent to the selected provider, without street addresses, users or sensor values. Review suggestions and pruning diagrams. Manual creation remains available without AI.")}
+        </p>
+        <a
+          href="https://www.home-assistant.io/integrations/openai_conversation/"
+          target="_blank"
+          rel="noopener noreferrer"
+          >${t("Offizielle Einrichtungsanleitung", "Official setup guide")}</a
+        >
+      </details>
+      <div class="form-grid">
+        ${s("ai_entity", t("KI-Aufgabe für Pflanzendaten", "AI task for plant data"))}
+        ${s("ai_image_entity", t("KI-Aufgabe für Bilder (optional)", "AI task for images (optional)"))}
+        <label
+          >${t("Land", "Country")}<select
+            aria-label=${t("Land", "Country")}
+            .value=${n.region_country ?? ""}
+            @change=${(e) => {
+			this.dispatchEvent(new CustomEvent("ai-settings-change", {
+				detail: {
+					region_country: e.target.value,
+					region_postal_code: "",
+					region_locality: "",
+					region_subdivision: ""
+				},
+				bubbles: !0,
+				composed: !0
+			}));
+		}}
+          >
+            <option value="">${t("Land auswählen", "Choose country")}</option>
+            ${[...Vt].sort((e, t) => (r.of(e) ?? e).localeCompare(r.of(t) ?? t, this.language)).map((e) => z`<option value=${e} .selected=${n.region_country === e}>${r.of(e)}</option>`)}
+          </select></label
+        >
+        ${n.region_country ? z`${i.postal ? o("region_postal_code", i.postalLabel) : H}${o("region_locality", t("Ort / Stadt", "Town / city"))}${o("region_subdivision", i.regionLabel)}` : H}
+      </div>
+      <p class="muted">
+        ${t("Land und Ort sind für die KI erforderlich. Postleitzahl und Region ergänzen die örtlichen Bedingungen; es erfolgt keine automatische Adresssuche. Speichern über die Schaltfläche für die Home-Assistant-Einstellungen unten.", "Country and locality are required for AI. Postal code and region refine local conditions; no automatic address lookup takes place. Save using the Home Assistant settings button below.")}
+      </p>
+    </section>`;
+	}
+};
+customElements.define("garden-ai-settings", Ut);
+// src/bed-periods.ts
+function Wt(e, t, n) {
+	if (!Number.isInteger(e) || e < 1900 || e > 9998) return;
+	let r = new Date(Date.UTC(e, t - 1, n));
+	return r.getUTCFullYear() === e && r.getUTCMonth() === t - 1 && r.getUTCDate() === n ? r.toISOString().slice(0, 10) : void 0;
+}
+function Gt(e, t) {
+	let n = Number(e.data.start_month), r = Number(e.data.start_day), i = Number(e.data.end_month), a = Number(e.data.end_day), o = Wt(t, n, r), s = Wt(t + +(i < n || i === n && a < r), i, a);
+	return o && s ? {
+		start: o,
+		end: s
+	} : void 0;
+}
+function Kt(e, t, n) {
+	let r = n.filter((t) => t.data.plant_id === e), i = r.filter((e) => e.data.activity === "direct" || e.data.activity === "transplant"), a = r.filter((e) => e.data.activity === "harvest"), o = /* @__PURE__ */ new Map();
+	for (let e of i) {
+		let n = Gt(e, t);
+		if (n) for (let r of a) for (let i of [
+			t - 1,
+			t,
+			t + 1
+		]) {
+			let t = Gt(r, i);
+			if (!t || t.end < n.end) continue;
+			let a = (Date.parse(t.end + "T12:00:00Z") - Date.parse(n.start + "T12:00:00Z")) / 864e5;
+			if (a < 0 || a > 366) continue;
+			let s = n.start + ":" + t.end, c = o.get(s) ?? {
+				start: n.start,
+				end: t.end,
+				activities: [],
+				sources: []
+			};
+			c.activities = [.../* @__PURE__ */ new Set([...c.activities, String(e.data.activity)])], c.sources = [.../* @__PURE__ */ new Set([
+				...c.sources,
+				e.id,
+				r.id
+			])], o.set(s, c);
+		}
+	}
+	return [...o.values()].sort((e, t) => e.start.localeCompare(t.start) || e.end.localeCompare(t.end));
+}
+// src/bed-geometry.ts
+var qt = (e) => e.data, W = (e) => e.data, Jt = (e) => structuredClone(e);
+function Yt(e, t, n) {
+	let r = t === "width_cm" ? 0 : 1, i = (i) => {
+		let a = [...i];
+		return a[r] = Math.min(n, Math.max(0, i[r] / e[t] * n)), a;
+	};
+	return {
+		...structuredClone(e),
+		[t]: n,
+		outline: e.outline.map(i),
+		holes: e.holes.map((e) => e.map(i))
+	};
+}
+function Xt([e, t], n) {
+	let r = !1;
+	for (let i = 0, a = n.length - 1; i < n.length; a = i++) {
+		let o = n[i], s = n[a], c = (s[0] - o[0]) * (t - o[1]) - (s[1] - o[1]) * (e - o[0]);
+		if (Math.abs(c) < 1e-7 && e >= Math.min(o[0], s[0]) - 1e-7 && e <= Math.max(o[0], s[0]) + 1e-7 && t >= Math.min(o[1], s[1]) - 1e-7 && t <= Math.max(o[1], s[1]) + 1e-7) return !0;
+		o[1] > t != s[1] > t && e < (s[0] - o[0]) * (t - o[1]) / (s[1] - o[1]) + o[0] && (r = !r);
+	}
+	return r;
+}
+var Zt = (e, t) => Xt(e, t.outline) && !t.holes.some((t) => Xt(e, t)), Qt = (e) => Array.from({ length: e.plant_count }, (t, n) => [e.x_cm + n % e.columns * e.spacing_cm, e.y_cm + Math.floor(n / e.columns) * e.row_spacing_cm]), $t = (e, t) => e.start_date <= t.end_date && t.start_date <= e.end_date;
+function en(e, t, n) {
+	return e === "circle" ? Array.from({ length: 48 }, (e, r) => [Math.round((t / 2 + t / 2 * Math.cos(r * Math.PI / 24)) * 10) / 10, Math.round((n / 2 + n / 2 * Math.sin(r * Math.PI / 24)) * 10) / 10]) : e === "triangle" ? [
+		[t / 2, 0],
+		[t, n],
+		[0, n]
+	] : e === "u" ? [
+		[0, 0],
+		[t, 0],
+		[t, n],
+		[t * 2 / 3, n],
+		[t * 2 / 3, n / 3],
+		[t / 3, n / 3],
+		[t / 3, n],
+		[0, n]
+	] : [
+		[0, 0],
+		[t, 0],
+		[t, n],
+		[0, n]
+	];
+}
+function tn(e) {
+	return Math.abs(e.reduce((t, n, r) => {
+		let i = e[(r + 1) % e.length];
+		return t + n[0] * i[1] - i[0] * n[1];
+	}, 0)) / 2;
+}
+var nn = (e) => [e.outline, ...e.holes].filter((e) => e.length).map((e) => "M" + e.map((e) => e.join(",")).join(" L") + " Z").join(" ");
+function rn(e, t) {
+	return String(e.plants.find((e) => e.id === t)?.data.name ?? t);
+}
+function an(e, t) {
+	let n = t.plants.find((t) => t.id === e.plant_id)?.data.family;
+	return String(e.state === "planned" ? n ?? "" : e.family_snapshot ?? "").trim().toLowerCase();
+}
+function on(e, t, n) {
+	let r = [], i = t.map((e) => ({
+		id: e.id,
+		p: W(e)
+	}));
+	for (let { id: t, p: a } of i) Qt(a).some((t) => !Zt(t, e)) && r.push({
+		kind: "outside",
+		ids: [t],
+		detail: rn(n, a.plant_id)
+	}), an(a, n) || r.push({
+		kind: "unknownFamily",
+		ids: [t],
+		detail: rn(n, a.plant_id)
+	});
+	for (let t = 0; t < i.length; t++) for (let a = t + 1; a < i.length; a++) {
+		let o = i[t], s = i[a], c = `${rn(n, o.p.plant_id)} / ${rn(n, s.p.plant_id)}`;
+		if ($t(o.p, s.p)) {
+			let t = Qt(o.p), i = Qt(s.p), a = Infinity;
+			for (let e of t) for (let t of i) a = Math.min(a, Math.hypot(e[0] - t[0], e[1] - t[1]));
+			if (a < Math.max(o.p.spacing_cm, s.p.spacing_cm) && r.push({
+				kind: "spacing",
+				ids: [o.id, s.id],
+				detail: c + ` (${Math.round(a)} cm)`
+			}), t.some((e) => i.some((t) => Math.abs(e[0] - t[0]) < (o.p.spacing_cm + s.p.spacing_cm) / 2 && Math.abs(e[1] - t[1]) < (o.p.row_spacing_cm + s.p.row_spacing_cm) / 2)) && r.push({
+				kind: "overlap",
+				ids: [o.id, s.id],
+				detail: c
+			}), a <= e.neighbor_distance_cm) {
+				let e = n.plants.find((e) => e.id === o.p.plant_id)?.data;
+				for (let [t, n] of [["neighbor_good_ids", "good"], ["neighbor_bad_ids", "bad"]]) Array.isArray(e?.[t]) && e[t].includes(s.p.plant_id) && r.push({
+					kind: n,
+					ids: [o.id, s.id],
+					detail: c
+				});
+			}
+		}
+		let l = o.p.end_date < s.p.start_date ? o : s.p.end_date < o.p.start_date ? s : null, u = l === o ? s : o;
+		if (l && l.p.state !== "planned" && an(l.p, n) && an(l.p, n) === an(u.p, n)) {
+			let t = /* @__PURE__ */ new Date(l.p.end_date + "T12:00:00Z");
+			t.setUTCFullYear(t.getUTCFullYear() + e.rotation_years), u.p.start_date < t.toISOString().slice(0, 10) && r.push({
+				kind: "rotation",
+				ids: [o.id, s.id],
+				detail: c + ` · ${an(o.p, n)} · ${l.p.end_date}`
+			});
+		}
+	}
+	return r;
+}
+function sn(e, t) {
+	let n = /* @__PURE__ */ new Map();
+	for (let t of e) {
+		let e = W(t);
+		if (e.state !== "planned") continue;
+		let r = e.plant_id + ":" + (e.variety_id ?? ""), i = n.get(r) ?? {
+			plant_id: e.plant_id,
+			variety_id: e.variety_id ?? "",
+			count: 0,
+			seeds: null,
+			buy: !1
+		};
+		i.count += e.plant_count, n.set(r, i);
+	}
+	for (let e of n.values()) {
+		let n = t.seed_lots.filter((t) => t.data.plant_id === e.plant_id && (!e.variety_id || t.data.variety_id === e.variety_id)), r = n.filter((e) => e.data.unit === "seeds");
+		r.length && (e.seeds = r.reduce((e, t) => e + Number(t.data.quantity), 0));
+		let i = t.plants.find((t) => t.id === e.plant_id)?.data.seed_state;
+		e.buy = i === "buy" || e.seeds !== null && e.seeds < e.count || !n.length && i !== "available" && i !== "unneeded";
+	}
+	return [...n.values()];
+}
+// src/bed-plan.ts
+var cn = c.bed, ln = l.bed, un = class extends U {
+	static {
+		this.properties = {
+			api: { attribute: !1 },
+			tables: { attribute: !1 },
+			editable: { type: Boolean },
+			language: { attribute: !1 },
+			today: { attribute: !1 },
+			bed: { state: !0 },
+			year: { state: !0 },
+			month: { state: !0 },
+			layoutDraft: { state: !0 },
+			draft: { state: !0 },
+			selected: { state: !0 },
+			tool: { state: !0 },
+			drawing: { state: !0 },
+			corner: { state: !0 },
+			busy: { state: !0 },
+			message: { state: !0 },
+			error: { state: !0 },
+			zoom: { state: !0 },
+			showSpacing: { state: !0 },
+			layoutDirty: { state: !0 },
+			draftDirty: { state: !0 },
+			dialogOpen: { state: !0 },
+			periodChoice: { state: !0 }
+		};
+	}
+	get placementActive() {
+		return !!this.draft && !this.dialogOpen;
+	}
+	get suggestions() {
+		return this.draft ? Kt(this.draft.plant_id, this.year, this.tables.growing_windows) : [];
+	}
+	openEditor() {
+		this.dialogReturn = this.draft ? structuredClone(this.draft) : void 0, this.dialogOpen = !0;
+	}
+	cancelEditor() {
+		this.busy || (this.dialogOpen = !1, this.dialogReturn ? (this.draft = this.dialogReturn, this.dialogReturn = void 0, this.tool = "place") : this.cancelPlacement(), this.error = "");
+	}
+	cancelPlacement() {
+		this.dialogOpen = !1, this.draft = void 0, this.selected = "", this.editingRecord = void 0, this.draftDirty = !1, this.dialogReturn = void 0, this.tool = "select", this.error = "";
+	}
+	beginPlacement() {
+		let e = this.draft;
+		e && (!e.plant_id || !/^\d{4}-\d{2}-\d{2}$/.test(e.start_date) || !/^\d{4}-\d{2}-\d{2}$/.test(e.end_date) || e.end_date < e.start_date || !Number.isInteger(e.plant_count) || e.plant_count < 1 || e.plant_count > 200 || !Number.isInteger(e.columns) || e.columns < 1 || e.columns > e.plant_count ? this.error = this.t("invalidPeriod") : (this.dialogOpen = !1, this.dialogReturn = void 0, this.tool = "place", this.month = 0, this.year = Number(e.start_date.slice(0, 4)), this.error = "", this.updateComplete.then(() => this.renderRoot.querySelector(".viewport")?.scrollIntoView({ block: "center" }))));
+	}
+	applyPeriod(e = this.periodChoice) {
+		let t = this.suggestions[e];
+		this.draft && t && (this.draft = {
+			...this.draft,
+			start_date: t.start,
+			end_date: t.end
+		}, this.draftDirty = !0, this.periodTouched = !0);
+	}
+	updated() {
+		let e = this.renderRoot.querySelector("#bed-planting-dialog");
+		this.dialogOpen && this.draft && !e?.open ? e?.showModal() : this.dialogOpen && this.draft || !e?.open || e.close();
+	}
+	planningWarnings() {
+		let e = this.layout, t = this.warningMemo;
+		if (t && t.tables === this.tables && t.layout === e && t.draft === this.draft && t.selected === this.selected && t.dialog === this.dialogOpen) return t.result;
+		let n = this.entries;
+		this.placementActive && this.draft && (n = [...n.filter((e) => e.id !== this.selected), {
+			id: this.selected || "draft",
+			revision: 1,
+			created_at: "",
+			updated_at: "",
+			data: Jt(this.draft)
+		}]);
+		let r = on(e, n, this.tables);
+		return this.warningMemo = {
+			tables: this.tables,
+			layout: e,
+			draft: this.draft,
+			selected: this.selected,
+			dialog: this.dialogOpen,
+			result: r
+		}, r;
+	}
+	constructor() {
+		super(), this.bed = "", this.year = 0, this.month = 0, this.selected = "", this.dialogOpen = !1, this.periodChoice = 0, this.periodTouched = !1, this.tool = "select", this.drawing = [], this.corner = -1, this.busy = !1, this.message = "", this.error = "", this.zoom = 1, this.showSpacing = !0, this.layoutDirty = !1, this.draftDirty = !1, this.generation = 0, this.beforeUnload = (e) => {
+			this.hasUnsavedChanges && (e.preventDefault(), e.returnValue = "");
+		}, this.escapeDrawing = (e) => {
+			e.key === "Escape" && this.isDrawing && !e.defaultPrevented && (e.preventDefault(), e.stopPropagation(), this.cancelDrawing());
+		}, this.tables = s(), this.editable = !1, this.language = "de", this.today = "";
+	}
+	t(e) {
+		return d(this.language, "bed", e) ?? (this.language === "de" ? cn : ln)[e];
+	}
+	get hasUnsavedChanges() {
+		return this.layoutDirty || this.draftDirty || this.drawing.length > 0 || this.busy;
+	}
+	get record() {
+		return this.tables.bed_layouts.find((e) => e.data.location_id === this.bed);
+	}
+	get layout() {
+		return this.layoutDraft ?? (this.record ? qt(this.record) : {
+			location_id: this.bed,
+			width_cm: 300,
+			height_cm: 150,
+			outline: en("rectangle", 300, 150),
+			holes: [],
+			rotation_years: 3,
+			neighbor_distance_cm: 100
+		});
+	}
+	get entries() {
+		return this.tables.bed_plantings.filter((e) => e.data.layout_id === this.record?.id);
+	}
+	inYear(e) {
+		let t = W(e);
+		return t.start_date <= `${this.year}-12-31` && t.end_date >= `${this.year}-01-01`;
+	}
+	get season() {
+		return this.entries.filter((e) => this.inYear(e)).sort((e, t) => String(e.data.start_date).localeCompare(String(t.data.start_date)));
+	}
+	get displayed() {
+		return this.placementActive && this.draft ? this.entries.filter((e) => $t(W(e), this.draft)) : this.season.filter((e) => !this.month || this.inMonth(W(e), this.month));
+	}
+	inMonth(e, t) {
+		let n = `${this.year}-${String(t).padStart(2, "0")}-01`, r = new Date(Date.UTC(this.year, t, 0)).toISOString().slice(0, 10);
+		return e.start_date <= r && e.end_date >= n;
+	}
+	willUpdate(e) {
+		(e.has("api") || !this.editable && e.has("editable")) && (this.generation++, this.draft = void 0, this.dialogOpen = !1, this.layoutDraft = void 0, this.draftDirty = this.layoutDirty = !1, this.drawing = [], this.busy = !1, this.tool = "select"), !this.year && this.today && (this.year = Number(this.today.slice(0, 4)) + +(Number(this.today.slice(5, 7)) >= 10)), this.bed ||= this.tables.locations.find((e) => !e.data.archived)?.id ?? "";
+	}
+	connectedCallback() {
+		super.connectedCallback(), window.addEventListener("beforeunload", this.beforeUnload), this.addEventListener("keydown", this.escapeDrawing);
+	}
+	disconnectedCallback() {
+		window.removeEventListener("beforeunload", this.beforeUnload), this.removeEventListener("keydown", this.escapeDrawing), super.disconnectedCallback(), this.generation++;
+	}
+	reset() {
+		return this.hasUnsavedChanges && !window.confirm(this.t("dirty")) ? !1 : (this.layoutDraft = void 0, this.dialogOpen = !1, this.draft = void 0, this.selected = "", this.layoutDirty = this.draftDirty = !1, this.drawing = [], this.tool = "select", this.corner = -1, this.message = this.error = "", !0);
+	}
+	date(e) {
+		return A(e, this.language);
+	}
+	name(e, t = "plants") {
+		return a(this.tables[t].find((t) => t.id === e), "name");
+	}
+	markLayout(e) {
+		this.layoutDirty || (this.layoutBase = this.record ? structuredClone(this.record) : void 0), this.layoutDraft = e, this.layoutDirty = !0;
+	}
+	shapeChange(e, t) {
+		let n = structuredClone(this.layout);
+		e === "width_cm" || e === "height_cm" ? this.markLayout(Yt(n, e, t)) : ((e === "rotation_years" || e === "neighbor_distance_cm") && (n[e] = t), this.markLayout(n));
+	}
+	usePreset(e) {
+		this.markLayout({
+			...structuredClone(this.layout),
+			outline: en(e, this.layout.width_cm, this.layout.height_cm),
+			holes: []
+		}), this.corner = -1;
+	}
+	get isDrawing() {
+		return [
+			"outline",
+			"freehand",
+			"hole"
+		].includes(this.tool);
+	}
+	cancelDrawing() {
+		this.drawing = [], this.drag = void 0, this.tool = "select", this.corner = -1, this.message = "";
+	}
+	drawingGuidance() {
+		if (!this.editable || !this.isDrawing) return H;
+		let e = this.tool === "freehand" ? "freehand" : this.tool === "hole" ? "hole" : "draw", t = this.tool === "freehand" ? "freehandStep" : this.tool === "hole" ? "holeStep" : "outlineStep";
+		return z`<section
+      class="drawing-guidance"
+      role="region"
+      tabindex="-1"
+      aria-label=${this.t("drawingActive")}
+    >
+      <h3 role="status">${this.t("drawingActive")}: ${this.t(e)}</h3>
+      <ol>
+        <li>${this.t(t)}</li>
+        <li><strong>${this.t("applyStep")}</strong></li>
+        <li>${this.t("saveDrawingStep")}</li>
+      </ol>
+      <div class="buttons">
+        <button
+          class="primary"
+          @click=${this.finishDraw}
+          ?disabled=${this.drawing.length < 3 || this.busy}
+        >
+          ${this.t("finish")}</button
+        ><button
+          @click=${() => {
+			this.drawing = this.drawing.slice(0, -1);
+		}}
+          ?disabled=${!this.drawing.length || this.busy}
+        >
+          ${this.t("undo")}</button
+        ><button @click=${this.cancelDrawing} ?disabled=${this.busy}>
+          ${this.t("cancelDrawing")}
+        </button>
+      </div>
+      <p class="muted">${this.t("cancelDrawingHint")}</p>
+    </section>`;
+	}
+	startDraw(e) {
+		this.tool === e ? this.cancelDrawing() : (this.tool = e, this.message = "", this.drawing = [], this.corner = -1, this.updateComplete.then(() => {
+			if (this.tool !== e || !this.isDrawing) return;
+			let t = this.renderRoot.querySelector(".drawing-guidance");
+			t?.scrollIntoView({ block: "center" }), t?.focus({ preventScroll: !0 });
+		}));
+	}
+	finishDraw() {
+		if (this.drawing.length > 3 && this.drawing[0][0] === this.drawing.at(-1)[0] && this.drawing[0][1] === this.drawing.at(-1)[1] && (this.drawing = this.drawing.slice(0, -1)), this.drawing.length < 3) return;
+		let e = structuredClone(this.layout);
+		this.tool === "hole" ? e.holes.push(this.drawing) : e.outline = this.drawing, this.markLayout(e), this.tool = "select", this.drawing = [], this.message = this.t("drawingApplied"), this.updateComplete.then(() => {
+			if (this.isDrawing || !this.layoutDirty) return;
+			let e = this.renderRoot.querySelector(".shape-save");
+			e?.scrollIntoView({ block: "center" }), e?.querySelector("button")?.focus({ preventScroll: !0 });
+		});
+	}
+	point(e) {
+		let t = this.renderRoot.querySelector(".map"), n = t.createSVGPoint();
+		n.x = e.clientX, n.y = e.clientY;
+		let r = n.matrixTransform(t.getScreenCTM().inverse());
+		return [Math.round(Math.max(0, Math.min(this.layout.width_cm, r.x))), Math.round(Math.max(0, Math.min(this.layout.height_cm, r.y)))];
+	}
+	select(e, t = !0) {
+		this.busy || this.draftDirty && e.id === this.selected || (!this.draftDirty || e.id === this.selected || window.confirm(this.t("dirty"))) && (this.selected = e.id, this.editingRecord = structuredClone(e), this.draft = structuredClone(W(e)), this.draftDirty = !1, this.periodTouched = !0, this.periodChoice = 0, this.dialogReturn = void 0, this.dialogOpen = t, this.tool = t ? "select" : "place");
+	}
+	pointerDown(e) {
+		if (this.busy) return;
+		let t = this.point(e), n = e.target;
+		this.isDrawing && (e.preventDefault(), this.renderRoot.querySelector(".drawing-guidance")?.focus({ preventScroll: !0 }));
+		let r = n.closest("[data-entry]")?.getAttribute("data-entry");
+		if (this.placementActive && this.editable && this.tool !== "pan" && this.draft) {
+			r === (this.selected || "draft") ? (this.drag = {
+				kind: "plant",
+				index: 0,
+				start: t,
+				origin: [this.draft.x_cm, this.draft.y_cm]
+			}, e.currentTarget.setPointerCapture(e.pointerId)) : (this.draft = {
+				...this.draft,
+				x_cm: t[0],
+				y_cm: t[1]
+			}, this.draftDirty = !0);
+			return;
+		}
+		if (this.tool === "select" && r) {
+			let n = this.entries.find((e) => e.id === r);
+			n && this.select(n, !this.editable), this.editable && this.draft && (this.drag = {
+				kind: "plant",
+				index: 0,
+				start: t,
+				origin: [this.draft.x_cm, this.draft.y_cm]
+			}, e.currentTarget.setPointerCapture(e.pointerId));
+			return;
+		}
+		if (!this.editable) return;
+		if (this.tool === "place" && this.draft) {
+			this.draft = {
+				...this.draft,
+				x_cm: t[0],
+				y_cm: t[1]
+			}, this.draftDirty = !0, this.tool = "select";
+			return;
+		}
+		if (this.tool === "outline" || this.tool === "hole") {
+			this.drawing = [...this.drawing, t];
+			return;
+		}
+		if (this.tool === "freehand") {
+			this.drawing = [t], this.drag = {
+				kind: "freehand",
+				index: 0,
+				start: t,
+				origin: t
+			}, e.currentTarget.setPointerCapture(e.pointerId);
+			return;
+		}
+		let i = n.closest("[data-vertex]")?.getAttribute("data-vertex");
+		i != null && (this.corner = Number(i), this.drag = {
+			kind: "corner",
+			index: this.corner,
+			start: t,
+			origin: t
+		}, e.currentTarget.setPointerCapture(e.pointerId));
+	}
+	pointerMove(e) {
+		if (!this.drag || !this.editable) return;
+		let t = this.point(e);
+		if (this.drag.kind === "plant" && this.draft) this.draft = {
+			...this.draft,
+			x_cm: Math.max(0, this.drag.origin[0] + t[0] - this.drag.start[0]),
+			y_cm: Math.max(0, this.drag.origin[1] + t[1] - this.drag.start[1])
+		}, this.draftDirty = !0;
+		else if (this.drag.kind === "corner") {
+			let e = structuredClone(this.layout);
+			e.outline[this.drag.index] = t, this.markLayout(e);
+		} else if (this.drawing.length < 256) {
+			let e = this.drawing.at(-1);
+			Math.hypot(e[0] - t[0], e[1] - t[1]) >= Math.max(this.layout.width_cm, this.layout.height_cm) / 60 && (this.drawing = [...this.drawing, t]);
+		}
+	}
+	pointerUp() {
+		this.drag = void 0, this.requestUpdate();
+	}
+	newPlanting() {
+		if (!this.record) {
+			this.error = this.t("saveBedFirst");
+			return;
+		}
+		if (this.draftDirty && !window.confirm(this.t("dirty"))) return;
+		let e = this.tables.plants.find((e) => !e.data.archived);
+		if (!e) this.error = this.t("choosePlant");
+		else {
+			if (this.selected = "", this.editingRecord = void 0, this.draft = {
+				layout_id: this.record.id,
+				plant_id: e.id,
+				start_date: "",
+				end_date: "",
+				x_cm: Math.round(this.layout.width_cm / 2),
+				y_cm: Math.round(this.layout.height_cm / 2),
+				plant_count: 1,
+				columns: 1,
+				spacing_cm: Number(e.data.spacing_cm) || 30,
+				row_spacing_cm: Number(e.data.row_spacing_cm) || 40,
+				state: "planned",
+				notes: ""
+			}, this.periodChoice = 0, this.periodTouched = !1, this.dialogReturn = void 0, this.dialogOpen = !0, this.suggestions.length === 1) {
+				let e = this.suggestions[0];
+				this.draft = {
+					...this.draft,
+					start_date: e.start,
+					end_date: e.end
+				};
+			}
+			this.draftDirty = !0;
+		}
+	}
+	field(e, t) {
+		if (this.draft) {
+			if (this.draft = {
+				...this.draft,
+				[e]: t === "" && e.endsWith("_id") ? null : t
+			}, (e === "start_date" || e === "end_date") && (this.periodTouched = !0), e === "plant_id") {
+				let e = this.tables.plants.find((e) => e.id === t);
+				if (this.draft.variety_id = null, this.draft.cultivation_id = null, delete this.draft.family_snapshot, this.draft.spacing_cm = Number(e?.data.spacing_cm) || 30, this.draft.row_spacing_cm = Number(e?.data.row_spacing_cm) || 40, this.periodChoice = 0, !this.periodTouched) {
+					let e = this.suggestions;
+					this.draft = {
+						...this.draft,
+						start_date: e.length === 1 ? e[0].start : "",
+						end_date: e.length === 1 ? e[0].end : ""
+					};
+				}
+			}
+			e === "variety_id" && (this.draft.cultivation_id = null), e === "plant_count" && (this.draft.columns = Math.min(this.draft.columns, this.draft.plant_count)), this.draftDirty = !0;
+		}
+	}
+	async save(e, t, n) {
+		if (!this.api || !this.editable || this.busy) return;
+		let r = this.api, i = this.generation;
+		this.busy = !0, this.error = this.message = "";
+		try {
+			let a = Jt(t);
+			delete a.family_snapshot;
+			let o = await r.command(n ? "update" : "create", n ? {
+				table: e,
+				id: n.id,
+				revision: n.revision,
+				data: a
+			} : {
+				table: e,
+				data: a
+			});
+			if (i !== this.generation || !this.editable) return;
+			this.tables = {
+				...this.tables,
+				[e]: [...this.tables[e].filter((e) => e.id !== o.id), o]
+			}, e === "bed_layouts" ? (this.layoutDraft = void 0, this.layoutDirty = !1) : (this.draft = void 0, this.dialogOpen = !1, this.selected = "", this.draftDirty = !1), this.message = this.t("saved"), this.dispatchEvent(new CustomEvent("planner-changed", {
+				bubbles: !0,
+				composed: !0
+			}));
+		} catch (e) {
+			i === this.generation && (this.error = this.t("error") + " " + y(this.language, e));
+		} finally {
+			i === this.generation && (this.busy = !1);
+		}
+	}
+	savePlanting() {
+		this.draft && (Qt(this.draft).every((e) => Zt(e, this.layout)) ? this.save("bed_plantings", this.draft, this.editingRecord) : this.error = this.t("outside"));
+	}
+	async removePlanting() {
+		let e = this.editingRecord;
+		if (!e || !this.api || this.busy || !this.editable || !window.confirm(this.t("confirmRemove"))) return;
+		let t = this.api, n = this.generation;
+		this.busy = !0;
+		try {
+			if (await t.command("delete", {
+				table: "bed_plantings",
+				id: e.id,
+				revision: e.revision
+			}), n !== this.generation) return;
+			this.tables = {
+				...this.tables,
+				bed_plantings: this.tables.bed_plantings.filter((t) => t.id !== e.id)
+			}, this.draft = void 0, this.dialogOpen = !1, this.selected = "", this.draftDirty = !1, this.dispatchEvent(new CustomEvent("planner-changed", {
+				bubbles: !0,
+				composed: !0
+			}));
+		} catch (e) {
+			n === this.generation && (this.error = y(this.language, e));
+		} finally {
+			n === this.generation && (this.busy = !1);
+		}
+	}
+	async deleteLayout() {
+		let e = this.record;
+		if (!e || this.entries.length || !this.api || !this.editable || this.busy || !window.confirm(this.t("confirmLayout"))) return;
+		let t = this.api, n = this.generation;
+		this.busy = !0;
+		try {
+			if (await t.command("delete", {
+				table: "bed_layouts",
+				id: e.id,
+				revision: e.revision
+			}), n !== this.generation) return;
+			this.tables = {
+				...this.tables,
+				bed_layouts: this.tables.bed_layouts.filter((t) => t.id !== e.id)
+			}, this.layoutDraft = void 0, this.layoutDirty = !1, this.dispatchEvent(new CustomEvent("planner-changed", {
+				bubbles: !0,
+				composed: !0
+			}));
+		} catch (e) {
+			n === this.generation && (this.error = y(this.language, e));
+		} finally {
+			n === this.generation && (this.busy = !1);
+		}
+	}
+	drawEntries() {
+		let e = this.displayed.filter((e) => e.id !== this.selected || !this.placementActive);
+		return this.placementActive && this.draft && (!this.month || this.inMonth(this.draft, this.month)) && e.push({
+			id: this.selected || "draft",
+			revision: 1,
+			created_at: "",
+			updated_at: "",
+			data: Jt(this.draft)
+		}), e;
+	}
+	map() {
+		let e = this.layout, t = this.drawEntries(), n = new Set(t.map((e) => e.id)), r = this.planningWarnings().filter((e) => (e.kind === "good" || e.kind === "bad") && e.ids.every((e) => n.has(e)) && (!this.placementActive || e.ids.includes(this.selected || "draft"))), i = Math.max(e.width_cm, e.height_cm) * .055, a = Math.max(e.width_cm, e.height_cm) / 65, o = Array.from({ length: 7 }, (e, t) => t / 6);
+		return z`<div class="viewport">
+      <svg
+        class="map ${this.editable && this.tool !== "pan" ? "drawing" : ""}"
+        style=${`width:${this.zoom * 100}%;min-width:${320 * this.zoom}px`}
+        viewBox=${`${-i} ${-i} ${e.width_cm + 2 * i} ${e.height_cm + 2 * i}`}
+        aria-label=${this.t("scale")}
+        @pointerdown=${this.pointerDown}
+        @pointermove=${this.pointerMove}
+        @pointerup=${this.pointerUp}
+        @pointercancel=${this.pointerUp}
+      >
+        <defs>
+          <pattern
+            id="bed-grid"
+            width="10"
+            height="10"
+            patternUnits="userSpaceOnUse"
+          >
+            <path
+              d="M10 0H0V10"
+              fill="none"
+              stroke="var(--divider-color,#d0d9cc)"
+              stroke-width=".4"
+            />
+          </pattern>
+        </defs>
+        <rect
+          x="0"
+          y="0"
+          width=${e.width_cm}
+          height=${e.height_cm}
+          fill="url(#bed-grid)"
+        />
+        <path
+          d=${nn(e)}
+          fill="var(--gp-accent,#3e8254)"
+          fill-opacity=".14"
+          fill-rule="evenodd"
+          stroke="var(--gp-accent,#3e8254)"
+          stroke-width="2"
+          vector-effect="non-scaling-stroke"
+        />
+        ${o.map((t) => B`<text x=${t * e.width_cm} y=${-i / 3} text-anchor="middle" font-size=${i * .3}>${Math.round(t * e.width_cm)}</text><text x=${-i / 3} y=${t * e.height_cm} text-anchor="end" font-size=${i * .3}>${Math.round(t * e.height_cm)}</text>`)}
+        ${r.map((e) => {
+			let n = W(t.find((t) => t.id === e.ids[0])), r = W(t.find((t) => t.id === e.ids[1]));
+			return B`<line x1=${n.x_cm} y1=${n.y_cm} x2=${r.x_cm} y2=${r.y_cm} stroke=${e.kind === "good" ? "#32834b" : "#c04437"} stroke-width="2" stroke-dasharray="5 3" vector-effect="non-scaling-stroke" pointer-events="none"><title>${this.t(e.kind === "good" ? "good" : "bad")}: ${e.detail}</title></line>`;
+		})}
+        ${t.map((e) => {
+			let t = W(e), n = `hsl(${this.tables.plants.findIndex((e) => e.id === t.plant_id) * 47 % 360} 45% 42%)`, i = r.filter((t) => t.ids.includes(e.id)), o = i.some((e) => e.kind === "bad") ? "bad" : i.some((e) => e.kind === "good") ? "good" : "unknown", s = o === "bad" ? "#c04437" : o === "good" ? "#32834b" : n;
+			return B`<g data-neighbor-status=${o} data-entry=${e.id} tabindex="0" role="button" aria-label=${`${this.name(t.plant_id)} · ${t.plant_count} · ${this.date(t.start_date)} – ${this.date(t.end_date)}`} @keydown=${(t) => {
+				if (t.key === "Enter" || t.key === " ") {
+					t.preventDefault();
+					let n = this.entries.find((t) => t.id === e.id);
+					n && this.select(n);
+				}
+			}} style="cursor:grab"><title>${this.name(t.plant_id)} · ${this.date(t.start_date)} – ${this.date(t.end_date)} · ${t.notes ?? ""}</title><rect x=${t.x_cm - a * 3} y=${t.y_cm - a * 3} width=${(Math.min(t.columns, t.plant_count) - 1) * t.spacing_cm + a * 6} height=${(Math.ceil(t.plant_count / t.columns) - 1) * t.row_spacing_cm + a * 6} fill="transparent"/>${Qt(t).map(([e, r]) => B`${this.showSpacing ? B`<ellipse cx=${e} cy=${r} rx=${t.spacing_cm / 2} ry=${t.row_spacing_cm / 2} fill=${n} fill-opacity=".12" stroke=${s} stroke-opacity=${o === "unknown" ? ".45" : "1"} stroke-dasharray=${t.state === "planned" ? "3 3" : "none"} stroke-width="1" vector-effect="non-scaling-stroke"/>` : H}<circle cx=${e} cy=${r} r=${a * .65} fill=${s} stroke=${s} stroke-width="2" vector-effect="non-scaling-stroke"/>`)}<text x=${t.x_cm} y=${t.y_cm - a * 1.5} font-size=${a * 1.2} fill="var(--primary-text-color,#222)">${this.name(t.plant_id)} (${t.plant_count})${o === "bad" ? " ✕" : o === "good" ? " ✓" : ""}</text></g>`;
+		})}
+        ${this.editable && this.tool === "select" && !this.placementActive ? e.outline.map(([e, t], n) => B`<circle data-vertex=${n} cx=${e} cy=${t} r=${a * .65} fill=${n === this.corner ? "#efaa30" : "white"} stroke="#3e8254" stroke-width="2" vector-effect="non-scaling-stroke"><title>${this.t("selectedCorner")} ${n + 1}</title></circle>`) : H}
+        ${this.drawing.length ? B`<polyline points=${this.drawing.map((e) => e.join(",")).join(" ")} fill="none" stroke="#cf792b" stroke-width="3" vector-effect="non-scaling-stroke"/>${this.drawing.map(([e, t]) => B`<circle cx=${e} cy=${t} r=${a / 2} fill="#cf792b"/>`)}` : H}
+      </svg>
+    </div>`;
+	}
+	number(e, t, n, r = 0, i = 1e4) {
+		return z`<label
+      >${this.t(e)}<input
+        type="number"
+        min=${r}
+        max=${i}
+        step="1"
+        .value=${String(t)}
+        ?disabled=${!this.editable || this.busy || this.isDrawing}
+        @change=${(e) => {
+			let t = e.target, a = Number(t.value);
+			t.value !== "" && Number.isFinite(a) && a >= r && a <= i ? n(a) : t.reportValidity();
+		}}
+    /></label>`;
+	}
+	plantReference() {
+		let e = this.draft;
+		if (!e) return H;
+		let t = this.tables.plants.find((t) => t.id === e.plant_id);
+		if (!t) return H;
+		let n = this.tables.growing_windows.filter((t) => t.data.plant_id === e.plant_id), r = Array.from({ length: 12 }, (e, t) => new Intl.DateTimeFormat(this.language, {
+			month: "short",
+			timeZone: "UTC"
+		}).format(new Date(Date.UTC(this.year, t, 1))));
+		return z`<details class="plant-reference">
+      <summary>${this.t("plantReference")}</summary>
+      ${a(t, "image_data") ? z`<img src=${a(t, "image_data")} alt=${a(t, "name")} />` : H}
+      <h4>${a(t, "name")}</h4>
+      <p class="muted">
+        ${a(t, "botanical_name")} ·
+        ${a(t, "family") || this.t("unknown")}
+      </p>
+      <p>
+        ${this.t("spacing")}: ${t.data.spacing_cm ?? "—"} ·
+        ${this.t("rows")}: ${t.data.row_spacing_cm ?? "—"}
+      </p>
+      ${a(t, "description") ? z`<p>${a(t, "description")}</p>` : H}
+      <dl class="plant-facts">
+        ${[
+			"germination_optimal_min_c",
+			"germination_optimal_max_c",
+			"germination_days_min",
+			"germination_days_max",
+			"depth_cm",
+			"duration_days_min",
+			"duration_days_max",
+			"light",
+			"water",
+			"frost",
+			"care"
+		].filter((e) => a(t, e)).map((e) => z`<div>
+                <dt>${v(this.language, e)}</dt>
+                <dd>${a(t, e)}</dd>
+              </div>`)}
+      </dl>
+      <div class="mini-year">${r.map((e) => z`<span>${e}</span>`)}</div>
+      ${n.length ? n.map((e) => z`<div class="plant-period">
+                  <strong>${v(this.language, a(e, "activity"))}</strong>
+                  · ${N(e, this.language)}
+                  <div class="mini-year">
+                    ${r.map((t, n) => z`<span class=${O(e, this.year, n + 1) ? "active" : ""} title=${`${t} · ${N(e, this.language)}`}></span>`)}
+                  </div>
+                  ${a(e, "notes") ? z`<small>${a(e, "notes")}</small>` : H}
+                </div>`) : z`<p>${this.t("noPlantPeriods")}</p>`}
+    </details>`;
+	}
+	periodSuggestions() {
+		let e = this.suggestions;
+		return z`<section class="period-suggestions">
+      <strong>${this.t("periodProposal")}</strong>
+      <p>
+        ${this.t(e.length === 0 ? "periodMissing" : e.length > 1 ? "periodAmbiguous" : "periodHint")}
+      </p>
+      ${e.length ? z`<label
+                >${this.t("periodChoice")}<select
+                  aria-label=${this.t("periodChoice")}
+                  .value=${String(this.periodChoice)}
+                  ?disabled=${!this.editable || this.busy}
+                  @change=${(e) => {
+			this.periodChoice = Number(e.target.value);
+		}}
+                >
+                  ${e.map((e, t) => z`<option value=${t}>${e.activities.map((e) => v(this.language, e)).join(" / ")} · ${this.date(e.start)} – ${this.date(e.end)}</option>`)}
+                </select></label
+              ><button
+                type="button"
+                @click=${() => this.applyPeriod()}
+                ?disabled=${!this.editable || this.busy}
+              >
+                ${this.t("usePeriod")}
+              </button>` : H}
+    </section>`;
+	}
+	editor() {
+		let e = this.draft;
+		return z`<dialog
+      id="bed-planting-dialog"
+      aria-labelledby="bed-planting-title"
+      @cancel=${(e) => {
+			e.preventDefault(), this.cancelEditor();
+		}}
+    >
+      ${this.dialogOpen && e ? z`<section class="editor">
+              <header class="editor-header">
+                <h3 id="bed-planting-title">${this.t("configure")}</h3>
+                <button
+                  aria-label=${this.t("closeDialog")}
+                  @click=${this.cancelEditor}
+                  ?disabled=${this.busy}
+                >
+                  ×
+                </button>
+              </header>
+              <div class="editor-body">
+                ${this.error ? z`<p class="error" role="alert">${this.error}</p>` : H}
+                <div class="fields">
+                  <label
+                    >${this.t("plant")}<select
+                      aria-label=${this.t("plant")}
+                      .value=${kt(e.plant_id)}
+                      ?disabled=${!this.editable || this.busy}
+                      @change=${(e) => this.field("plant_id", e.target.value)}
+                    >
+                      ${this.tables.plants.filter((t) => !t.data.archived || t.id === e.plant_id).map((e) => z`<option value=${e.id}>${a(e, "name")}</option>`)}
+                    </select></label
+                  >
+                  <label
+                    >${this.t("variety")}<select
+                      aria-label=${this.t("variety")}
+                      .value=${kt(e.variety_id ?? "")}
+                      ?disabled=${!this.editable || this.busy}
+                      @change=${(e) => this.field("variety_id", e.target.value)}
+                    >
+                      <option value="">${this.t("none")}</option>
+                      ${this.tables.varieties.filter((t) => t.data.plant_id === e.plant_id).map((e) => z`<option value=${e.id}>${a(e, "name")}</option>`)}
+                    </select></label
+                  >
+                  ${this.number("count", e.plant_count, (e) => this.field("plant_count", e), 1, 200)}${this.number("columns", e.columns, (e) => this.field("columns", e), 1, e.plant_count)}
+                </div>
+                ${this.periodSuggestions()}
+                <div class="fields">
+                  ${[["start", "start_date"], ["end", "end_date"]].map(([t, n]) => z`<label
+                        >${this.t(t)}<input
+                          type="date"
+                          required
+                          .value=${kt(e[n])}
+                          ?disabled=${!this.editable || this.busy}
+                          @change=${(e) => this.field(n, e.target.value)}
+                      /></label>`)}
+                </div>
+                ${this.plantReference()}
+                <details class="advanced-fields">
+                  <summary>${this.t("advanced")}</summary>
+                  <div class="fields">
+                    ${this.number("spacing", e.spacing_cm, (e) => this.field("spacing_cm", e), 1, 1e3)}${this.number("rows", e.row_spacing_cm, (e) => this.field("row_spacing_cm", e), 1, 1e3)}${this.number("x", e.x_cm, (e) => this.field("x_cm", e))}${this.number("y", e.y_cm, (e) => this.field("y_cm", e))}
+                    <label
+                      >${this.t("state")}<select
+                        aria-label=${this.t("state")}
+                        .value=${kt(e.state)}
+                        ?disabled=${!this.editable || this.busy}
+                        @change=${(e) => this.field("state", e.target.value)}
+                      >
+                        ${[
+			"planned",
+			"planted",
+			"completed"
+		].map((e) => z`<option value=${e}>${this.t(e)}</option>`)}
+                      </select></label
+                    >
+                    <label
+                      >${this.t("cultivation")}<select
+                        aria-label=${this.t("cultivation")}
+                        .value=${kt(e.cultivation_id ?? "")}
+                        ?disabled=${!this.editable || this.busy}
+                        @change=${(e) => this.field("cultivation_id", e.target.value)}
+                      >
+                        <option value="">${this.t("none")}</option>
+                        ${this.tables.cultivations.filter((t) => t.data.plant_id === e.plant_id && (t.data.variety_id ?? "") === (e.variety_id ?? "") && t.data.location_id === this.bed).map((t) => z`<option value=${t.id}>${a(t, "date")} · ${this.name(e.plant_id)}</option>`)}
+                      </select></label
+                    >
+                  </div>
+                </details>
+                <label
+                  >${this.t("notes")}<textarea
+                    maxlength="20000"
+                    .value=${e.notes ?? ""}
+                    ?disabled=${!this.editable || this.busy}
+                    @input=${(e) => this.field("notes", e.target.value)}
+                  ></textarea>
+                </label>
+              </div>
+              <footer class="editor-footer">
+                ${this.selected && this.editable ? z`<button class="danger" @click=${this.removePlanting} ?disabled=${this.busy}>${this.t("remove")}</button>` : H}<button
+                  @click=${this.cancelEditor}
+                  ?disabled=${this.busy}
+                >
+                  ${this.t("cancel")}</button
+                >${this.editable ? z`<button class="primary" @click=${this.beginPlacement} ?disabled=${this.busy}>${this.t("placeContinue")} →</button>` : H}
+              </footer>
+            </section>` : H}
+    </dialog>`;
+	}
+	neighborFeedback() {
+		let e = new Set(this.drawEntries().map((e) => e.id)), t = this.selected || "draft", n = this.planningWarnings().filter((n) => (n.kind === "good" || n.kind === "bad") && n.ids.every((t) => e.has(t)) && (!this.placementActive || n.ids.includes(t))), r = n.filter((e) => e.kind === "good"), i = n.filter((e) => e.kind === "bad");
+		return z`<div
+      class=${`neighbor-feedback ${i.length ? "has-bad" : r.length ? "has-good" : ""}`}
+      role="status"
+      aria-label=${this.t("neighborsNow")}
+    >
+      ${i.length ? z`<p class="warning"><strong>✕ ${this.t("knownBad")}:</strong> ${i.map((e) => e.detail).join("; ")}</p>` : H}
+      ${r.length ? z`<p class="good"><strong>✓ ${this.t("knownGood")}:</strong> ${r.map((e) => e.detail).join("; ")}</p>` : H}
+      ${!i.length && !r.length ? z`<p class="muted">${this.t("unknownNeighbors")}</p>` : H}
+    </div>`;
+	}
+	placementControls() {
+		let e = this.draft;
+		return !this.placementActive || !e ? H : z`<section
+      class="placement-controls"
+      aria-label=${this.t("placeStep")}
+    >
+      <strong
+        >${this.name(e.plant_id)} · ${e.plant_count} ·
+        ${this.date(e.start_date)} – ${this.date(e.end_date)}</strong
+      ><small>${this.t("placeHelp")}</small
+      >${this.neighborFeedback()}${Qt(e).every((e) => Zt(e, this.layout)) ? H : z`<p class="warning">${this.t("outside")}</p>`}
+      <div class="buttons">
+        <button
+          aria-label=${this.t("changeDetails")}
+          title=${this.t("changeDetails")}
+          @click=${this.openEditor}
+          ?disabled=${this.busy}
+        >
+          ✎</button
+        ><button
+          class="primary"
+          @click=${this.savePlanting}
+          ?disabled=${this.busy || this.layoutDirty}
+        >
+          ${this.t("save")}</button
+        ><button
+          aria-label=${this.t("cancel")}
+          title=${this.t("cancel")}
+          @click=${this.cancelPlacement}
+          ?disabled=${this.busy}
+        >
+          ×
+        </button>
+      </div>
+    </section>`;
+	}
+	warningList() {
+		let e = this.entries;
+		this.draft && (e = [...e.filter((e) => e.id !== this.selected), {
+			id: this.selected || "draft",
+			revision: 1,
+			created_at: "",
+			updated_at: "",
+			data: Jt(this.draft)
+		}]);
+		let t = this.drag ? [] : this.planningWarnings().filter((t) => t.ids.some((t) => e.some((e) => e.id === t && this.inYear(e)))), n = {
+			outside: "outside",
+			spacing: "spacingWarning",
+			overlap: "overlapWarning",
+			good: "good",
+			bad: "bad",
+			rotation: "rotation",
+			unknownFamily: "unknownFamily"
+		};
+		return z`<section class="box">
+      <h3>${this.t("hints")}</h3>
+      <p class="muted">${this.t("hintHelp")}</p>
+      ${t.length ? z`<ul class="warnings">
+              ${t.slice(0, 100).map((e) => z`<li class=${e.kind === "good" ? "good" : e.kind === "unknownFamily" ? "muted" : "warning"}><strong>${this.t(n[e.kind])}</strong>: ${e.detail.replace(/\d{4}-\d{2}-\d{2}/g, (e) => this.date(e))}</li>`)}
+            </ul>` : z`<p>${this.t("noWarnings")}</p>`}${this.historyWarnings()}
+    </section>`;
+	}
+	historyWarnings() {
+		let e = new Set(this.entries.filter((e) => e.data.state !== "planned").map((e) => e.data.cultivation_id)), t = this.tables.cultivations.filter((t) => t.data.location_id === this.bed && t.data.initial_status !== "planned" && !e.has(t.id)), n = [], r = !1;
+		for (let e of t) {
+			let t = e.data.snapshot, i = String(t?.plant?.family ?? "").trim().toLowerCase();
+			if (!i) {
+				r = !0;
+				continue;
+			}
+			let o = this.tables.cultivation_events.filter((t) => t.data.cultivation_id === e.id).sort((e, t) => a(e, "date").localeCompare(a(t, "date"))).filter((e) => ["completed", "failed"].includes(a(e, "status"))).at(-1), s = o ? a(o, "date") : this.today, c = /* @__PURE__ */ new Date(s + "T12:00:00Z");
+			c.setUTCFullYear(c.getUTCFullYear() + this.layout.rotation_years);
+			for (let t of this.season) {
+				let r = W(t);
+				String(r.state === "planned" ? this.tables.plants.find((e) => e.id === r.plant_id)?.data.family ?? "" : r.family_snapshot ?? "").trim().toLowerCase() === i && r.start_date >= s && r.start_date < c.toISOString().slice(0, 10) && n.push(`${this.name(r.plant_id)} · ${i} · ${a(e, "date")} – ${s}`);
+			}
+		}
+		return z`${n.length ? z`<h4>${this.t("rotationHistory")}</h4>
+            <ul>
+              ${n.slice(0, 40).map((e) => z`<li class="warning">${this.t("rotation")}: ${e}</li>`)}
+            </ul>` : H}${r ? z`<p class="muted">${this.t("historyUnknown")}</p>` : H}`;
+	}
+	render() {
+		if (!this.tables.locations.length) return z`<p class="box">${this.t("newBed")}</p>`;
+		let e = this.layout, t = Array.from({ length: 12 }, (e, t) => new Intl.DateTimeFormat(this.language, {
+			month: "short",
+			timeZone: "UTC"
+		}).format(new Date(Date.UTC(this.year, t, 1)))), n = sn(this.tables.bed_plantings.filter((e) => this.inYear(e)), this.tables);
+		return z`<div class="controls">
+        <label
+          >${this.t("bed")}<select
+            aria-label=${this.t("bed")}
+            .value=${kt(this.bed)}
+            ?disabled=${this.busy}
+            @change=${(e) => {
+			let t = e.target.value;
+			this.reset() ? this.bed = t : this.requestUpdate();
+		}}
+          >
+            ${this.tables.locations.filter((e) => !e.data.archived || e.id === this.bed).map((e) => z`<option value=${e.id}>${a(e, "name")}</option>`)}
+          </select></label
+        ><label
+          >${this.t("year")}<input
+            type="number"
+            min="1900"
+            max="9998"
+            .value=${kt(String(this.year))}
+            ?disabled=${this.busy}
+            @change=${(e) => {
+			let t = Number(e.target.value);
+			t >= 1900 && t <= 9998 && this.reset() && (this.year = t);
+		}} /></label
+        ><label
+          >${this.t("month")}<select
+            aria-label=${this.t("month")}
+            .value=${String(this.month)}
+            @change=${(e) => {
+			this.month = Number(e.target.value);
+		}}
+          >
+            <option value="0">${this.t("allYear")}</option>
+            ${t.map((e, t) => z`<option value=${t + 1}>${e}</option>`)}
+          </select></label
+        >
+      </div>
+      <p class="muted">${this.t("shortHelp")}</p>
+      ${this.editable ? H : z`<p class="box">${this.t("readOnly")}</p>`}${this.error && !this.dialogOpen ? z`<p class="error" role="alert">${this.error}</p>` : H}${this.message || this.busy ? z`<p role="status">${this.busy ? this.t("saving") : this.message}</p>` : H}
+      <div class="workspace">
+        <section class="box canvas">
+          <div class="toolbar">
+            ${this.editable && !this.placementActive ? z`<button class="primary" @click=${this.newPlanting} ?disabled=${!this.record || this.busy || this.layoutDirty || this.isDrawing}>＋ ${this.t("add")}</button>` : H}
+            <strong>${this.name(this.bed, "locations")}</strong
+            ><span
+              >${this.t("area")}:
+              ${((tn(e.outline) - e.holes.reduce((e, t) => e + tn(t), 0)) / 1e4).toLocaleString(this.language, { maximumFractionDigits: 2 })}
+              m²</span
+            ><label
+              >${this.t("zoom")}<input
+                aria-label=${this.t("zoom")}
+                type="range"
+                min="0.5"
+                max="3"
+                step="0.25"
+                .value=${String(this.zoom)}
+                @input=${(e) => {
+			this.zoom = Number(e.target.value);
+		}}
+            /></label>
+          </div>
+          ${this.editable ? z`<button
+                  @click=${() => {
+			this.tool = this.tool === "pan" ? "select" : "pan";
+		}}
+                  aria-pressed=${this.tool === "pan"}
+                  ?disabled=${this.isDrawing || this.busy}
+                >
+                  ${this.t("pan")}
+                </button>` : H}${this.drawingGuidance()}
+          ${this.editable && !this.isDrawing ? z`<div class="shape-save"><button class="primary" @click=${() => this.save("bed_layouts", e, this.layoutDraft ? this.layoutBase : this.record)} ?disabled=${this.busy || this.draftDirty || !this.layoutDirty && !!this.record}>${this.t("saveShape")}</button>${this.layoutDirty ? z`<span role="status">${this.t("unsavedShape")}</span>` : H}</div>` : H}
+          ${this.map()} ${this.placementControls()}
+          <p class="neighbor-legend">${this.t("neighborLegend")}</p>
+          ${this.placementActive ? H : this.neighborFeedback()}
+          <p class="muted">
+            ${this.t(this.tool === "select" ? "moveHint" : "drawHint")}
+          </p>
+          <label class="check"
+            ><input
+              type="checkbox"
+              .checked=${this.showSpacing}
+              @change=${(e) => {
+			this.showSpacing = e.target.checked;
+		}}
+            />${this.t("showSpacing")}</label
+          >
+          ${this.editable ? z`<details>
+                  <summary>${this.t("shape")}</summary>
+                  <div class="fields">
+                    ${this.number("width", e.width_cm, (e) => this.shapeChange("width_cm", e), 20)}${this.number("height", e.height_cm, (e) => this.shapeChange("height_cm", e), 20)}${this.number("years", e.rotation_years, (e) => this.shapeChange("rotation_years", e), 1, 10)}${this.number("distance", e.neighbor_distance_cm, (e) => this.shapeChange("neighbor_distance_cm", e), 10, 1e3)}
+                  </div>
+                  <div class="buttons">
+                    ${[
+			"rectangle",
+			"circle",
+			"triangle",
+			"u"
+		].map((e) => z`<button @click=${() => this.usePreset(e)} ?disabled=${this.busy || this.isDrawing}>${this.t(e)}</button>`)}<button
+                      @click=${() => this.startDraw("outline")}
+                      aria-pressed=${this.tool === "outline"}
+                      ?disabled=${this.busy}
+                    >
+                      ${this.t("draw")}</button
+                    ><button
+                      @click=${() => this.startDraw("freehand")}
+                      aria-pressed=${this.tool === "freehand"}
+                      ?disabled=${this.busy}
+                    >
+                      ${this.t("freehand")}</button
+                    ><button
+                      @click=${() => this.startDraw("hole")}
+                      aria-pressed=${this.tool === "hole"}
+                      ?disabled=${this.busy}
+                    >
+                      ${this.t("hole")}</button
+                    ><button
+                      @click=${() => {
+			this.markLayout({
+				...structuredClone(e),
+				holes: []
+			});
+		}}
+                      ?disabled=${!e.holes.length || this.busy}
+                    >
+                      ${this.t("clearHoles")}
+                    </button>
+                  </div>
+                  ${this.corner >= 0 && e.outline[this.corner] ? z`<div class="fields">
+                            ${this.number("cornerX", e.outline[this.corner][0], (t) => {
+			let n = structuredClone(e);
+			n.outline[this.corner][0] = t, this.markLayout(n);
+		})}${this.number("cornerY", e.outline[this.corner][1], (t) => {
+			let n = structuredClone(e);
+			n.outline[this.corner][1] = t, this.markLayout(n);
+		})}
+                          </div>
+                          <button
+                            ?disabled=${e.outline.length <= 3 || this.busy}
+                            @click=${() => {
+			let t = structuredClone(e);
+			t.outline.splice(this.corner, 1), this.markLayout(t), this.corner = -1;
+		}}
+                          >
+                            ${this.t("deleteCorner")}
+                          </button>` : H}
+                  ${this.record && !this.entries.length ? z`<button class="danger" @click=${this.deleteLayout} ?disabled=${this.busy}>${this.t("deleteLayout")}</button>` : H}
+                </details> ` : H}${this.record ? H : z`<p class="muted">${this.t("newPlan")}</p>`}
+        </section>
+      </div>
+      <section class="box">
+        <h3>${this.t("timeline")} · ${this.year}</h3>
+        ${this.season.length ? z`<div class="timeline-scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>${this.t("plant")}</th>
+                      ${t.map((e, t) => z`<th>
+                            <button
+                              @click=${() => {
+			this.month = this.month === t + 1 ? 0 : t + 1;
+		}}
+                              aria-pressed=${this.month === t + 1}
+                            >
+                              ${e}
+                            </button>
+                          </th>`)}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${this.season.map((e) => {
+			let n = W(e);
+			return z`<tr>
+                        <th>
+                          <button @click=${() => this.select(e)}>
+                            ${this.name(n.plant_id)} (${n.plant_count})</button
+                          ><small
+                            >${this.date(n.start_date)} –
+                            ${this.date(n.end_date)}<br />${this.t(n.state)}</small
+                          >
+                        </th>
+                        ${t.map((r, i) => z`<td><button aria-label=${`${this.name(n.plant_id)} · ${t[i]}`} class=${this.inMonth(n, i + 1) ? "bar" : "blank"} @click=${() => this.select(e)} title=${n.notes ?? ""}>${this.inMonth(n, i + 1) ? "●" : "·"}</button></td>`)}
+                      </tr>`;
+		})}
+                  </tbody>
+                </table>
+              </div>` : z`<p>${this.t("empty")}</p>`}
+      </section>
+      ${this.warningList()}
+      <section class="box">
+        <h3>${this.t("seedTitle")}</h3>
+        <p class="muted">${this.t("seedHelp")}</p>
+        <div class="timeline-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>${this.t("plant")}</th>
+                <th>${this.t("variety")}</th>
+                <th>${this.t("need")}</th>
+                <th>${this.t("stock")}</th>
+                <th>${this.t("state")}</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${n.map((e) => z`<tr>
+                    <th>${this.name(e.plant_id)}</th>
+                    <td>${this.name(e.variety_id, "varieties") || "—"}</td>
+                    <td>${e.count}</td>
+                    <td>${e.seeds ?? this.t("unknown")}</td>
+                    <td class=${e.buy ? "warning" : ""}>
+                      ${this.t(e.buy ? "buy" : "enough")}
+                    </td>
+                  </tr>`)}
+            </tbody>
+          </table>
+        </div>
+      </section>
+      ${this.editor()}`;
+	}
+	static {
+		this.styles = ue`
+    :host {
+      display: block;
+      color: var(--primary-text-color, #263c2c);
+      font: inherit;
+      --bed-line: var(--divider-color, #dce3d9);
+    }
+    * {
+      box-sizing: border-box;
+    }
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+      color: inherit;
+      max-width: 100%;
+      border: 1px solid var(--bed-line);
+      background: var(--card-background-color, #fff);
+      border-radius: 10px;
+    }
+    button {
+      min-height: 42px;
+      padding: 8px 12px;
+      cursor: pointer;
+    }
+    button:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+    .primary {
+      background: var(--gp-accent, #326c49);
+      color: white;
+    }
+    .danger,
+    .error {
+      color: var(--error-color, #bd4141);
+    }
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px;
+      min-height: 44px;
+      min-width: 0;
+    }
+    select {
+      appearance: none;
+      height: 44px;
+      padding-right: 32px;
+      background-image:
+        linear-gradient(45deg, transparent 50%, currentColor 50%),
+        linear-gradient(135deg, currentColor 50%, transparent 50%);
+      background-position:
+        calc(100% - 17px) 50%,
+        calc(100% - 12px) 50%;
+      background-size: 5px 5px;
+      background-repeat: no-repeat;
+    }
+    input[type="date"] {
+      appearance: none;
+      min-width: 0;
+      text-align: left;
+    }
+    label {
+      display: grid;
+      gap: 7px;
+      font-weight: 600;
+      min-width: 0;
+    }
+    small,
+    .muted {
+      font-weight: 400;
+      color: var(--secondary-text-color, #69766b);
+      line-height: 1.5;
+    }
+    small {
+      display: block;
+    }
+    .controls {
+      display: grid;
+      grid-template-columns: minmax(180px, 2fr) minmax(100px, 1fr) minmax(
+          140px,
+          1fr
+        );
+      gap: 12px;
+    }
+    dialog {
+      width: min(720px, calc(100vw - 24px));
+      max-width: calc(100vw - 24px);
+      max-height: calc(100dvh - 24px);
+      padding: 0;
+      border: 1px solid var(--bed-line);
+      border-radius: 20px;
+      background: var(--card-background-color, #fff);
+      color: inherit;
+    }
+    dialog::backdrop {
+      background: rgb(0 0 0 / 0.45);
+    }
+    .editor {
+      display: flex;
+      flex-direction: column;
+      max-height: calc(100dvh - 30px);
+      margin: 0;
+      padding: 0;
+      border: 0;
+    }
+    .editor-header,
+    .editor-footer {
+      flex: 0 0 auto;
+      padding: 14px 18px;
+      background: var(--card-background-color, #fff);
+    }
+    .editor-header {
+      border-bottom: 1px solid var(--bed-line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .editor-header h3 {
+      margin: 0;
+    }
+    .editor-body {
+      overflow: auto;
+      overflow-wrap: anywhere;
+      padding: 0 18px 14px;
+      min-height: 0;
+    }
+    .editor-footer {
+      border-top: 1px solid var(--bed-line);
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+    }
+    .plant-facts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      font-size: 13px;
+    }
+    .plant-facts dt {
+      color: var(--secondary-text-color, #68776a);
+    }
+    .plant-facts dd {
+      margin: 2px 0;
+    }
+    .plant-reference {
+      border: 1px solid var(--bed-line);
+      padding: 10px;
+      border-radius: 12px;
+    }
+    .plant-reference img {
+      width: 64px;
+      height: 64px;
+      object-fit: cover;
+      border-radius: 12px;
+      float: left;
+      margin-right: 12px;
+    }
+    .mini-year {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 2px;
+      margin: 6px 0;
+    }
+    .mini-year span {
+      text-align: center;
+      font-size: 11px;
+      min-height: 16px;
+    }
+    .mini-year .active {
+      background: var(--gp-accent, #326c49);
+      border-radius: 3px;
+    }
+    .period-suggestions {
+      background: var(
+        --secondary-background-color,
+        var(--card-background-color, #f5f8f2)
+      );
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 12px;
+    }
+    .period-suggestions p {
+      margin: 6px 0;
+      font-size: 13px;
+    }
+    .canvas:has(.placement-controls) .viewport {
+      max-height: 48dvh;
+    }
+    .placement-controls {
+      position: sticky;
+      bottom: 8px;
+      z-index: 8;
+      border: 2px solid var(--gp-accent, #326c49);
+      background: var(--card-background-color, #fff);
+      border-radius: 14px;
+      padding: 10px;
+      margin: 12px 0;
+      box-shadow: 0 4px 18px rgb(0 0 0 / 0.12);
+    }
+    .placement-controls .buttons {
+      flex-wrap: nowrap;
+      margin: 8px 0 0;
+    }
+    .placement-controls .primary {
+      flex: 1;
+    }
+    .placement-controls small {
+      line-height: 1.3;
+    }
+    .neighbor-feedback {
+      border-left: 4px solid var(--bed-line);
+      padding: 8px 12px;
+      margin: 8px 0;
+    }
+    .neighbor-feedback p {
+      margin: 4px 0;
+    }
+    .neighbor-feedback.has-bad {
+      border-color: #c04437;
+      background: rgb(192 68 55 / 0.08);
+    }
+    .neighbor-feedback.has-good {
+      border-color: #32834b;
+    }
+    .neighbor-legend {
+      font-size: 13px;
+      color: var(--secondary-text-color, #68776a);
+    }
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+    }
+    .box {
+      border: 1px solid var(--bed-line);
+      background: var(--card-background-color, #fff);
+      padding: 18px;
+      border-radius: 20px;
+      margin: 0 0 18px;
+      min-width: 0;
+    }
+    h3 {
+      margin: 0 0 14px;
+    }
+    h4 {
+      margin-bottom: 8px;
+    }
+    .drawing-guidance {
+      border: 2px solid var(--gp-accent, #326c49);
+      border-radius: 14px;
+      padding: 14px;
+      margin: 12px 0;
+      background: var(
+        --secondary-background-color,
+        var(--card-background-color, #f1f7ee)
+      );
+    }
+    .drawing-guidance ol {
+      padding-left: 22px;
+      line-height: 1.6;
+      margin: 8px 0;
+    }
+    .drawing-guidance h3 {
+      margin-bottom: 8px;
+    }
+    .drawing-guidance p {
+      margin-bottom: 0;
+    }
+    .shape-save {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin: 12px 0;
+    }
+    button[aria-pressed="true"] {
+      box-shadow: inset 0 0 0 2px var(--gp-accent, #326c49);
+    }
+    .toolbar,
+    .buttons {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .toolbar {
+      justify-content: space-between;
+    }
+    .toolbar label {
+      grid-template-columns: auto minmax(80px, 120px);
+      align-items: center;
+    }
+    .toolbar input {
+      padding: 0;
+    }
+    .viewport {
+      overflow: auto;
+      max-height: 65vh;
+      border-radius: 12px;
+      background: var(--secondary-background-color, #f4f7f1);
+      margin-top: 14px;
+      overscroll-behavior: contain;
+    }
+    .map {
+      display: block;
+      max-width: none;
+      touch-action: pan-x pan-y;
+      min-height: 180px;
+    }
+    .map.drawing {
+      touch-action: none;
+    }
+    .map:has([data-vertex]:active),
+    .map:has([data-entry]:active) {
+      touch-action: none;
+    }
+    .map text {
+      user-select: none;
+      pointer-events: none;
+    }
+    .fields {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 14px 0;
+    }
+    .wide {
+      grid-column: 1/-1;
+    }
+    .check {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 400;
+    }
+    .check input {
+      width: 20px;
+      min-height: 20px;
+    }
+    .buttons {
+      margin: 12px 0;
+    }
+    details {
+      margin: 18px 0;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 700;
+      padding: 12px 0;
+    }
+    .timeline-scroll {
+      overflow: auto;
+      max-height: 500px;
+    }
+    table {
+      border-collapse: separate;
+      border-spacing: 0;
+      min-width: 600px;
+      width: 100%;
+    }
+    th,
+    td {
+      text-align: left;
+      padding: 8px;
+      border-bottom: 1px solid var(--bed-line);
+    }
+    thead th {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: var(--card-background-color, #fff);
+    }
+    tr > th:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 1;
+      min-width: 145px;
+      max-width: 230px;
+      background: var(--card-background-color, #fff);
+    }
+    thead th:first-child {
+      z-index: 3;
+    }
+    .bar {
+      background: var(--gp-accent, #3e8254);
+      color: white;
+      width: 100%;
+      padding: 6px;
+    }
+    .blank {
+      opacity: 0.35;
+      width: 100%;
+      padding: 6px;
+    }
+    .warning {
+      color: var(--error-color, #aa4b30);
+    }
+    .good {
+      color: var(--success-color, #30834e);
+    }
+    .warnings {
+      padding-left: 20px;
+      line-height: 1.7;
+    }
+    input:focus-visible,
+    button:focus-visible,
+    select:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 3px solid var(--primary-color, #39845a);
+      outline-offset: 2px;
+    }
+
+    @media (max-width: 550px) {
+      .controls {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .controls > label:first-child {
+        grid-column: 1/-1;
+      }
+      .box {
+        padding: 12px;
+      }
+      .toolbar {
+        align-items: flex-start;
+      }
+      .fields {
+        gap: 9px;
+      }
+      button {
+        min-height: 44px;
+      }
+      .map {
+        min-height: 160px;
+      }
+      tr > th:first-child {
+        min-width: 125px;
+        max-width: 150px;
+      }
+    }
+  `;
+	}
+};
+customElements.define("garden-bed-planner", un);
+// src/harvest.ts
+function dn(e, t, n, r = {}) {
+	let i = new Map(t.map((e) => [e.id, e])), o = /* @__PURE__ */ new Map();
+	for (let t of e) {
+		if (t.data.entry_kind !== "harvest") continue;
+		let e = t.data.harvest_context;
+		if (!e) continue;
+		let s = a(t, "date").slice(0, 4);
+		if (r.year && s !== r.year || r.plant && e.plant_id !== r.plant || r.variety && (e.variety_id || "_") !== r.variety || r.location && (e.location_id || "_") !== r.location) continue;
+		let c = a(t, "cultivation_id"), l = String(e.plant_name || "—"), u = String(e.variety_name || "—"), d = String(e.location_name || "—"), f = n === "year" ? s : n === "plant" ? String(e.plant_id) : n === "variety" ? JSON.stringify([e.plant_id, e.variety_id]) : n === "location" ? String(e.location_id || "_") : c, p = n === "year" ? s : n === "plant" ? l : n === "variety" ? `${l} · ${u}` : n === "location" ? d : `${l} · ${a(i.get(c), "date")}`, m = o.get(f) ?? {
+			label: p,
+			mg: 0,
+			pieces: 0,
+			harvests: 0,
+			mass: /* @__PURE__ */ new Set(),
+			counts: /* @__PURE__ */ new Set()
+		}, h = Number(t.data.amount);
+		if (!(!Number.isFinite(h) || h <= 0)) {
+			if (t.data.unit === "pieces") m.pieces += h, m.counts.add(c);
+			else if (t.data.unit === "g" || t.data.unit === "kg") m.mg += Math.round(h * (t.data.unit === "kg" ? 1e6 : 1e3)), m.mass.add(c);
+			else continue;
+			m.harvests++, o.set(f, m);
+		}
+	}
+	let s = (e) => {
+		if (!e.size) return null;
+		let t = 0;
+		for (let n of e) {
+			let e = i.get(n)?.data.plant_count;
+			if (typeof e != "number" || !Number.isInteger(e) || e <= 0) return null;
+			t += e;
+		}
+		return t;
+	};
+	return [...o].map(([e, t]) => {
+		let n = s(t.mass), r = s(t.counts);
+		return {
+			key: e,
+			label: t.label,
+			kg: t.mg / 1e6,
+			pieces: t.pieces,
+			harvests: t.harvests,
+			kgPerPlant: n === null ? null : t.mg / 1e6 / n,
+			piecesPerPlant: r === null ? null : t.pieces / r,
+			massPlantCount: n,
+			piecePlantCount: r
+		};
+	}).sort((e, t) => e.label.localeCompare(t.label));
+}
+// src/fields.ts
+var fn = [
+	"name",
+	"botanical_name",
+	"category",
+	"description",
+	"notes",
+	"site",
+	"light",
+	"water",
+	"frost",
+	"care",
+	"source",
+	"source_url"
+], pn = [
+	"germination_min_c",
+	"germination_optimal_min_c",
+	"germination_optimal_max_c",
+	"germination_max_c",
+	"germination_days_min",
+	"germination_days_max",
+	"depth_cm",
+	"spacing_cm",
+	"row_spacing_cm",
+	"duration_days_min",
+	"duration_days_max"
+], mn = (e, t) => e.map((e) => ({
+	value: e,
+	label: v(t, e)
+})), hn = (e, t) => e.map((e) => ({
+	value: e.id,
+	label: a(e, "name") || a(e, "title") || _(t, "untitled")
+}));
+function G(e) {
+	return pn.includes(e) || [
+		"quantity",
+		"temperature_c",
+		"start_day",
+		"end_day",
+		"plant_count",
+		"amount",
+		"purchase_year",
+		"germination_percent"
+	].includes(e) ? {
+		key: e,
+		type: "number",
+		min: e.endsWith("_c") ? void 0 : 0,
+		step: e.includes("days") || e.endsWith("_day") || ["plant_count", "purchase_year"].includes(e) ? "1" : "any"
+	} : {
+		key: e,
+		type: [
+			"description",
+			"notes",
+			"care",
+			"regional_notes"
+		].includes(e) ? "textarea" : "text",
+		required: e === "name" || e === "title"
+	};
+}
+function gn(e, t, n, r, i) {
+	let o = (e, t, n = !1) => ({
+		key: e,
+		type: "select",
+		options: e === "unit" || e === "entry_kind" ? t.map((t) => ({
+			value: t,
+			label: _(r, (e === "unit" ? "unit_" : "kind_") + t)
+		})) : mn(t, r),
+		required: n
+	}), s = (e, t, n = !1, i = !1) => ({
+		key: e,
+		type: "select",
+		options: hn(t, r),
+		required: n,
+		disabled: i
+	}), c = (e, t) => e.filter((e) => !e.data.archived || e.id === t), l = String(t.plant_id ?? ""), u = s("plant_id", c(n.plants, l), !0, i && [
+		"varieties",
+		"growing_windows",
+		"cultivations"
+	].includes(e)), d = s("variety_id", c(n.varieties.filter((e) => a(e, "plant_id") === l), String(t.variety_id ?? "")), !1, i && e === "cultivations"), f = s("location_id", c(n.locations, String(t.location_id ?? ""))), p = [G("temperature_c"), o("measurement_kind", [
+		"substrate",
+		"soil",
+		"air"
+	])];
+	return e === "seed_lots" ? [
+		u,
+		d,
+		{
+			key: "lot_label",
+			required: !0
+		},
+		{
+			key: "quantity",
+			label: "stockQuantity",
+			type: "number",
+			min: 0,
+			max: 1e6,
+			step: t.unit === "seeds" ? "1" : "any",
+			required: !0
+		},
+		o("unit", [
+			"seeds",
+			"g",
+			"packets"
+		], !0),
+		{
+			key: "purchase_year",
+			type: "number",
+			min: 1900,
+			max: 9999,
+			step: "1"
+		},
+		{
+			key: "best_before",
+			type: "date"
+		},
+		{
+			key: "opened_on",
+			type: "date"
+		},
+		{
+			key: "germination_percent",
+			type: "number",
+			min: 0,
+			max: 100,
+			step: "any"
+		},
+		{
+			key: "germination_tested_on",
+			type: "date"
+		},
+		G("storage_location"),
+		G("notes")
+	] : e === "cultivation_journal" ? [
+		{
+			key: "date",
+			type: "date",
+			required: !0
+		},
+		{
+			...o("entry_kind", [
+				"observation",
+				"germination",
+				"growth",
+				"pest",
+				"harvest"
+			], !0),
+			disabled: i
+		},
+		{
+			...G("title"),
+			required: !1
+		},
+		...t.entry_kind === "harvest" ? [{
+			key: "amount",
+			type: "number",
+			min: t.unit === "pieces" ? 1 : t.unit === "g" ? .001 : 1e-6,
+			max: 1e5,
+			step: t.unit === "pieces" ? "1" : t.unit === "g" ? ".001" : ".000001",
+			required: !0
+		}, o("unit", [
+			"g",
+			"kg",
+			"pieces"
+		], !0)] : [],
+		{
+			...G("notes"),
+			wide: !0
+		}
+	] : e === "plants" || e === "varieties" ? [
+		...e === "varieties" ? [u] : [],
+		...fn.map((e) => e === "category" ? {
+			key: e,
+			type: "select",
+			options: mn([.../* @__PURE__ */ new Set([
+				"vegetables",
+				"herbs",
+				"flowers",
+				"fruit",
+				"other",
+				...n.plants.map((e) => a(e, "category")).filter(Boolean)
+			])], r)
+		} : G(e)),
+		...e === "plants" ? pn.map((e) => ({
+			...G(e),
+			rowStart: ["depth_cm", "spacing_cm"].includes(e)
+		})) : [],
+		...e === "plants" ? [{
+			key: "family",
+			type: "text"
+		}, {
+			key: "frost_sensitive",
+			type: "checkbox"
+		}] : []
+	] : e === "growing_windows" ? [
+		{
+			...u,
+			wide: !0
+		},
+		o("activity", [
+			"indoors",
+			"direct",
+			"prick_out",
+			"transplant",
+			"care",
+			"fertilize",
+			"prune",
+			"harvest",
+			"other"
+		], !0),
+		o("environment", [
+			"outdoors",
+			"greenhouse",
+			"cold_frame",
+			"indoors"
+		], !0),
+		{
+			...o("method", [
+				"direct",
+				"indoors",
+				"transplant"
+			]),
+			wide: !0
+		},
+		...["start", "end"].flatMap((e) => [{
+			key: `${e}_month`,
+			type: "select",
+			required: !0,
+			options: Array.from({ length: 12 }, (e, t) => ({
+				value: String(t + 1),
+				label: M(2e3, t + 1, r).replace(/\s*2000/, "")
+			}))
+		}, {
+			key: `${e}_day`,
+			type: "number",
+			min: 1,
+			max: 31,
+			step: "1",
+			required: !0
+		}]),
+		...[
+			"notes",
+			"regional_notes",
+			"source",
+			"source_url"
+		].map(G)
+	] : e === "locations" ? [...[
+		"name",
+		"location_type",
+		"light",
+		"soil",
+		"description",
+		"notes",
+		"sensor_entity_id"
+	].map(G), o("measurement_kind", [
+		"air",
+		"soil",
+		"substrate"
+	])] : e === "cultivations" ? [
+		u,
+		d,
+		{
+			key: "date",
+			type: "date",
+			required: !0
+		},
+		o("method", [
+			"direct",
+			"indoors",
+			"transplant"
+		], !0),
+		f,
+		G("quantity"),
+		{
+			key: "plant_count",
+			type: "number",
+			min: 1,
+			max: 1e6,
+			step: "1"
+		},
+		{
+			key: "outdoors",
+			type: "checkbox",
+			label: "cultureOutdoors"
+		},
+		{
+			key: "frost_sensitive",
+			type: "checkbox"
+		},
+		...p,
+		o("initial_status", ["sown", "planned"], !0),
+		G("notes"),
+		...[
+			"result",
+			"germination_result",
+			"harvest_result"
+		].map((e) => o(e, [
+			"unknown",
+			"successful",
+			"partial",
+			"failed"
+		]))
+	] : e === "cultivation_events" ? t.origin === "initial" ? [G("notes")] : [
+		{
+			key: "date",
+			type: "date",
+			required: !0
+		},
+		o("status", [
+			"planned",
+			"sown",
+			"germinated",
+			"pricked_out",
+			"planted_out",
+			"growing",
+			"harvesting",
+			"completed",
+			"failed"
+		], !0),
+		G("notes")
+	] : [
+		G("title"),
+		{
+			key: "date",
+			type: "date",
+			required: !0
+		},
+		{
+			key: "repeat_every_days",
+			type: "number",
+			min: 1,
+			max: 366,
+			step: "1"
+		},
+		{
+			key: "repeat_until",
+			type: "date"
+		},
+		o("activity", [
+			"indoors",
+			"direct",
+			"prick_out",
+			"transplant",
+			"care",
+			"fertilize",
+			"prune",
+			"harvest",
+			"other"
+		], !0),
+		s("plant_id", n.plants),
+		s("cultivation_id", n.cultivations.map((e) => ({
+			...e,
+			data: { name: `${a(n.plants.find((t) => t.id === a(e, "plant_id")), "name")} · ${a(e, "date")}` }
+		}))),
+		f,
+		G("notes")
+	];
+}
+function _n(e, t, n = {}) {
+	return {
+		...{
+			plants: { category: "vegetables" },
+			growing_windows: {
+				activity: "direct",
+				environment: "outdoors",
+				start_month: 1,
+				start_day: 1,
+				end_month: 1,
+				end_day: 31
+			},
+			cultivations: {
+				date: b(t),
+				method: "direct",
+				initial_status: "sown",
+				result: "unknown"
+			},
+			cultivation_events: {
+				date: b(t),
+				status: "germinated"
+			},
+			tasks: {
+				date: b(t),
+				activity: "care"
+			},
+			seed_lots: {
+				quantity: 0,
+				unit: "seeds"
+			},
+			cultivation_journal: {
+				date: b(t),
+				entry_kind: "observation",
+				unit: "kg"
+			}
+		}[e],
+		...n
+	};
+}
+function vn(e, t, n, r) {
+	let i = {};
+	for (let e of n) {
+		if (e.disabled) continue;
+		let n = t[e.key];
+		if (n === "" || n == null) {
+			if (e.required) throw Error("invalid_data");
+			r && r.data[e.key] !== void 0 && (i[e.key] = null);
+		} else i[e.key] = e.type === "number" || e.key.endsWith("_month") ? Number(n) : n;
+	}
+	e === "cultivation_journal" && !r && (i.cultivation_id = t.cultivation_id), e === "cultivation_events" && !r && (i.cultivation_id = t.cultivation_id), [
+		"plants",
+		"varieties",
+		"cultivation_journal",
+		"cultivations",
+		"cultivation_events"
+	].includes(e) && t.image_data !== void 0 && (i.image_data = t.image_data || null), e === "growing_windows" && t.pruning_images !== void 0 && (i.pruning_images = t.activity === "prune" ? t.pruning_images : []);
+	let a = {
+		...r?.data,
+		...i
+	}, o = [
+		"germination_min_c",
+		"germination_optimal_min_c",
+		"germination_optimal_max_c",
+		"germination_max_c"
+	].map((e) => a[e]).filter((e) => typeof e == "number");
+	if (o.some((e, t) => !Number.isFinite(e) || t > 0 && e < o[t - 1])) throw Error("invalid_data");
+	for (let [e, t] of [["germination_days_min", "germination_days_max"], ["duration_days_min", "duration_days_max"]]) if (typeof a[e] == "number" && typeof a[t] == "number" && Number(a[e]) > Number(a[t])) throw Error("invalid_data");
+	if (e === "growing_windows") {
+		for (let e of ["start", "end"]) if (!T(2e3, Number(a[`${e}_month`]), Number(a[`${e}_day`]))) throw Error("invalid_data");
+	}
+	if (a.temperature_c !== void 0 && a.temperature_c !== null && !a.measurement_kind || a.sensor_entity_id && !a.measurement_kind) throw Error("invalid_data");
+	return i;
+}
+// node_modules/fflate/esm/browser.js
+var K = Uint8Array, q = Uint16Array, yn = Int32Array, bn = new K([
+	0,
+	0,
+	0,
+	0,
+	0,
+	0,
+	0,
+	0,
+	1,
+	1,
+	1,
+	1,
+	2,
+	2,
+	2,
+	2,
+	3,
+	3,
+	3,
+	3,
+	4,
+	4,
+	4,
+	4,
+	5,
+	5,
+	5,
+	5,
+	0,
+	0,
+	0,
+	0
+]), xn = new K([
+	0,
+	0,
+	0,
+	0,
+	1,
+	1,
+	2,
+	2,
+	3,
+	3,
+	4,
+	4,
+	5,
+	5,
+	6,
+	6,
+	7,
+	7,
+	8,
+	8,
+	9,
+	9,
+	10,
+	10,
+	11,
+	11,
+	12,
+	12,
+	13,
+	13,
+	0,
+	0
+]), Sn = new K([
+	16,
+	17,
+	18,
+	0,
+	8,
+	7,
+	9,
+	6,
+	10,
+	5,
+	11,
+	4,
+	12,
+	3,
+	13,
+	2,
+	14,
+	1,
+	15
+]), Cn = function(e, t) {
+	for (var n = new q(31), r = 0; r < 31; ++r) n[r] = t += 1 << e[r - 1];
+	for (var i = new yn(n[30]), r = 1; r < 30; ++r) for (var a = n[r]; a < n[r + 1]; ++a) i[a] = a - n[r] << 5 | r;
+	return {
+		b: n,
+		r: i
+	};
+}, wn = Cn(bn, 2), Tn = wn.b, En = wn.r;
+Tn[28] = 258, En[258] = 28;
+for (var Dn = Cn(xn, 0), On = Dn.b, kn = Dn.r, An = new q(32768), J = 0; J < 32768; ++J) {
+	var jn = (J & 43690) >> 1 | (J & 21845) << 1;
+	jn = (jn & 52428) >> 2 | (jn & 13107) << 2, jn = (jn & 61680) >> 4 | (jn & 3855) << 4, An[J] = ((jn & 65280) >> 8 | (jn & 255) << 8) >> 1;
+}
+for (var Y = (function(e, t, n) {
+	for (var r = e.length, i = 0, a = new q(t); i < r; ++i) e[i] && ++a[e[i] - 1];
+	var o = new q(t);
+	for (i = 1; i < t; ++i) o[i] = o[i - 1] + a[i - 1] << 1;
+	var s;
+	if (n) {
+		s = new q(1 << t);
+		var c = 15 - t;
+		for (i = 0; i < r; ++i) if (e[i]) for (var l = i << 4 | e[i], u = t - e[i], d = o[e[i] - 1]++ << u, f = d | (1 << u) - 1; d <= f; ++d) s[An[d] >> c] = l;
+	} else for (s = new q(r), i = 0; i < r; ++i) e[i] && (s[i] = An[o[e[i] - 1]++] >> 15 - e[i]);
+	return s;
+}), Mn = new K(288), J = 0; J < 144; ++J) Mn[J] = 8;
+for (var J = 144; J < 256; ++J) Mn[J] = 9;
+for (var J = 256; J < 280; ++J) Mn[J] = 7;
+for (var J = 280; J < 288; ++J) Mn[J] = 8;
+for (var Nn = new K(32), J = 0; J < 32; ++J) Nn[J] = 5;
+var Pn = /*#__PURE__*/ Y(Mn, 9, 0), Fn = /*#__PURE__*/ Y(Mn, 9, 1), In = /*#__PURE__*/ Y(Nn, 5, 0), Ln = /*#__PURE__*/ Y(Nn, 5, 1), Rn = function(e) {
+	for (var t = e[0], n = 1; n < e.length; ++n) e[n] > t && (t = e[n]);
+	return t;
+}, X = function(e, t, n) {
+	var r = t / 8 | 0;
+	return (e[r] | e[r + 1] << 8) >> (t & 7) & n;
+}, zn = function(e, t) {
+	var n = t / 8 | 0;
+	return (e[n] | e[n + 1] << 8 | e[n + 2] << 16) >> (t & 7);
+}, Bn = function(e) {
+	return (e + 7) / 8 | 0;
+}, Vn = function(e, t, n) {
+	return (t == null || t < 0) && (t = 0), (n == null || n > e.length) && (n = e.length), new K(e.subarray(t, n));
+}, Hn = [
+	"unexpected EOF",
+	"invalid block type",
+	"invalid length/literal",
+	"invalid distance",
+	"stream finished",
+	"no stream handler",
+	,
+	"no callback",
+	"invalid UTF-8 data",
+	"extra field too long",
+	"date not in range 1980-2099",
+	"filename too long",
+	"stream finishing",
+	"invalid zip data"
+], Z = function(e, t, n) {
+	var r = Error(t || Hn[e]);
+	if (r.code = e, Error.captureStackTrace && Error.captureStackTrace(r, Z), !n) throw r;
+	return r;
+}, Un = function(e, t, n, r) {
+	var i = e.length, a = r ? r.length : 0;
+	if (!i || t.f && !t.l) return n || new K(0);
+	var o = !n, s = o || t.i != 2, c = t.i;
+	o && (n = new K(i * 3));
+	var l = function(e) {
+		var t = n.length;
+		if (e > t) {
+			var r = new K(Math.max(t * 2, e));
+			r.set(n), n = r;
+		}
+	}, u = t.f || 0, d = t.p || 0, f = t.b || 0, p = t.l, m = t.d, h = t.m, g = t.n, _ = i * 8;
+	do {
+		if (!p) {
+			u = X(e, d, 1);
+			var v = X(e, d + 1, 3);
+			if (d += 3, !v) {
+				var y = Bn(d) + 4, b = e[y - 4] | e[y - 3] << 8, x = y + b;
+				if (x > i) {
+					c && Z(0);
+					break;
+				}
+				s && l(f + b), n.set(e.subarray(y, x), f), t.b = f += b, t.p = d = x * 8, t.f = u;
+				continue;
+			}
+			if (v == 1) p = Fn, m = Ln, h = 9, g = 5;
+			else if (v == 2) {
+				var S = X(e, d, 31) + 257, C = X(e, d + 10, 15) + 4, w = S + X(e, d + 5, 31) + 1;
+				d += 14;
+				for (var T = new K(w), E = new K(19), D = 0; D < C; ++D) E[Sn[D]] = X(e, d + D * 3, 7);
+				d += C * 3;
+				for (var O = Rn(E), ee = (1 << O) - 1, k = Y(E, O, 1), D = 0; D < w;) {
+					var A = k[X(e, d, ee)];
+					d += A & 15;
+					var y = A >> 4;
+					if (y < 16) T[D++] = y;
+					else {
+						var j = 0, M = 0;
+						for (y == 16 ? (M = 3 + X(e, d, 3), d += 2, j = T[D - 1]) : y == 17 ? (M = 3 + X(e, d, 7), d += 3) : y == 18 && (M = 11 + X(e, d, 127), d += 7); M--;) T[D++] = j;
+					}
+				}
+				var N = T.subarray(0, S), P = T.subarray(S);
+				h = Rn(N), g = Rn(P), p = Y(N, h, 1), m = Y(P, g, 1);
+			} else Z(1);
+			if (d > _) {
+				c && Z(0);
+				break;
+			}
+		}
+		s && l(f + 131072);
+		for (var te = (1 << h) - 1, F = (1 << g) - 1, ne = d;; ne = d) {
+			var j = p[zn(e, d) & te], I = j >> 4;
+			if (d += j & 15, d > _) {
+				c && Z(0);
+				break;
+			}
+			if (j || Z(2), I < 256) n[f++] = I;
+			else if (I == 256) {
+				ne = d, p = null;
+				break;
+			} else {
+				var L = I - 254;
+				if (I > 264) {
+					var D = I - 257, R = bn[D];
+					L = X(e, d, (1 << R) - 1) + Tn[D], d += R;
+				}
+				var re = m[zn(e, d) & F], ie = re >> 4;
+				re || Z(3), d += re & 15;
+				var P = On[ie];
+				if (ie > 3) {
+					var R = xn[ie];
+					P += zn(e, d) & (1 << R) - 1, d += R;
+				}
+				if (d > _) {
+					c && Z(0);
+					break;
+				}
+				s && l(f + 131072);
+				var ae = f + L;
+				if (f < P) {
+					var oe = a - P, se = Math.min(P, ae);
+					for (oe + f < 0 && Z(3); f < se; ++f) n[f] = r[oe + f];
+				}
+				for (; f < ae; ++f) n[f] = n[f - P];
+			}
+		}
+		t.l = p, t.p = ne, t.b = f, t.f = u, p && (u = 1, t.m = h, t.d = m, t.n = g);
+	} while (!u);
+	return f != n.length && o ? Vn(n, 0, f) : n.subarray(0, f);
+}, Wn = function(e, t, n) {
+	n <<= t & 7;
+	var r = t / 8 | 0;
+	e[r] |= n, e[r + 1] |= n >> 8;
+}, Gn = function(e, t, n) {
+	n <<= t & 7;
+	var r = t / 8 | 0;
+	e[r] |= n, e[r + 1] |= n >> 8, e[r + 2] |= n >> 16;
+}, Kn = function(e, t) {
+	for (var n = [], r = 0; r < e.length; ++r) e[r] && n.push({
+		s: r,
+		f: e[r]
+	});
+	var i = n.length, a = n.slice();
+	if (!i) return {
+		t: $n,
+		l: 0
+	};
+	if (i == 1) {
+		var o = new K(n[0].s + 1);
+		return o[n[0].s] = 1, {
+			t: o,
+			l: 1
+		};
+	}
+	n.sort(function(e, t) {
+		return e.f - t.f;
+	}), n.push({
+		s: -1,
+		f: 25001
+	});
+	var s = n[0], c = n[1], l = 0, u = 1, d = 2;
+	for (n[0] = {
+		s: -1,
+		f: s.f + c.f,
+		l: s,
+		r: c
+	}; u != i - 1;) s = n[n[l].f < n[d].f ? l++ : d++], c = n[l != u && n[l].f < n[d].f ? l++ : d++], n[u++] = {
+		s: -1,
+		f: s.f + c.f,
+		l: s,
+		r: c
+	};
+	for (var f = a[0].s, r = 1; r < i; ++r) a[r].s > f && (f = a[r].s);
+	var p = new q(f + 1), m = qn(n[u - 1], p, 0);
+	if (m > t) {
+		var r = 0, h = 0, g = m - t, _ = 1 << g;
+		for (a.sort(function(e, t) {
+			return p[t.s] - p[e.s] || e.f - t.f;
+		}); r < i; ++r) {
+			var v = a[r].s;
+			if (p[v] > t) h += _ - (1 << m - p[v]), p[v] = t;
+			else break;
+		}
+		for (h >>= g; h > 0;) {
+			var y = a[r].s;
+			p[y] < t ? h -= 1 << t - p[y]++ - 1 : ++r;
+		}
+		for (; r >= 0 && h; --r) {
+			var b = a[r].s;
+			p[b] == t && (--p[b], ++h);
+		}
+		m = t;
+	}
+	return {
+		t: new K(p),
+		l: m
+	};
+}, qn = function(e, t, n) {
+	return e.s == -1 ? Math.max(qn(e.l, t, n + 1), qn(e.r, t, n + 1)) : t[e.s] = n;
+}, Jn = function(e) {
+	for (var t = e.length; t && !e[--t];);
+	for (var n = new q(++t), r = 0, i = e[0], a = 1, o = function(e) {
+		n[r++] = e;
+	}, s = 1; s <= t; ++s) if (e[s] == i && s != t) ++a;
+	else {
+		if (!i && a > 2) {
+			for (; a > 138; a -= 138) o(32754);
+			a > 2 && (o(a > 10 ? a - 11 << 5 | 28690 : a - 3 << 5 | 12305), a = 0);
+		} else if (a > 3) {
+			for (o(i), --a; a > 6; a -= 6) o(8304);
+			a > 2 && (o(a - 3 << 5 | 8208), a = 0);
+		}
+		for (; a--;) o(i);
+		a = 1, i = e[s];
+	}
+	return {
+		c: n.subarray(0, r),
+		n: t
+	};
+}, Yn = function(e, t) {
+	for (var n = 0, r = 0; r < t.length; ++r) n += e[r] * t[r];
+	return n;
+}, Xn = function(e, t, n) {
+	var r = n.length, i = Bn(t + 2);
+	e[i] = r & 255, e[i + 1] = r >> 8, e[i + 2] = e[i] ^ 255, e[i + 3] = e[i + 1] ^ 255;
+	for (var a = 0; a < r; ++a) e[i + a + 4] = n[a];
+	return (i + 4 + r) * 8;
+}, Zn = function(e, t, n, r, i, a, o, s, c, l, u) {
+	Wn(t, u++, n), ++i[256];
+	for (var d = Kn(i, 15), f = d.t, p = d.l, m = Kn(a, 15), h = m.t, g = m.l, _ = Jn(f), v = _.c, y = _.n, b = Jn(h), x = b.c, S = b.n, C = new q(19), w = 0; w < v.length; ++w) ++C[v[w] & 31];
+	for (var w = 0; w < x.length; ++w) ++C[x[w] & 31];
+	for (var T = Kn(C, 7), E = T.t, D = T.l, O = 19; O > 4 && !E[Sn[O - 1]]; --O);
+	var ee = l + 5 << 3, k = Yn(i, Mn) + Yn(a, Nn) + o, A = Yn(i, f) + Yn(a, h) + o + 14 + 3 * O + Yn(C, E) + 2 * C[16] + 3 * C[17] + 7 * C[18];
+	if (c >= 0 && ee <= k && ee <= A) return Xn(t, u, e.subarray(c, c + l));
+	var j, M, N, P;
+	if (Wn(t, u, 1 + (A < k)), u += 2, A < k) {
+		j = Y(f, p, 0), M = f, N = Y(h, g, 0), P = h;
+		var te = Y(E, D, 0);
+		Wn(t, u, y - 257), Wn(t, u + 5, S - 1), Wn(t, u + 10, O - 4), u += 14;
+		for (var w = 0; w < O; ++w) Wn(t, u + 3 * w, E[Sn[w]]);
+		u += 3 * O;
+		for (var F = [v, x], ne = 0; ne < 2; ++ne) for (var I = F[ne], w = 0; w < I.length; ++w) {
+			var L = I[w] & 31;
+			Wn(t, u, te[L]), u += E[L], L > 15 && (Wn(t, u, I[w] >> 5 & 127), u += I[w] >> 12);
+		}
+	} else j = Pn, M = Mn, N = In, P = Nn;
+	for (var w = 0; w < s; ++w) {
+		var R = r[w];
+		if (R > 255) {
+			var L = R >> 18 & 31;
+			Gn(t, u, j[L + 257]), u += M[L + 257], L > 7 && (Wn(t, u, R >> 23 & 31), u += bn[L]);
+			var re = R & 31;
+			Gn(t, u, N[re]), u += P[re], re > 3 && (Gn(t, u, R >> 5 & 8191), u += xn[re]);
+		} else Gn(t, u, j[R]), u += M[R];
+	}
+	return Gn(t, u, j[256]), u + M[256];
+}, Qn = /*#__PURE__*/ new yn([
+	65540,
+	131080,
+	131088,
+	131104,
+	262176,
+	1048704,
+	1048832,
+	2114560,
+	2117632
+]), $n = /*#__PURE__*/ new K(0), er = function(e, t, n, r, i, a) {
+	var o = a.z || e.length, s = new K(r + o + 5 * (1 + Math.ceil(o / 7e3)) + i), c = s.subarray(r, s.length - i), l = a.l, u = (a.r || 0) & 7;
+	if (t) {
+		u && (c[0] = a.r >> 3);
+		for (var d = Qn[t - 1], f = d >> 13, p = d & 8191, m = (1 << n) - 1, h = a.p || new q(32768), g = a.h || new q(m + 1), _ = Math.ceil(n / 3), v = 2 * _, y = function(t) {
+			return (e[t] ^ e[t + 1] << _ ^ e[t + 2] << v) & m;
+		}, b = new yn(25e3), x = new q(288), S = new q(32), C = 0, w = 0, T = a.i || 0, E = 0, D = a.w || 0, O = 0; T + 2 < o; ++T) {
+			var ee = y(T), k = T & 32767, A = g[ee];
+			if (h[k] = A, g[ee] = k, D <= T) {
+				var j = o - T;
+				if ((C > 7e3 || E > 24576) && (j > 423 || !l)) {
+					u = Zn(e, c, 0, b, x, S, w, E, O, T - O, u), E = C = w = 0, O = T;
+					for (var M = 0; M < 286; ++M) x[M] = 0;
+					for (var M = 0; M < 30; ++M) S[M] = 0;
+				}
+				var N = 2, P = 0, te = p, F = k - A & 32767;
+				if (j > 2 && ee == y(T - F)) for (var ne = Math.min(f, j) - 1, I = Math.min(32767, T), L = Math.min(258, j); F <= I && --te && k != A;) {
+					if (e[T + N] == e[T + N - F]) {
+						for (var R = 0; R < L && e[T + R] == e[T + R - F]; ++R);
+						if (R > N) {
+							if (N = R, P = F, R > ne) break;
+							for (var re = Math.min(F, R - 2), ie = 0, M = 0; M < re; ++M) {
+								var ae = T - F + M & 32767, oe = ae - h[ae] & 32767;
+								oe > ie && (ie = oe, A = ae);
+							}
+						}
+					}
+					k = A, A = h[k], F += k - A & 32767;
+				}
+				if (P) {
+					b[E++] = 268435456 | En[N] << 18 | kn[P];
+					var se = En[N] & 31, ce = kn[P] & 31;
+					w += bn[se] + xn[ce], ++x[257 + se], ++S[ce], D = T + N, ++C;
+				} else b[E++] = e[T], ++x[e[T]];
+			}
+		}
+		for (T = Math.max(T, D); T < o; ++T) b[E++] = e[T], ++x[e[T]];
+		u = Zn(e, c, l, b, x, S, w, E, O, T - O, u), l || (a.r = u & 7 | c[u / 8 | 0] << 3, u -= 7, a.h = g, a.p = h, a.i = T, a.w = D);
+	} else {
+		for (var T = a.w || 0; T < o + l; T += 65535) {
+			var le = T + 65535;
+			le >= o && (c[u / 8 | 0] = l, le = o), u = Xn(c, u + 1, e.subarray(T, le));
+		}
+		a.i = o;
+	}
+	return Vn(s, 0, r + Bn(u) + i);
+}, tr = /*#__PURE__*/ (function() {
+	for (var e = /* @__PURE__ */ new Int32Array(256), t = 0; t < 256; ++t) {
+		for (var n = t, r = 9; --r;) n = (n & 1 && -306674912) ^ n >>> 1;
+		e[t] = n;
+	}
+	return e;
+})(), nr = function() {
+	var e = -1;
+	return {
+		p: function(t) {
+			for (var n = e, r = 0; r < t.length; ++r) n = tr[n & 255 ^ t[r]] ^ n >>> 8;
+			e = n;
+		},
+		d: function() {
+			return ~e;
+		}
+	};
+}, rr = function(e, t, n, r, i) {
+	if (!i && (i = { l: 1 }, t.dictionary)) {
+		var a = t.dictionary.subarray(-32768), o = new K(a.length + e.length);
+		o.set(a), o.set(e, a.length), e = o, i.w = a.length;
+	}
+	return er(e, t.level == null ? 6 : t.level, t.mem == null ? i.l ? Math.ceil(Math.max(8, Math.min(13, Math.log(e.length))) * 1.5) : 20 : 12 + t.mem, n, r, i);
+}, ir = function(e, t) {
+	var n = {};
+	for (var r in e) n[r] = e[r];
+	for (var r in t) n[r] = t[r];
+	return n;
+}, ar = function(e, t) {
+	return e[t] | e[t + 1] << 8;
+}, or = function(e, t) {
+	return (e[t] | e[t + 1] << 8 | e[t + 2] << 16 | e[t + 3] << 24) >>> 0;
+}, sr = function(e, t) {
+	return or(e, t) + or(e, t + 4) * 4294967296;
+}, Q = function(e, t, n) {
+	for (; n; ++t) e[t] = n, n >>>= 8;
+};
+function cr(e, t) {
+	return rr(e, t || {}, 0, 0);
+}
+var lr = /* @__PURE__ */ function() {
+	function e(e, t) {
+		typeof e == "function" && (t = e, e = {}), this.ondata = t;
+		var n = e && e.dictionary && e.dictionary.subarray(-32768);
+		this.s = {
+			i: 0,
+			b: n ? n.length : 0
+		}, this.o = new K(32768), this.p = new K(0), n && this.o.set(n);
+	}
+	return e.prototype.e = function(e) {
+		if (this.ondata || Z(5), this.d && Z(4), !this.p.length) this.p = e;
+		else if (e.length) {
+			var t = new K(this.p.length + e.length);
+			t.set(this.p), t.set(e, this.p.length), this.p = t;
+		}
+	}, e.prototype.c = function(e) {
+		this.s.i = +(this.d = e || !1);
+		var t = this.s.b, n = Un(this.p, this.s, this.o);
+		this.ondata(Vn(n, t, this.s.b), this.d), this.o = Vn(n, this.s.b - 32768), this.s.b = this.o.length, this.p = Vn(this.p, this.s.p / 8 | 0), this.s.p &= 7;
+	}, e.prototype.push = function(e, t) {
+		this.e(e), this.c(t);
+	}, e;
+}(), ur = function(e, t, n, r) {
+	for (var i in e) {
+		var a = e[i], o = t + i, s = r;
+		Array.isArray(a) && (s = ir(r, a[1]), a = a[0]), ArrayBuffer.isView(a) ? n[o] = [a, s] : (n[o += "/"] = [new K(0), s], ur(a, o, n, r));
+	}
+}, dr = typeof TextEncoder < "u" && /*#__PURE__*/ new TextEncoder(), fr = typeof TextDecoder < "u" && /*#__PURE__*/ new TextDecoder();
+try {
+	fr.decode($n, { stream: !0 });
+} catch {}
+var pr = function(e) {
+	for (var t = "", n = 0;;) {
+		var r = e[n++], i = (r > 127) + (r > 223) + (r > 239);
+		if (n + i > e.length) return {
+			s: t,
+			r: Vn(e, n - 1)
+		};
+		i ? i == 3 ? (r = ((r & 15) << 18 | (e[n++] & 63) << 12 | (e[n++] & 63) << 6 | e[n++] & 63) - 65536, t += String.fromCharCode(55296 | r >> 10, 56320 | r & 1023)) : i & 1 ? t += String.fromCharCode((r & 31) << 6 | e[n++] & 63) : t += String.fromCharCode((r & 15) << 12 | (e[n++] & 63) << 6 | e[n++] & 63) : t += String.fromCharCode(r);
+	}
+};
+function mr(e, t) {
+	if (t) {
+		for (var n = new K(e.length), r = 0; r < e.length; ++r) n[r] = e.charCodeAt(r);
+		return n;
+	}
+	if (dr) return dr.encode(e);
+	for (var i = e.length, a = new K(e.length + (e.length >> 1)), o = 0, s = function(e) {
+		a[o++] = e;
+	}, r = 0; r < i; ++r) {
+		if (o + 5 > a.length) {
+			var c = new K(o + 8 + (i - r << 1));
+			c.set(a), a = c;
+		}
+		var l = e.charCodeAt(r);
+		l < 128 || t ? s(l) : l < 2048 ? (s(192 | l >> 6), s(128 | l & 63)) : l > 55295 && l < 57344 ? (l = 65536 + (l & 1047552) | e.charCodeAt(++r) & 1023, s(240 | l >> 18), s(128 | l >> 12 & 63), s(128 | l >> 6 & 63), s(128 | l & 63)) : (s(224 | l >> 12), s(128 | l >> 6 & 63), s(128 | l & 63));
+	}
+	return Vn(a, 0, o);
+}
+function hr(e, t) {
+	if (t) {
+		for (var n = "", r = 0; r < e.length; r += 16384) n += String.fromCharCode.apply(null, e.subarray(r, r + 16384));
+		return n;
+	}
+	if (fr) return fr.decode(e);
+	var i = pr(e), a = i.s, n = i.r;
+	return n.length && Z(8), a;
+}
+var gr = function(e, t, n, r, i, a, o) {
+	var s = i == 4294967295, c = a == 4294967295, l = o == 4294967295, u = t + n, d = s + c + l;
+	if (r && d) {
+		for (; t + 4 < u; t += 4 + ar(e, t + 2)) if (ar(e, t) == 1) return [
+			s ? sr(e, t + 4 + 8 * c) : i,
+			c ? sr(e, t + 4) : a,
+			l ? sr(e, t + 4 + 8 * (c + s)) : o,
+			1
+		];
+		r < 2 && Z(13);
+	}
+	return [
+		i,
+		a,
+		o,
+		0
+	];
+}, _r = function(e) {
+	var t = 0;
+	if (e) for (var n in e) {
+		var r = e[n].length;
+		r > 65535 && Z(9), t += r + 4;
+	}
+	return t;
+}, vr = function(e, t, n, r, i, a, o, s) {
+	var c = r.length, l = n.extra, u = s && s.length, d = _r(l);
+	Q(e, t, o == null ? 67324752 : 33639248), t += 4, o != null && (e[t++] = 20, e[t++] = n.os), e[t] = 20, t += 2, e[t++] = n.flag << 1 | (a < 0 && 8), e[t++] = i && 8, e[t++] = n.compression & 255, e[t++] = n.compression >> 8;
+	var f = new Date(n.mtime == null ? Date.now() : n.mtime), p = f.getFullYear() - 1980;
+	if ((p < 0 || p > 119) && Z(10), Q(e, t, p << 25 | f.getMonth() + 1 << 21 | f.getDate() << 16 | f.getHours() << 11 | f.getMinutes() << 5 | f.getSeconds() >> 1), t += 4, a != -1 && (Q(e, t, n.crc), Q(e, t + 4, a < 0 ? -a - 2 : a), Q(e, t + 8, n.size)), Q(e, t + 12, c), Q(e, t + 14, d), t += 16, o != null && (Q(e, t, u), Q(e, t + 6, n.attrs), Q(e, t + 10, o), t += 14), e.set(r, t), t += c, d) for (var m in l) {
+		var h = l[m], g = h.length;
+		Q(e, t, +m), Q(e, t + 2, g), e.set(h, t + 4), t += 4 + g;
+	}
+	return u && (e.set(s, t), t += u), t;
+}, yr = function(e, t, n, r, i) {
+	Q(e, t, 101010256), Q(e, t + 8, n), Q(e, t + 10, n), Q(e, t + 12, r), Q(e, t + 16, i);
+};
+function br(e, t) {
+	t ||= {};
+	var n = {}, r = [];
+	ur(e, "", n, t);
+	var i = 0, a = 0;
+	for (var o in n) {
+		var s = n[o], c = s[0], l = s[1], u = l.level == 0 ? 0 : 8, d = mr(o), f = d.length, p = l.comment, m = p && mr(p), h = m && m.length, g = _r(l.extra);
+		f > 65535 && Z(11);
+		var _ = u ? cr(c, l) : c, v = _.length, y = nr();
+		y.p(c), r.push(ir(l, {
+			size: c.length,
+			crc: y.d(),
+			c: _,
+			f: d,
+			m,
+			u: f != o.length || m && p.length != h,
+			o: i,
+			compression: u
+		})), i += 30 + f + g + v, a += 76 + 2 * (f + g) + (h || 0) + v;
+	}
+	for (var b = new K(a + 22), x = i, S = a - i, C = 0; C < r.length; ++C) {
+		var d = r[C];
+		vr(b, d.o, d, d.f, d.u, d.c.length);
+		var w = 30 + d.f.length + _r(d.extra);
+		b.set(d.c, d.o + w), vr(b, i, d, d.f, d.u, d.c.length, d.o, d.m), i += 16 + w + (d.m ? d.m.length : 0);
+	}
+	return yr(b, i, r.length, S, x), b;
+}
+var xr = /* @__PURE__ */ function() {
+	function e() {}
+	return e.prototype.push = function(e, t) {
+		this.ondata(null, e, t);
+	}, e.compression = 0, e;
+}(), Sr = /* @__PURE__ */ function() {
+	function e() {
+		var e = this;
+		this.i = new lr(function(t, n) {
+			e.ondata(null, t, n);
+		});
+	}
+	return e.prototype.push = function(e, t) {
+		try {
+			this.i.push(e, t);
+		} catch (e) {
+			this.ondata(e, null, t);
+		}
+	}, e.compression = 8, e;
+}(), Cr = /* @__PURE__ */ function() {
+	function e(e) {
+		this.onfile = e, this.k = [], this.o = { 0: xr }, this.p = $n;
+	}
+	return e.prototype.push = function(e, t) {
+		var n = this;
+		if (this.onfile || Z(5), this.p || Z(4), this.c > 0) {
+			var r = Math.min(this.c, e.length), i = e.subarray(0, r);
+			if (this.c -= r, this.d ? this.d.push(i, !this.c) : this.k[0].push(i), e = e.subarray(r), e.length) return this.push(e, t);
+		} else {
+			var a = 0, o = 0, s = void 0, c = void 0;
+			this.p.length ? e.length ? (c = new K(this.p.length + e.length), c.set(this.p), c.set(e, this.p.length)) : c = this.p : c = e;
+			for (var l = c.length, u = this.c, d = u && this.d, f = function() {
+				var e = or(c, o);
+				if (e == 67324752) {
+					a = 1, s = o, p.d = null, p.c = 0;
+					var t = ar(c, o + 6), r = ar(c, o + 8), i = t & 2048, d = t & 8, f = ar(c, o + 26), m = ar(c, o + 28);
+					if (l > o + 30 + f + m) {
+						var h = [];
+						p.k.unshift(h), a = 2;
+						var g = or(c, o + 18), _ = or(c, o + 22), v = hr(c.subarray(o + 30, o += 30 + f), !i), y = gr(c, o, m, 2, g, _, 0), b = y[0], x = y[1], S = y[3];
+						d && (b = -1 - S), o += m, p.c = b;
+						var C, w = {
+							name: v,
+							compression: r,
+							start: function() {
+								if (w.ondata || Z(5), !b) w.ondata(null, $n, !0);
+								else {
+									var e = n.o[r];
+									e || w.ondata(Z(14, "unknown compression type " + r, 1), null, !1), C = b < 0 ? new e(v) : new e(v, b, x), C.ondata = function(e, t, n) {
+										w.ondata(e, t, n);
+									};
+									for (var t = 0, i = h; t < i.length; t++) {
+										var a = i[t];
+										C.push(a, !1);
+									}
+									n.k[0] == h && n.c ? n.d = C : C.push($n, !0);
+								}
+							},
+							terminate: function() {
+								C && C.terminate && C.terminate();
+							}
+						};
+						b >= 0 && (w.size = b, w.originalSize = x), p.onfile(w);
+					}
+					return "break";
+				}
+				if (u) {
+					if (e == 134695760) return s = o += 12 + (u == -2 && 8), a = 3, p.c = 0, "break";
+					if (e == 33639248) return s = o -= 4, a = 3, p.c = 0, "break";
+				}
+			}, p = this; o < l - 4 && f() !== "break"; ++o);
+			if (this.p = $n, u < 0) {
+				var m = a ? c.subarray(0, s - 12 - (u == -2 && 8) - (or(c, s - 16) == 134695760 && 4)) : c.subarray(0, o);
+				d ? d.push(m, !!a) : this.k[+(a == 2)].push(m);
+			}
+			if (a & 2) return this.push(c.subarray(o), t);
+			this.p = c.subarray(o);
+		}
+		t && (this.c && Z(13), this.p = null);
+	}, e.prototype.register = function(e) {
+		this.o[e.compression] = e;
+	}, e;
+}();
+function wr(e, t, n) {
+	let r = URL.createObjectURL(new Blob([e], { type: n })), i = document.createElement("a");
+	i.href = r, i.download = t, i.click(), setTimeout(() => URL.revokeObjectURL(r), 1e3);
+}
+function Tr(e) {
+	return br(Object.fromEntries(Object.entries(e).map(([e, t]) => [e, [mr(t), { mtime: /* @__PURE__ */ new Date("2000-01-01T00:00:00Z") }]])), { level: 6 });
+}
+function Er(e) {
+	if (e.byteLength > 20971520) throw Error("invalid_file");
+	let t = /* @__PURE__ */ new Set(["metadata.json", ...i.map((e) => `${e}.csv`)]), n = {}, r = 0, a, o = new Cr((e) => {
+		if (!t.has(e.name) || e.name in n || (e.originalSize ?? 0) > 20971520) {
+			a = /* @__PURE__ */ Error("invalid_file"), e.terminate();
+			return;
+		}
+		n[e.name] = "";
+		let i = [];
+		e.ondata = (t, o, s) => {
+			if (t) a = /* @__PURE__ */ Error("invalid_file"), e.terminate();
+			else if (r += o.byteLength, r > 20971520) a = /* @__PURE__ */ Error("invalid_file"), e.terminate();
+			else if (i.push(o), s) {
+				let t = new Uint8Array(i.reduce((e, t) => e + t.byteLength, 0)), r = 0;
+				for (let e of i) t.set(e, r), r += e.byteLength;
+				n[e.name] = hr(t);
+			}
+		}, e.start();
+	});
+	if (o.register(Sr), o.push(e, !0), a) throw Error("invalid_file");
+	if (Object.keys(n).length === t.size) return n;
+	let s = JSON.parse(n["metadata.json"] ?? "null"), c = {
+		"seed_lots.csv": 4,
+		"cultivation_journal.csv": 4,
+		"bed_layouts.csv": 5,
+		"bed_plantings.csv": 5
+	};
+	if (!s || typeof s.schema_version != "number" || [...t].some((e) => !(e in n) && !(s.schema_version < (c[e] ?? 1)))) throw Error("invalid_file");
+	return n;
+}
+// src/panel.ts
+var Dr = [
 	"overview",
 	"calendar",
 	"bedplan",
@@ -11902,7 +12752,7 @@ var yr = ue`
 	"neighbors",
 	"seeds",
 	"settings"
-], Q = [
+], Or = [
 	"indoors",
 	"direct",
 	"prick_out",
@@ -11912,7 +12762,7 @@ var yr = ue`
 	"prune",
 	"harvest",
 	"other"
-], xr = {
+], kr = {
 	temperature: "M9 14V5a3 3 0 0 1 6 0v9a5 5 0 1 1-6 0M12 8v10",
 	clock: "M12 8v4l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0",
 	ruler: "M3 7l4-4 14 14-4 4zM7 7l2-2M10 10l2-2M13 13l2-2",
@@ -11938,18 +12788,18 @@ var yr = ue`
 	check: "M4 12l5 5L20 6"
 };
 function $(e) {
-	return B`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d=${xr[e] ?? xr.plants}></path></svg>`;
+	return B`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d=${kr[e] ?? kr.plants}></path></svg>`;
 }
-function Sr() {
+function Ar() {
 	try {
 		return localStorage.getItem("garden-planner-language") ?? "";
 	} catch {
 		return "";
 	}
 }
-var Cr = class extends pt {
+var jr = class extends U {
 	constructor(...e) {
-		super(...e), this.personalReminders = null, this.reminderConfirmed = null, this.reminderPending = /* @__PURE__ */ new Map(), this.reminderSaving = !1, this.reminderTasksDirty = !1, this.reminderTaskVersion = 0, this.navigationGeneration = 0, this.reminderQuery = "", this.preferencesGeneration = 0, this.capabilities = null, this.hostSettings = null, this.hostDraftRevision = 0, this.hostDraft = null, this.deliveries = [], this.page = "overview", this.tables = s(), this.loaded = !1, this.busy = !1, this.error = "", this.toast = "", this.languagePreference = Sr(), this.query = "", this.category = "", this.method = "", this.sort = "name", this.showArchived = !1, this.calendarMode = "month", this.anchor = "", this.calendarCategories = [], this.calendarActivities = [], this.selected = null, this.editor = null, this.sensorOpen = !1, this.sensorIndex = -1, this.sensorAbove = !1, this.sensorMaxHeight = 240, this.completing = null, this.neighborPlant = "", this.neighborQuery = "", this.neighborEditor = null, this.postponedTask = null, this.postponeDate = "", this.weatherLoading = !1, this.stockPlant = "", this.cultureView = "list", this.gardenCulture = "", this.harvestBy = "plant", this.harvestYear = "", this.harvestPlant = "", this.harvestVariety = "", this.harvestLocation = "", this.imageLoading = !1, this.imageGeneration = 0, this.matrixQuery = "", this.cultureScope = "current", this.historySuccessOnly = !1, this.layoutNodes = /* @__PURE__ */ new Set(), this.seedSaving = !1, this.seedFailed = !1, this.seedFlight = /* @__PURE__ */ new Map(), this.seedDraft = /* @__PURE__ */ new Map(), this.seedRevisions = /* @__PURE__ */ new Map(), this.seedQuery = "", this.seedFilter = "", this.deleting = null, this.reviewed = null, this.importMode = "merge", this.replaceConfirmed = !1, this.backups = [], this.historyYear = "", this.historyPlant = "", this.boundUser = "", this.connectionGeneration = 0, this.loadGeneration = 0, this.reconnect = () => {
+		super(...e), this.personalReminders = null, this.reminderConfirmed = null, this.reminderPending = /* @__PURE__ */ new Map(), this.reminderSaving = !1, this.reminderTasksDirty = !1, this.reminderTaskVersion = 0, this.navigationGeneration = 0, this.reminderQuery = "", this.preferencesGeneration = 0, this.capabilities = null, this.hostSettings = null, this.hostDraftRevision = 0, this.hostDraft = null, this.deliveries = [], this.page = "overview", this.tables = s(), this.loaded = !1, this.busy = !1, this.error = "", this.toast = "", this.languagePreference = Ar(), this.query = "", this.category = "", this.method = "", this.sort = "name", this.showArchived = !1, this.calendarMode = "month", this.anchor = "", this.calendarCategories = [], this.calendarActivities = [], this.selected = null, this.editor = null, this.sensorOpen = !1, this.sensorIndex = -1, this.sensorAbove = !1, this.sensorMaxHeight = 240, this.completing = null, this.neighborPlant = "", this.neighborQuery = "", this.neighborEditor = null, this.postponedTask = null, this.postponeDate = "", this.weatherLoading = !1, this.stockPlant = "", this.cultureView = "list", this.gardenCulture = "", this.harvestBy = "plant", this.harvestYear = "", this.harvestPlant = "", this.harvestVariety = "", this.harvestLocation = "", this.imageLoading = !1, this.editorAiLoading = !1, this.imageGeneration = 0, this.matrixQuery = "", this.cultureScope = "current", this.historySuccessOnly = !1, this.layoutNodes = /* @__PURE__ */ new Set(), this.seedSaving = !1, this.seedFailed = !1, this.seedFlight = /* @__PURE__ */ new Map(), this.seedDraft = /* @__PURE__ */ new Map(), this.seedRevisions = /* @__PURE__ */ new Map(), this.seedQuery = "", this.seedFilter = "", this.deleting = null, this.reviewed = null, this.importMode = "merge", this.replaceConfirmed = !1, this.backups = [], this.historyYear = "", this.historyPlant = "", this.boundUser = "", this.connectionGeneration = 0, this.loadGeneration = 0, this.reconnect = () => {
 			this.refresh();
 		}, this.dialogTriggers = /* @__PURE__ */ new Map(), this.rememberTrigger = (e) => {
 			let t = e.composedPath().find((e) => e instanceof HTMLElement && e.matches("button, input, select, a[href]"));
@@ -11997,7 +12847,7 @@ var Cr = class extends pt {
 		};
 	}
 	static {
-		this.styles = yr;
+		this.styles = Pt;
 	}
 	static {
 		this.properties = {
@@ -12039,6 +12889,7 @@ var Cr = class extends pt {
 			neighborQuery: { state: !0 },
 			seedDraft: { state: !0 },
 			imageLoading: { state: !0 },
+			editorAiLoading: { state: !0 },
 			matrixQuery: { state: !0 },
 			postponedTask: { state: !0 },
 			postponeDate: { state: !0 },
@@ -12125,7 +12976,7 @@ var Cr = class extends pt {
 	async bind() {
 		this.flushReminderChanges(), this.saveSeedInventory();
 		let e = ++this.connectionGeneration;
-		if (this.loadGeneration++, this.boundConnection?.removeEventListener?.("ready", this.reconnect), this.unsubscribe?.().catch(() => void 0), this.unsubscribe = void 0, this.boundConnection = this.hass?.connection, this.boundUser = this.hass?.user?.id ?? "", this.api = this.hass?.user ? new nn(this.hass) : void 0, this.tables = s(), this.personalReminders = null, this.reminderConfirmed = null, this.reminderPending = /* @__PURE__ */ new Map(), this.reminderFlush = void 0, this.reminderSaving = !1, this.reminderTasksDirty = !1, this.reminderTaskVersion = 0, this.navigationGeneration++, this.preferencesGeneration++, this.capabilities = null, this.hostSettings = null, this.hostDraft = null, this.deliveries = [], this.loaded = !1, this.selected = null, this.editor = null, this.deleting = null, this.completing = null, this.neighborEditor = null, this.neighborPlant = "", this.neighborQuery = "", this.resetSeeds(), this.weather = void 0, this.weatherLoading = !1, this.postponedTask = null, this.stockPlant = "", this.gardenCulture = "", this.cultureView = "list", this.harvestYear = this.harvestPlant = this.harvestVariety = this.harvestLocation = "", this.seedQuery = "", this.seedFilter = "", this.cultureScope = "current", this.historySuccessOnly = !1, this.reviewed = null, this.backups = [], this.lastTrigger = void 0, this.dialogTriggers.clear(), this.error = "", this.toast = "", this.busy = !1, this.toastTimer && clearTimeout(this.toastTimer), this.api && this.boundConnection) {
+		if (this.loadGeneration++, this.boundConnection?.removeEventListener?.("ready", this.reconnect), this.unsubscribe?.().catch(() => void 0), this.unsubscribe = void 0, this.boundConnection = this.hass?.connection, this.boundUser = this.hass?.user?.id ?? "", this.api = this.hass?.user ? new Ft(this.hass) : void 0, this.renderRoot.querySelector("garden-image-viewer")?.close(), this.tables = s(), this.personalReminders = null, this.reminderConfirmed = null, this.reminderPending = /* @__PURE__ */ new Map(), this.reminderFlush = void 0, this.reminderSaving = !1, this.reminderTasksDirty = !1, this.reminderTaskVersion = 0, this.navigationGeneration++, this.preferencesGeneration++, this.capabilities = null, this.hostSettings = null, this.hostDraft = null, this.deliveries = [], this.loaded = !1, this.selected = null, this.editor = null, this.deleting = null, this.completing = null, this.neighborEditor = null, this.neighborPlant = "", this.neighborQuery = "", this.resetSeeds(), this.weather = void 0, this.weatherLoading = !1, this.postponedTask = null, this.stockPlant = "", this.gardenCulture = "", this.cultureView = "list", this.harvestYear = this.harvestPlant = this.harvestVariety = this.harvestLocation = "", this.seedQuery = "", this.seedFilter = "", this.cultureScope = "current", this.historySuccessOnly = !1, this.reviewed = null, this.backups = [], this.lastTrigger = void 0, this.dialogTriggers.clear(), this.error = "", this.toast = "", this.busy = !1, this.toastTimer && clearTimeout(this.toastTimer), this.api && this.boundConnection) {
 			this.anchor ||= this.today, this.boundConnection.addEventListener?.("ready", this.reconnect);
 			try {
 				let t = await this.api.subscribe(() => {
@@ -12150,7 +13001,7 @@ var Cr = class extends pt {
 			if (e !== this.loadGeneration || !this.isConnected) return;
 			this.tables = t, this.capabilities = n, n.can_edit || (this.neighborEditor = null, this.postponedTask && !this.postponedTask.data.personal_generated && (this.postponedTask = null), this.resetSeeds(), this.completing && !this.completing.data.personal_generated && (this.completing = null)), this.loaded = !0, this.capabilities?.weather && this.loadWeather(), this.error = "", this.page === "reminders" && await this.loadPersonalReminders();
 		} catch (t) {
-			e === this.loadGeneration && (this.error = y(this.language, t), t && typeof t == "object" && "code" in t && t.code === "unauthorized" && (this.tables = s(), this.personalReminders = null, this.completing = null, this.neighborEditor = null, this.resetSeeds(), this.preferencesGeneration++, this.capabilities = null, this.selected = null, this.postponedTask = null, this.weather = void 0, this.editor = null, this.loaded = !0));
+			e === this.loadGeneration && (this.error = y(this.language, t), t && typeof t == "object" && "code" in t && t.code === "unauthorized" && (this.renderRoot.querySelector("garden-image-viewer")?.close(), this.tables = s(), this.personalReminders = null, this.completing = null, this.neighborEditor = null, this.resetSeeds(), this.preferencesGeneration++, this.capabilities = null, this.selected = null, this.postponedTask = null, this.weather = void 0, this.editor = null, this.loaded = !0));
 		}
 	}
 	announce(e) {
@@ -12198,24 +13049,24 @@ var Cr = class extends pt {
 		return this.tables.growing_windows.filter((t) => a(t, "plant_id") === e).sort((e, t) => this.compareWindows(e, t));
 	}
 	compareWindows(e, t) {
-		return Q.indexOf(a(e, "activity")) - Q.indexOf(a(t, "activity")) || Number(e.data.start_month) - Number(t.data.start_month) || Number(e.data.start_day) - Number(t.data.start_day) || this.nameFor(a(e, "plant_id"), "plants").localeCompare(this.nameFor(a(t, "plant_id"), "plants"), this.language) || e.id.localeCompare(t.id);
+		return Or.indexOf(a(e, "activity")) - Or.indexOf(a(t, "activity")) || Number(e.data.start_month) - Number(t.data.start_month) || Number(e.data.start_day) - Number(t.data.start_day) || this.nameFor(a(e, "plant_id"), "plants").localeCompare(this.nameFor(a(t, "plant_id"), "plants"), this.language) || e.id.localeCompare(t.id);
 	}
 	status(e) {
 		return te(e, this.tables.cultivation_events);
 	}
 	startEditor(e, t, n = {}) {
 		if ((e === "cultivations" || e === "cultivation_events") && t?.image_present || e === "growing_windows" && t?.pruning_image_count) this.editJournal(t, e);
-		else if (this.imageGeneration++, this.imageLoading = !1, this.sensorOpen = !1, this.sensorIndex = -1, this.error = "", this.editor = {
+		else if (this.imageGeneration++, this.imageLoading = !1, this.editorAiLoading = !1, this.sensorOpen = !1, this.sensorIndex = -1, this.error = "", this.editor = {
 			table: e,
 			record: t,
-			draft: t ? structuredClone(t.data) : ln(e, this.timeZone, n)
+			draft: t ? structuredClone(t.data) : _n(e, this.timeZone, n)
 		}, e === "cultivations" && this.editor) {
 			let e = t?.data.snapshot, n = this.tables.plants.find((e) => e.id === this.editor.draft.plant_id);
 			this.editor.draft.frost_sensitive = t?.data.frost_sensitive ?? e?.plant?.frost_sensitive ?? n?.data.frost_sensitive ?? !1;
 		}
 	}
 	fieldList(e) {
-		return cn(e.table, e.draft, this.tables, this.language, !!e.record);
+		return gn(e.table, e.draft, this.tables, this.language, !!e.record);
 	}
 	changeField(e, t) {
 		if (!this.editor) return;
@@ -12223,7 +13074,7 @@ var Cr = class extends pt {
 			...this.editor.draft,
 			[e]: t
 		};
-		if (this.editor.table === "growing_windows" && e === "activity" && t !== "prune" && (n.pruning_images = [], this.imageGeneration++, this.imageLoading = !1), e !== "plant_id" || this.editor.record && this.editor.table !== "seed_lots" || (n = {
+		if (this.editor.table === "growing_windows" && e === "activity" && t !== "prune" && (n.pruning_images = [], this.imageGeneration++, this.imageLoading = !1, this.editorAiLoading = !1), e !== "plant_id" || this.editor.record && this.editor.table !== "seed_lots" || (n = {
 			...n,
 			variety_id: ""
 		}), e === "plant_id" && this.editor.table === "cultivations" && !this.editor.record && (n = {
@@ -12246,7 +13097,7 @@ var Cr = class extends pt {
 		if (e.preventDefault(), !this.editor || this.busy || this.imageLoading || !e.currentTarget.reportValidity()) return;
 		let t = this.editor, n;
 		try {
-			n = un(t.table, t.draft, this.fieldList(t), t.record);
+			n = vn(t.table, t.draft, this.fieldList(t), t.record);
 		} catch {
 			this.error = this.tr("numberRange");
 			return;
@@ -12417,7 +13268,7 @@ var Cr = class extends pt {
 		let r = ++this.imageGeneration, i = this.connectionGeneration;
 		this.imageLoading = !0, this.error = "";
 		try {
-			let e = await tn(n);
+			let e = await It(n, ["plants", "varieties"].includes(this.editor.table));
 			r === this.imageGeneration && i === this.connectionGeneration && this.editor && this.editable && this.changeField("image_data", e);
 		} catch {
 			r === this.imageGeneration && i === this.connectionGeneration && this.editor && (this.error = this.tr("imageInvalid"));
@@ -12435,6 +13286,8 @@ var Cr = class extends pt {
       ></garden-journal-photo>`;
 		let r = a(e, "image_data");
 		return r.startsWith("data:image/png;base64,") ? z`<img
+          role="button"
+          tabindex="0"
           class=${t}
           src=${r}
           alt=${a(e, "name") || a(e, "title") || this.tr("imagePreview")}
@@ -12455,7 +13308,7 @@ var Cr = class extends pt {
 		this.imageLoading = !0, this.error = "";
 		try {
 			let e = [];
-			for (let t of n) e.push(await tn(t));
+			for (let t of n) e.push(await It(t));
 			a === this.imageGeneration && o === this.connectionGeneration && this.editor?.draft.activity === "prune" && this.editable && this.changeField("pruning_images", [...i, ...e]);
 		} catch {
 			a === this.imageGeneration && (this.error = this.tr("imageInvalid"));
@@ -12473,15 +13326,70 @@ var Cr = class extends pt {
           </div>
         </section>` : H;
 	}
+	async generateEditorImage(e) {
+		let t = this.editor;
+		if (!t || !this.api || !this.editable || this.busy || this.imageLoading) return;
+		let n = Array.isArray(t.draft.pruning_images) ? t.draft.pruning_images : [];
+		if (e === "prune" && n.length >= 3) {
+			this.error = this.tr("pruningImagesLimit");
+			return;
+		}
+		let r = ++this.imageGeneration, i = this.connectionGeneration;
+		this.imageLoading = !0, this.editorAiLoading = !0, this.error = "";
+		let a = structuredClone(t.draft);
+		delete a.image_data, delete a.pruning_images;
+		try {
+			let o = await this.api.command("ai_editor_image", e === "plant" ? {
+				kind: e,
+				plant: a
+			} : {
+				kind: e,
+				plant_id: String(a.plant_id || ""),
+				window: a
+			});
+			if (![
+				"/api/",
+				"/media/",
+				"/ai_task/"
+			].some((e) => o.url.startsWith(e))) throw Error("Invalid image URL");
+			let s = await this.hass.fetchWithAuth(o.url);
+			if (!s.ok) throw Error("Image download failed");
+			let c = await s.blob(), l = await It(new File([c], "ai-image.png", { type: c.type }), e === "plant");
+			if (r === this.imageGeneration && i === this.connectionGeneration && this.editor === t && this.editable) {
+				this.changeField(e === "plant" ? "image_data" : "pruning_images", e === "plant" ? l : [...n, l]);
+				let t = this.language === "de" ? e === "plant" ? "KI-generiertes Pflanzenbild" : "KI-Rückschnittskizze; Schnittpositionen prüfen" : e === "plant" ? "AI-generated plant image" : "AI pruning diagram; verify cut positions", r = String(a.source || "");
+				r.includes(t) || this.changeField("source", [r, t].filter(Boolean).join(" · "));
+			}
+		} catch (e) {
+			r === this.imageGeneration && this.editor === t && (this.error = zt(e, this.language));
+		} finally {
+			r === this.imageGeneration && (this.imageLoading = !1, this.editorAiLoading = !1);
+		}
+	}
+	editorAiButton(e) {
+		return z`<button
+        type="button"
+        ?disabled=${this.busy || this.imageLoading}
+        @click=${() => this.generateEditorImage(e)}
+      >
+        ✧
+        ${this.language === "de" ? e === "plant" ? "Pflanzenbild mit KI erzeugen (API-Kosten)" : "Rückschnittskizze mit KI ergänzen (API-Kosten)" : e === "plant" ? "Generate plant image with AI (API costs)" : "Add AI pruning diagram (API costs)"}</button
+      ><small class="muted"
+        >${this.language === "de" ? e === "plant" ? "Das neue Bild wird als Vorschau angezeigt und ersetzt das bisherige Bild erst beim Speichern." : "Die neue Skizze wird erst mit Speichern übernommen. Vorhandene Schnittskizzen bleiben erhalten; zum Ersetzen zuerst das gewünschte Bild entfernen." : e === "plant" ? "The new image is previewed and replaces the existing image only when saved." : "The new diagram is applied only when saved. Existing diagrams are retained; remove an image first to replace it."}</small
+      >${this.editorAiLoading ? z`<p role="status">${this.language === "de" ? "Das KI-Bild wird erzeugt. Bitte warten und das Formular geöffnet lassen." : "Generating the AI image. Please wait and keep the form open."}</p>` : H}`;
+	}
 	renderPruningImageEditor() {
 		let e = this.editor;
 		if (e?.table !== "growing_windows" || e.draft.activity !== "prune") return H;
 		let t = e.draft.pruning_images, n = Array.isArray(t) ? t : [];
 		return z`<section class="pruning-editor">
       <h3>${this.tr("pruningImages")} (${n.length}/3)</h3>
+      ${n.length < 3 ? this.editorAiButton("prune") : H}
       <div class="pruning-gallery">
         ${n.map((e, t) => z`<figure>
               <img
+                role="button"
+                tabindex="0"
                 src=${String(e)}
                 alt=${`${this.tr("imagePreview")} ${t + 1}`}
               /><button
@@ -12513,17 +13421,28 @@ var Cr = class extends pt {
 			"cultivations",
 			"cultivation_events"
 		].includes(e.table) ? H : z`<section class="image-editor">
-      ${typeof e.draft.image_data == "string" && e.draft.image_data ? z`<img class="plant-photo" src=${e.draft.image_data} alt=${this.tr("imagePreview")} />` : H}
-      <div>
-        <label
-          >${this.tr("uploadImage")}<input
+      ${typeof e.draft.image_data == "string" && e.draft.image_data ? z`<img role="button" tabindex="0" class="plant-photo" src=${e.draft.image_data} alt=${this.tr("imagePreview")} />` : H}
+      <div class="image-editor-controls">
+        <div class="image-upload-action">
+          <button
+            type="button"
+            ?disabled=${this.busy || this.imageLoading}
+            @click=${() => this.renderRoot.querySelector("#editor-image-upload")?.click()}
+          >
+            ${$("plus")}${this.tr("uploadImage")}</button
+          ><input
+            id="editor-image-upload"
             type="file"
+            hidden
+            aria-label=${this.tr("uploadImage")}
             accept="image/jpeg,image/png,image/webp"
             ?disabled=${this.busy || this.imageLoading}
             @change=${this.uploadImage}
-        /></label>
+          />
+        </div>
         ${["cultivation_journal", "cultivation_events"].includes(e.table) ? z`<label class="camera-input">${this.tr("takePhoto")}<input class="camera-file" type="file" accept="image/jpeg,image/png,image/webp" capture="environment" ?disabled=${this.busy || this.imageLoading} @change=${this.uploadImage} /></label>` : H}
         <small class="muted">${this.tr("imageHint")}</small>
+        ${e.table === "plants" ? z`<div class="image-ai-action">${this.editorAiButton("plant")}</div>` : H}
         ${this.imageLoading ? z`<p role="status">${this.tr("imageProcessing")}</p>` : H}
         ${e.draft.image_data ? z`<button type="button" ?disabled=${this.busy || this.imageLoading} @click=${() => this.changeField("image_data", null)}>${this.tr("removeImage")}</button>` : H}
       </div>
@@ -12583,9 +13502,14 @@ var Cr = class extends pt {
                 ${e.table === "seed_lots" ? z`<p class="notice">${this.tr("seedLotHint")}</p>` : H}
                 ${e.table === "cultivation_journal" ? z`<p class="notice">${this.tr("journalHint")}</p>` : H}
                 ${this.renderImageEditor()} ${this.renderPruningImageEditor()}
-                <div class="form-grid">
-                  ${this.fieldList(e).map((e) => this.renderField(e))}
-                </div>
+                <fieldset
+                  ?disabled=${this.editorAiLoading}
+                  style="border:0;padding:0;margin:0"
+                >
+                  <div class="form-grid">
+                    ${this.fieldList(e).map((e) => this.renderField(e))}
+                  </div>
+                </fieldset>
               </div>
               <div class="dialog-foot">
                 <button
@@ -12658,7 +13582,7 @@ var Cr = class extends pt {
 			this.query = e.target.value;
 		}}
       /></label>
-      ${e ? z`${this.renderMultiFilter("category", this.categories, this.calendarCategories)}${this.renderMultiFilter("activity", Q, this.calendarActivities)}` : z`
+      ${e ? z`${this.renderMultiFilter("category", this.categories, this.calendarCategories)}${this.renderMultiFilter("activity", Or, this.calendarActivities)}` : z`
               <label
                 >${this.tr("category")}<select
                   aria-label=${this.tr("category")}
@@ -13424,7 +14348,7 @@ var Cr = class extends pt {
 		}), n && (await this.updateComplete, this.renderRoot.querySelector("#editor-dialog .camera-file")?.click()));
 	}
 	renderHarvestSummary(e) {
-		let t = en(this.tables.cultivation_journal, this.tables.cultivations, "culture").find((t) => t.key === e.id);
+		let t = dn(this.tables.cultivation_journal, this.tables.cultivations, "culture").find((t) => t.key === e.id);
 		return z`<section class="harvest-total">
       <h3>${this.tr("totalHarvest")}</h3>
       ${t ? z`<div class="harvest-total-values">
@@ -13451,7 +14375,7 @@ var Cr = class extends pt {
         <h3>${this.tr("cultureJournal")}</h3>
         ${this.editable ? z`<div class="actions"><button @click=${() => this.newJournal(e)}>${this.tr("addObservation")}</button><button class="primary" @click=${() => this.newJournal(e, "harvest")}>${this.tr("recordHarvest")}</button></div>` : H}
       </div>
-      ${kt(t, (e) => e.id, (e) => z`<article class="journal-entry">
+      ${Ot(t, (e) => e.id, (e) => z`<article class="journal-entry">
             <div class="section-head">
               <div>
                 <span class="badge"
@@ -13545,7 +14469,7 @@ var Cr = class extends pt {
       </section>`;
 	}
 	renderHarvestAnalysis() {
-		let e = this.tables.cultivation_journal.filter((e) => e.data.entry_kind === "harvest"), t = [...new Set(e.map((e) => a(e, "date").slice(0, 4)))].sort().reverse(), n = en(e, this.tables.cultivations, this.harvestBy, {
+		let e = this.tables.cultivation_journal.filter((e) => e.data.entry_kind === "harvest"), t = [...new Set(e.map((e) => a(e, "date").slice(0, 4)))].sort().reverse(), n = dn(e, this.tables.cultivations, this.harvestBy, {
 			year: this.harvestYear,
 			plant: this.harvestPlant,
 			variety: this.harvestVariety,
@@ -13727,7 +14651,7 @@ var Cr = class extends pt {
                               type="radio"
                               name=${`seed-${t.id}`}
                               aria-label=${`${a(t, "name")}: ${this.tr("seed_" + e)}`}
-                              .checked=${At(this.seedState(t) === e)}
+                              .checked=${kt(this.seedState(t) === e)}
                               ?disabled=${!this.editable || this.busy}
                               @change=${() => this.changeSeed(t, e)}
                           /></label>
@@ -13865,7 +14789,7 @@ var Cr = class extends pt {
         </div>
       </div>
       <div class="legend" role="group" aria-label=${this.tr("quickActivities")}>
-        ${Q.map((e) => {
+        ${Or.map((e) => {
 			let t = this.calendarActivities.length === 1 && this.calendarActivities[0] === e;
 			return z`<button
             type="button"
@@ -14001,7 +14925,7 @@ var Cr = class extends pt {
         <div class="week-grid">
           ${e.map((e) => {
 			let n = this.tables.tasks.filter((n) => a(n, "date") === e && this.calendarActivityMatches(a(n, "activity")) && (!a(n, "plant_id") || t.has(a(n, "plant_id"))));
-			n.sort((e, t) => Q.indexOf(a(e, "activity")) - Q.indexOf(a(t, "activity")));
+			n.sort((e, t) => Or.indexOf(a(e, "activity")) - Or.indexOf(a(t, "activity")));
 			let i = this.tables.cultivation_events.filter((n) => a(n, "date") === e && this.tables.cultivations.some((e) => e.id === a(n, "cultivation_id") && t.has(a(e, "plant_id")) && this.calendarActivityMatches(this.eventActivity(n, e)))), o = [...n.map((e) => ({
 				kind: "task",
 				record: e,
@@ -14010,7 +14934,7 @@ var Cr = class extends pt {
 				kind: "event",
 				record: e,
 				activity: this.eventActivity(e, this.tables.cultivations.find((t) => t.id === a(e, "cultivation_id")))
-			}))].sort((e, t) => Q.indexOf(e.activity) - Q.indexOf(t.activity) || e.record.id.localeCompare(t.record.id));
+			}))].sort((e, t) => Or.indexOf(e.activity) - Or.indexOf(t.activity) || e.record.id.localeCompare(t.record.id));
 			return z`<section
               class=${`week-day ${e === this.today ? "today" : ""}`}
             >
@@ -14319,11 +15243,11 @@ var Cr = class extends pt {
           <thead>
             <tr>
               <th scope="col">${this.tr("plants")}</th>
-              ${Q.map((e) => z`<th scope="col">${this.lab(e)}</th>`)}
+              ${Or.map((e) => z`<th scope="col">${this.lab(e)}</th>`)}
             </tr>
           </thead>
           <tbody>
-            ${kt(t, (e) => e.id, (t) => Mt([
+            ${Ot(t, (e) => e.id, (t) => jt([
 			t,
 			e.cells[t.id],
 			this.busy,
@@ -14332,7 +15256,7 @@ var Cr = class extends pt {
                       <th scope="row" title=${a(t, "name")}>
                         ${a(t, "name")}
                       </th>
-                      ${Q.map((n) => {
+                      ${Or.map((n) => {
 			let r = e.cells[t.id]?.[n] !== void 0, i = e.cells[t.id]?.[n] ?? !1;
 			return z`<td
                           class=${r ? "" : "reminder-unavailable"}
@@ -14341,7 +15265,7 @@ var Cr = class extends pt {
                           <input
                             type="checkbox"
                             aria-label=${`${a(t, "name")}: ${this.lab(n)}`}
-                            .checked=${At(i)}
+                            .checked=${kt(i)}
                             ?disabled=${!r || this.busy}
                             @change=${(e) => void this.setPersonalReminder(t.id, n, e.target.checked)}
                           />
@@ -14911,11 +15835,11 @@ var Cr = class extends pt {
 			if (e === "json") {
 				let r = await t.command("export", { format: e });
 				if (n !== this.connectionGeneration) return;
-				gr(JSON.stringify(r, null, 2), `garden-planner-${this.today}.json`, "application/json");
+				wr(JSON.stringify(r, null, 2), `garden-planner-${this.today}.json`, "application/json");
 			} else {
 				let r = await t.command("export", { format: e });
 				if (n !== this.connectionGeneration) return;
-				gr(_r(r).slice().buffer, `garden-planner-csv-${this.today}.zip`, "application/zip");
+				wr(Tr(r).slice().buffer, `garden-planner-csv-${this.today}.zip`, "application/zip");
 			}
 		} catch (e) {
 			n === this.connectionGeneration && (this.error = y(this.language, e));
@@ -14932,7 +15856,7 @@ var Cr = class extends pt {
 			if (n.size > 20971520) throw Error("invalid_file");
 			let e = new Uint8Array(await n.arrayBuffer());
 			if (i !== this.connectionGeneration) return;
-			let t = e[0] === 80 && e[1] === 75 ? "csv" : "json", a = t === "csv" ? vr(e) : JSON.parse(new TextDecoder("utf-8", { fatal: !0 }).decode(e)), o = await r.command("preview_import", {
+			let t = e[0] === 80 && e[1] === 75 ? "csv" : "json", a = t === "csv" ? Er(e) : JSON.parse(new TextDecoder("utf-8", { fatal: !0 }).decode(e)), o = await r.command("preview_import", {
 				payload: a,
 				format: t,
 				mode: this.importMode
@@ -15228,6 +16152,14 @@ var Cr = class extends pt {
 		};
 		return z`<section class="panel">
       <h2>${this.tr("integrationSettings")}</h2>
+      <garden-ai-settings
+        .hass=${this.hass}
+        .draft=${r}
+        .language=${this.language}
+        @ai-settings-change=${(e) => {
+			for (let [t, n] of Object.entries(e.detail)) i(t, n);
+		}}
+      ></garden-ai-settings>
       <section class="weather-settings">
         <h3>${this.tr("weatherHints")}</h3>
         <p class="muted">${this.tr("weatherSettingsHint")}</p>
@@ -15469,7 +16401,7 @@ var Cr = class extends pt {
             </div>
           </div>
           <nav aria-label="Garden Planner">
-            ${br.map((e) => z`<button aria-current=${this.page === e ? "page" : H} @click=${() => this.navigate(e)}>${$(e)}<span class="nav-label">${this.tr(e)}</span></button>`)}
+            ${Dr.map((e) => z`<button aria-current=${this.page === e ? "page" : H} @click=${() => this.navigate(e)}>${$(e)}<span class="nav-label">${this.tr(e)}</span></button>`)}
           </nav>
           <div class="aside-footer">${this.tr("tagline")}</div>
         </aside>
@@ -15511,8 +16443,8 @@ var Cr = class extends pt {
                         .language=${this.language}
                         .today=${b(this.timeZone)}
                         @planner-changed=${() => this.refresh()}
-                      ></garden-bed-planner>` : this.page === "plants" ? z`${this.renderFilters()}${this.tables.plants.length ? this.filteredPlants().length ? z`<div class="grid">
-                                  ${kt(this.filteredPlants(), (e) => e.id, (e) => this.renderPlantCard(e))}
+                      ></garden-bed-planner>` : this.page === "plants" ? z`${this.editable && this.capabilities?.ai_plants ? z`<garden-ai-plants .api=${this.api} .hass=${this.hass} .language=${this.language} @planner-changed=${() => this.refresh()}></garden-ai-plants>` : H}${this.renderFilters()}${this.tables.plants.length ? this.filteredPlants().length ? z`<div class="grid">
+                                  ${Ot(this.filteredPlants(), (e) => e.id, (e) => this.renderPlantCard(e))}
                                 </div>` : this.empty("noResults") : this.empty("emptyPlants", "emptyPlantsBody", "newPlant", () => this.startEditor("plants"))}` : this.page === "cultures" ? this.renderCultures() : this.page === "history" ? z`<section class="panel">
                               ${this.renderHistory()}
                             </section>` : this.page === "locations" ? this.renderLocations() : this.page === "reminders" ? this.renderPersonalReminders() : this.page === "neighbors" ? this.renderNeighbors() : this.page === "seeds" ? this.renderSeeds() : this.renderSettings() : z`<p role="status">${this.tr("loading")}</p>`}
@@ -15534,6 +16466,7 @@ var Cr = class extends pt {
         </div>
         <div class="dialog-body">
           <p>${this.tr("deleteBody")}</p>
+          ${this.deleting?.table === "plants" ? z`<p class="notice">${this.language === "de" ? "Eigene Tätigkeitszeiträume, Sorten und Nachbarschaftsverknüpfungen werden mit entfernt. Bei verknüpften Kulturen, Aufgaben, Beetbelegungen oder Saatgutbeständen bleibt das Löschen gesperrt; archiviere die Pflanze, um diese Daten zu erhalten." : "Owned activity periods, varieties and neighbor links are removed too. Linked cultures, tasks, bed placements or seed stock block deletion; archive the plant to preserve those records."}</p>` : H}
           ${this.error ? z`<p class="notice error" role="alert">${this.error}</p>` : H}
         </div>
         <div class="dialog-foot">
@@ -15553,10 +16486,11 @@ var Cr = class extends pt {
           </button>
         </div>
       </dialog>
+      <garden-image-viewer .language=${this.language}></garden-image-viewer>
       <div role="status" aria-live="polite">
         ${this.toast ? z`<div class="toast">${this.toast}</div>` : H}
       </div>`;
 	}
 };
-customElements.get("garden-planner-panel") || customElements.define("garden-planner-panel", Cr);
-export { Cr as GardenPlannerPanel };
+customElements.get("garden-planner-panel") || customElements.define("garden-planner-panel", jr);
+export { jr as GardenPlannerPanel };

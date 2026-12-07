@@ -45,6 +45,7 @@ export class JournalPhoto extends LitElement {
       width: 100%;
       height: 100%;
       object-fit: contain;
+      cursor: zoom-in;
     }
     div {
       padding: 16px;
@@ -134,6 +135,8 @@ export class JournalPhoto extends LitElement {
   protected render() {
     return this.image
       ? html`<img
+          role="button"
+          tabindex="0"
           src=${this.image}
           alt=${text(this.record, "title") || t(this.language, "imagePreview")}
         />`

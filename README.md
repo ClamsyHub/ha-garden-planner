@@ -16,8 +16,8 @@ Garden Planner ist im offiziellen HACS-Community-Katalog verfügbar. Live-Verzei
 
 [![In HACS / Marketplace öffnen](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=ClamsyHub&repository=ha-garden-planner&category=integration)
 
-**Änderungen v0.1.17:** Beetformen lassen sich zuverlässig verkleinern, z. B. von 300 auf 230 cm. Ein Rundungsfehler an den Eckpunkten wird verhindert; nach dem Speichern kann die Belegung wieder angelegt werden.
-[Updatehinweise und Datensicherung](docs/releases/v0.1.17.md). Datenbankschema 5 bleibt unverändert. [Sprachen und Übersetzungshinweise](docs/languages.md).
+**Änderungen v0.1.18:** Optionale KI-Pflanzenanlage mit regionalen Tätigkeitszeiträumen, Nachbar-Vorschlägen und Rückschnittskizzen; KI-Bilder auch in normalen Formularen. Schärfere Pflanzenfotos, bildschirmfüllende Bildansicht, sichtbarer Upload und einheitlich oben ausgerichtete Pflanzenbilder.
+[Updatehinweise und Datensicherung](docs/releases/v0.1.18.md) · [KI-Einrichtung, Kosten und Datenübertragung](docs/ai-plants.md). Datenbankschema 5 bleibt unverändert. [Sprachen und Übersetzungshinweise](docs/languages.md).
 
 ## Oberfläche
 
@@ -59,8 +59,8 @@ Nutzerdaten liegen getrennt. Details: [Backend/API](docs/backend.md).
 ## Voraussetzungen und Installation
 
 Sicherheitsminimum: Home Assistant **ab 2026.7.0**, einschließlich Container und anderer
-unterstützter Installationsarten. Keine zusätzlichen Container, Cloud-Dienste oder
-HACS-Karten. Das fertige Frontend liegt bereits im Integrationspaket; Nutzer werden
+unterstützter Installationsarten. Für die manuelle Nutzung sind keine zusätzlichen Container, Cloud-Dienste oder
+HACS-Karten erforderlich. Das fertige Frontend liegt bereits im Integrationspaket; Nutzer werden
 weder Node.js noch einen eigenen Build benötigen.
 
 **Installation:** In HACS bzw. Home Assistant Marketplace nach **Garden Planner**
@@ -147,3 +147,5 @@ zusammen mit dem JavaScript-Paket ausgeliefert.
 ## Languages / Sprachen
 
 24 lokal mitgelieferte Sprachen; Auswahl in den Einstellungen oder automatisch über Home Assistant. [Sprachen, Auswahl und Übersetzungshinweise](docs/languages.md).
+
+Die optionale KI-Pflanzenanlage nutzt konfigurierte Home-Assistant-AI-Tasks. Dabei können Daten an den gewählten Anbieter übertragen werden und API-Kosten entstehen. [Einrichtung und Datenschutz](docs/ai-plants.md).

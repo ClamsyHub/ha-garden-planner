@@ -4400,6 +4400,16 @@ test("pruning windows accept three example photos, reopen lazily, remove and hid
   await expect(
     page.locator("#detail-dialog garden-journal-photo img"),
   ).toHaveCount(3);
+  await page.locator("#detail-dialog garden-journal-photo img").first().click();
+  const viewer = page.getByRole("dialog", {
+    name: "Bild in Bildschirmgröße",
+    exact: true,
+  });
+  await expect(viewer).toBeVisible();
+  await viewer.locator("img").click();
+  await expect(viewer).not.toBeVisible();
+  await expect(page.locator("#detail-dialog")).toBeVisible();
+
   await page
     .locator("#detail-dialog")
     .getByRole("button", { name: "Schließen", exact: true })

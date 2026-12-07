@@ -7,25 +7,29 @@ import zlib
 
 MAX_IMAGE_BYTES = 80 * 1024
 MAX_IMAGE_EDGE = 512
+MAX_PHOTO_BYTES = 512 * 1024
+MAX_PHOTO_EDGE = 1024
 PREFIX = "data:image/png;base64,"
 SIGNATURE = b"\x89PNG\r\n\x1a\n"
 
 
-def validate_image(value: object) -> str:
+def validate_image(value: object, *, photo: bool = False) -> str:
     """Validate a small noninterlaced RGB/RGBA PNG and strip ancillary metadata.
 
     PNG layout: https://www.w3.org/TR/png/ . Only bounded canvas previews are
     accepted. Decompression is capped by dimensions before allocating pixels.
     """
+    max_bytes = MAX_PHOTO_BYTES if photo else MAX_IMAGE_BYTES
+    max_edge = MAX_PHOTO_EDGE if photo else MAX_IMAGE_EDGE
     if not isinstance(value, str) or not value.startswith(PREFIX):
         raise ValueError("Expected a PNG preview.")
-    if len(value) > len(PREFIX) + ((MAX_IMAGE_BYTES + 2) // 3) * 4:
-        raise ValueError("Image preview exceeds 80 KiB.")
+    if len(value) > len(PREFIX) + ((max_bytes + 2) // 3) * 4:
+        raise ValueError(f"Image preview exceeds {max_bytes // 1024} KiB.")
     try:
         raw = base64.b64decode(value[len(PREFIX) :], validate=True)
     except (ValueError, binascii.Error) as err:
         raise ValueError("Invalid image encoding.") from err
-    if len(raw) > MAX_IMAGE_BYTES or not raw.startswith(SIGNATURE):
+    if len(raw) > max_bytes or not raw.startswith(SIGNATURE):
         raise ValueError("Invalid PNG preview.")
     offset = 8
     header = b""
@@ -68,7 +72,7 @@ def validate_image(value: object) -> str:
     width, height, depth, color, compression, filtering, interlace = struct.unpack(
         ">IIBBBBB", header
     )
-    if not (1 <= width <= MAX_IMAGE_EDGE and 1 <= height <= MAX_IMAGE_EDGE):
+    if not (1 <= width <= max_edge and 1 <= height <= max_edge):
         raise ValueError("Image dimensions exceed preview limits.")
     if depth != 8 or color not in {2, 6} or any((compression, filtering, interlace)):
         raise ValueError("Expected an 8-bit RGB/RGBA canvas preview.")

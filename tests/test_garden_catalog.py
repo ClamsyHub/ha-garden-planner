@@ -48,8 +48,6 @@ class GardenCatalogTests(unittest.TestCase):
         with self.assertRaises(ConflictError):
             self.db.set_neighbors(self.b["id"], 1, self.groups())
         self.assertEqual(before, self.db.export_data()["tables"])
-        with self.assertRaises(ConflictError):
-            self.db.delete("plants", self.b["id"], other["revision"], confirm=True)
         switched = self.db.set_neighbors(
             self.a["id"], linked["revision"], self.groups(bad=[self.b["id"]])
         )
@@ -59,6 +57,49 @@ class GardenCatalogTests(unittest.TestCase):
         self.db.set_neighbors(self.a["id"], switched["revision"], self.groups())
         other = self.db.get("plants", self.b["id"])
         self.db.delete("plants", other["id"], other["revision"], confirm=True)
+
+    def test_plant_delete_unlinks_neighbors_and_owned_periods(self) -> None:
+        linked = self.db.set_neighbors(self.a["id"], 1, self.groups([self.b["id"]]))
+        self.db.create(
+            "growing_windows",
+            {
+                "plant_id": self.a["id"],
+                "activity": "direct",
+                "environment": "outdoors",
+                "start_month": 3,
+                "start_day": 1,
+                "end_month": 5,
+                "end_day": 31,
+            },
+        )
+        self.db.delete("plants", self.a["id"], linked["revision"], confirm=True)
+        self.assertEqual(
+            self.db.get("plants", self.b["id"])["data"]["neighbor_good_ids"], []
+        )
+        self.assertEqual(self.db.list_records("growing_windows"), [])
+
+    def test_blocked_plant_delete_rolls_back_unlinking(self) -> None:
+        linked = self.db.set_neighbors(self.a["id"], 1, self.groups([self.b["id"]]))
+        self.db.create(
+            "growing_windows",
+            {
+                "plant_id": self.a["id"],
+                "activity": "direct",
+                "environment": "outdoors",
+                "start_month": 3,
+                "start_day": 1,
+                "end_month": 5,
+                "end_day": 31,
+            },
+        )
+        self.db.create(
+            "cultivations",
+            {"plant_id": self.a["id"], "date": "2026-03-01", "method": "direct"},
+        )
+        before = self.db.export_data()["tables"]
+        with self.assertRaises(ConflictError):
+            self.db.delete("plants", self.a["id"], linked["revision"], confirm=True)
+        self.assertEqual(self.db.export_data()["tables"], before)
 
     def test_multiple_neighbors_preserve_unrelated_pairs_and_rollback_on_failure(
         self,

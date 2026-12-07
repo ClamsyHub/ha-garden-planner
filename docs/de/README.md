@@ -2,7 +2,7 @@
 
 [Projektübersicht](../../README.md) · [English](../en/README.md)
 
-## Stand dieser Dokumentation: v0.1.17
+## Stand dieser Dokumentation: v0.1.18
 
 Backend, Oberfläche und native HA-Anbindung sind implementiert. Die Integration
 registriert ihr Seitenleisten-Panel automatisch und stellt fünf Zählsensoren
@@ -173,7 +173,7 @@ In der Kalenderlegende eine Tätigkeit anklicken, um ausschließlich diese Täti
 
 Alle Hauptbereiche bieten „Zurück zur Übersicht“. Nachbarn werden zusätzlich als filterbare Matrix mit fixierten Zeilen-/Spaltennamen dargestellt; Zellen wechseln gegenseitig zwischen nicht zugeordnet, gut und ungünstig. Freie Nachbarn bleiben über „Nachbarn bearbeiten“ pflegbar.
 
-Im Pflanzen- oder Sortenformular ein JPEG-, PNG- oder WebP-Bild bis 12 MiB wählen. Gespeichert wird nur eine lokale PNG-Vorschau (maximal 512 px und 80 KiB; weitere Verkleinerung je Motiv). Originale und Metadaten werden nicht aufbewahrt; HEIC vorher in JPEG umwandeln. Bilder lassen sich im Formular wieder entfernen und sind in Gartensicherungen und JSON/CSV enthalten. Der gesamte JSON-/CSV-Import ist weiterhin auf 20 MiB begrenzt. Die Detailansicht zeigt vorhandene Kennzahlen, Keimtemperaturen und Tätigkeitszeiträume; fehlende Werte werden nicht ergänzt oder geschätzt.
+Im Pflanzen- oder Sortenformular ein JPEG-, PNG- oder WebP-Bild bis 12 MiB wählen. Gespeichert wird nur eine lokale PNG-Vorschau (für Pflanzen- und Sortenfotos maximal 1024 px und 512 KiB; weitere Verkleinerung je Motiv). Originale und Metadaten werden nicht aufbewahrt; HEIC vorher in JPEG umwandeln. Bilder lassen sich im Formular wieder entfernen und sind in Gartensicherungen und JSON/CSV enthalten. Der gesamte JSON-/CSV-Import ist weiterhin auf 20 MiB begrenzt. Die Detailansicht zeigt vorhandene Kennzahlen, Keimtemperaturen und Tätigkeitszeiträume; fehlende Werte werden nicht ergänzt oder geschätzt.
 
 
 ## Saatgutbestände, Tagebuch und Ernte (v0.1.12)
@@ -217,3 +217,16 @@ Unter **Meine Pflanzen → Tätigkeitszeiträume → Rückschnitt** können bis 
 ## Nächste Gartenarbeiten
 
 In der Übersicht steht der Titel rechts neben dem Datum. Tätigkeit und Zeitraum folgen über die ganze Breite. Notizen lassen sich darunter aufklappen; Verschieben, persönlicher Aufgabenhinweis und Erledigen stehen zuletzt. Eine bereits separat angezeigte Tätigkeit wird im Titel nicht nochmals wiederholt. Gespeicherte Titel und Benachrichtigungen werden nicht verändert.
+
+## Optionale KI-Hilfe und Bildansicht
+
+„Meine Pflanzen → Pflanze mit KI vorbereiten“ erstellt zunächst eine prüfbare
+Vorschau. Auch ein einzelner Treffer muss angeklickt werden. Anbauumgebungen
+werden pro Pflanze ausgewählt. Die Bild-KI kann Rückschnittskizzen automatisch
+zuordnen und Bilder in normalen Pflanzen-/Rückschnittformularen ergänzen.
+Eine vorhandene Text- bzw. Bild-AI-Task wird in den Einstellungen ausgewählt;
+die manuelle Bedienung benötigt keine KI. Kosten und Datenübertragung:
+[KI-Einrichtung und Datenschutz](../ai-plants.md).
+
+Bilder lassen sich durch Antippen bildschirmfüllend öffnen und durch erneutes
+Antippen, × oder Escape schließen. Ansicht und Scrollposition bleiben erhalten.

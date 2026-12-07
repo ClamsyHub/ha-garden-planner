@@ -12,6 +12,11 @@ from .storage.worker import PlannerWorker
 READ_OPERATIONS = frozenset({"get", "list", "history", "summary"})
 WRITE_OPERATIONS = frozenset(
     {
+        "ai_identify",
+        "ai_prepare",
+        "ai_image",
+        "ai_editor_image",
+        "ai_commit",
         "create",
         "update",
         "delete",
@@ -55,6 +60,12 @@ class Actor:
 
 
 PARAMETERS: dict[str, tuple[set[str], set[str]]] = {
+    "ai_config": (set(), set()),
+    "ai_identify": ({"query"}, set()),
+    "ai_prepare": ({"token", "candidate", "environments"}, set()),
+    "ai_image": ({"token", "kind"}, {"index", "profile"}),
+    "ai_editor_image": ({"kind"}, {"plant", "plant_id", "window"}),
+    "ai_commit": ({"token", "confirm", "images"}, {"profile", "discard_images"}),
     "capabilities": (set(), set()),
     "set_neighbors": ({"plant_id", "revision", "neighbors"}, set()),
     "set_seed_inventory": ({"changes"}, set()),
@@ -151,6 +162,12 @@ class PlannerService:
         if operation == "reminder_log":
             return await self.worker.async_call("reminder_log")
         if operation in {
+            "ai_config",
+            "ai_identify",
+            "ai_prepare",
+            "ai_image",
+            "ai_editor_image",
+            "ai_commit",
             "get_weather",
             "postpone_personal_task",
             "get_settings",
