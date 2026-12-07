@@ -9835,11 +9835,9 @@ var Ut = class extends U {
         ${t("KI-Pflanzenanlage & Gartenregion", "AI plant creation & garden region")}
       </h3>
       <details class="notice">
-        <summary
-          aria-label=${t("Hilfe zur KI-Einrichtung", "AI setup help")}
-          style="cursor:pointer"
-        >
-          ⓘ ${t("Wie richte ich die KI ein?", "How do I set up AI?")}
+        <summary style="cursor:pointer">
+          <span aria-hidden="true">ⓘ</span>
+          ${t("Wie richte ich die KI ein?", "How do I set up AI?")}
         </summary>
         <ol>
           <li>

@@ -131,7 +131,7 @@ test("AI plant identification, review, and explicit commit", async ({
     dialog.getByRole("heading", { name: "Reviewed test plant", exact: true }),
   ).toBeVisible();
   await dialog.screenshot({
-    path: `/private/tmp/gp-ai-check/ai-preview-${test.info().project.name}.png`,
+    path: test.info().outputPath("ai-preview.png"),
   });
   await dialog
     .getByRole("button", { name: "Geprüften Vorschlag als Pflanze anlegen" })
@@ -166,7 +166,9 @@ test("AI setup adapts country fields and help opens", async ({ page }) => {
     document.body.replaceChildren(element);
   });
   const host = page.locator("garden-ai-settings");
-  await host.getByRole("button", { name: "Hilfe zur KI-Einrichtung" }).count();
+  await expect(host.locator("summary")).toHaveAccessibleName(
+    "Wie richte ich die KI ein?",
+  );
   await host.locator("summary").click();
   await expect(
     host.getByText(/Ein Conversation Agent allein reicht nicht aus/),

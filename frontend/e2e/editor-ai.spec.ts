@@ -100,7 +100,7 @@ for (const kind of ["plant", "prune"] as const)
         await area.evaluate((el) => el.scrollWidth <= el.clientWidth + 1),
       ).toBe(true);
       await area.screenshot({
-        path: `/private/tmp/gp-ai-check/image-editor-${test.info().project.name}.png`,
+        path: test.info().outputPath("image-editor.png"),
       });
     }
 
