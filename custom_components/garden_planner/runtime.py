@@ -35,6 +35,7 @@ class Runtime:
     cancel: list[Callable[[], None]] = field(default_factory=list)
     closing: bool = False
     weather: WeatherHints | None = None
+    ai: Any = None
     preference_lock: asyncio.Lock = field(default_factory=asyncio.Lock)
 
     async def host_command(
@@ -42,8 +43,19 @@ class Runtime:
     ) -> Any:
         if self.closing:
             raise StorageError("Garden Planner is unloading; retry after reload.")
+        if operation.startswith("ai_"):
+            from .ai_plants import PlantAssistant
+
+            if self.ai is None:
+                self.ai = PlantAssistant(self.hass, self.entry, self.service.worker)
+            return await self.ai.execute(operation, params, actor.user_id)
         if operation == "capabilities":
-            return {"http_transfer": True, "reminders": True, "weather": True}
+            return {
+                "http_transfer": True,
+                "reminders": True,
+                "weather": True,
+                "ai_plants": True,
+            }
         if operation == "get_weather":
             if self.weather is None:
                 self.weather = WeatherHints(self.hass, self.service.worker)

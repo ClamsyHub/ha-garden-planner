@@ -1,5 +1,5 @@
 /** Decode locally and retain only a bounded PNG preview, never a remote URL. */
-export async function imagePreview(file: File): Promise<string> {
+export async function imagePreview(file: File, photo = false): Promise<string> {
   if (
     !["image/jpeg", "image/png", "image/webp"].includes(file.type) ||
     file.size > 12 * 1024 * 1024
@@ -16,7 +16,10 @@ export async function imagePreview(file: File): Promise<string> {
       image.naturalWidth * image.naturalHeight > 40000000
     )
       throw new Error("invalid_image");
-    let edge = 512;
+    let edge = photo ? 1024 : 512;
+    const maxBytes = (photo ? 512 : 80) * 1024;
+    const maxLength =
+      "data:image/png;base64,".length + Math.ceil(maxBytes / 3) * 4;
     while (edge >= 64) {
       const ratio = Math.min(
         1,
@@ -27,11 +30,13 @@ export async function imagePreview(file: File): Promise<string> {
       canvas.height = Math.max(1, Math.round(image.naturalHeight * ratio));
       const context = canvas.getContext("2d");
       if (!context) throw new Error("invalid_image");
+      context.imageSmoothingEnabled = true;
+      context.imageSmoothingQuality = "high";
       context.drawImage(image, 0, 0, canvas.width, canvas.height);
       const result = canvas.toDataURL("image/png");
       if (
         result.startsWith("data:image/png;base64,") &&
-        result.length <= 109250
+        result.length <= maxLength
       )
         return result;
       edge = Math.floor(edge * 0.8);

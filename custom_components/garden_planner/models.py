@@ -447,7 +447,9 @@ def validate_data(table: str, data: Any, *, internal: bool = False) -> dict[str,
                 raise ValidationError(str(err)) from err
         elif key == "image_data":
             try:
-                result[key] = validate_image(value)
+                result[key] = validate_image(
+                    value, photo=table in {"plants", "varieties"}
+                )
             except ValueError as err:
                 raise ValidationError(str(err)) from err
         elif key in TEXT_FIELDS:

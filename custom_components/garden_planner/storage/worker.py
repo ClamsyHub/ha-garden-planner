@@ -17,6 +17,7 @@ OPERATIONS = frozenset(
         "finish_reminder",
         "reminder_log",
         "list_records",
+        "create_plant_profile",
         "create",
         "update",
         "delete",

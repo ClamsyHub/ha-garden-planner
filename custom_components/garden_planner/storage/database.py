@@ -479,6 +479,69 @@ class Database:
             "location_name": location["name"] if location else "",
         }
 
+    def create_plant_profile(
+        self,
+        plant: dict[str, Any],
+        windows: list[dict[str, Any]],
+        neighbors: dict[str, list[str]],
+    ) -> dict[str, Any]:
+        """Persist a reviewed AI profile and its periods in a single transaction."""
+        clean = validate_data("plants", plant)
+        prepared = [
+            validate_data("growing_windows", {**w, "plant_id": "pending"})
+            for w in windows
+        ]
+        with self.transaction():
+            if any(
+                (r["data"].get("botanical_name") or "").casefold()
+                == clean["botanical_name"].casefold()
+                for r in self.list_records("plants")
+            ):
+                raise ValidationError("This botanical plant already exists.")
+            plants = self.list_records("plants")
+            for kind in ("good", "bad"):
+                ids, extra = [], []
+                for name in neighbors[kind]:
+                    matches = [
+                        p
+                        for p in plants
+                        if name.strip().casefold()
+                        in {
+                            p["data"]["name"].strip().casefold(),
+                            (p["data"].get("botanical_name") or "").strip().casefold(),
+                        }
+                    ]
+                    if len(matches) == 1:
+                        ids.append(matches[0]["id"])
+                    else:
+                        extra.append(name.strip())
+                clean[f"neighbor_{kind}_ids"] = sorted(set(ids))
+                clean[f"neighbor_{kind}_names"] = sorted(set(extra))
+            clean = validate_data("plants", clean)
+            record = self._new("plants", clean)
+            for other in plants:
+                data = dict(other["data"])
+                changed = False
+                for kind in ("good", "bad"):
+                    key = f"neighbor_{kind}_ids"
+                    opposite = (
+                        "neighbor_bad_ids" if kind == "good" else "neighbor_good_ids"
+                    )
+                    if other["id"] in clean[key]:
+                        data[key] = sorted(set(data.get(key, []) + [record["id"]]))
+                        data[opposite] = [
+                            v for v in data.get(opposite, []) if v != record["id"]
+                        ]
+                        changed = True
+                if changed:
+                    self._write("plants", other, validate_data("plants", data))
+            for window in prepared:
+                window["plant_id"] = record["id"]
+                self._references("growing_windows", window)
+                self._new("growing_windows", window)
+            self._touch()
+        return record
+
     def create(self, table: str, data: dict[str, Any]) -> dict[str, Any]:
         """Create validated records and an initial lifecycle event atomically."""
         clean = validate_data(table, clean_master_data(table, data))
@@ -686,13 +749,23 @@ class Database:
                     and record["data"].get("origin") == "initial"
                 ):
                     raise ConflictError("Initial lifecycle event must be retained.")
-                if table == "plants" and any(
-                    record_id in p["data"].get(k, [])
-                    for p in self.list_records("plants")
-                    for k in ("neighbor_good_ids", "neighbor_bad_ids")
-                ):
-                    raise ConflictError(
-                        "Unlink neighbors before deleting this plant, or archive it."
+                if table == "plants":
+                    for other in self.list_records("plants"):
+                        clean = dict(other["data"])
+                        changed = False
+                        for field in ("neighbor_good_ids", "neighbor_bad_ids"):
+                            if record_id in clean.get(field, []):
+                                clean[field] = [
+                                    v for v in clean[field] if v != record_id
+                                ]
+                                changed = True
+                        if changed:
+                            self._write("plants", other, clean)
+                    self.db.execute(
+                        "DELETE FROM growing_windows WHERE plant_id=?", (record_id,)
+                    )
+                    self.db.execute(
+                        "DELETE FROM varieties WHERE plant_id=?", (record_id,)
                     )
                 if table == "cultivations":
                     self.db.execute(

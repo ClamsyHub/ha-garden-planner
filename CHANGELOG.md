@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.18 — 2026-12-07
+
+- Add optional AI-assisted plant identification and reviewed creation with regional multi-environment activity planning, reasoned neighbors and automatic pruning diagrams.
+- Generate plant photos and pruning diagrams from normal editing forms, with missing-data feedback and explicit save.
+- Improve German AI feedback, per-field preview corrections, stable celery crop-form choices and calendar/temperature validation.
+- Retain plant/variety photos up to 1024 px / 512 KiB, preserve manual uploads and show images in a full-screen overlay with return to the originating scroll position.
+- Align catalog photos at the top and fix image-editor overflow on desktop/mobile.
+- Remove owned activity periods, unused varieties and reciprocal neighbor links when confirming plant deletion; historical dependencies still block deletion and roll back all changes.
+
 ## 0.1.17 — 2026-12-04
 
 - Keep scaled bed outlines and cut-outs within their metric bounds, fixing rejected saves when resizing e.g. 300 cm to 230 cm.

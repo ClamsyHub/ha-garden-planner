@@ -7,6 +7,13 @@ from .language_data import SUPPORTED_LANGUAGES
 from .models import ValidationError
 
 DEFAULT_OPTIONS: dict[str, Any] = {
+    "ai_entity": "",
+    "ai_image_entity": "",
+    "region_country": "",
+    "region_postal_code": "",
+    "region_locality": "",
+    "region_subdivision": "",
+    "region_environment": "outdoor",
     "weather_entity": "",
     "weather_hours": 24,
     "frost_warning_c": 0,
@@ -28,6 +35,31 @@ def validate_options(value: Any) -> dict[str, Any]:
     if not isinstance(value, dict) or set(value) - set(DEFAULT_OPTIONS):
         raise ValidationError("Unknown settings.")
     result = {**DEFAULT_OPTIONS, **value}
+    from .region_data import COUNTRY_CODES
+
+    for key in ("ai_entity", "ai_image_entity"):
+        if not isinstance(result[key], str) or (
+            result[key] and not re.fullmatch(r"ai_task\.[a-z0-9_]+", result[key])
+        ):
+            raise ValidationError("Choose an AI task entity.")
+    if not isinstance(result["region_country"], str) or (
+        result["region_country"] and result["region_country"] not in COUNTRY_CODES
+    ):
+        raise ValidationError("Choose a country.")
+    for key in (
+        "region_country",
+        "region_postal_code",
+        "region_locality",
+        "region_subdivision",
+    ):
+        if (
+            not isinstance(result[key], str)
+            or len(result[key]) > 120
+            or any(ord(c) < 32 for c in result[key])
+        ):
+            raise ValidationError("Invalid regional settings.")
+    if result["region_environment"] not in ("outdoor", "greenhouse", "indoor"):
+        raise ValidationError("Choose growing conditions.")
     if not isinstance(result["weather_entity"], str) or (
         result["weather_entity"]
         and not re.fullmatch(r"weather\.[a-z0-9_]+", result["weather_entity"])
