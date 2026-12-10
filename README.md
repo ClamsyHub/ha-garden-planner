@@ -16,8 +16,8 @@ Garden Planner ist im offiziellen HACS-Community-Katalog verfügbar. Live-Verzei
 
 [![In HACS / Marketplace öffnen](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=ClamsyHub&repository=ha-garden-planner&category=integration)
 
-**Änderungen v0.1.18:** Optionale KI-Pflanzenanlage mit regionalen Tätigkeitszeiträumen, Nachbar-Vorschlägen und Rückschnittskizzen; KI-Bilder auch in normalen Formularen. Schärfere Pflanzenfotos, bildschirmfüllende Bildansicht, sichtbarer Upload und einheitlich oben ausgerichtete Pflanzenbilder.
-[Updatehinweise und Datensicherung](docs/releases/v0.1.18.md) · [KI-Einrichtung, Kosten und Datenübertragung](docs/ai-plants.md). Datenbankschema 5 bleibt unverändert. [Sprachen und Übersetzungshinweise](docs/languages.md).
+**Änderungen v0.1.19:** Deutlich schärfere Rückschnittbilder und Pflanzenfotos bis 2048 Pixel. KI-Bilder entstehen ausschließlich auf Knopfdruck, mit Fortschritts- und Fehlermeldungen direkt am jeweiligen Button.
+[Updatehinweise und Datensicherung](docs/releases/v0.1.19.md) · [KI-Einrichtung, Kosten und Datenübertragung](docs/ai-plants.md). Datenbankschema 5 bleibt unverändert. [Sprachen und Übersetzungshinweise](docs/languages.md).
 
 ## Oberfläche
 

@@ -2,7 +2,7 @@
 
 [Projektübersicht](../../README.md) · [English](../en/README.md)
 
-## Stand dieser Dokumentation: v0.1.18
+## Stand dieser Dokumentation: v0.1.19
 
 Backend, Oberfläche und native HA-Anbindung sind implementiert. Die Integration
 registriert ihr Seitenleisten-Panel automatisch und stellt fünf Zählsensoren
@@ -173,7 +173,7 @@ In der Kalenderlegende eine Tätigkeit anklicken, um ausschließlich diese Täti
 
 Alle Hauptbereiche bieten „Zurück zur Übersicht“. Nachbarn werden zusätzlich als filterbare Matrix mit fixierten Zeilen-/Spaltennamen dargestellt; Zellen wechseln gegenseitig zwischen nicht zugeordnet, gut und ungünstig. Freie Nachbarn bleiben über „Nachbarn bearbeiten“ pflegbar.
 
-Im Pflanzen- oder Sortenformular ein JPEG-, PNG- oder WebP-Bild bis 12 MiB wählen. Gespeichert wird nur eine lokale PNG-Vorschau (für Pflanzen- und Sortenfotos maximal 1024 px und 512 KiB; weitere Verkleinerung je Motiv). Originale und Metadaten werden nicht aufbewahrt; HEIC vorher in JPEG umwandeln. Bilder lassen sich im Formular wieder entfernen und sind in Gartensicherungen und JSON/CSV enthalten. Der gesamte JSON-/CSV-Import ist weiterhin auf 20 MiB begrenzt. Die Detailansicht zeigt vorhandene Kennzahlen, Keimtemperaturen und Tätigkeitszeiträume; fehlende Werte werden nicht ergänzt oder geschätzt.
+Im Pflanzen- oder Sortenformular ein JPEG-, PNG- oder WebP-Bild bis 12 MiB wählen. Gespeichert wird nur eine lokale PNG-Vorschau (für Pflanzen- und Sortenfotos maximal 2048 px und 2 MiB; weitere Verkleinerung je Motiv). Originale und Metadaten werden nicht aufbewahrt; HEIC vorher in JPEG umwandeln. Bilder lassen sich im Formular wieder entfernen und sind in Gartensicherungen und JSON/CSV enthalten. Der gesamte JSON-/CSV-Import ist weiterhin auf 20 MiB begrenzt. Die Detailansicht zeigt vorhandene Kennzahlen, Keimtemperaturen und Tätigkeitszeiträume; fehlende Werte werden nicht ergänzt oder geschätzt.
 
 
 ## Saatgutbestände, Tagebuch und Ernte (v0.1.12)
@@ -222,7 +222,7 @@ In der Übersicht steht der Titel rechts neben dem Datum. Tätigkeit und Zeitrau
 
 „Meine Pflanzen → Pflanze mit KI vorbereiten“ erstellt zunächst eine prüfbare
 Vorschau. Auch ein einzelner Treffer muss angeklickt werden. Anbauumgebungen
-werden pro Pflanze ausgewählt. Die Bild-KI kann Rückschnittskizzen automatisch
+werden pro Pflanze ausgewählt. Die Bild-KI kann Rückschnittskizzen nach einem gesonderten Klick
 zuordnen und Bilder in normalen Pflanzen-/Rückschnittformularen ergänzen.
 Eine vorhandene Text- bzw. Bild-AI-Task wird in den Einstellungen ausgewählt;
 die manuelle Bedienung benötigt keine KI. Kosten und Datenübertragung:

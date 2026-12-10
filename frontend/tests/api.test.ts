@@ -21,3 +21,30 @@ describe("queued reminder commands", () => {
     expect(fallback).not.toHaveBeenCalled();
   });
 });
+
+describe("large AI image saves", () => {
+  it("uses the authenticated bounded HTTP transport for AI commits", async () => {
+    const fetchWithAuth = vi
+      .fn()
+      .mockResolvedValue(
+        new Response(JSON.stringify({ id: "saved" }), { status: 200 }),
+      );
+    const callWS = vi.fn();
+    const hass = { fetchWithAuth, callWS, connection: {} } as unknown as Hass;
+    const parameters = {
+      token: "synthetic",
+      confirm: true,
+      images: { plant: "synthetic" },
+    };
+    const result = await new PlannerApi(hass).command("ai_commit", parameters);
+    expect(result).toEqual({ id: "saved" });
+    expect(fetchWithAuth).toHaveBeenCalledWith(
+      "/api/garden_planner/exchange",
+      expect.objectContaining({
+        method: "POST",
+        body: JSON.stringify({ operation: "ai_commit", parameters }),
+      }),
+    );
+    expect(callWS).not.toHaveBeenCalled();
+  });
+});

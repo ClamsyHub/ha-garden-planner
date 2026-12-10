@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.19 — 2026-12-10
+
+- Higher-resolution plant photos (2048 px / 2 MiB) and pruning diagrams (2048 px / 768 KiB), with bounded PNG validation and authenticated HTTP saves for large AI image batches.
+- Explicit opt-in AI pruning generation, separate image buttons, and inline progress/error messages.
+- Existing images require re-upload/regeneration for additional detail; schema 5 and the 20 MiB JSON/CSV import limit remain unchanged.
+
 ## 0.1.18 — 2026-12-07
 
 - Add optional AI-assisted plant identification and reviewed creation with regional multi-environment activity planning, reasoned neighbors and automatic pruning diagrams.

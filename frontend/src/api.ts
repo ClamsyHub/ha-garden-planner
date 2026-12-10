@@ -11,9 +11,14 @@ export class PlannerApi {
   ): Promise<T> {
     if (
       this.hass.fetchWithAuth &&
-      ["export", "preview_import", "import", "list", "history"].includes(
-        operation,
-      )
+      [
+        "export",
+        "preview_import",
+        "import",
+        "list",
+        "history",
+        "ai_commit",
+      ].includes(operation)
     ) {
       return this.hass
         .fetchWithAuth("/api/garden_planner/exchange", {

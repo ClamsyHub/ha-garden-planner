@@ -1024,6 +1024,50 @@ class FeatureTests(IntegrationHarness):
             self.assertEqual(response.status, 200)
             self.assertEqual(response.headers["Cache-Control"], "no-store")
             self.assertIn("tables", await response.json())
+            # AI image batches use the same bounded authenticated transport.
+            # Domain image validation is tested separately; isolate routing here.
+            service = self.hass.data[DOMAIN]
+            original_handler = service.host_handler
+            handler = AsyncMock(return_value={"id": "saved"})
+            service.host_handler = handler
+            try:
+                params = {
+                    "token": "synthetic",
+                    "confirm": True,
+                    "images": {"plant": "x" * (17 * 1024 * 1024)},
+                }
+                response = await client.post(
+                    url,
+                    headers={
+                        "X-Test-User": "reader",
+                        "Content-Type": "application/json",
+                    },
+                    data=io.BytesIO(
+                        json.dumps(
+                            {"operation": "ai_commit", "parameters": params}
+                        ).encode()
+                    ),
+                )
+                self.assertEqual(response.status, 400)
+                self.assertEqual((await response.json())["code"], "unauthorized")
+                handler.assert_not_awaited()
+                response = await client.post(
+                    url,
+                    headers={
+                        "X-Test-User": "owner",
+                        "Content-Type": "application/json",
+                    },
+                    data=io.BytesIO(
+                        json.dumps(
+                            {"operation": "ai_commit", "parameters": params}
+                        ).encode()
+                    ),
+                )
+                self.assertEqual(response.status, 200)
+                self.assertEqual(await response.json(), {"id": "saved"})
+                handler.assert_awaited_once()
+            finally:
+                service.host_handler = original_handler
         finally:
             await client.close()
 

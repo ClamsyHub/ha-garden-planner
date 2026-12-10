@@ -1185,7 +1185,9 @@ export class GardenPlannerPanel extends LitElement {
     try {
       const data = await imagePreview(
         file,
-        ["plants", "varieties"].includes(this.editor.table),
+        ["plants", "varieties"].includes(this.editor.table)
+          ? "photo"
+          : "preview",
       );
       if (
         generation === this.imageGeneration &&
@@ -1262,7 +1264,8 @@ export class GardenPlannerPanel extends LitElement {
     this.error = "";
     try {
       const previews = [];
-      for (const file of files) previews.push(await imagePreview(file));
+      for (const file of files)
+        previews.push(await imagePreview(file, "pruning"));
       if (
         generation === this.imageGeneration &&
         connection === this.connectionGeneration &&
@@ -1338,7 +1341,7 @@ export class GardenPlannerPanel extends LitElement {
       const blob = await response.blob();
       const image = await imagePreview(
         new File([blob], "ai-image.png", { type: blob.type }),
-        kind === "plant",
+        kind === "plant" ? "photo" : "pruning",
       );
       if (
         generation === this.imageGeneration &&

@@ -9154,7 +9154,8 @@ var Pt = ue`
 			"preview_import",
 			"import",
 			"list",
-			"history"
+			"history",
+			"ai_commit"
 		].includes(e)) return this.hass.fetchWithAuth("/api/garden_planner/exchange", {
 			method: "POST",
 			headers: { "Content-Type": "application/json" },
@@ -9183,7 +9184,7 @@ var Pt = ue`
 	}
 };
 // src/image.ts
-async function It(e, t = !1) {
+async function It(e, t = "preview") {
 	if (![
 		"image/jpeg",
 		"image/png",
@@ -9193,7 +9194,7 @@ async function It(e, t = !1) {
 	try {
 		let e = new Image();
 		if (e.src = n, await e.decode(), !e.naturalWidth || !e.naturalHeight || e.naturalWidth * e.naturalHeight > 4e7) throw Error("invalid_image");
-		let r = t ? 1024 : 512, i = 22 + Math.ceil((t ? 512 : 80) * 1024 / 3) * 4;
+		let r = Math.max(64, Math.min(t === "preview" ? 512 : 2048, Math.max(e.naturalWidth, e.naturalHeight))), i = 22 + Math.ceil((t === "photo" ? 2048 : t === "pruning" ? 768 : 80) * 1024 / 3) * 4;
 		for (; r >= 64;) {
 			let t = Math.min(1, r / Math.max(e.naturalWidth, e.naturalHeight)), n = document.createElement("canvas");
 			n.width = Math.max(1, Math.round(e.naturalWidth * t)), n.height = Math.max(1, Math.round(e.naturalHeight * t));
@@ -9238,7 +9239,7 @@ var Bt = class extends U {
 			"greenhouse",
 			"cold_frame",
 			"indoors"
-		], this.imageProblems = [], this.discardedImages = [], this.editing = !1, this.fieldEdits = /* @__PURE__ */ new Set(), this.busy = !1, this.preparing = !1, this.query = "", this.error = "", this.images = { pruning: {} };
+		], this.imageProblems = [], this.discardedImages = [], this.editing = !1, this.fieldEdits = /* @__PURE__ */ new Set(), this.busy = !1, this.preparing = !1, this.imageErrors = {}, this.query = "", this.error = "", this.images = { pruning: {} };
 	}
 	static {
 		this.properties = {
@@ -9251,6 +9252,8 @@ var Bt = class extends U {
 			fieldEdits: { state: !0 },
 			busy: { state: !0 },
 			preparing: { state: !0 },
+			imageWork: { state: !0 },
+			imageErrors: { state: !0 },
 			identification: { state: !0 },
 			profile: { state: !0 },
 			error: { state: !0 },
@@ -9269,13 +9272,20 @@ var Bt = class extends U {
 	tr(e, t) {
 		return this.language === "de" ? e : t;
 	}
-	async run(e) {
+	async run(e, t) {
 		if (!this.busy) {
-			this.busy = !0, this.error = "";
+			this.busy = !0, this.error = "", t && (this.imageErrors = {
+				...this.imageErrors,
+				[t]: ""
+			});
 			try {
 				await e();
 			} catch (e) {
-				this.error = zt(e, this.language);
+				let n = zt(e, this.language);
+				t ? this.imageErrors = {
+					...this.imageErrors,
+					[t]: n
+				} : this.error = n;
 			} finally {
 				this.busy = !1;
 			}
@@ -9288,7 +9298,7 @@ var Bt = class extends U {
 	}
 	async identify() {
 		await this.run(async () => {
-			this.profile = void 0, this.identification = void 0, this.images = { pruning: {} }, this.imageProblems = [], this.discardedImages = [], this.editing = !1;
+			this.profile = void 0, this.identification = void 0, this.images = { pruning: {} }, this.imageErrors = {}, this.imageProblems = [], this.discardedImages = [], this.editing = !1;
 			let e = await this.api.command("ai_identify", { query: this.query });
 			this.identification = e, this.fieldEdits = /* @__PURE__ */ new Set();
 		});
@@ -9296,21 +9306,46 @@ var Bt = class extends U {
 	async prepare(e) {
 		this.preparing = !0, await this.updateComplete, this.renderRoot.querySelector("[data-ai-progress]")?.scrollIntoView({ block: "nearest" });
 		try {
-			if (this.profile = await this.api.command("ai_prepare", {
+			this.profile = await this.api.command("ai_prepare", {
 				token: this.identification.token,
 				candidate: e,
 				environments: this.environments
-			}), this.config?.ai_image_entity) {
-				let e = this.profile.windows.flatMap((e, t) => e.activity === "prune" ? [t] : []);
-				this.imageProblems = e.map((e) => `prune:${e}`);
-				for (let t of e) await this.performImage("prune", t);
-			}
+			});
 		} finally {
 			this.preparing = !1;
 		}
 	}
 	async generateImage(e, t) {
-		this.busy || await this.run(() => this.performImage(e, t));
+		if (!this.busy) {
+			this.imageWork = {
+				kind: e,
+				current: 1,
+				total: 1
+			};
+			try {
+				await this.run(() => this.performImage(e, t), e);
+			} finally {
+				this.imageWork = void 0;
+			}
+		}
+	}
+	async generatePruningImages() {
+		if (this.busy || !this.profile || !this.config?.ai_image_entity) return;
+		let e = this.profile.windows.flatMap((e, t) => e.activity === "prune" && !this.images.pruning[String(t)] ? [t] : []);
+		if (e.length) {
+			this.imageProblems = [.../* @__PURE__ */ new Set([...this.imageProblems, ...e.map((e) => `prune:${e}`)])];
+			try {
+				await this.run(async () => {
+					for (let [t, n] of e.entries()) this.imageWork = {
+						kind: "prune",
+						current: t + 1,
+						total: e.length
+					}, await this.performImage("prune", n);
+				}, "prune");
+			} finally {
+				this.imageWork = void 0;
+			}
+		}
 	}
 	async performImage(e, t) {
 		let n = e === "plant" ? "plant" : `prune:${t}`;
@@ -9328,7 +9363,7 @@ var Bt = class extends U {
 		].some((e) => r.url.startsWith(e))) throw Error("Invalid image URL");
 		let i = await this.hass.fetchWithAuth(r.url);
 		if (!i.ok) throw Error("Image download failed");
-		let a = await i.blob(), o = await It(new File([a], "ai-image.png", { type: a.type }), e === "plant");
+		let a = await i.blob(), o = await It(new File([a], "ai-image.png", { type: a.type }), e === "plant" ? "photo" : "pruning");
 		this.images = e === "plant" ? {
 			...this.images,
 			plant: o
@@ -9341,7 +9376,12 @@ var Bt = class extends U {
 		}, this.imageProblems = this.imageProblems.filter((e) => e !== n);
 	}
 	discardImage(e) {
-		if (this.discardedImages = [.../* @__PURE__ */ new Set([...this.discardedImages, e])], this.imageProblems = this.imageProblems.filter((t) => t !== e), e === "plant") this.images = {
+		this.discardedImages = [.../* @__PURE__ */ new Set([...this.discardedImages, e])], this.imageProblems = this.imageProblems.filter((t) => t !== e);
+		let t = e === "plant" ? "plant" : "prune";
+		if (this.imageProblems.some((e) => t === "plant" ? e === "plant" : e.startsWith("prune:")) || (this.imageErrors = {
+			...this.imageErrors,
+			[t]: ""
+		}), e === "plant") this.images = {
 			...this.images,
 			plant: void 0
 		};
@@ -9599,11 +9639,11 @@ var Bt = class extends U {
           ${this.identification && (!e || this.preparing) ? z`<p>${this.identification.message}</p>
                   <p class="notice">
                     <strong
-                      >${this.tr("Bitte die gewünschte Pflanze anklicken – auch bei nur einem Treffer. Erst danach werden die Daten und gegebenenfalls Schnittskizzen vorbereitet (API-Kosten).", "Click the plant you want, even for a single match. Only then will data and any pruning diagrams be prepared (API costs).")}</strong
+                      >${this.tr("Bitte die gewünschte Pflanze anklicken – auch bei nur einem Treffer. Erst danach werden die Pflanzendaten vorbereitet (API-Kosten). Bilder werden nur auf deinen gesonderten Klick erzeugt.", "Click the plant you want, even for a single match. Only then will plant data be prepared (API costs). Images are generated only on a separate click.")}</strong
                     >
                   </p>
                   ${this.identification.candidates.map((e, t) => z`<button style="display:block;width:100%;margin:8px 0;text-align:left;white-space:normal" ?disabled=${this.busy} @click=${() => this.run(() => this.prepare(t))}><strong>→ ${e.name}</strong> (${e.botanical_name}) — ${e.description}</button>`)}` : H}
-          ${this.busy ? z`<p data-ai-progress role="status" aria-live="polite" class="notice">${this.preparing ? this.imageProblems.length ? this.tr("Rückschnittskizzen werden erzeugt und zugeordnet … ", "Generating and assigning pruning diagrams … ") : this.tr("Daten werden vorbereitet … ", "Preparing data … ") : this.tr("Daten werden geladen … ", "Loading data … ")}${this.tr("Pflanzenprofil, Tätigkeiten je gewählter Umgebung und Nachbarn werden getrennt vorbereitet. Das benötigt mehrere KI-Aufrufe und kann einige Minuten dauern. Bitte nicht erneut starten.", "Preparing the plant profile, activities for each selected environment, and neighbors separately. This uses several AI calls and may take a few minutes. Please do not restart.")}</p>` : H}
+          ${this.busy ? z`<p data-ai-progress role="status" aria-live="polite" class="notice">${this.profile ? this.tr("Bilder werden erzeugt und für die Speicherung vorbereitet. Bitte warten.", "Generating and preparing images for storage. Please wait.") : this.preparing ? this.tr("Pflanzenprofil, Tätigkeiten je gewählter Umgebung und Nachbarn werden vorbereitet. Das benötigt mehrere KI-Aufrufe und kann einige Minuten dauern. Bitte nicht erneut starten.", "Preparing the plant profile, activities for each selected environment and neighbors. This uses several AI calls and may take a few minutes. Please do not restart.") : this.tr("Daten werden geladen …", "Loading data …")}</p>` : H}
           ${this.imageProblems.length && !this.busy ? z`<p class="notice" role="status">
                     ${this.busy ? this.tr("Bild wird erzeugt und für die Speicherung vorbereitet. Bitte warten.", "Generating and preparing image for storage. Please wait.") : this.tr("Ein angefordertes Bild fehlt. Erneut erzeugen oder den Bildwunsch ausdrücklich verwerfen, bevor du speicherst.", "A requested image is missing. Retry or explicitly discard the image request before saving.")}
                   </p>
@@ -9625,8 +9665,8 @@ var Bt = class extends U {
                   </button>
                   <p><em>${e.plant.botanical_name}</em></p>
                   ${this.values(e.plant)}
-                  <h3>${this.tr("Pflanzenbild", "Plant image")}</h3>
-                  ${this.busy && this.imageProblems.some((e) => e.startsWith("prune:")) ? z`<p class="notice" role="status">${this.tr("Bitte noch etwas Geduld: Die Rückschnitt-Skizzen werden gerade erstellt. Sobald alle Bilder fertig sind, kannst du das Pflanzenbild erzeugen.", "Please wait: pruning diagrams are still being generated. You can generate the plant image once all diagrams are ready.")}</p>` : H}
+                  <h3>${this.tr("Bilder (optional)", "Images (optional)")}</h3>
+                  ${this.imageWork?.kind === "prune" ? z`<p class="notice" role="status">${this.tr("Bitte noch etwas Geduld: Die Rückschnitt-Skizzen werden gerade erstellt. Sobald alle Bilder fertig sind, kannst du das Pflanzenbild erzeugen.", "Please wait: pruning diagrams are still being generated. You can generate the plant image once all diagrams are ready.")}</p>` : H}
                   ${this.images.plant ? z`<img
                             role="button"
                             tabindex="0"
@@ -9641,15 +9681,33 @@ var Bt = class extends U {
                           >
                             ${this.tr("Bild verwerfen", "Discard image")}
                           </button>` : H}
-                  <button
-                    type="button"
-                    ?disabled=${this.busy || !this.config?.ai_image_entity}
-                    @click=${() => this.generateImage("plant")}
+                  <div
+                    class="ai-image-actions"
+                    style="display:grid;gap:8px;justify-items:start;max-width:100%"
                   >
-                    ${this.tr("Pflanzenbild erzeugen (API-Kosten)", "Generate plant image (API costs)")}
-                  </button>
+                    <button
+                      type="button"
+                      style="max-width:100%;white-space:normal"
+                      ?disabled=${this.busy || !this.config?.ai_image_entity}
+                      @click=${() => this.generateImage("plant")}
+                    >
+                      ${this.tr("Pflanzenbild erzeugen (API-Kosten)", "Generate plant image (API costs)")}</button
+                    >${this.imageWork?.kind === "plant" ? z`<p class="notice" role="status" aria-live="polite" data-image-status="plant" style="margin:0">${this.tr("Bild wird gerade erstellt …", "Image is being created …")}</p>` : H}${this.imageErrors.plant ? z`<p class="notice error" role="alert" data-image-error="plant" style="margin:0">${this.imageErrors.plant}</p>` : H}
+                    <button
+                      type="button"
+                      style="max-width:100%;white-space:normal"
+                      ?disabled=${this.busy || !this.config?.ai_image_entity || !e.windows.some((e, t) => e.activity === "prune" && !this.images.pruning[String(t)])}
+                      @click=${() => this.generatePruningImages()}
+                    >
+                      ${this.tr("Rückschnittbild/-er erzeugen (API-Kosten)", "Generate pruning image(s) (API costs)")}</button
+                    >${this.imageWork?.kind === "prune" ? z`<p class="notice" role="status" aria-live="polite" data-image-status="prune" style="margin:0">${this.tr("Bild wird gerade erstellt …", "Image is being created …")} ${this.imageWork.total > 1 ? this.tr(`Bild ${this.imageWork.current} von ${this.imageWork.total}`, `Image ${this.imageWork.current} of ${this.imageWork.total}`) : ""}</p>` : H}${this.imageErrors.prune ? z`<p class="notice error" role="alert" data-image-error="prune" style="margin:0">${this.imageErrors.prune}</p>` : H}
+                    <small class="muted"
+                      >${this.tr("Beide Bildfunktionen sind optional. Rückschnittbilder werden nur auf Klick für die noch fehlenden Bilder der Rückschnitt-Tätigkeiten erstellt. Pro Bild können API-Kosten entstehen.", "Both image features are optional. Clicking generates missing images for pruning activities only. API costs may apply per image.")}</small
+                    >
+                    ${e.windows.some((e) => e.activity === "prune") ? H : z`<small>${this.tr("Es sind keine Rückschnitt-Tätigkeiten vorhanden.", "There are no pruning activities.")}</small>`}
+                  </div>
                   <h3>${this.tr("Tätigkeitszeiträume", "Activity periods")}</h3>
-                  ${e.windows.some((e) => e.activity === "prune") && !this.config?.ai_image_entity ? z`<p class="notice">${this.tr("Für automatische Rückschnittskizzen bitte zuerst eine bildfähige AI Task in den Einstellungen auswählen.", "Select an image-capable AI Task in settings for automatic pruning diagrams.")}</p>` : H}
+                  ${e.windows.some((e) => e.activity === "prune") && !this.config?.ai_image_entity ? z`<p class="notice">${this.tr("Für Rückschnittbilder bitte zuerst eine bildfähige AI Task in den Einstellungen auswählen.", "Select an image-capable AI Task in settings for pruning diagrams.")}</p>` : H}
                   ${e.windows.map((e, t) => z`<section class="panel" style="margin-bottom:12px">
                         <h4>
                           ${v(this.language, String(e.activity))} ·
@@ -13266,7 +13324,7 @@ var jr = class extends U {
 		let r = ++this.imageGeneration, i = this.connectionGeneration;
 		this.imageLoading = !0, this.error = "";
 		try {
-			let e = await It(n, ["plants", "varieties"].includes(this.editor.table));
+			let e = await It(n, ["plants", "varieties"].includes(this.editor.table) ? "photo" : "preview");
 			r === this.imageGeneration && i === this.connectionGeneration && this.editor && this.editable && this.changeField("image_data", e);
 		} catch {
 			r === this.imageGeneration && i === this.connectionGeneration && this.editor && (this.error = this.tr("imageInvalid"));
@@ -13306,7 +13364,7 @@ var jr = class extends U {
 		this.imageLoading = !0, this.error = "";
 		try {
 			let e = [];
-			for (let t of n) e.push(await It(t));
+			for (let t of n) e.push(await It(t, "pruning"));
 			a === this.imageGeneration && o === this.connectionGeneration && this.editor?.draft.activity === "prune" && this.editable && this.changeField("pruning_images", [...i, ...e]);
 		} catch {
 			a === this.imageGeneration && (this.error = this.tr("imageInvalid"));
@@ -13352,7 +13410,7 @@ var jr = class extends U {
 			].some((e) => o.url.startsWith(e))) throw Error("Invalid image URL");
 			let s = await this.hass.fetchWithAuth(o.url);
 			if (!s.ok) throw Error("Image download failed");
-			let c = await s.blob(), l = await It(new File([c], "ai-image.png", { type: c.type }), e === "plant");
+			let c = await s.blob(), l = await It(new File([c], "ai-image.png", { type: c.type }), e === "plant" ? "photo" : "pruning");
 			if (r === this.imageGeneration && i === this.connectionGeneration && this.editor === t && this.editable) {
 				this.changeField(e === "plant" ? "image_data" : "pruning_images", e === "plant" ? l : [...n, l]);
 				let t = this.language === "de" ? e === "plant" ? "KI-generiertes Pflanzenbild" : "KI-Rückschnittskizze; Schnittpositionen prüfen" : e === "plant" ? "AI-generated plant image" : "AI pruning diagram; verify cut positions", r = String(a.source || "");
