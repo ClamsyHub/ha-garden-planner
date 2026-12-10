@@ -54,5 +54,10 @@
         "name": "Tuinwerk"
       }
     }
+  },
+  "exceptions": {
+    "plant_exists": {
+      "message": "Er bestaat al een plant met de naam ‘{name}’."
+    }
   }
 }

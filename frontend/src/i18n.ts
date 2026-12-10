@@ -30,6 +30,18 @@ export function errorText(language: Language, error: unknown): string {
     error && typeof error === "object" && "code" in error
       ? String(error.code)
       : "";
+  if (code === "plant_exists") {
+    const placeholders =
+      "translation_placeholders" in (error as object)
+        ? (error as { translation_placeholders?: { name?: unknown } })
+            .translation_placeholders
+        : undefined;
+    const name =
+      typeof placeholders?.name === "string" ? placeholders.name : "";
+    return name
+      ? t(language, "plant_exists").replace("{name}", () => name)
+      : t(language, "conflict");
+  }
   const known = [
     "invalid_data",
     "not_found",

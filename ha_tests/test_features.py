@@ -19,13 +19,15 @@ from homeassistant.components.frontend.storage import UserStore, async_user_stor
 from homeassistant.components.http.auth import async_setup_auth
 from homeassistant.components.http.const import KEY_HASS_USER
 from homeassistant.core import ServiceCall
+from homeassistant.helpers.dispatcher import async_dispatcher_send
 from homeassistant.helpers.http import KEY_AUTHENTICATED, KEY_HASS
 from homeassistant.util.file import WriteError
 
 from custom_components.garden_planner.calendar import GardenCalendar
 from custom_components.garden_planner.config_flow import GardenOptionsFlow
 from custom_components.garden_planner.const import DOMAIN
-from custom_components.garden_planner.models import StorageError
+from custom_components.garden_planner.integration import RUNTIME_KEY
+from custom_components.garden_planner.models import DuplicatePlantError, StorageError
 from custom_components.garden_planner.options import DEFAULT_OPTIONS
 from custom_components.garden_planner.personal_tasks import PersonalTasks
 from custom_components.garden_planner.reminder_preferences import (
@@ -39,6 +41,7 @@ from custom_components.garden_planner.sensor import GardenCount
 from custom_components.garden_planner.service import Actor, AuthorizationError
 from custom_components.garden_planner.storage import PlannerWorker
 from custom_components.garden_planner.task_planning import reconcile, visible
+from custom_components.garden_planner.websocket_api import SIGNAL_AI_PROGRESS
 from ha_tests.test_integration import IntegrationHarness
 
 
@@ -973,6 +976,101 @@ class FeatureTests(IntegrationHarness):
         finally:
             await client.close()
 
+    async def test_ai_progress_is_owned_and_does_not_broadcast_private_events(
+        self,
+    ) -> None:
+        await self.request("ai_config")
+        runtime = self.hass.data[RUNTIME_KEY]
+        token = runtime.ai.remember(
+            self.connection.user.id, choices=[], settings=runtime.ai.settings()
+        )
+        self.sequence += 1
+        mid = self.sequence
+        self.connection.async_handle(
+            {"id": mid, "type": "garden_planner/ai_progress", "token": token}
+        )
+        await self.hass.async_block_till_done()
+        self.assertTrue(next(m for m in self.messages if m["id"] == mid)["success"])
+        event = {
+            "user_id": self.connection.user.id,
+            "token": token,
+            "step": 2,
+            "total": 6,
+            "phase": "profile",
+            "environment": "",
+            "correction": False,
+        }
+        async_dispatcher_send(
+            self.hass, SIGNAL_AI_PROGRESS, {**event, "user_id": "different-user"}
+        )
+        async_dispatcher_send(
+            self.hass, SIGNAL_AI_PROGRESS, {**event, "token": "different-token"}
+        )
+        async_dispatcher_send(self.hass, SIGNAL_AI_PROGRESS, event)
+        await self.hass.async_block_till_done()
+        events = [m for m in self.messages if m["id"] == mid and m["type"] == "event"]
+        self.assertEqual(len(events), 1)
+        self.assertEqual(events[0]["event"]["step"], 2)
+        self.assertNotIn("user_id", events[0]["event"])
+        other = self.connect(admin=True)
+        self.addCleanup(other.async_handle_close)
+        other.async_handle(
+            {"id": mid + 100, "type": "garden_planner/ai_progress", "token": token}
+        )
+        await self.hass.async_block_till_done()
+        response = next(m for m in self.messages if m["id"] == mid + 100)
+        self.assertFalse(response["success"])
+        self.assertEqual(response["error"]["code"], "ai_preview_expired")
+        self.connection.subscriptions.pop(mid)()
+        async_dispatcher_send(self.hass, SIGNAL_AI_PROGRESS, event)
+        await self.hass.async_block_till_done()
+        self.assertEqual(
+            len([m for m in self.messages if m["id"] == mid and m["type"] == "event"]),
+            1,
+        )
+
+    async def test_duplicate_name_is_preserved_in_ws_and_http_errors(self) -> None:
+        service = self.hass.data[DOMAIN]
+        original = service.host_handler
+        service.host_handler = AsyncMock(
+            side_effect=DuplicatePlantError("Galium odoratum")
+        )
+        params = {"token": "synthetic", "confirm": True, "images": {}}
+
+        @web.middleware
+        async def auth(
+            request: web.Request,
+            handler: Callable[[web.Request], Awaitable[web.StreamResponse]],
+        ) -> web.StreamResponse:
+            if request.headers.get("X-Test-User") == "owner":
+                request[KEY_AUTHENTICATED] = True
+                request[KEY_HASS_USER] = self.owner
+            return await handler(request)
+
+        self.hass.http.app.middlewares.append(auth)
+        client = TestClient(TestServer(self.hass.http.app))
+        await client.start_server()
+        try:
+            ws_response = await self.request("ai_commit", params)
+            self.assertEqual(ws_response["error"]["code"], "plant_exists")
+            self.assertEqual(
+                ws_response["error"]["translation_placeholders"]["name"],
+                "Galium odoratum",
+            )
+            response = await client.post(
+                "/api/garden_planner/exchange",
+                headers={"X-Test-User": "owner"},
+                json={"operation": "ai_commit", "parameters": params},
+            )
+            self.assertEqual(response.status, 400)
+            self.assertEqual(
+                (await response.json())["translation_placeholders"]["name"],
+                "Galium odoratum",
+            )
+        finally:
+            service.host_handler = original
+            await client.close()
+
     async def test_exchange_uses_real_ha_bearer_authentication(self) -> None:
         """The endpoint never accepts missing, invalid, or expired HA tokens."""
         await async_setup_auth(self.hass, self.hass.http.app)
@@ -1042,6 +1140,11 @@ class FeatureTests(IntegrationHarness):
                 json={"operation": "list", "parameters": {"table": "plants"}},
             )
             self.assertEqual(response.status, 200)
+            response = await client.post(
+                url, headers={"X-Test-User": "reader"}, json={"operation": "snapshot"}
+            )
+            self.assertEqual(response.status, 200)
+            self.assertIn("plants", await response.json())
             # Exceeds HA's 16MiB read() limit; our transport still bounds it.
             large = io.BytesIO(
                 json.dumps(

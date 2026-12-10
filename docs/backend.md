@@ -194,3 +194,7 @@ then selects due incomplete tasks only. Generated tasks retain the historical
 window reservation keys for backward-compatible at-most-once delivery. They route
 only to their owner's configured destinations. Shared HA calendar/count entities
 continue to use shared SQLite snapshots and never publish private ledgers.
+
+## Lokaler Folgestand: schlanker Katalog
+
+`snapshot` liefert alle Metadatentabellen einschließlich der für den authentifizierten Benutzer sichtbaren Aufgaben. Pflanzen-/Sorten-/Tagebuchbilder und Rückschnittbilder sind nicht eingebettet. `list` ist ebenfalls standardmäßig bildfrei; Bilder werden mit `get` oder explizit `include_images: true` abgerufen. Export und Sicherungen bleiben vollständig. [Details und Messung](performance-ai.md).

@@ -54,5 +54,10 @@
         "name": "Garden work"
       }
     }
+  },
+  "exceptions": {
+    "plant_exists": {
+      "message": "A plant named “{name}” already exists."
+    }
   }
 }

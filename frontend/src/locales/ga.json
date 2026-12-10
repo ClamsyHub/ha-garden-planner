@@ -238,7 +238,8 @@
     "rangeTo": "chuig",
     "growRemember": "FÁS & CUIMHNIGH",
     "pruningImages": "Íomhánna samplacha bearrtha",
-    "pruningImagesLimit": "Íomhánna samplacha bearrtha (0–3)"
+    "pruningImagesLimit": "Íomhánna samplacha bearrtha (0–3)",
+    "plant_exists": "Tá planda darb ainm “{name}” ann cheana féin."
   },
   "host": {
     "postponeTask": "chur siar",

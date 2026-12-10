@@ -7,6 +7,7 @@ test("AI plant identification, review, and explicit commit", async ({
   await page.waitForFunction(() => !!customElements.get("garden-ai-plants"));
   await page.evaluate(() => {
     const calls: string[] = [];
+    const commit = { resolve: () => {} };
     const element = document.createElement(
       "garden-ai-plants",
     ) as HTMLElement & { api: unknown; hass: unknown };
@@ -71,13 +72,16 @@ test("AI plant identification, review, and explicit commit", async ({
           if (parameters.candidate !== 1) throw Error("Wrong species");
           return profile;
         }
-        if (operation === "ai_commit") return { id: "saved" };
+        if (operation === "ai_commit")
+          return new Promise((resolve) => {
+            commit.resolve = () => resolve({ id: "saved" });
+          });
         throw Error("Unexpected operation");
       },
     };
     element.hass = {};
     document.body.replaceChildren(element);
-    Object.assign(window, { aiCalls: calls });
+    Object.assign(window, { aiCalls: calls, commit });
   });
   const host = page.locator("garden-ai-plants");
   await host
@@ -136,6 +140,15 @@ test("AI plant identification, review, and explicit commit", async ({
   await dialog
     .getByRole("button", { name: "Geprüften Vorschlag als Pflanze anlegen" })
     .click();
+  await expect(dialog.locator("[data-ai-progress]")).toContainText(
+    "wird als Pflanze gespeichert",
+  );
+  await expect(dialog.locator("[data-ai-progress]")).not.toContainText(
+    "Bilder",
+  );
+  await page.evaluate(() =>
+    (window as unknown as { commit: { resolve(): void } }).commit.resolve(),
+  );
   await expect(dialog).not.toBeVisible();
   expect(
     await page.evaluate(() =>

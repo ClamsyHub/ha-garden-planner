@@ -54,5 +54,10 @@
         "name": "Sodo darbai"
       }
     }
+  },
+  "exceptions": {
+    "plant_exists": {
+      "message": "Augalas pavadinimu „{name}“ jau yra."
+    }
   }
 }

@@ -670,6 +670,7 @@ export class GardenPlannerPanel extends LitElement {
           this.renderRoot
             .querySelector<ImageViewer>("garden-image-viewer")
             ?.close();
+          this.api?.clearRecords();
           this.tables = emptyTables();
           this.personalReminders = null;
           this.completing = null;
@@ -830,7 +831,9 @@ export class GardenPlannerPanel extends LitElement {
   }
   private startEditor(table: Table, record?: Entity, seed: Data = {}): void {
     if (
-      ((table === "cultivations" || table === "cultivation_events") &&
+      (["plants", "varieties", "cultivations", "cultivation_events"].includes(
+        table,
+      ) &&
         record?.image_present) ||
       (table === "growing_windows" && !!record?.pruning_image_count)
     ) {
@@ -1230,9 +1233,11 @@ export class GardenPlannerPanel extends LitElement {
     record: Entity,
     className = "plant-photo",
     table:
+      | "plants"
+      | "varieties"
       | "cultivations"
       | "cultivation_journal"
-      | "cultivation_events" = "cultivations",
+      | "cultivation_events" = "plants",
   ): TemplateResult {
     if (record.image_present)
       return html`<garden-journal-photo
@@ -2376,30 +2381,31 @@ export class GardenPlannerPanel extends LitElement {
             </tr>
           </thead>
           <tbody>
-            ${filtered.map(
-              (a) =>
-                html`<tr
-                  class=${a.id === this.neighborPlant ? "matrix-highlight" : ""}
-                >
-                  <th scope="row">${text(a, "name")}</th>
-                  ${filtered.map((b) => {
-                    const state =
-                      a.id === b.id
-                        ? "self"
-                        : this.neighborIds(a, "good").includes(b.id)
-                          ? "good"
-                          : this.neighborIds(a, "bad").includes(b.id)
-                            ? "bad"
-                            : "neutral";
-                    const label = this.tr("neighbor_" + state);
-                    return html`<td
-                      class=${b.id === this.neighborPlant ? "matrix-highlight" : ""}
-                    >
-                      ${state === "self" ? html`<span aria-label=${label}>·</span>` : html`<button class=${"matrix-cell neighbor-" + state} title=${`${text(a, "name")} / ${text(b, "name")}: ${label}`} aria-label=${`${text(a, "name")} / ${text(b, "name")}: ${label}`} ?disabled=${this.busy || !this.editable} @click=${() => this.cycleNeighbor(a, b)}>${state === "good" ? "✓" : state === "bad" ? "×" : "−"}</button>`}
-                    </td>`;
-                  })}
-                </tr>`,
-            )}
+            ${filtered.map((a) => {
+              const good = new Set(this.neighborIds(a, "good"));
+              const bad = new Set(this.neighborIds(a, "bad"));
+              return html`<tr
+                class=${a.id === this.neighborPlant ? "matrix-highlight" : ""}
+              >
+                <th scope="row">${text(a, "name")}</th>
+                ${filtered.map((b) => {
+                  const state =
+                    a.id === b.id
+                      ? "self"
+                      : good.has(b.id)
+                        ? "good"
+                        : bad.has(b.id)
+                          ? "bad"
+                          : "neutral";
+                  const label = this.tr("neighbor_" + state);
+                  return html`<td
+                    class=${b.id === this.neighborPlant ? "matrix-highlight" : ""}
+                  >
+                    ${state === "self" ? html`<span aria-label=${label}>·</span>` : html`<button class=${"matrix-cell neighbor-" + state} title=${`${text(a, "name")} / ${text(b, "name")}: ${label}`} aria-label=${`${text(a, "name")} / ${text(b, "name")}: ${label}`} ?disabled=${this.busy || !this.editable} @click=${() => this.cycleNeighbor(a, b)}>${state === "good" ? "✓" : state === "bad" ? "×" : "−"}</button>`}
+                  </td>`;
+                })}
+              </tr>`;
+            })}
           </tbody>
         </table>
       </div>
@@ -2728,21 +2734,14 @@ export class GardenPlannerPanel extends LitElement {
   }
   private async editJournal(
     entry: Entity,
-    table:
-      | "cultivations"
-      | "cultivation_journal"
-      | "cultivation_events"
-      | "growing_windows" = "cultivation_journal",
+    table: Table = "cultivation_journal",
   ): Promise<void> {
     if (!this.api || !this.editable || this.busy) return;
     const api = this.api,
       generation = this.connectionGeneration;
     this.busy = true;
     try {
-      const full = await api.command<Entity>("get", {
-        table,
-        id: entry.id,
-      });
+      const full = await api.record(table, entry);
       if (generation === this.connectionGeneration && this.editable)
         this.startEditor(table, full);
     } catch (error) {
@@ -4603,7 +4602,7 @@ export class GardenPlannerPanel extends LitElement {
           ? varieties.map(
               (v) =>
                 html`<article class="item">
-                  ${text(v, "image_data") ? this.plantImage(v, "variety-photo") : nothing}
+                  ${v.image_present || text(v, "image_data") ? this.plantImage(v, "variety-photo", "varieties") : nothing}
                   <div class="item-content">
                     <h3>
                       ${text(v, "name")}${text(v, "botanical_name") ? html` <span style="font-weight: normal">(${text(v, "botanical_name")})</span>` : nothing}

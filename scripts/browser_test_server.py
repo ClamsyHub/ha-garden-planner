@@ -327,6 +327,10 @@ async def main() -> None:
                 status = 200
             except PlannerError as error:
                 result, status = {"code": error.code}, 400
+                if error.code == "plant_exists":
+                    result["translation_placeholders"] = {
+                        "name": getattr(error, "name", "")
+                    }
             except (ValueError, KeyError, TimeoutError):
                 result, status = {"code": "invalid_data"}, 400
             output = json.dumps(result, ensure_ascii=False).encode()

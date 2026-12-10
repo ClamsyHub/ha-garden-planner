@@ -238,7 +238,8 @@
     "rangeTo": "para",
     "growRemember": "CRESCER E LEMBRAR",
     "pruningImages": "Imagens de exemplo de poda",
-    "pruningImagesLimit": "Imagens de exemplo de poda (0–3)"
+    "pruningImagesLimit": "Imagens de exemplo de poda (0–3)",
+    "plant_exists": "Já existe uma planta com o nome «{name}»."
   },
   "host": {
     "postponeTask": "Adiar",

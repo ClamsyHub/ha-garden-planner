@@ -54,5 +54,10 @@
         "name": "Xogħol tal-ġnien"
       }
     }
+  },
+  "exceptions": {
+    "plant_exists": {
+      "message": "Diġà teżisti pjanta bl-isem “{name}”."
+    }
   }
 }

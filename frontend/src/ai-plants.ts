@@ -1,3 +1,4 @@
+import type { AiProgress } from "./types";
 import { LitElement, css, html, nothing } from "lit";
 import { styles } from "./styles";
 import { PlannerApi } from "./api";
@@ -36,7 +37,9 @@ class AIPlants extends LitElement {
     editing: { state: true },
     fieldEdits: { state: true },
     busy: { state: true },
+    saving: { state: true },
     preparing: { state: true },
+    progress: { state: true },
     imageWork: { state: true },
     imageErrors: { state: true },
     identification: { state: true },
@@ -63,7 +66,11 @@ class AIPlants extends LitElement {
   private editing = false;
   private fieldEdits = new Set<string>();
   private busy = false;
+  private saving = false;
   private preparing = false;
+  private progress?: AiProgress;
+  private progressGeneration = 0;
+  private stopProgress?: () => Promise<void>;
   private imageWork?: { kind: string; current: number; total: number };
   private imageErrors: Record<string, string> = {};
   private query = "";
@@ -77,9 +84,14 @@ class AIPlants extends LitElement {
   private tr(a: string, b: string) {
     return this.language === "de" ? a : b;
   }
-  private async run(task: () => Promise<void>, imageKind?: string) {
+  private async run(
+    task: () => Promise<void>,
+    imageKind?: string,
+    saving = false,
+  ) {
     if (this.busy) return;
     this.busy = true;
+    this.saving = saving;
     this.error = "";
     if (imageKind) this.imageErrors = { ...this.imageErrors, [imageKind]: "" };
     try {
@@ -91,6 +103,7 @@ class AIPlants extends LitElement {
       else this.error = message;
     } finally {
       this.busy = false;
+      this.saving = false;
     }
   }
   private async open() {
@@ -117,20 +130,100 @@ class AIPlants extends LitElement {
     });
   }
   private async prepare(candidate: number) {
+    const api = this.api!,
+      generation = ++this.progressGeneration;
     this.preparing = true;
+    this.progress = undefined;
     await this.updateComplete;
     this.renderRoot
       .querySelector("[data-ai-progress]")
       ?.scrollIntoView({ block: "nearest" });
     try {
-      this.profile = await this.api!.command<Profile>("ai_prepare", {
+      this.stopProgress = await api.subscribeAiProgress?.(
+        this.identification!.token,
+        (value) => {
+          if (
+            generation === this.progressGeneration &&
+            this.preparing &&
+            this.api === api &&
+            Number.isInteger(value.step) &&
+            Number.isInteger(value.total) &&
+            value.step >= 1 &&
+            value.step <= value.total &&
+            value.total <= 8
+          )
+            this.progress = value;
+        },
+      );
+      if (
+        generation !== this.progressGeneration ||
+        !this.isConnected ||
+        this.api !== api
+      )
+        return;
+      const profile = await api.command<Profile>("ai_prepare", {
         token: this.identification!.token,
         candidate,
         environments: this.environments,
       });
+      if (
+        generation === this.progressGeneration &&
+        this.isConnected &&
+        this.api === api
+      )
+        this.profile = profile;
     } finally {
       this.preparing = false;
+      this.progressGeneration++;
+      await this.stopProgress?.().catch(() => undefined);
+      this.stopProgress = undefined;
     }
+  }
+  disconnectedCallback(): void {
+    this.progressGeneration++;
+    void this.stopProgress?.().catch(() => undefined);
+    this.stopProgress = undefined;
+    super.disconnectedCallback();
+  }
+  private preparationText(): string {
+    const progress = this.progress;
+    if (!progress)
+      return this.tr(
+        "Vorbereitung wird gestartet. Bitte warten …",
+        "Starting preparation. Please wait …",
+      );
+    const labels: Record<string, string> = {
+      catalog: this.tr(
+        "Vorhandene Pflanzen prüfen",
+        "Checking existing plants",
+      ),
+      profile: this.tr(
+        "Pflanzensteckbrief vorbereiten",
+        "Preparing plant profile",
+      ),
+      periods: this.tr(
+        "Tätigkeitszeiträume vorbereiten",
+        "Preparing activity periods",
+      ),
+      neighbors: this.tr(
+        "Gute und schlechte Nachbarn prüfen",
+        "Reviewing good and bad neighbors",
+      ),
+      validate: this.tr(
+        "Vorschlag abschließend prüfen",
+        "Validating the completed proposal",
+      ),
+    };
+    const environment = progress.environment
+      ? ` – ${label(this.language, progress.environment)}`
+      : "";
+    const correction = progress.correction
+      ? this.tr(
+          " – Angaben werden geprüft und korrigiert",
+          " – Reviewing and correcting details",
+        )
+      : "";
+    return `${this.tr("Schritt", "Step")} ${progress.step} ${this.tr("von", "of")} ${progress.total}: ${labels[progress.phase] || ""}${environment}${correction}`;
   }
   private async generateImage(kind: string, index?: number) {
     if (this.busy) return;
@@ -520,7 +613,7 @@ class AIPlants extends LitElement {
                   ${this.identification.candidates.map((c, i) => html`<button style="display:block;width:100%;margin:8px 0;text-align:left;white-space:normal" ?disabled=${this.busy} @click=${() => this.run(() => this.prepare(i))}><strong>→ ${c.name}</strong> (${c.botanical_name}) — ${c.description}</button>`)}`
               : nothing
           }
-          ${this.busy ? html`<p data-ai-progress role="status" aria-live="polite" class="notice">${this.profile ? this.tr("Bilder werden erzeugt und für die Speicherung vorbereitet. Bitte warten.", "Generating and preparing images for storage. Please wait.") : this.preparing ? this.tr("Pflanzenprofil, Tätigkeiten je gewählter Umgebung und Nachbarn werden vorbereitet. Das benötigt mehrere KI-Aufrufe und kann einige Minuten dauern. Bitte nicht erneut starten.", "Preparing the plant profile, activities for each selected environment and neighbors. This uses several AI calls and may take a few minutes. Please do not restart.") : this.tr("Daten werden geladen …", "Loading data …")}</p>` : nothing}
+          ${this.busy ? html`<p data-ai-progress role="status" aria-live="polite" class="notice">${this.imageWork ? this.tr("Bilder werden erzeugt und für die Speicherung vorbereitet. Bitte warten.", "Generating and preparing images for storage. Please wait.") : this.saving ? this.tr("Der geprüfte Vorschlag wird als Pflanze gespeichert. Bitte warten.", "Saving the reviewed suggestion as a plant. Please wait.") : this.preparing ? this.preparationText() : this.tr("Daten werden geladen …", "Loading data …")}</p>` : nothing}
           ${
             this.imageProblems.length && !this.busy
               ? html`<p class="notice" role="status">
@@ -719,32 +812,36 @@ class AIPlants extends LitElement {
                   class="primary"
                   ?disabled=${this.busy || this.imageProblems.length > 0}
                   @click=${() =>
-                    this.run(async () => {
-                      await this.api!.command("ai_commit", {
-                        token: p.token,
-                        confirm: true,
-                        discard_images: this.discardedImages,
-                        profile: this.reviewed(),
-                        images: {
-                          ...(this.images.plant
-                            ? { plant: this.images.plant }
-                            : {}),
-                          pruning: this.images.pruning,
-                        },
-                      });
-                      this.profile = undefined;
-                      this.identification = undefined;
-                      this.images = { pruning: {} };
-                      this.renderRoot
-                        .querySelector<HTMLDialogElement>("dialog")
-                        ?.close();
-                      this.dispatchEvent(
-                        new CustomEvent("planner-changed", {
-                          bubbles: true,
-                          composed: true,
-                        }),
-                      );
-                    })}
+                    this.run(
+                      async () => {
+                        await this.api!.command("ai_commit", {
+                          token: p.token,
+                          confirm: true,
+                          discard_images: this.discardedImages,
+                          profile: this.reviewed(),
+                          images: {
+                            ...(this.images.plant
+                              ? { plant: this.images.plant }
+                              : {}),
+                            pruning: this.images.pruning,
+                          },
+                        });
+                        this.profile = undefined;
+                        this.identification = undefined;
+                        this.images = { pruning: {} };
+                        this.renderRoot
+                          .querySelector<HTMLDialogElement>("dialog")
+                          ?.close();
+                        this.dispatchEvent(
+                          new CustomEvent("planner-changed", {
+                            bubbles: true,
+                            composed: true,
+                          }),
+                        );
+                      },
+                      undefined,
+                      true,
+                    )}
                 >
                   ${this.tr("Geprüften Vorschlag als Pflanze anlegen", "Create plant from reviewed suggestion")}
                 </button>`

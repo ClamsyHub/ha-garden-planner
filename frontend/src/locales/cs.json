@@ -238,7 +238,8 @@
     "rangeTo": "do",
     "growRemember": "RŮSTE A PAMATUJTE SI",
     "pruningImages": "Ukázkové obrázky řezu",
-    "pruningImagesLimit": "Ukázkové obrázky řezu (0–3)"
+    "pruningImagesLimit": "Ukázkové obrázky řezu (0–3)",
+    "plant_exists": "Rostlina s názvem „{name}“ již existuje."
   },
   "host": {
     "postponeTask": "Odložit",

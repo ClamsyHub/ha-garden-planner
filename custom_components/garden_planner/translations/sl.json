@@ -54,5 +54,10 @@
         "name": "Delo na vrtu"
       }
     }
+  },
+  "exceptions": {
+    "plant_exists": {
+      "message": "Rastlina z imenom »{name}« že obstaja."
+    }
   }
 }

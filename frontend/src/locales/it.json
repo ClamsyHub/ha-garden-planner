@@ -238,7 +238,8 @@
     "rangeTo": "a",
     "growRemember": "CRESCI E RICORDA",
     "pruningImages": "Immagini di esempio della potatura",
-    "pruningImagesLimit": "Immagini di esempio della potatura (0–3)"
+    "pruningImagesLimit": "Immagini di esempio della potatura (0–3)",
+    "plant_exists": "Esiste già una pianta con il nome «{name}»."
   },
   "host": {
     "postponeTask": "Rimandare",

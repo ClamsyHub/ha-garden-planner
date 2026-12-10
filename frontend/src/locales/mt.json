@@ -238,7 +238,8 @@
     "rangeTo": "biex",
     "growRemember": "IKBER U FTAkar",
     "pruningImages": "Stampi ta’ eżempji taż-żbir",
-    "pruningImagesLimit": "Stampi ta’ eżempji taż-żbir (0–3)"
+    "pruningImagesLimit": "Stampi ta’ eżempji taż-żbir (0–3)",
+    "plant_exists": "Diġà teżisti pjanta bl-isem “{name}”."
   },
   "host": {
     "postponeTask": "Posponi",

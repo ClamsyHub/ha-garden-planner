@@ -16,10 +16,11 @@ from homeassistant.helpers.dispatcher import (
 )
 
 from .const import DOMAIN
-from .models import PlannerError
+from .models import DuplicatePlantError, PlannerError
 from .service import WRITE_OPERATIONS, Actor, PlannerService
 
 SIGNAL_CHANGED = f"{DOMAIN}_changed"
+SIGNAL_AI_PROGRESS = f"{DOMAIN}_ai_progress"
 
 
 @callback
@@ -27,6 +28,7 @@ def async_register_api(hass: HomeAssistant) -> None:
     """Command registration is idempotent across integration reloads."""
     websocket_api.async_register_command(hass, command)
     websocket_api.async_register_command(hass, subscribe)
+    websocket_api.async_register_command(hass, ai_progress)
 
 
 @websocket_command(
@@ -50,7 +52,17 @@ async def command(
     try:
         result = await service.async_execute(msg["operation"], msg["parameters"], actor)
     except PlannerError as err:
-        connection.send_error(msg["id"], err.code, str(err))
+        if isinstance(err, DuplicatePlantError):
+            connection.send_error(
+                msg["id"],
+                err.code,
+                str(err),
+                translation_key="plant_exists",
+                translation_domain=DOMAIN,
+                translation_placeholders={"name": err.name},
+            )
+        else:
+            connection.send_error(msg["id"], err.code, str(err))
         return
     connection.send_result(msg["id"], result)
     if (
@@ -83,5 +95,58 @@ def subscribe(
 
     connection.subscriptions[msg["id"]] = async_dispatcher_connect(
         hass, SIGNAL_CHANGED, changed
+    )
+    connection.send_result(msg["id"])
+
+
+@websocket_command(
+    {
+        "type": f"{DOMAIN}/ai_progress",
+        vol.Required("token"): vol.All(str, vol.Length(min=1, max=120)),
+    }
+)
+@async_response
+async def ai_progress(
+    hass: HomeAssistant, connection: ActiveConnection, msg: dict[str, Any]
+) -> None:
+    """Subscribe only to this user's owned draft, with the usual write grants."""
+    service: PlannerService | None = hass.data.get(DOMAIN)
+    if service is None:
+        connection.send_error(msg["id"], "not_loaded", "Garden Planner is not loaded.")
+        return
+    user = connection.user
+    try:
+        await service.async_execute(
+            "ai_progress",
+            {"token": msg["token"]},
+            Actor(user.id, user.is_admin, user.is_active),
+        )
+    except PlannerError as error:
+        connection.send_error(msg["id"], error.code, str(error))
+        return
+
+    @callback
+    def progress(event: dict[str, Any]) -> None:
+        if (
+            event.get("user_id") != user.id
+            or event.get("token") != msg["token"]
+            or not user.is_active
+        ):
+            return
+        if not user.is_admin and (
+            user.id not in service.writers
+            or (service.readers is not None and user.id not in service.readers)
+        ):
+            return
+        connection.send_event(
+            msg["id"],
+            {
+                k: event[k]
+                for k in ("step", "total", "phase", "environment", "correction")
+            },
+        )
+
+    connection.subscriptions[msg["id"]] = async_dispatcher_connect(
+        hass, SIGNAL_AI_PROGRESS, progress
     )
     connection.send_result(msg["id"])

@@ -54,5 +54,10 @@
         "name": "Kerti munka"
       }
     }
+  },
+  "exceptions": {
+    "plant_exists": {
+      "message": "Már létezik „{name}“ nevű növény."
+    }
   }
 }

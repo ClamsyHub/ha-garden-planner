@@ -238,7 +238,8 @@
     "rangeTo": "do",
     "growRemember": "RASTÚŤ A PAMÄTAŤ",
     "pruningImages": "Ukážkové obrázky rezu",
-    "pruningImagesLimit": "Ukážkové obrázky rezu (0–3)"
+    "pruningImagesLimit": "Ukážkové obrázky rezu (0–3)",
+    "plant_exists": "Rastlina s názvom „{name}“ už existuje."
   },
   "host": {
     "postponeTask": "Odložiť",

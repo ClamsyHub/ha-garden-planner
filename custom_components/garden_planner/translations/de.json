@@ -54,5 +54,10 @@
         "name": "Gartenarbeiten"
       }
     }
+  },
+  "exceptions": {
+    "plant_exists": {
+      "message": "Es gibt bereits eine Pflanze mit dem Namen „{name}“."
+    }
   }
 }

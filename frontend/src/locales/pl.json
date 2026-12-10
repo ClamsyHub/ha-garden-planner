@@ -238,7 +238,8 @@
     "rangeTo": "do",
     "growRemember": "ROZWIJAJ SIĘ I PAMIĘTAJ",
     "pruningImages": "Przykładowe zdjęcia przycinania",
-    "pruningImagesLimit": "Przykładowe zdjęcia przycinania (0–3)"
+    "pruningImagesLimit": "Przykładowe zdjęcia przycinania (0–3)",
+    "plant_exists": "Roślina o nazwie „{name}” już istnieje."
   },
   "host": {
     "postponeTask": "Odłóż",

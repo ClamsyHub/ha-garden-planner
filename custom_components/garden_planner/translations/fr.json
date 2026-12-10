@@ -54,5 +54,10 @@
         "name": "Travaux de jardinage"
       }
     }
+  },
+  "exceptions": {
+    "plant_exists": {
+      "message": "Une plante nommée « {name} » existe déjà."
+    }
   }
 }

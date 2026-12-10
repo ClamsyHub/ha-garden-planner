@@ -54,5 +54,10 @@
         "name": "Zahradní práce"
       }
     }
+  },
+  "exceptions": {
+    "plant_exists": {
+      "message": "Rostlina s názvem „{name}“ již existuje."
+    }
   }
 }

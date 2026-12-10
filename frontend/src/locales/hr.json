@@ -238,7 +238,8 @@
     "rangeTo": "do",
     "growRemember": "RASTITE I ZAPAMTITE",
     "pruningImages": "Primjeri rezidbe na slikama",
-    "pruningImagesLimit": "Primjeri rezidbe na slikama (0–3)"
+    "pruningImagesLimit": "Primjeri rezidbe na slikama (0–3)",
+    "plant_exists": "Biljka pod nazivom „{name}“ već postoji."
   },
   "host": {
     "postponeTask": "odgoditi",

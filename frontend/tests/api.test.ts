@@ -1,6 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
 import { PlannerApi } from "../src/api";
-import { TABLES } from "../src/types";
 import type { Hass } from "../src/types";
 
 describe("queued reminder commands", () => {
@@ -171,7 +170,7 @@ describe("HTTP authentication circuit", () => {
     expect(api.load()).toBe(first);
     await Promise.all([first, new PlannerApi(hass).command("history")]);
     expect(maximum).toBe(1);
-    expect(fetch).toHaveBeenCalledTimes(TABLES.length + 1);
+    expect(fetch).toHaveBeenCalledTimes(2);
   });
   it("also closes the exchange circuit after a rejected image download", async () => {
     const hass = host(
@@ -244,4 +243,41 @@ it("uses the connection's live status when a host snapshot has not updated yet",
     code: "not_loaded",
   });
   expect(hass.fetchWithAuth).not.toHaveBeenCalled();
+});
+
+it("deduplicates full-photo reads by revision and invalidates after session close", async () => {
+  const fetch = vi.fn();
+  const hass = host(fetch);
+  const record = {
+    id: "photo",
+    revision: 1,
+    data: {},
+  } as import("../src/types").Entity;
+  const get = vi
+    .mocked(hass.connection.sendMessagePromise!)
+    .mockResolvedValue(record);
+  const api = new PlannerApi(hass);
+  await Promise.all([
+    api.record("plants", record),
+    api.record("plants", record),
+  ]);
+  expect(get).toHaveBeenCalledTimes(1);
+  await api.record("plants", { ...record, revision: 2 });
+  expect(get).toHaveBeenCalledTimes(2);
+  api.close();
+  expect(() => api.record("plants", record)).toThrow();
+});
+
+it("loads the entire metadata catalog in one authenticated request", async () => {
+  const { emptyTables } = await import("../src/types");
+  const tables = emptyTables();
+  const fetch = vi.fn(async () => new Response(JSON.stringify(tables)));
+  expect(await new PlannerApi(host(fetch)).load()).toEqual(tables);
+  expect(fetch).toHaveBeenCalledOnce();
+  expect(fetch).toHaveBeenCalledWith(
+    "/api/garden_planner/exchange",
+    expect.objectContaining({
+      body: JSON.stringify({ operation: "snapshot", parameters: {} }),
+    }),
+  );
 });

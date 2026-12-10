@@ -3066,7 +3066,9 @@ test("plant and variety photos persist independently and profile has real year b
   await expect(editor.locator(".image-editor img")).toBeVisible();
   await editor.getByRole("button", { name: "Speichern", exact: true }).click();
   await expect(editor).not.toBeVisible();
-  await expect(detail.locator("img.profile-photo")).toBeVisible();
+  await expect(
+    detail.locator("img.profile-photo, .profile-photo img"),
+  ).toBeVisible();
   await expect(
     detail.locator(".profile-year-grid .bar").first(),
   ).toBeAttached();
@@ -3082,7 +3084,10 @@ test("plant and variety photos persist independently and profile has real year b
   await expect(editor.locator(".image-editor img")).toBeVisible();
   await editor.getByRole("button", { name: "Speichern", exact: true }).click();
   await expect(editor).not.toBeVisible();
-  await expect(detail.locator("img.variety-photo")).toBeAttached();
+  await detail.locator(".variety-photo").scrollIntoViewIfNeeded();
+  await expect(
+    detail.locator("img.variety-photo, .variety-photo img"),
+  ).toBeVisible();
   await detail
     .locator(".plant-detail-actions")
     .getByRole("button", { name: "Bearbeiten", exact: true })
@@ -3092,8 +3097,13 @@ test("plant and variety photos persist independently and profile has real year b
     .click();
   await editor.getByRole("button", { name: "Speichern", exact: true }).click();
   await expect(editor).not.toBeVisible();
-  await expect(detail.locator("img.profile-photo")).toHaveCount(0);
-  await expect(detail.locator("img.variety-photo")).toBeAttached();
+  await expect(
+    detail.locator("img.profile-photo, .profile-photo img"),
+  ).toHaveCount(0);
+  await detail.locator(".variety-photo").scrollIntoViewIfNeeded();
+  await expect(
+    detail.locator("img.variety-photo, .variety-photo img"),
+  ).toBeVisible();
   await detail.evaluate((e) => (e.scrollTop = 0));
   await detail.screenshot({
     path: testInfo.outputPath("plant-profile.png"),
@@ -3112,7 +3122,10 @@ test("plant and variety photos persist independently and profile has real year b
     .first()
     .getByRole("button", { name: "Details ansehen", exact: true })
     .click();
-  await expect(detail.locator("img.variety-photo")).toBeAttached();
+  await detail.locator(".variety-photo").scrollIntoViewIfNeeded();
+  await expect(
+    detail.locator("img.variety-photo, .variety-photo img"),
+  ).toBeVisible();
 });
 
 async function journalFixture(page: Page): Promise<string> {

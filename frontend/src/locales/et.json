@@ -238,7 +238,8 @@
     "rangeTo": "juurde",
     "growRemember": "KASVATAGE JA JÄTA MEELDE",
     "pruningImages": "Lõikamise näidispildid",
-    "pruningImagesLimit": "Lõikamise näidispildid (0–3)"
+    "pruningImagesLimit": "Lõikamise näidispildid (0–3)",
+    "plant_exists": "Taim nimega „{name}“ on juba olemas."
   },
   "host": {
     "postponeTask": "Lükka edasi",

@@ -238,7 +238,8 @@
     "rangeTo": "to",
     "growRemember": "GROW & REMEMBER",
     "pruningImages": "Pruning example images",
-    "pruningImagesLimit": "Optional: up to 3 images. Pruning only."
+    "pruningImagesLimit": "Optional: up to 3 images. Pruning only.",
+    "plant_exists": "A plant named “{name}” already exists."
   },
   "host": {
     "postponeTask": "Postpone",

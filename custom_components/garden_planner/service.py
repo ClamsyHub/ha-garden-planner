@@ -9,10 +9,11 @@ from .exchange import export_csv, import_csv
 from .models import NotFoundError, PlannerError, ValidationError
 from .storage.worker import PlannerWorker
 
-READ_OPERATIONS = frozenset({"get", "list", "history", "summary"})
+READ_OPERATIONS = frozenset({"get", "list", "snapshot", "history", "summary"})
 WRITE_OPERATIONS = frozenset(
     {
         "ai_identify",
+        "ai_progress",
         "ai_prepare",
         "ai_image",
         "ai_editor_image",
@@ -61,6 +62,7 @@ class Actor:
 
 PARAMETERS: dict[str, tuple[set[str], set[str]]] = {
     "ai_config": (set(), set()),
+    "ai_progress": ({"token"}, set()),
     "ai_identify": ({"query"}, set()),
     "ai_prepare": ({"token", "candidate", "environments"}, set()),
     "ai_image": ({"token", "kind"}, {"index", "profile"}),
@@ -86,6 +88,7 @@ PARAMETERS: dict[str, tuple[set[str], set[str]]] = {
     "duplicate_plant": ({"id", "name"}, set()),
     "history": ({"plant_id"}, set()),
     "summary": (set(), set()),
+    "snapshot": (set(), set()),
     "export": (set(), {"format"}),
     "preview_import": ({"payload"}, {"mode", "format"}),
     "import": ({"payload", "token"}, {"mode", "format", "confirm"}),
@@ -163,6 +166,7 @@ class PlannerService:
             return await self.worker.async_call("reminder_log")
         if operation in {
             "ai_config",
+            "ai_progress",
             "ai_identify",
             "ai_prepare",
             "ai_image",
@@ -206,19 +210,17 @@ class PlannerService:
                             "get_personal_task", params, actor
                         )
                 return await call("get", params["table"], params["id"])
+            case "snapshot":
+                result = await call("snapshot")
+                if self.host_handler:
+                    result["tasks"].extend(
+                        await self.host_handler("list_personal_tasks", {}, actor)
+                    )
+                return result
             case "list":
                 if "filters" in params and not isinstance(params["filters"], dict):
                     raise ValidationError("Filters must be an object.")
-                include_images = params.get(
-                    "include_images",
-                    params["table"]
-                    not in {
-                        "growing_windows",
-                        "cultivation_journal",
-                        "cultivations",
-                        "cultivation_events",
-                    },
-                )
+                include_images = params.get("include_images", False)
                 if type(include_images) is not bool:
                     raise ValidationError("Image inclusion must be boolean.")
                 records = await call(

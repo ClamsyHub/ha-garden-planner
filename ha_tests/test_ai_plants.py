@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from types import SimpleNamespace
 from typing import Any
-from unittest.mock import AsyncMock
+from unittest.mock import AsyncMock, patch
 
 from homeassistant.core import HomeAssistant, ServiceCall, SupportsResponse
 from homeassistant.helpers import selector
@@ -55,6 +55,39 @@ class AITaskAdapterTests(unittest.IsolatedAsyncioTestCase):
                 call = received[-1]
                 self.assertEqual(call.context.user_id, "test-user")
                 self.assertEqual(call.data["entity_id"], "ai_task.example")
+            await hass.async_block_till_done()
+
+    async def test_provider_and_timeout_failures_have_safe_distinct_codes(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            hass = HomeAssistant(directory)
+            hass.states.async_set("ai_task.example", "idle")
+            assistant = PlantAssistant(
+                hass, SimpleNamespace(options={"ai_entity": "ai_task.example"}), None
+            )
+
+            async def fail(call: ServiceCall) -> dict[str, Any]:
+                raise RuntimeError("Synthetic private provider detail")
+
+            hass.services.async_register(
+                "ai_task",
+                "generate_data",
+                fail,
+                supports_response=SupportsResponse.ONLY,
+            )
+            with self.assertLogs(
+                "custom_components.garden_planner.ai_plants", level="WARNING"
+            ) as log:
+                with self.assertRaises(AIError) as failure:
+                    await assistant.generate("Synthetic", "test-user")
+            self.assertEqual(failure.exception.code, "ai_provider_error")
+            self.assertNotIn("private provider detail", " ".join(log.output))
+            with patch(
+                "custom_components.garden_planner.ai_plants.asyncio.timeout",
+                side_effect=TimeoutError,
+            ):
+                with self.assertRaises(AIError) as timeout:
+                    await assistant.generate("Synthetic", "test-user")
+            self.assertEqual(timeout.exception.code, "ai_timeout")
             await hass.async_block_till_done()
 
     async def test_editor_images_use_drafts_and_never_write_records(self) -> None:

@@ -238,7 +238,8 @@
     "rangeTo": "να",
     "growRemember": "ΜΕΓΑΛΩΣΤΕ ΚΑΙ ΘΥΜΗΘΕΙΤΕ",
     "pruningImages": "Ενδεικτικές εικόνες κλαδέματος",
-    "pruningImagesLimit": "Ενδεικτικές εικόνες κλαδέματος (0–3)"
+    "pruningImagesLimit": "Ενδεικτικές εικόνες κλαδέματος (0–3)",
+    "plant_exists": "Υπάρχει ήδη φυτό με το όνομα «{name}»."
   },
   "host": {
     "postponeTask": "Αναβολή",

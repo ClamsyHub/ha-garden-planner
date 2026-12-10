@@ -20,7 +20,7 @@ from .reminders import Reminders
 from .service import Actor, PlannerService
 from .sidebar import async_sync_sidebar
 from .weather_hints import WeatherHints
-from .websocket_api import SIGNAL_CHANGED
+from .websocket_api import SIGNAL_AI_PROGRESS, SIGNAL_CHANGED
 
 
 @dataclass
@@ -47,7 +47,14 @@ class Runtime:
             from .ai_plants import PlantAssistant
 
             if self.ai is None:
-                self.ai = PlantAssistant(self.hass, self.entry, self.service.worker)
+                self.ai = PlantAssistant(
+                    self.hass,
+                    self.entry,
+                    self.service.worker,
+                    on_progress=lambda event: async_dispatcher_send(
+                        self.hass, SIGNAL_AI_PROGRESS, event
+                    ),
+                )
             return await self.ai.execute(operation, params, actor.user_id)
         if operation == "capabilities":
             return {
@@ -100,9 +107,11 @@ class Runtime:
             async with self.preference_lock:
                 if self.closing:
                     raise StorageError("Garden Planner is unloading.")
-                plants = await self.service.worker.async_call("list_records", "plants")
+                plants = await self.service.worker.async_call(
+                    "list_records", "plants", include_images=False
+                )
                 windows = await self.service.worker.async_call(
-                    "list_records", "growing_windows"
+                    "list_records", "growing_windows", include_images=False
                 )
                 available = availability(plants, windows)
                 store = await async_user_store(self.hass, actor.user_id)

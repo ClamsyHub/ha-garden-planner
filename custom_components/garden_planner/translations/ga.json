@@ -54,5 +54,10 @@
         "name": "Obair gairdín"
       }
     }
+  },
+  "exceptions": {
+    "plant_exists": {
+      "message": "Tá planda darb ainm “{name}” ann cheana féin."
+    }
   }
 }

@@ -238,7 +238,8 @@
     "rangeTo": "hogy",
     "growRemember": "NÖVEKEDJ ÉS EMLÉKEZZ",
     "pruningImages": "Metszési mintaképek",
-    "pruningImagesLimit": "Metszési mintaképek (0–3)"
+    "pruningImagesLimit": "Metszési mintaképek (0–3)",
+    "plant_exists": "Már létezik „{name}“ nevű növény."
   },
   "host": {
     "postponeTask": "Elhalasztani",
