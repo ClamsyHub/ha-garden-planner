@@ -177,6 +177,7 @@
     "not_found": "Tento záznam již neexistuje. Obnovte zobrazení.",
     "conflict": "Data se změnila nebo stále mají propojené záznamy. Než to zkusíte znovu, aktualizujte a zkontrolujte.",
     "storage_error": "Údaje nebylo možné zpracovat. Zkontrolujte úložiště a zálohy.",
+    "auth_required": "Ověření Home Assistant se nezdařilo. Požadavky byly zastaveny. Uchovejte neuložené údaje, načtěte stránku znovu a přihlaste se.",
     "unauthorized": "K této akci nemáte oprávnění.",
     "not_loaded": "Garden Planner ještě není načten.",
     "unexpected": "Tuto akci nebylo možné dokončit. Zkuste to prosím znovu.",

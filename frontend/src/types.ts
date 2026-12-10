@@ -40,9 +40,16 @@ export type Page =
 import type { Language } from "./languages";
 export type { Language } from "./languages";
 export interface Hass {
+  connected?: boolean;
+  auth?: {
+    readonly expired: boolean;
+    readonly data?: { expires?: number };
+    refreshAccessToken(): Promise<void>;
+  };
   fetchWithAuth?(path: string, init?: RequestInit): Promise<Response>;
   callWS<T>(message: Record<string, unknown>): Promise<T>;
   connection: {
+    readonly connected?: boolean;
     sendMessagePromise?<T>(message: Record<string, unknown>): Promise<T>;
     subscribeMessage<T>(
       callback: (message: T) => void,

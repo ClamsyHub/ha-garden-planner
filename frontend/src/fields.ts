@@ -225,7 +225,12 @@ export function fieldsFor(
                 language,
               ),
             }
-          : scalarField(key),
+          : ["site", "light", "water", "frost"].includes(key)
+            ? { ...scalarField(key), type: "textarea" as const }
+            : {
+                ...scalarField(key),
+                wide: ["source", "source_url"].includes(key),
+              },
       ),
       ...(table === "plants"
         ? measures.map((key) => ({

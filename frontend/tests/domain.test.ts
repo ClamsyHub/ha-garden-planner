@@ -365,3 +365,11 @@ it("shows inclusive task periods, including winter, and keeps single-date tasks"
     taskDateLabel(record({ ...task.data, end_date: "2027-01-15" }), "de"),
   ).toBe("15.01.2027");
 });
+
+it("gives plant conditions multiline fields and full-width source rows", () => {
+  const fields = fieldsFor("plants", {}, emptyTables(), "de", true);
+  for (const key of ["site", "light", "water", "frost"])
+    expect(fields.find((f) => f.key === key)?.type).toBe("textarea");
+  for (const key of ["source", "source_url"])
+    expect(fields.find((f) => f.key === key)?.wide).toBe(true);
+});

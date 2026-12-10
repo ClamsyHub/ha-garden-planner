@@ -177,6 +177,7 @@
     "not_found": "Denna post finns inte längre. Fräscha upp vyn.",
     "conflict": "Data har ändrats eller har fortfarande länkade poster. Uppdatera och granska innan du försöker igen.",
     "storage_error": "Data kunde inte behandlas. Kontrollera lagring och säkerhetskopior.",
+    "auth_required": "Home Assistant-inloggningen kunde inte bekräftas. Förfrågningarna har stoppats. Bevara osparade uppgifter, ladda om sidan och logga in igen.",
     "unauthorized": "Du har inte behörighet för den här åtgärden.",
     "not_loaded": "Garden Planner är inte laddad än.",
     "unexpected": "Denna åtgärd kunde inte slutföras. Försök igen.",

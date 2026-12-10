@@ -4086,6 +4086,20 @@ test("bed workflow keeps canvas size, derives plant dates and shows live good an
   await page
     .getByRole("button", { name: "Aktualisieren", exact: true })
     .click();
+  // Clicking refresh starts an async load. Wait for the newly created periods
+  // before opening a dialog whose initial dates derive from that data.
+  await expect
+    .poll(() =>
+      plan.evaluate((el, plantId) => {
+        const planner = el as HTMLElement & {
+          tables: { growing_windows: { data: { plant_id?: string } }[] };
+        };
+        return planner.tables.growing_windows.filter(
+          (w) => w.data.plant_id === plantId,
+        ).length;
+      }, a.id),
+    )
+    .toBe(2);
   const before = await plan.locator(".map").boundingBox();
   expect(before).toBeTruthy();
   await plan

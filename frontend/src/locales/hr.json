@@ -177,6 +177,7 @@
     "not_found": "Ovaj zapis više ne postoji. Osvježite pogled.",
     "conflict": "Podaci su se promijenili ili još uvijek imaju povezane zapise. Osvježite i pregledajte prije ponovnog pokušaja.",
     "storage_error": "Podaci se ne mogu obraditi. Provjerite pohranu i sigurnosne kopije.",
+    "auth_required": "Prijava u Home Assistant nije potvrđena. Zahtjevi su zaustavljeni. Sačuvajte nespremljene podatke, ponovno učitajte stranicu i prijavite se.",
     "unauthorized": "Nemate dozvolu za ovu radnju.",
     "not_loaded": "Garden Planner još nije učitan.",
     "unexpected": "Ova radnja nije mogla biti dovršena. Molimo pokušajte ponovo.",

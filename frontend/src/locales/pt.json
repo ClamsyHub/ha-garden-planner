@@ -177,6 +177,7 @@
     "not_found": "Este registro não existe mais. Atualize a visualização.",
     "conflict": "Os dados foram alterados ou ainda possuem registros vinculados. Atualize e revise antes de tentar novamente.",
     "storage_error": "Os dados não puderam ser processados. Verifique o armazenamento e os backups.",
+    "auth_required": "Não foi possível confirmar a sessão do Home Assistant. Os pedidos foram interrompidos. Guarde os dados não gravados, recarregue a página e inicie sessão novamente.",
     "unauthorized": "Você não tem permissão para esta ação.",
     "not_loaded": "Garden Planner ainda não foi carregado.",
     "unexpected": "Esta ação não pôde ser concluída. Por favor, tente novamente.",

@@ -177,6 +177,7 @@
     "not_found": "Ce dossier n'existe plus. Actualisez la vue.",
     "conflict": "Les données ont changé ou comportent toujours des enregistrements liés. Actualisez et révisez avant de réessayer.",
     "storage_error": "Les données n'ont pas pu être traitées. Vérifiez le stockage et les sauvegardes.",
+    "auth_required": "La connexion Home Assistant n’a pas pu être confirmée. Les requêtes sont arrêtées. Conservez vos saisies, rechargez la page et reconnectez-vous.",
     "unauthorized": "Vous n'avez pas l'autorisation pour cette action.",
     "not_loaded": "Garden Planner n'est pas encore chargé.",
     "unexpected": "Cette action n'a pas pu être complétée. Veuillez réessayer.",

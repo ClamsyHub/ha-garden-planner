@@ -16,6 +16,7 @@ from aiohttp.test_utils import TestClient, TestServer
 from homeassistant.auth.const import GROUP_ID_ADMIN
 from homeassistant.components.frontend import DATA_PANELS
 from homeassistant.components.frontend.storage import UserStore, async_user_store
+from homeassistant.components.http.auth import async_setup_auth
 from homeassistant.components.http.const import KEY_HASS_USER
 from homeassistant.core import ServiceCall
 from homeassistant.helpers.http import KEY_AUTHENTICATED, KEY_HASS
@@ -969,6 +970,45 @@ class FeatureTests(IntegrationHarness):
                 "/garden_planner_static/../garden_planner.sqlite3"
             )
             self.assertNotEqual(response.status, 200)
+        finally:
+            await client.close()
+
+    async def test_exchange_uses_real_ha_bearer_authentication(self) -> None:
+        """The endpoint never accepts missing, invalid, or expired HA tokens."""
+        await async_setup_auth(self.hass, self.hass.http.app)
+        refresh = await self.hass.auth.async_create_refresh_token(
+            self.owner, client_id="http://localhost/"
+        )
+        valid = self.hass.auth.async_create_access_token(refresh)
+        # Mint an already-expired access token, without real credentials/network.
+        with patch("homeassistant.auth.time.time", return_value=1):
+            expired = self.hass.auth.async_create_access_token(refresh)
+        client = TestClient(TestServer(self.hass.http.app))
+        await client.start_server()
+        try:
+            url = "/api/garden_planner/exchange"
+            payload = {"operation": "list", "parameters": {"table": "plants"}}
+            for token in (None, "synthetic-invalid-token", expired):
+                headers = {"Authorization": f"Bearer {token}"} if token else {}
+                response = await client.post(url, headers=headers, json=payload)
+                self.assertEqual(response.status, 401)
+            response = await client.post(
+                url, headers={"Authorization": f"Bearer {valid}"}, json=payload
+            )
+            self.assertEqual(response.status, 200)
+            self.assertIsInstance(await response.json(), list)
+            # Authentication does not grant Garden Planner write permissions.
+            reader_refresh = await self.hass.auth.async_create_refresh_token(
+                self.editor, client_id="http://localhost/"
+            )
+            reader_token = self.hass.auth.async_create_access_token(reader_refresh)
+            response = await client.post(
+                url,
+                headers={"Authorization": f"Bearer {reader_token}"},
+                json={"operation": "ai_commit", "parameters": {}},
+            )
+            self.assertEqual(response.status, 400)
+            self.assertEqual((await response.json())["code"], "unauthorized")
         finally:
             await client.close()
 

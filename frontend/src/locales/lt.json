@@ -177,6 +177,7 @@
     "not_found": "Šio įrašo nebėra. Atnaujinkite vaizdą.",
     "conflict": "Duomenys pasikeitė arba vis dar yra susietų įrašų. Prieš bandydami dar kartą, atnaujinkite ir peržiūrėkite.",
     "storage_error": "Duomenų apdoroti nepavyko. Patikrinkite saugyklą ir atsargines kopijas.",
+    "auth_required": "Nepavyko patvirtinti Home Assistant prisijungimo. Užklausos sustabdytos. Išsaugokite neįrašytus duomenis, įkelkite puslapį iš naujo ir prisijunkite.",
     "unauthorized": "Neturite leidimo atlikti šį veiksmą.",
     "not_loaded": "Garden Planner dar neįkeltas.",
     "unexpected": "Šio veiksmo užbaigti nepavyko. Bandykite dar kartą.",
