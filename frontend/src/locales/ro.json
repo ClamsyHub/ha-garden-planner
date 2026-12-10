@@ -238,7 +238,8 @@
     "rangeTo": "la",
     "growRemember": "CREȘTE ȘI ȚINE minte",
     "pruningImages": "Imagini exemplificative de tăiere",
-    "pruningImagesLimit": "Imagini exemplificative de tăiere (0–3)"
+    "pruningImagesLimit": "Imagini exemplificative de tăiere (0–3)",
+    "plant_exists": "Există deja o plantă cu numele „{name}”."
   },
   "host": {
     "postponeTask": "Amână",

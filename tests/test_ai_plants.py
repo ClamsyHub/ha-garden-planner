@@ -15,7 +15,7 @@ from custom_components.garden_planner.ai_plants import (
     parse_json,
     validate_profile,
 )
-from custom_components.garden_planner.models import ValidationError
+from custom_components.garden_planner.models import DuplicatePlantError, ValidationError
 from custom_components.garden_planner.options import validate_options
 from custom_components.garden_planner.service import (
     Actor,
@@ -203,6 +203,135 @@ class AssistantTests(unittest.IsolatedAsyncioTestCase):
             }
         )
         self.assistant = PlantAssistant(SimpleNamespace(), self.entry, self.worker)
+
+    async def test_woodruff_author_variants_preserve_selected_identity(
+        self,
+    ) -> None:
+        stages = stage_responses(["outdoors"])
+        stages[0]["plant"] = {
+            "name": "Galium odoratum",
+            "botanical_name": "Galium odoratum (L.) Scop.",
+        }
+        with patch.object(self.assistant, "generate", AsyncMock(side_effect=stages)):
+            value = await self.assistant.prepare_profile(
+                {"name": "Waldmeister", "botanical_name": "Galium odoratum"},
+                {},
+                "de",
+                ["outdoors"],
+                [],
+                "writer",
+            )
+        self.assertEqual(value["plant"]["name"], "Waldmeister")
+        self.assertEqual(value["plant"]["botanical_name"], "Galium odoratum")
+
+    async def test_calendar_correction_does_not_repeat_the_plant_stage(
+        self,
+    ) -> None:
+        stages = stage_responses(["outdoors"])
+        invalid = copy.deepcopy(stages[1])
+        invalid["windows"][0]["start_month"] = 13
+        generate = AsyncMock(side_effect=[stages[0], invalid, stages[1], stages[2]])
+        with patch.object(self.assistant, "generate", generate):
+            result = await self.assistant.prepare_profile(
+                {"name": "Test chives", "botanical_name": "Allium test"},
+                {},
+                "de",
+                ["outdoors"],
+                [],
+                "writer",
+            )
+        self.assertEqual(generate.await_count, 4)
+        self.assertIn("QUALITY CORRECTION", generate.call_args_list[2].args[0])
+        self.assertEqual(result["windows"][0]["start_month"], 1)
+
+    async def test_calendar_repair_is_bounded_and_reports_its_stage(self) -> None:
+        stages = stage_responses(["outdoors"])
+        invalid = copy.deepcopy(stages[1])
+        invalid["windows"][0]["start_month"] = 13
+        generate = AsyncMock(side_effect=[stages[0], invalid, invalid])
+        with patch.object(self.assistant, "generate", generate):
+            with self.assertRaises(AIError) as failure:
+                await self.assistant.prepare_profile(
+                    {"name": "Test chives", "botanical_name": "Allium test"},
+                    {},
+                    "de",
+                    ["outdoors"],
+                    [],
+                    "writer",
+                )
+        self.assertEqual(failure.exception.code, "ai_invalid_periods")
+        self.assertEqual(generate.await_count, 3)
+
+    async def test_existing_species_is_named_before_paid_preparation(self) -> None:
+        await self.worker.async_call(
+            "create",
+            "plants",
+            {"name": "Galium odoratum", "botanical_name": "Galium odoratum (L.) Scop."},
+        )
+        token = self.assistant.remember(
+            "writer",
+            choices=[{"name": "Waldmeister", "botanical_name": "Galium odoratum"}],
+            settings=self.assistant.settings(),
+        )
+        with patch.object(self.assistant, "generate", AsyncMock()) as generate:
+            with self.assertRaises(DuplicatePlantError) as duplicate:
+                await self.assistant.execute(
+                    "ai_prepare",
+                    {"token": token, "candidate": 0, "environments": ["outdoors"]},
+                    "writer",
+                )
+        self.assertEqual(duplicate.exception.name, "Galium odoratum")
+        generate.assert_not_awaited()
+        with patch.object(self.assistant, "generate", AsyncMock()) as generate:
+            with self.assertRaises(DuplicatePlantError):
+                await self.assistant.execute(
+                    "ai_identify", {"query": " galium odoratum "}, "writer"
+                )
+        generate.assert_not_awaited()
+
+    async def test_progress_reports_actual_steps_for_selected_environments(
+        self,
+    ) -> None:
+        events: list[dict[str, Any]] = []
+        self.assistant.on_progress = events.append
+        token = self.assistant.remember(
+            "writer",
+            choices=[{"name": "Test chives", "botanical_name": "Allium test"}],
+            settings=self.assistant.settings(),
+        )
+        with patch.object(
+            self.assistant,
+            "generate",
+            AsyncMock(side_effect=stage_responses(["outdoors", "cold_frame"])),
+        ):
+            await self.assistant.execute(
+                "ai_prepare",
+                {
+                    "token": token,
+                    "candidate": 0,
+                    "environments": ["outdoors", "cold_frame"],
+                },
+                "writer",
+            )
+        self.assertEqual(
+            [(e["step"], e["phase"]) for e in events],
+            [
+                (1, "catalog"),
+                (2, "profile"),
+                (3, "periods"),
+                (4, "periods"),
+                (5, "neighbors"),
+                (6, "validate"),
+            ],
+        )
+        self.assertTrue(
+            all(
+                e["total"] == 6 and e["user_id"] == "writer" and e["token"] == token
+                for e in events
+            )
+        )
+        self.assertEqual(events[2]["environment"], "outdoors")
+        self.assertEqual(events[3]["environment"], "cold_frame")
 
     async def test_celery_forms_are_stable_and_do_not_create_plants(self) -> None:
         with patch.object(self.assistant, "generate", AsyncMock()) as generate:

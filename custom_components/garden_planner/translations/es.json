@@ -54,5 +54,10 @@
         "name": "trabajo de jardineria"
       }
     }
+  },
+  "exceptions": {
+    "plant_exists": {
+      "message": "Ya existe una planta con el nombre «{name}»."
+    }
   }
 }

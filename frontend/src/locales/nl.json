@@ -238,7 +238,8 @@
     "rangeTo": "aan",
     "growRemember": "GROEI & HERINNER",
     "pruningImages": "Voorbeeldafbeeldingen voor snoeien",
-    "pruningImagesLimit": "Voorbeeldafbeeldingen voor snoeien (0–3)"
+    "pruningImagesLimit": "Voorbeeldafbeeldingen voor snoeien (0–3)",
+    "plant_exists": "Er bestaat al een plant met de naam ‘{name}’."
   },
   "host": {
     "postponeTask": "Uitstellen",

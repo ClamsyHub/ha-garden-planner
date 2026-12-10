@@ -1,4 +1,10 @@
-import { TABLES, type Hass, type Tables, type Entity } from "./types";
+import {
+  type Hass,
+  type Tables,
+  type Entity,
+  type Table,
+  type AiProgress,
+} from "./types";
 
 // Shared across panel/API instances for the same authenticated HA session.
 // A 401/403 opens the circuit until a new connection or page/login session.
@@ -36,6 +42,7 @@ export class PlannerApi {
   }
   close(): void {
     this.closed = true;
+    this.clearRecords();
   }
   private assertSession(hass = this.hass): void {
     if (
@@ -111,6 +118,7 @@ export class PlannerApi {
         "list",
         "history",
         "ai_commit",
+        "snapshot",
       ].includes(operation)
     ) {
       return this.http(async (hass) => {
@@ -136,15 +144,72 @@ export class PlannerApi {
   load(): Promise<Tables> {
     // Subscription signals and an explicit post-save refresh can coincide.
     if (this.loading) return this.loading;
-    this.loading = (async () => {
-      const tables = {} as Tables;
-      for (const table of TABLES)
-        tables[table] = await this.command<Entity[]>("list", { table });
-      return tables;
-    })().finally(() => {
+    this.loading = this.command<Tables>("snapshot").finally(() => {
       this.loading = undefined;
     });
     return this.loading;
+  }
+  private records = new Map<
+    string,
+    { value: Promise<Entity>; bytes: number }
+  >();
+  private recordBytes = 0;
+  record(table: Table, record: Entity): Promise<Entity> {
+    this.assertSession();
+    const key = `${table}:${record.id}:${record.revision}`;
+    const cached = this.records.get(key);
+    if (cached) {
+      this.records.delete(key);
+      this.records.set(key, cached);
+      return cached.value;
+    }
+    const entry = { value: Promise.resolve(record), bytes: 0 };
+    entry.value = this.command<Entity>("get", { table, id: record.id }).then(
+      (full) => {
+        if (this.records.get(key) === entry) {
+          entry.bytes =
+            (typeof full.data.image_data === "string"
+              ? full.data.image_data.length
+              : 0) +
+            (Array.isArray(full.data.pruning_images)
+              ? full.data.pruning_images.reduce<number>(
+                  (n, v) => n + (typeof v === "string" ? v.length : 0),
+                  0,
+                )
+              : 0);
+          this.recordBytes += entry.bytes;
+          while (
+            this.records.size > 16 ||
+            this.recordBytes > 24 * 1024 * 1024
+          ) {
+            const oldest = this.records.keys().next().value!;
+            this.recordBytes -= this.records.get(oldest)!.bytes;
+            this.records.delete(oldest);
+          }
+        }
+        return full;
+      },
+      (error) => {
+        if (this.records.get(key) === entry) this.records.delete(key);
+        throw error;
+      },
+    );
+    this.records.set(key, entry);
+    return entry.value;
+  }
+  clearRecords(): void {
+    this.records.clear();
+    this.recordBytes = 0;
+  }
+  async subscribeAiProgress(
+    token: string,
+    callback: (progress: AiProgress) => void,
+  ): Promise<() => Promise<void>> {
+    this.assertSession();
+    return this.connection.subscribeMessage<AiProgress>(callback, {
+      type: "garden_planner/ai_progress",
+      token,
+    });
   }
   async subscribe(callback: () => void): Promise<() => Promise<void>> {
     this.assertSession();

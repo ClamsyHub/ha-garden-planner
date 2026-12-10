@@ -238,7 +238,8 @@
     "rangeTo": "į",
     "growRemember": "AUGINTI IR ATMINKITE",
     "pruningImages": "Genėjimo pavyzdžių nuotraukos",
-    "pruningImagesLimit": "Genėjimo pavyzdžių nuotraukos (0–3)"
+    "pruningImagesLimit": "Genėjimo pavyzdžių nuotraukos (0–3)",
+    "plant_exists": "Augalas pavadinimu „{name}“ jau yra."
   },
   "host": {
     "postponeTask": "Atidėti",

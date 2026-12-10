@@ -238,7 +238,8 @@
     "rangeTo": "uz",
     "growRemember": "AUG UN ATCERIES",
     "pruningImages": "Apgriešanas piemēru attēli",
-    "pruningImagesLimit": "Apgriešanas piemēru attēli (0–3)"
+    "pruningImagesLimit": "Apgriešanas piemēru attēli (0–3)",
+    "plant_exists": "Augs ar nosaukumu „{name}“ jau pastāv."
   },
   "host": {
     "postponeTask": "Atlikt",

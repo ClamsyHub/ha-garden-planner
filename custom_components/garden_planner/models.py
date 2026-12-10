@@ -41,6 +41,16 @@ class ValidationError(PlannerError):
     code = "invalid_data"
 
 
+class DuplicatePlantError(ValidationError):
+    """Report an authorized existing record without changing either plant."""
+
+    code = "plant_exists"
+
+    def __init__(self, name: str) -> None:
+        super().__init__(f'A plant named "{name}" already exists.')
+        self.name = name
+
+
 class NotFoundError(PlannerError):
     """The requested record does not exist."""
 

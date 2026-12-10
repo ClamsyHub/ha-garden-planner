@@ -238,7 +238,8 @@
     "new": "Neu",
     "historicalName": "Name zum Zeitpunkt der Aussaat",
     "pruningImages": "Rückschnitt-Beispielbilder",
-    "pruningImagesLimit": "Optional: bis zu 3 Bilder. Nur für Rückschnitt."
+    "pruningImagesLimit": "Optional: bis zu 3 Bilder. Nur für Rückschnitt.",
+    "plant_exists": "Es gibt bereits eine Pflanze mit dem Namen „{name}“."
   },
   "host": {
     "postponeTask": "Verschieben",

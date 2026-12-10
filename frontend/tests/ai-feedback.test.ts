@@ -44,3 +44,26 @@ describe("localized AI feedback", () => {
     expect(aiReviewText(text, "en")).toBe(text);
   });
 });
+
+it("distinguishes provider limits, timeout and invalid periods in German", () => {
+  expect(aiFailure({ code: "ai_provider_error" }, "de")).toContain("Guthaben");
+  expect(aiFailure({ code: "ai_timeout" }, "de")).toContain(
+    "nicht rechtzeitig",
+  );
+  expect(aiFailure({ code: "ai_invalid_periods" }, "de")).toContain(
+    "Tätigkeitszeiträume",
+  );
+});
+
+it("names an existing plant in the duplicate message", () => {
+  const error = {
+    code: "plant_exists",
+    translation_placeholders: { name: "Galium odoratum" },
+  };
+  expect(aiFailure(error, "de")).toBe(
+    "Es gibt bereits eine Pflanze mit dem Namen „Galium odoratum“.",
+  );
+  expect(aiFailure(error, "en")).toBe(
+    "A plant named “Galium odoratum” already exists.",
+  );
+});

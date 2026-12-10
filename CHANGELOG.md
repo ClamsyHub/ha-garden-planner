@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.21 — 2026-12-10
+
+- Show real, user-scoped AI preparation steps over the authenticated WebSocket, including each selected environment and correction rounds; unsubscribe on completion or dialog close. No polling or extra AI calls.
+- Name the existing plant in duplicate errors during manual and AI creation; reject known duplicates before paid preparation and retain an atomic save-time check.
+
+- Load one image-free catalog snapshot; lazy-load full plant/variety photos, deduplicate revision-bound photo reads and cache bounded metadata with write invalidation. Keep original photo quality and exports.
+- Distinguish saving without images from image generation. Preserve chosen common names, tolerate botanical authorship, bound combined review notes and correct invalid AI calendars once per environment.
+- Provide specific safe AI error messages. See [performance and AI investigation](docs/performance-ai.md).
+
 ## 0.1.20 — 2026-12-10
 
 - Prevent parallel Exchange authentication failures with a per-session HTTP queue, pre-expiry HA token refresh and a persistent stop after 401/403. AI downloads share the same guard; failed requests are not retried automatically. See [authentication analysis](docs/authentication-transport.md).

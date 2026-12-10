@@ -33,9 +33,56 @@ export function aiFailure(error: unknown, language: Language): string {
     error &&
     typeof error === "object" &&
     "code" in error &&
-    error.code === "auth_required"
+    (error.code === "auth_required" || error.code === "plant_exists")
   )
     return errorText(language, error);
+  const code =
+    error && typeof error === "object" && "code" in error
+      ? String(error.code)
+      : "";
+  const messages: Record<string, [string, string]> = {
+    ai_busy: [
+      "Eine KI-Anfrage läuft bereits. Bitte warte auf ihren Abschluss.",
+      "An AI request is already running. Wait for it to finish.",
+    ],
+    ai_preview_expired: [
+      "Diese KI-Vorschau ist abgelaufen oder die Einstellungen wurden geändert. Bitte bereite die Pflanze erneut vor.",
+      "This AI preview expired or settings changed. Prepare the plant again.",
+    ],
+    ai_capacity: [
+      "Es sind zu viele offene KI-Vorschauen vorhanden. Es wurde keine Pflanze angelegt. Bitte warte, bis ältere Vorschauen abgelaufen sind, und versuche es später erneut.",
+      "Too many AI previews are open. No plant was created. Wait for older previews to expire and try again later.",
+    ],
+    ai_invalid_neighbors: [
+      "Die KI-Nachbarvorschläge waren widersprüchlich oder passten nicht zum Pflanzenkatalog. Es wurde keine Pflanze angelegt. Bitte bereite den Vorschlag erneut vor.",
+      "AI neighbor recommendations conflicted or did not match the catalog. No plant was created. Prepare another proposal.",
+    ],
+    ai_timeout: [
+      "Die KI hat nicht rechtzeitig geantwortet. Es wurde keine Pflanze angelegt. Bitte prüfe die KI-Aufgabe in Home Assistant und versuche es später erneut.",
+      "The AI did not respond in time. No plant was created. Check the HA AI task and try again later.",
+    ],
+    ai_provider_error: [
+      "Der KI-Anbieter konnte die Anfrage nicht abschließen. Es wurde keine Pflanze angelegt. Bitte prüfe Verfügbarkeit, Guthaben und Limits deiner KI-Aufgabe in Home Assistant.",
+      "The AI provider could not complete the request. No plant was created. Check availability, credits and limits of your HA AI task.",
+    ],
+    ai_species_mismatch: [
+      "Der KI-Vorschlag passt nicht zur ausgewählten Pflanzenart. Es wurde keine Pflanze angelegt. Bitte wähle die Art erneut aus und bereite den Vorschlag noch einmal vor.",
+      "The AI proposal does not match the selected species. No plant was created. Select the species again and prepare another proposal.",
+    ],
+    ai_invalid_profile: [
+      "Der KI-Steckbrief enthält auch nach der Korrektur unplausible Angaben. Es wurde keine Pflanze angelegt. Bitte bereite den Vorschlag erneut vor oder erfasse die Pflanze manuell.",
+      "The AI profile still contains invalid details after correction. No plant was created. Prepare another proposal or enter the plant manually.",
+    ],
+    ai_invalid_periods: [
+      "Die KI hat auch nach der Korrektur ungültige Tätigkeitszeiträume geliefert. Es wurde keine Pflanze angelegt. Bitte versuche eine erneute Vorbereitung mit den tatsächlich benötigten Anbauumgebungen.",
+      "The AI returned invalid activity periods even after correction. No plant was created. Prepare again with the growing environments you actually need.",
+    ],
+    ai_notes_too_long: [
+      "Pflanzennotizen und KI-Prüfhinweise sind zusammen zu lang. Bitte kürze die Notizen in der Vorschau und speichere erneut.",
+      "Plant notes and AI review notes exceed the storage limit. Shorten the draft notes and save again.",
+    ],
+  };
+  if (messages[code]) return messages[code][language === "de" ? 0 : 1];
   const message =
     error && typeof error === "object" && "message" in error
       ? String(error.message)

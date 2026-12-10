@@ -54,5 +54,10 @@
         "name": "Havearbejde"
       }
     }
+  },
+  "exceptions": {
+    "plant_exists": {
+      "message": "Der findes allerede en plante med navnet „{name}“."
+    }
   }
 }

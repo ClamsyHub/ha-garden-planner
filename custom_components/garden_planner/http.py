@@ -10,11 +10,19 @@ from homeassistant.helpers.dispatcher import async_dispatcher_send
 from homeassistant.helpers.http import HomeAssistantView
 
 from .const import DOMAIN
-from .models import MAX_IMPORT_BYTES, PlannerError
+from .models import MAX_IMPORT_BYTES, DuplicatePlantError, PlannerError
 from .service import WRITE_OPERATIONS, Actor, PlannerService
 from .websocket_api import SIGNAL_CHANGED
 
-ALLOWED = {"export", "preview_import", "import", "list", "history", "ai_commit"}
+ALLOWED = {
+    "export",
+    "preview_import",
+    "import",
+    "list",
+    "history",
+    "ai_commit",
+    "snapshot",
+}
 MAX_BODY = MAX_IMPORT_BYTES * 2 + 1024 * 1024
 
 
@@ -56,6 +64,11 @@ class ExchangeView(HomeAssistantView):
         except (ValueError, TypeError, RecursionError):
             return self.json({"code": "invalid_data"}, status_code=400)
         except PlannerError as err:
+            if isinstance(err, DuplicatePlantError):
+                return self.json(
+                    {"code": err.code, "translation_placeholders": {"name": err.name}},
+                    status_code=400,
+                )
             return self.json({"code": err.code}, status_code=400)
         if value["operation"] in WRITE_OPERATIONS:
             async_dispatcher_send(self.hass, SIGNAL_CHANGED)

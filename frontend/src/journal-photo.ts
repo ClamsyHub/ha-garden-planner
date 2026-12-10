@@ -16,6 +16,8 @@ export class JournalPhoto extends LitElement {
     loading: { state: true },
   };
   declare table:
+    | "plants"
+    | "varieties"
     | "cultivations"
     | "cultivation_journal"
     | "cultivation_events"
@@ -112,10 +114,7 @@ export class JournalPhoto extends LitElement {
     this.loading = true;
     this.failed = false;
     try {
-      const full = await api.command<Entity>("get", {
-        table: this.table,
-        id: record.id,
-      });
+      const full = await api.record(this.table, record);
       if (token !== this.generation || api !== this.api || !this.isConnected)
         return;
       const images = full.data.pruning_images;
@@ -138,7 +137,7 @@ export class JournalPhoto extends LitElement {
           role="button"
           tabindex="0"
           src=${this.image}
-          alt=${text(this.record, "title") || t(this.language, "imagePreview")}
+          alt=${text(this.record, "name") || text(this.record, "title") || t(this.language, "imagePreview")}
         />`
       : html`<div role="status">
           ${t(this.language, this.failed ? "photoLoadError" : "photoLoading")}${this.failed ? html`<button @click=${() => this.load()}>${t(this.language, "retry")}</button>` : html``}

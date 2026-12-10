@@ -54,5 +54,10 @@
         "name": "Aiatööd"
       }
     }
+  },
+  "exceptions": {
+    "plant_exists": {
+      "message": "Taim nimega „{name}“ on juba olemas."
+    }
   }
 }

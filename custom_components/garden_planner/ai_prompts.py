@@ -39,7 +39,9 @@ def plant_prompt(species: dict[str, Any], region: dict[str, Any], language: str)
 STAGE 1 — Thorough plant profile. Focus only on the plant; other calls will
 prepare
 activity periods and neighbors, so do not spend this answer on them.
-Keep name and botanical_name identical to the identified species. Botanical
+Keep name and botanical_name VERBATIM identical to the identified species,
+including any botanical author or infraspecific rank. Do not rename a German
+common name to the Latin name. Botanical
 family in Latin.
 category MUST be one of vegetables, herbs, flowers, fruit, other (internal
 codes).

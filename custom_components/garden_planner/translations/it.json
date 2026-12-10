@@ -54,5 +54,10 @@
         "name": "Lavori in giardino"
       }
     }
+  },
+  "exceptions": {
+    "plant_exists": {
+      "message": "Esiste già una pianta con il nome «{name}»."
+    }
   }
 }

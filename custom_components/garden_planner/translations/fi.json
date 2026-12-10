@@ -54,5 +54,10 @@
         "name": "Puutarhatyöt"
       }
     }
+  },
+  "exceptions": {
+    "plant_exists": {
+      "message": "Kasvi nimeltä ”{name}” on jo olemassa."
+    }
   }
 }

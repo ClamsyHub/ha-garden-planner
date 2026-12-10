@@ -238,7 +238,8 @@
     "rangeTo": "til",
     "growRemember": "Voks & HUSK",
     "pruningImages": "Eksempelbilleder til beskæring",
-    "pruningImagesLimit": "Eksempelbilleder til beskæring (0–3)"
+    "pruningImagesLimit": "Eksempelbilleder til beskæring (0–3)",
+    "plant_exists": "Der findes allerede en plante med navnet „{name}“."
   },
   "host": {
     "postponeTask": "Udsæt",

@@ -54,5 +54,10 @@
         "name": "Záhradné práce"
       }
     }
+  },
+  "exceptions": {
+    "plant_exists": {
+      "message": "Rastlina s názvom „{name}“ už existuje."
+    }
   }
 }

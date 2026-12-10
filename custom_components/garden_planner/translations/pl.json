@@ -54,5 +54,10 @@
         "name": "Prace ogrodowe"
       }
     }
+  },
+  "exceptions": {
+    "plant_exists": {
+      "message": "Roślina o nazwie „{name}” już istnieje."
+    }
   }
 }

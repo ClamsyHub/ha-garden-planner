@@ -1,5 +1,6 @@
 """Transactional SQLite repository. All methods execute on one worker thread."""
 
+import copy
 import hashlib
 import json
 import sqlite3
@@ -24,6 +25,7 @@ from ..models import (
     TABLE_VERSIONS,
     TABLES,
     ConflictError,
+    DuplicatePlantError,
     NotFoundError,
     StorageError,
     ValidationError,
@@ -33,6 +35,7 @@ from ..models import (
     timestamp,
     validate_data,
 )
+from ..plant_identity import find_existing_plant
 from .schema import APPLICATION_ID, MIGRATIONS
 
 
@@ -62,6 +65,9 @@ class Database:
         self.directory = directory
         self.path = directory / "garden_planner.sqlite3"
         self.connection: sqlite3.Connection | None = None
+        self._metadata_stamp: tuple[int, int] | None = None
+        self._metadata_cache: dict[str, list[dict[str, Any]]] = {}
+        self._metadata_bytes = 0
 
     @property
     def db(self) -> sqlite3.Connection:
@@ -72,6 +78,9 @@ class Database:
 
     def open(self) -> None:
         """Refuse unrelated, corrupt or newer DBs before applying migrations."""
+        self._metadata_stamp = None
+        self._metadata_cache.clear()
+        self._metadata_bytes = 0
         if self.connection is not None:
             return
         self.directory.mkdir(parents=True, exist_ok=True, mode=0o700)
@@ -186,6 +195,12 @@ class Database:
             record["pruning_image_count"] = int(row["pruning_image_count"] or 0)
         return record
 
+    def snapshot(self) -> dict[str, list[dict[str, Any]]]:
+        """One worker call for metadata only; full photos stay on demand."""
+        return {
+            table: self.list_records(table, include_images=False) for table in TABLES
+        }
+
     def list_records(
         self,
         table: str,
@@ -224,9 +239,28 @@ class Database:
                 conditions.append("COALESCE(json_extract(data, '$.archived'), 0)=?")
                 arguments.append(value)
         where = " WHERE " + " AND ".join(conditions) if conditions else ""
+        cacheable = not include_images and not filters and not self.db.in_transaction
+        if cacheable:
+            stamp = (
+                self.db.total_changes,
+                self.db.execute("PRAGMA data_version").fetchone()[0],
+            )
+            if stamp != self._metadata_stamp:
+                self._metadata_stamp = stamp
+                self._metadata_cache.clear()
+                self._metadata_bytes = 0
+            if table in self._metadata_cache:
+                return copy.deepcopy(self._metadata_cache[table])
         columns = "*"
         if (
-            table in {"cultivation_journal", "cultivations", "cultivation_events"}
+            table
+            in {
+                "plants",
+                "varieties",
+                "cultivation_journal",
+                "cultivations",
+                "cultivation_events",
+            }
             and not include_images
         ):
             columns = (
@@ -246,6 +280,11 @@ class Database:
                 f"SELECT {columns} FROM {table}{where} ORDER BY id", arguments
             )
         ]
+        if cacheable:
+            size = len(encode(records).encode())
+            if self._metadata_bytes + size <= 8 * 1024 * 1024:
+                self._metadata_cache[table] = copy.deepcopy(records)
+                self._metadata_bytes += size
         if "year" in filters:
             dates = {
                 r["id"]: r["sowing_date"] or r["data"]["date"]
@@ -492,12 +531,11 @@ class Database:
             for w in windows
         ]
         with self.transaction():
-            if any(
-                (r["data"].get("botanical_name") or "").casefold()
-                == clean["botanical_name"].casefold()
-                for r in self.list_records("plants")
-            ):
-                raise ValidationError("This botanical plant already exists.")
+            existing = find_existing_plant(
+                self.list_records("plants", include_images=False), clean
+            )
+            if existing:
+                raise DuplicatePlantError(existing["data"]["name"])
             plants = self.list_records("plants")
             for kind in ("good", "bad"):
                 ids, extra = [], []
@@ -548,6 +586,14 @@ class Database:
         if table == "plants" and any(clean.get(k) for k in NEIGHBOR_FIELDS):
             raise ValidationError("Create a plant before assigning its neighbors.")
         with self.transaction():
+            if table == "plants":
+                existing = find_existing_plant(
+                    self.list_records("plants", include_images=False),
+                    clean,
+                    botanical=False,
+                )
+                if existing:
+                    raise DuplicatePlantError(existing["data"]["name"])
             self._references(table, clean)
             if table == "bed_plantings":
                 clean["family_snapshot"] = (
@@ -847,7 +893,7 @@ class Database:
         return {
             "plants": sum(
                 not p["data"].get("archived", False)
-                for p in self.list_records("plants")
+                for p in self.list_records("plants", include_images=False)
             ),
             "planned": sum(c["status"] == "planned" for c in cultures),
             "active": sum(
@@ -858,7 +904,7 @@ class Database:
             ),
             "open_tasks": sum(
                 not t["data"].get("completed", False)
-                for t in self.list_records("tasks")
+                for t in self.list_records("tasks", include_images=False)
             ),
         }
 

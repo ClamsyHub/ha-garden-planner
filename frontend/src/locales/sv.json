@@ -238,7 +238,8 @@
     "rangeTo": "till",
     "growRemember": "VÄX & KOM IHÅG",
     "pruningImages": "Exempelbilder för beskärning",
-    "pruningImagesLimit": "Exempelbilder för beskärning (0–3)"
+    "pruningImagesLimit": "Exempelbilder för beskärning (0–3)",
+    "plant_exists": "Det finns redan en växt med namnet ”{name}”."
   },
   "host": {
     "postponeTask": "skjuta upp",

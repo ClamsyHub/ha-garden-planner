@@ -126,10 +126,12 @@ class PersonalTasks:
         async with self.lock:
             existing = await self._load(user_id)
             if plants is None:
-                plants = await self.worker.async_call("list_records", "plants")
+                plants = await self.worker.async_call(
+                    "list_records", "plants", include_images=False
+                )
             if windows is None:
                 windows = await self.worker.async_call(
-                    "list_records", "growing_windows"
+                    "list_records", "growing_windows", include_images=False
                 )
             preferences = await async_user_store(self.hass, user_id)
             cells = selections(

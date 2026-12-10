@@ -238,7 +238,8 @@
     "rangeTo": "to",
     "growRemember": "KASVAA & MUISTA",
     "pruningImages": "Leikkaamisen esimerkkikuvat",
-    "pruningImagesLimit": "Leikkaamisen esimerkkikuvat (0–3)"
+    "pruningImagesLimit": "Leikkaamisen esimerkkikuvat (0–3)",
+    "plant_exists": "Kasvi nimeltä ”{name}” on jo olemassa."
   },
   "host": {
     "postponeTask": "Lykkää",

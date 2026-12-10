@@ -21,5 +21,5 @@
   "iot_class": "local_push",
   "issue_tracker": "https://github.com/ClamsyHub/ha-garden-planner/issues",
   "requirements": [],
-  "version": "0.1.20"
+  "version": "0.1.21"
 }

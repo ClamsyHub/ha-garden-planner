@@ -238,7 +238,8 @@
     "rangeTo": "à",
     "growRemember": "GRANDIR ET SE SOUVENIR",
     "pruningImages": "Exemples de taille en images",
-    "pruningImagesLimit": "Exemples de taille en images (0–3)"
+    "pruningImagesLimit": "Exemples de taille en images (0–3)",
+    "plant_exists": "Une plante nommée « {name} » existe déjà."
   },
   "host": {
     "postponeTask": "Reporter",

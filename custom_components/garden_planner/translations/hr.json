@@ -54,5 +54,10 @@
         "name": "Rad u vrtu"
       }
     }
+  },
+  "exceptions": {
+    "plant_exists": {
+      "message": "Biljka pod nazivom „{name}“ već postoji."
+    }
   }
 }

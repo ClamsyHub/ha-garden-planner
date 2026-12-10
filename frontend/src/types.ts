@@ -39,6 +39,13 @@ export type Page =
   | "settings";
 import type { Language } from "./languages";
 export type { Language } from "./languages";
+export interface AiProgress {
+  step: number;
+  total: number;
+  phase: "catalog" | "profile" | "periods" | "neighbors" | "validate";
+  environment: string;
+  correction: boolean;
+}
 export interface Hass {
   connected?: boolean;
   auth?: {

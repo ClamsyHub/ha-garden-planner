@@ -238,7 +238,8 @@
     "rangeTo": "do",
     "growRemember": "RASTITE & ZAPOMNITE SE",
     "pruningImages": "Primeri obrezovanja na slikah",
-    "pruningImagesLimit": "Primeri obrezovanja na slikah (0–3)"
+    "pruningImagesLimit": "Primeri obrezovanja na slikah (0–3)",
+    "plant_exists": "Rastlina z imenom »{name}« že obstaja."
   },
   "host": {
     "postponeTask": "Odloži",

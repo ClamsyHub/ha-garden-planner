@@ -54,5 +54,10 @@
         "name": "Lucrări la grădină"
       }
     }
+  },
+  "exceptions": {
+    "plant_exists": {
+      "message": "Există deja o plantă cu numele „{name}”."
+    }
   }
 }

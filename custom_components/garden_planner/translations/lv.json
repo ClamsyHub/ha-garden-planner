@@ -54,5 +54,10 @@
         "name": "Dārza darbi"
       }
     }
+  },
+  "exceptions": {
+    "plant_exists": {
+      "message": "Augs ar nosaukumu „{name}“ jau pastāv."
+    }
   }
 }
