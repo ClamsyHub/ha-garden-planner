@@ -8,7 +8,7 @@ Verfügbar ab v0.1.18; optional. Available since v0.1.18; optional.
 2. In dieser Integration eine AI Task für strukturierte Daten einrichten. Ein Conversation Agent allein genügt nicht. Optional eine bildfähige AI Task hinzufügen. Andere Anbieter mit kompatiblen HA-AI-Tasks können ebenfalls verwendet werden; der tatsächlich verfügbare Funktionsumfang hängt von Modell und HA-Version ab.
 3. Garden Planner → Einstellungen → KI-Pflanzenanlage & Gartenregion: Text- und optional Bildaufgabe auswählen. Land, Ort und optional Postleitzahl/Region eintragen und die Home-Assistant-Einstellungen speichern. Die Anbaubedingungen werden pro Pflanze im KI-Dialog als Mehrfachauswahl gewählt (Freiland, Gewächshaus, Frühbeet, Vorziehen). Das Hilfesymbol erklärt diese Schritte auch direkt in der Oberfläche.
 4. Meine Pflanzen → Pflanze mit KI vorbereiten: Namen eingeben. Immer die gewünschte Art anklicken, auch bei nur einem Treffer; unbekannte Namen erzeugen einen Hinweis statt einer Anlage. Erst nach der Auswahl beginnt die Vorbereitung.
-5. Pflanzenprofil, Tätigkeitszeiträume und gute/schlechte Nachbarn prüfen. Rückschnittskizzen werden bei eingerichteter Bild-KI automatisch erzeugt; Pflanzenbilder können zusätzlich angefordert werden. Über „Vorschlag vor dem Speichern korrigieren“ können Werte und Nachbarn direkt berichtigt werden. Erst „Geprüften Vorschlag als Pflanze anlegen“ speichert. Ungeprüfte KI-Quellenlinks werden verworfen und die Herkunft als KI-Vorschlag markiert.
+5. Pflanzenprofil, Tätigkeitszeiträume und gute/schlechte Nachbarn prüfen. Pflanzenfotos und Rückschnittbilder sind optional und werden nur durch die getrennten Bild-Buttons angefordert. Über „Vorschlag vor dem Speichern korrigieren“ können Werte und Nachbarn direkt berichtigt werden. Erst „Geprüften Vorschlag als Pflanze anlegen“ speichert. Ungeprüfte KI-Quellenlinks werden verworfen und die Herkunft als KI-Vorschlag markiert.
 
 Land und Ort sind erforderlich. Länder werden lokal angeboten; Postleitzahl und Regionsbezeichnung passen sich an ausgewählte Länder an. Es gibt keine automatische Adresssuche oder Prüfung, ob eine PLZ zum Ort gehört. Straßenadressen werden nicht benötigt. Regionale Termine sind Vorschläge, keine Wettervorhersage.
 
@@ -22,7 +22,7 @@ Generierte Bilder werden nach der Vorschau als begrenzte PNGs lokal in Garden Pl
 
 Configure an AI Task for structured data in Home Assistant (for example through the OpenAI integration), plus an optional image-capable AI Task. Select them and save the garden country, locality, optional postal code/region in Garden Planner settings. Select one or more growing environments per plant in the AI dialog. The inline help explains setup and API costs.
 
-Use My plants → Prepare plant with AI. Every result requires selecting a species, even a unique match; unknown names are not created. Review the plant, periods and neighbors, automatically generate pruning diagrams with a configured image task, optionally add a plant image, then explicitly confirm creation. Profiles are private, in-memory drafts that expire after 30 minutes. Creation and reciprocal catalog-neighbor links are transactional; matching botanical species are not duplicated. Additional neighbors are retained as names.
+Use My plants → Prepare plant with AI. Every result requires selecting a species, even a unique match; unknown names are not created. Review the plant, periods and neighbors, optionally request a plant image or pruning images using separate buttons with a configured image task, then explicitly confirm creation. Profiles are private, in-memory drafts that expire after 30 minutes. Creation and reciprocal catalog-neighbor links are transactional; matching botanical species are not duplicated. Additional neighbors are retained as names.
 
 Only garden editors may invoke AI tasks. Plant names, regional settings and up to 500 existing plant names are sent to the configured provider, without credentials, users or sensor values. API billing is separate from ChatGPT subscriptions. Manual workflows continue working without AI. Country-dependent fields do not provide address lookup or postal-code validation. Review horticultural claims, citations and pruning diagrams. Saved images are local bounded PNGs; original generated media also remain in Home Assistant until managed there.
 
@@ -76,8 +76,9 @@ angefordert; Schnittskizzen bleiben schematische Anleitungen.
 ### Auswahl, Rückschnitt und Korrekturen
 
 Auch ein einzelner Treffer muss angeklickt werden. Erst danach starten die
-Profil- und Kalenderanfragen. Bei eingerichteter Bild-AI-Task wird anschließend
-für jede Rückschnitt-Tätigkeit automatisch eine Skizze erzeugt und ihr zugeordnet.
+Profil- und Kalenderanfragen. Bei eingerichteter Bild-AI-Task können anschließend über „Rückschnittbild/-er
+erzeugen (API-Kosten)“ die noch fehlenden Skizzen zu den Rückschnitt-Tätigkeiten
+erstellt und zugeordnet werden. Ohne diesen Klick findet keine Bilderzeugung statt.
 Dies verursacht zusätzliche Bild-API-Kosten. Bei einem Fehler bleibt Speichern
 gesperrt, bis das Bild erneut erzeugt oder ausdrücklich verworfen wurde.
 Die Skizzen verwenden cremefarbenen Hintergrund, braune/grüne Triebe und rote
@@ -97,13 +98,13 @@ Referenzen: [RHS Knollensellerie](https://www.rhs.org.uk/plants/106053/apium-gra
 
 Bei deutscher Oberflächensprache werden bekannte KI-Fehler übersetzt; unbekannte
 Providertexte werden nicht ungeprüft an die Meldung angehängt. Während
-automatischer Rückschnittbilder steht ein Wartehinweis direkt beim gesperrten
+angeforderter Rückschnittbilder steht ein Wartehinweis direkt beim gesperrten
 Pflanzenbild-Button. Prüfhinweise und Nachbar-Begründungen sind als erklärter,
 standardmäßig zugeklappter Abschnitt zugänglich. Interne Umgebungs- und
 Bewertungscodes werden für die deutsche Anzeige und neue Notizen übersetzt.
 
-Pflanzenfotos werden bis 1024 Pixel / 512 KiB gespeichert, Rückschnittskizzen
-weiterhin bis 512 Pixel / 80 KiB. Bereits verkleinerte Bilder werden nicht
+Pflanzenfotos werden bis 2048 Pixel / 2 MiB gespeichert, Rückschnittskizzen
+bis 2048 Pixel / 768 KiB. Bereits verkleinerte Bilder werden nicht
 hochgerechnet; für mehr Details ist ein erneuter Upload des Originals oder
 eine neue Bildgenerierung nötig. Originaldateien werden nicht aufbewahrt.
 
@@ -133,3 +134,10 @@ bildschirmfüllend anzeigen, auch in Bearbeitungsformularen und KI-Vorschauen.
 Ein erneuter Klick auf das Bild, die Schließen-Schaltfläche oder Escape
 führt zurück zur vorherigen Ansicht und Scrollposition. Bilder werden dabei
 nicht verändert.
+
+Hochauflösende Rückschnittskizzen bleiben verlustfreie PNGs. Größere KI-Bildpakete
+werden beim Bestätigen über den authentifizierten, größenbegrenzten HTTP-Weg
+gespeichert. Bildprüfung und Bearbeitungsrechte bleiben erforderlich.
+Größere Bilder vergrößern Datenbank und Sicherungen; die Gesamtgrenze für
+JSON-/CSV-Importe bleibt 20 MiB. Vorhandene kleine Bilder werden nicht künstlich
+hochgerechnet. Kultur-/Tagebuchfotos behalten ihre bisherigen Vorschaugrenzen.

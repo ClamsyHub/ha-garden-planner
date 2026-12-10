@@ -123,14 +123,14 @@ class ImageTests(unittest.TestCase):
         self.assertNotIn(b"private", base64.b64decode(clean[len(PREFIX) :]))
 
     def test_larger_plant_photos_keep_bounded_validation(self) -> None:
-        image = png(1024, 768, pixels=(b"\x00" + b"\x40\x80\x20\xff" * 1024) * 768)
+        image = png(2048, 1536, pixels=(b"\x00" + b"\x40\x80\x20\xff" * 2048) * 1536)
         self.assertEqual(validate_image(image, photo=True), image)
         with self.assertRaises(ValueError):
             validate_image(image)
         with self.assertRaises(ValueError):
-            validate_image(png(1025), photo=True)
+            validate_image(png(2049), photo=True)
         with self.assertRaises(ValueError):
-            validate_image(PREFIX + "A" * 700000, photo=True)
+            validate_image(PREFIX + "A" * 2800000, photo=True)
         from custom_components.garden_planner.models import validate_data
 
         self.assertEqual(
@@ -139,20 +139,22 @@ class ImageTests(unittest.TestCase):
             ],
             image,
         )
-        with self.assertRaises(ValidationError):
-            validate_data(
-                "growing_windows",
-                {
-                    "plant_id": "p",
-                    "activity": "prune",
-                    "environment": "outdoors",
-                    "start_month": 1,
-                    "start_day": 1,
-                    "end_month": 2,
-                    "end_day": 28,
-                    "pruning_images": [image],
-                },
-            )
+        self.assertEqual(validate_image(image, pruning=True), image)
+        with self.assertRaises(ValueError):
+            validate_image(PREFIX + "A" * 1050000, pruning=True)
+        validate_data(
+            "growing_windows",
+            {
+                "plant_id": "p",
+                "activity": "prune",
+                "environment": "outdoors",
+                "start_month": 1,
+                "start_day": 1,
+                "end_month": 2,
+                "end_day": 28,
+                "pruning_images": [image],
+            },
+        )
 
     def test_invalid_formats_chunks_dimensions_and_pixel_bombs(self) -> None:
         cases = [

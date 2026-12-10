@@ -37,6 +37,8 @@ class AIPlants extends LitElement {
     fieldEdits: { state: true },
     busy: { state: true },
     preparing: { state: true },
+    imageWork: { state: true },
+    imageErrors: { state: true },
     identification: { state: true },
     profile: { state: true },
     error: { state: true },
@@ -62,6 +64,8 @@ class AIPlants extends LitElement {
   private fieldEdits = new Set<string>();
   private busy = false;
   private preparing = false;
+  private imageWork?: { kind: string; current: number; total: number };
+  private imageErrors: Record<string, string> = {};
   private query = "";
   private error = "";
   private identification?: Identification;
@@ -73,14 +77,18 @@ class AIPlants extends LitElement {
   private tr(a: string, b: string) {
     return this.language === "de" ? a : b;
   }
-  private async run(task: () => Promise<void>) {
+  private async run(task: () => Promise<void>, imageKind?: string) {
     if (this.busy) return;
     this.busy = true;
     this.error = "";
+    if (imageKind) this.imageErrors = { ...this.imageErrors, [imageKind]: "" };
     try {
       await task();
     } catch (e) {
-      this.error = aiFailure(e, this.language);
+      const message = aiFailure(e, this.language);
+      if (imageKind)
+        this.imageErrors = { ...this.imageErrors, [imageKind]: message };
+      else this.error = message;
     } finally {
       this.busy = false;
     }
@@ -96,6 +104,7 @@ class AIPlants extends LitElement {
       this.profile = undefined;
       this.identification = undefined;
       this.images = { pruning: {} };
+      this.imageErrors = {};
       this.imageProblems = [];
       this.discardedImages = [];
       this.editing = false;
@@ -119,20 +128,47 @@ class AIPlants extends LitElement {
         candidate,
         environments: this.environments,
       });
-      if (this.config?.ai_image_entity) {
-        const indices = this.profile.windows.flatMap((w, i) =>
-          w.activity === "prune" ? [i] : [],
-        );
-        this.imageProblems = indices.map((i) => `prune:${i}`);
-        for (const index of indices) await this.performImage("prune", index);
-      }
     } finally {
       this.preparing = false;
     }
   }
   private async generateImage(kind: string, index?: number) {
     if (this.busy) return;
-    await this.run(() => this.performImage(kind, index));
+    this.imageWork = { kind, current: 1, total: 1 };
+    try {
+      await this.run(() => this.performImage(kind, index), kind);
+    } finally {
+      this.imageWork = undefined;
+    }
+  }
+  private async generatePruningImages() {
+    if (this.busy || !this.profile || !this.config?.ai_image_entity) return;
+    const indices = this.profile.windows.flatMap((w, index) =>
+      w.activity === "prune" && !this.images.pruning[String(index)]
+        ? [index]
+        : [],
+    );
+    if (!indices.length) return;
+    this.imageProblems = [
+      ...new Set([
+        ...this.imageProblems,
+        ...indices.map((index) => `prune:${index}`),
+      ]),
+    ];
+    try {
+      await this.run(async () => {
+        for (const [position, index] of indices.entries()) {
+          this.imageWork = {
+            kind: "prune",
+            current: position + 1,
+            total: indices.length,
+          };
+          await this.performImage("prune", index);
+        }
+      }, "prune");
+    } finally {
+      this.imageWork = undefined;
+    }
   }
   private async performImage(kind: string, index?: number) {
     const target = kind === "plant" ? "plant" : `prune:${index}`;
@@ -155,7 +191,7 @@ class AIPlants extends LitElement {
     const blob = await response.blob();
     const preview = await imagePreview(
       new File([blob], "ai-image.png", { type: blob.type }),
-      kind === "plant",
+      kind === "plant" ? "photo" : "pruning",
     );
     this.images =
       kind === "plant"
@@ -169,6 +205,13 @@ class AIPlants extends LitElement {
   private discardImage(target: string) {
     this.discardedImages = [...new Set([...this.discardedImages, target])];
     this.imageProblems = this.imageProblems.filter((v) => v !== target);
+    const kind = target === "plant" ? "plant" : "prune";
+    if (
+      !this.imageProblems.some((v) =>
+        kind === "plant" ? v === "plant" : v.startsWith("prune:"),
+      )
+    )
+      this.imageErrors = { ...this.imageErrors, [kind]: "" };
     if (target === "plant") this.images = { ...this.images, plant: undefined };
     else {
       const pruning = { ...this.images.pruning };
@@ -471,13 +514,13 @@ class AIPlants extends LitElement {
               ? html`<p>${this.identification.message}</p>
                   <p class="notice">
                     <strong
-                      >${this.tr("Bitte die gewünschte Pflanze anklicken – auch bei nur einem Treffer. Erst danach werden die Daten und gegebenenfalls Schnittskizzen vorbereitet (API-Kosten).", "Click the plant you want, even for a single match. Only then will data and any pruning diagrams be prepared (API costs).")}</strong
+                      >${this.tr("Bitte die gewünschte Pflanze anklicken – auch bei nur einem Treffer. Erst danach werden die Pflanzendaten vorbereitet (API-Kosten). Bilder werden nur auf deinen gesonderten Klick erzeugt.", "Click the plant you want, even for a single match. Only then will plant data be prepared (API costs). Images are generated only on a separate click.")}</strong
                     >
                   </p>
                   ${this.identification.candidates.map((c, i) => html`<button style="display:block;width:100%;margin:8px 0;text-align:left;white-space:normal" ?disabled=${this.busy} @click=${() => this.run(() => this.prepare(i))}><strong>→ ${c.name}</strong> (${c.botanical_name}) — ${c.description}</button>`)}`
               : nothing
           }
-          ${this.busy ? html`<p data-ai-progress role="status" aria-live="polite" class="notice">${this.preparing ? (this.imageProblems.length ? this.tr("Rückschnittskizzen werden erzeugt und zugeordnet … ", "Generating and assigning pruning diagrams … ") : this.tr("Daten werden vorbereitet … ", "Preparing data … ")) : this.tr("Daten werden geladen … ", "Loading data … ")}${this.tr("Pflanzenprofil, Tätigkeiten je gewählter Umgebung und Nachbarn werden getrennt vorbereitet. Das benötigt mehrere KI-Aufrufe und kann einige Minuten dauern. Bitte nicht erneut starten.", "Preparing the plant profile, activities for each selected environment, and neighbors separately. This uses several AI calls and may take a few minutes. Please do not restart.")}</p>` : nothing}
+          ${this.busy ? html`<p data-ai-progress role="status" aria-live="polite" class="notice">${this.profile ? this.tr("Bilder werden erzeugt und für die Speicherung vorbereitet. Bitte warten.", "Generating and preparing images for storage. Please wait.") : this.preparing ? this.tr("Pflanzenprofil, Tätigkeiten je gewählter Umgebung und Nachbarn werden vorbereitet. Das benötigt mehrere KI-Aufrufe und kann einige Minuten dauern. Bitte nicht erneut starten.", "Preparing the plant profile, activities for each selected environment and neighbors. This uses several AI calls and may take a few minutes. Please do not restart.") : this.tr("Daten werden geladen …", "Loading data …")}</p>` : nothing}
           ${
             this.imageProblems.length && !this.busy
               ? html`<p class="notice" role="status">
@@ -508,8 +551,8 @@ class AIPlants extends LitElement {
                   </button>
                   <p><em>${p.plant.botanical_name}</em></p>
                   ${this.values(p.plant)}
-                  <h3>${this.tr("Pflanzenbild", "Plant image")}</h3>
-                  ${this.busy && this.imageProblems.some((target) => target.startsWith("prune:")) ? html`<p class="notice" role="status">${this.tr("Bitte noch etwas Geduld: Die Rückschnitt-Skizzen werden gerade erstellt. Sobald alle Bilder fertig sind, kannst du das Pflanzenbild erzeugen.", "Please wait: pruning diagrams are still being generated. You can generate the plant image once all diagrams are ready.")}</p>` : nothing}
+                  <h3>${this.tr("Bilder (optional)", "Images (optional)")}</h3>
+                  ${this.imageWork?.kind === "prune" ? html`<p class="notice" role="status">${this.tr("Bitte noch etwas Geduld: Die Rückschnitt-Skizzen werden gerade erstellt. Sobald alle Bilder fertig sind, kannst du das Pflanzenbild erzeugen.", "Please wait: pruning diagrams are still being generated. You can generate the plant image once all diagrams are ready.")}</p>` : nothing}
                   ${
                     this.images.plant
                       ? html`<img
@@ -528,15 +571,33 @@ class AIPlants extends LitElement {
                           </button>`
                       : nothing
                   }
-                  <button
-                    type="button"
-                    ?disabled=${this.busy || !this.config?.ai_image_entity}
-                    @click=${() => this.generateImage("plant")}
+                  <div
+                    class="ai-image-actions"
+                    style="display:grid;gap:8px;justify-items:start;max-width:100%"
                   >
-                    ${this.tr("Pflanzenbild erzeugen (API-Kosten)", "Generate plant image (API costs)")}
-                  </button>
+                    <button
+                      type="button"
+                      style="max-width:100%;white-space:normal"
+                      ?disabled=${this.busy || !this.config?.ai_image_entity}
+                      @click=${() => this.generateImage("plant")}
+                    >
+                      ${this.tr("Pflanzenbild erzeugen (API-Kosten)", "Generate plant image (API costs)")}</button
+                    >${this.imageWork?.kind === "plant" ? html`<p class="notice" role="status" aria-live="polite" data-image-status="plant" style="margin:0">${this.tr("Bild wird gerade erstellt …", "Image is being created …")}</p>` : nothing}${this.imageErrors.plant ? html`<p class="notice error" role="alert" data-image-error="plant" style="margin:0">${this.imageErrors.plant}</p>` : nothing}
+                    <button
+                      type="button"
+                      style="max-width:100%;white-space:normal"
+                      ?disabled=${this.busy || !this.config?.ai_image_entity || !p.windows.some((w, i) => w.activity === "prune" && !this.images.pruning[String(i)])}
+                      @click=${() => this.generatePruningImages()}
+                    >
+                      ${this.tr("Rückschnittbild/-er erzeugen (API-Kosten)", "Generate pruning image(s) (API costs)")}</button
+                    >${this.imageWork?.kind === "prune" ? html`<p class="notice" role="status" aria-live="polite" data-image-status="prune" style="margin:0">${this.tr("Bild wird gerade erstellt …", "Image is being created …")} ${this.imageWork.total > 1 ? this.tr(`Bild ${this.imageWork.current} von ${this.imageWork.total}`, `Image ${this.imageWork.current} of ${this.imageWork.total}`) : ""}</p>` : nothing}${this.imageErrors.prune ? html`<p class="notice error" role="alert" data-image-error="prune" style="margin:0">${this.imageErrors.prune}</p>` : nothing}
+                    <small class="muted"
+                      >${this.tr("Beide Bildfunktionen sind optional. Rückschnittbilder werden nur auf Klick für die noch fehlenden Bilder der Rückschnitt-Tätigkeiten erstellt. Pro Bild können API-Kosten entstehen.", "Both image features are optional. Clicking generates missing images for pruning activities only. API costs may apply per image.")}</small
+                    >
+                    ${!p.windows.some((w) => w.activity === "prune") ? html`<small>${this.tr("Es sind keine Rückschnitt-Tätigkeiten vorhanden.", "There are no pruning activities.")}</small>` : nothing}
+                  </div>
                   <h3>${this.tr("Tätigkeitszeiträume", "Activity periods")}</h3>
-                  ${p.windows.some((w) => w.activity === "prune") && !this.config?.ai_image_entity ? html`<p class="notice">${this.tr("Für automatische Rückschnittskizzen bitte zuerst eine bildfähige AI Task in den Einstellungen auswählen.", "Select an image-capable AI Task in settings for automatic pruning diagrams.")}</p>` : nothing}
+                  ${p.windows.some((w) => w.activity === "prune") && !this.config?.ai_image_entity ? html`<p class="notice">${this.tr("Für Rückschnittbilder bitte zuerst eine bildfähige AI Task in den Einstellungen auswählen.", "Select an image-capable AI Task in settings for pruning diagrams.")}</p>` : nothing}
                   ${p.windows.map(
                     (w, i) =>
                       html`<section class="panel" style="margin-bottom:12px">

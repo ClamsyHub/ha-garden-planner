@@ -7,20 +7,26 @@ import zlib
 
 MAX_IMAGE_BYTES = 80 * 1024
 MAX_IMAGE_EDGE = 512
-MAX_PHOTO_BYTES = 512 * 1024
-MAX_PHOTO_EDGE = 1024
+MAX_PHOTO_BYTES = 2 * 1024 * 1024
+MAX_PHOTO_EDGE = 2048
+MAX_PRUNING_BYTES = 768 * 1024
+MAX_PRUNING_EDGE = 2048
 PREFIX = "data:image/png;base64,"
 SIGNATURE = b"\x89PNG\r\n\x1a\n"
 
 
-def validate_image(value: object, *, photo: bool = False) -> str:
+def validate_image(value: object, *, photo: bool = False, pruning: bool = False) -> str:
     """Validate a small noninterlaced RGB/RGBA PNG and strip ancillary metadata.
 
     PNG layout: https://www.w3.org/TR/png/ . Only bounded canvas previews are
     accepted. Decompression is capped by dimensions before allocating pixels.
     """
-    max_bytes = MAX_PHOTO_BYTES if photo else MAX_IMAGE_BYTES
-    max_edge = MAX_PHOTO_EDGE if photo else MAX_IMAGE_EDGE
+    max_bytes = (
+        MAX_PRUNING_BYTES if pruning else MAX_PHOTO_BYTES if photo else MAX_IMAGE_BYTES
+    )
+    max_edge = (
+        MAX_PRUNING_EDGE if pruning else MAX_PHOTO_EDGE if photo else MAX_IMAGE_EDGE
+    )
     if not isinstance(value, str) or not value.startswith(PREFIX):
         raise ValueError("Expected a PNG preview.")
     if len(value) > len(PREFIX) + ((max_bytes + 2) // 3) * 4:

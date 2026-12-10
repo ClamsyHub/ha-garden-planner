@@ -442,7 +442,7 @@ def validate_data(table: str, data: Any, *, internal: bool = False) -> dict[str,
             if not isinstance(value, list) or len(value) > 3:
                 raise ValidationError("Expected at most three pruning images.")
             try:
-                result[key] = [validate_image(image) for image in value]
+                result[key] = [validate_image(image, pruning=True) for image in value]
             except ValueError as err:
                 raise ValidationError(str(err)) from err
         elif key == "image_data":

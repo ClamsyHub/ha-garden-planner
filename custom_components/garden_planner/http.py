@@ -14,7 +14,7 @@ from .models import MAX_IMPORT_BYTES, PlannerError
 from .service import WRITE_OPERATIONS, Actor, PlannerService
 from .websocket_api import SIGNAL_CHANGED
 
-ALLOWED = {"export", "preview_import", "import", "list", "history"}
+ALLOWED = {"export", "preview_import", "import", "list", "history", "ai_commit"}
 MAX_BODY = MAX_IMPORT_BYTES * 2 + 1024 * 1024
 
 

@@ -187,19 +187,19 @@ test("AI setup adapts country fields and help opens", async ({ page }) => {
   ).toBeLessThan(1500);
 });
 
-for (const { fail, automatic } of [
-  { fail: false, automatic: false },
-  { fail: true, automatic: false },
-  { fail: false, automatic: true },
-  { fail: true, automatic: true },
+for (const { fail, pruning } of [
+  { fail: false, pruning: false },
+  { fail: true, pruning: false },
+  { fail: false, pruning: true },
+  { fail: true, pruning: true },
 ]) {
-  test(`AI ${automatic ? "automatic pruning" : "plant"} image ${fail ? "failure requires explicit discard" : "blocks save until preview is ready"}`, async ({
+  test(`AI ${pruning ? "pruning" : "plant"} image ${fail ? "failure requires explicit discard" : "blocks save until preview is ready"}`, async ({
     page,
   }) => {
     await page.goto("/");
     await page.waitForFunction(() => !!customElements.get("garden-ai-plants"));
     await page.evaluate(
-      ({ fail, automatic }) => {
+      ({ fail, pruning }) => {
         const element = document.createElement(
           "garden-ai-plants",
         ) as HTMLElement & { api: unknown; hass: unknown };
@@ -207,6 +207,7 @@ for (const { fail, automatic } of [
           commits: [] as Record<string, unknown>[],
           resolveImage: () => {},
           preparations: 0,
+          imageCalls: [] as number[],
         };
         const profile = {
           token: "preview",
@@ -216,7 +217,7 @@ for (const { fail, automatic } of [
           },
           windows: [
             {
-              activity: automatic ? "prune" : "direct",
+              activity: pruning ? "prune" : "direct",
               environment: "outdoors",
               start_month: 3,
               start_day: 1,
@@ -227,6 +228,12 @@ for (const { fail, automatic } of [
           neighbors: { good: [], bad: [] },
           warnings: "Synthetic",
         };
+        if (pruning)
+          profile.windows.push({
+            ...profile.windows[0]!,
+            start_month: 9,
+            end_month: 10,
+          });
         element.api = {
           command: async (
             operation: string,
@@ -261,7 +268,8 @@ for (const { fail, automatic } of [
                 throw Error("Wrong growing environments");
               return profile;
             }
-            if (operation === "ai_image")
+            if (operation === "ai_image") {
+              state.imageCalls.push(Number(parameters.index ?? -1));
               return new Promise((resolve, reject) => {
                 state.resolveImage = () =>
                   fail
@@ -270,6 +278,7 @@ for (const { fail, automatic } of [
                         url: "/ai_task/images/test.png?authSig=synthetic",
                       });
               });
+            }
             if (operation === "ai_commit") {
               state.commits.push(parameters);
               return { id: "saved" };
@@ -295,7 +304,7 @@ for (const { fail, automatic } of [
         document.body.replaceChildren(element);
         Object.assign(window, { imageTest: state });
       },
-      { fail, automatic },
+      { fail, pruning },
     );
     const host = page.locator("garden-ai-plants");
     await host
@@ -328,20 +337,42 @@ for (const { fail, automatic } of [
       ),
     ).toBe(0);
     await dialog.getByRole("button", { name: /→ Synthetic coriander/ }).click();
-    if (!automatic) {
-      await dialog
-        .getByRole("button", {
-          name: "Pflanzenbild erzeugen (API-Kosten)",
-          exact: true,
-        })
-        .click();
-    }
     const save = dialog.getByRole("button", {
       name: "Geprüften Vorschlag als Pflanze anlegen",
       exact: true,
     });
+    await expect(save).toBeEnabled();
+    expect(
+      await page.evaluate(
+        () =>
+          (window as unknown as { imageTest: { imageCalls: number[] } })
+            .imageTest.imageCalls,
+      ),
+    ).toEqual([]);
+    const plantButton = dialog.getByRole("button", {
+      name: "Pflanzenbild erzeugen (API-Kosten)",
+      exact: true,
+    });
+    const pruneButton = dialog.getByRole("button", {
+      name: "Rückschnittbild/-er erzeugen (API-Kosten)",
+      exact: true,
+    });
+    const plantBox = await plantButton.boundingBox(),
+      pruneBox = await pruneButton.boundingBox();
+    expect(pruneBox!.y).toBeGreaterThanOrEqual(plantBox!.y + plantBox!.height);
+    await expect(pruneButton)[pruning ? "toBeEnabled" : "toBeDisabled"]();
+    await (pruning ? pruneButton : plantButton).click();
     await expect(save).toBeDisabled();
-    if (automatic)
+    const imageStatus = dialog.locator(
+      `[data-image-status="${pruning ? "prune" : "plant"}"]`,
+    );
+    await expect(imageStatus).toContainText("Bild wird gerade erstellt");
+    await expect(
+      dialog.locator(`[data-image-status="${pruning ? "plant" : "prune"}"]`),
+    ).toHaveCount(0);
+    if (pruning) await expect(imageStatus).toContainText("Bild 1 von 2");
+
+    if (pruning)
       await expect(
         dialog.getByText(
           "Bitte noch etwas Geduld: Die Rückschnitt-Skizzen werden gerade erstellt. Sobald alle Bilder fertig sind, kannst du das Pflanzenbild erzeugen.",
@@ -353,10 +384,47 @@ for (const { fail, automatic } of [
         window as unknown as { imageTest: { resolveImage: () => void } }
       ).imageTest.resolveImage(),
     );
+    if (pruning && !fail) {
+      await expect
+        .poll(() =>
+          page.evaluate(
+            () =>
+              (window as unknown as { imageTest: { imageCalls: number[] } })
+                .imageTest.imageCalls,
+          ),
+        )
+        .toEqual([0, 1]);
+      await expect(imageStatus).toContainText("Bild 2 von 2");
+      await page.evaluate(() =>
+        (
+          window as unknown as { imageTest: { resolveImage: () => void } }
+        ).imageTest.resolveImage(),
+      );
+      await expect(
+        dialog.getByRole("button", {
+          name: "KI-Rückschnittskizze",
+          exact: true,
+        }),
+      ).toHaveCount(2);
+      await expect(pruneButton).toBeDisabled();
+    }
     if (fail) {
       await expect(dialog.getByRole("alert")).toBeVisible();
+      const imageError = dialog.locator(
+        `[data-image-error="${pruning ? "prune" : "plant"}"]`,
+      );
+      await expect(imageError).toContainText(
+        "Das Bild konnte nicht fertiggestellt werden",
+      );
+      await expect(imageStatus).toHaveCount(0);
+      const errorBox = await imageError.boundingBox(),
+        buttonBox = await (pruning ? pruneButton : plantButton).boundingBox();
+      expect(errorBox!.y).toBeGreaterThanOrEqual(
+        buttonBox!.y + buttonBox!.height,
+      );
+
       await expect(save).toBeDisabled();
-      if (automatic)
+      if (pruning)
         await expect(
           dialog.getByText(
             "Bitte noch etwas Geduld: Die Rückschnitt-Skizzen werden gerade erstellt. Sobald alle Bilder fertig sind, kannst du das Pflanzenbild erzeugen.",
@@ -365,22 +433,34 @@ for (const { fail, automatic } of [
         ).not.toBeVisible();
       await dialog
         .getByRole("button", {
-          name: automatic
+          name: pruning
             ? "Bildwunsch verwerfen: Schnittskizze"
             : "Bildwunsch verwerfen: Pflanzenbild",
           exact: true,
         })
+        .first()
         .click();
+      if (pruning)
+        await dialog
+          .getByRole("button", {
+            name: "Bildwunsch verwerfen: Schnittskizze",
+            exact: true,
+          })
+          .click();
     } else {
       await expect(
-        dialog.getByRole("button", {
-          name: automatic
-            ? "KI-Rückschnittskizze"
-            : "Fotorealistisches KI-Pflanzenbild",
-          exact: true,
-        }),
+        dialog
+          .getByRole("button", {
+            name: pruning
+              ? "KI-Rückschnittskizze"
+              : "Fotorealistisches KI-Pflanzenbild",
+            exact: true,
+          })
+          .first(),
       ).toBeVisible();
     }
+    await expect(imageStatus).toHaveCount(0);
+    await expect(dialog.locator("[data-image-error]")).toHaveCount(0);
     await expect(save).toBeEnabled();
     await save.click();
     await expect(dialog).not.toBeVisible();
@@ -394,12 +474,12 @@ for (const { fail, automatic } of [
     );
     expect(commits).toHaveLength(1);
     if (fail)
-      expect(commits[0]!.discard_images).toEqual([
-        automatic ? "prune:0" : "plant",
-      ]);
+      expect(commits[0]!.discard_images).toEqual(
+        pruning ? ["prune:0", "prune:1"] : ["plant"],
+      );
     else
       expect(
-        automatic
+        pruning
           ? (commits[0]!.images as { pruning: Record<string, string> }).pruning[
               "0"
             ]
@@ -408,7 +488,7 @@ for (const { fail, automatic } of [
   });
 }
 
-test("plant photo preparation retains higher resolution than diagram previews", async ({
+test("plant photos and pruning diagrams retain high resolution with bounded sizes", async ({
   page,
 }) => {
   await page.goto("/");
@@ -417,25 +497,35 @@ test("plant photo preparation retains higher resolution than diagram previews", 
       /* @vite-ignore */ String("/src/image.ts")
     );
     const canvas = document.createElement("canvas");
-    canvas.width = 1024;
-    canvas.height = 768;
+    canvas.width = 2048;
+    canvas.height = 1536;
     const context = canvas.getContext("2d")!;
     context.fillStyle = "#387549";
-    context.fillRect(0, 0, 1024, 768);
+    context.fillRect(0, 0, 2048, 1536);
     const blob = await new Promise<Blob>((resolve) =>
       canvas.toBlob((b) => resolve(b!), "image/png"),
     );
     const file = new File([blob], "synthetic-photo.png", { type: "image/png" });
-    const dimensions = async (photo: boolean) => {
-      const data = await imagePreview(file, photo);
+    const dimensions = async (kind: "photo" | "pruning" | "preview") => {
+      const data = await imagePreview(file, kind);
       const image = new Image();
       image.src = data;
       await image.decode();
       return [image.naturalWidth, image.naturalHeight, data.length];
     };
-    return { photo: await dimensions(true), diagram: await dimensions(false) };
+    return {
+      photo: await dimensions("photo"),
+      diagram: await dimensions("pruning"),
+      journal: await dimensions("preview"),
+    };
   });
-  expect(sizes.photo.slice(0, 2)).toEqual([1024, 768]);
-  expect(sizes.diagram.slice(0, 2)).toEqual([512, 384]);
-  expect(sizes.photo[2]).toBeLessThanOrEqual(699074);
+  expect(sizes.photo.slice(0, 2)).toEqual([2048, 1536]);
+  expect(sizes.diagram.slice(0, 2)).toEqual([2048, 1536]);
+  expect(sizes.journal.slice(0, 2)).toEqual([512, 384]);
+  expect(sizes.photo[2]).toBeLessThanOrEqual(
+    22 + Math.ceil((2 * 1024 * 1024) / 3) * 4,
+  );
+  expect(sizes.diagram[2]).toBeLessThanOrEqual(
+    22 + Math.ceil((768 * 1024) / 3) * 4,
+  );
 });

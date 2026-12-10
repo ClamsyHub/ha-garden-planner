@@ -1,5 +1,10 @@
 /** Decode locally and retain only a bounded PNG preview, never a remote URL. */
-export async function imagePreview(file: File, photo = false): Promise<string> {
+export type ImageKind = "preview" | "photo" | "pruning";
+
+export async function imagePreview(
+  file: File,
+  kind: ImageKind = "preview",
+): Promise<string> {
   if (
     !["image/jpeg", "image/png", "image/webp"].includes(file.type) ||
     file.size > 12 * 1024 * 1024
@@ -16,8 +21,15 @@ export async function imagePreview(file: File, photo = false): Promise<string> {
       image.naturalWidth * image.naturalHeight > 40000000
     )
       throw new Error("invalid_image");
-    let edge = photo ? 1024 : 512;
-    const maxBytes = (photo ? 512 : 80) * 1024;
+    let edge = Math.max(
+      64,
+      Math.min(
+        kind === "preview" ? 512 : 2048,
+        Math.max(image.naturalWidth, image.naturalHeight),
+      ),
+    );
+    const maxBytes =
+      (kind === "photo" ? 2048 : kind === "pruning" ? 768 : 80) * 1024;
     const maxLength =
       "data:image/png;base64,".length + Math.ceil(maxBytes / 3) * 4;
     while (edge >= 64) {
