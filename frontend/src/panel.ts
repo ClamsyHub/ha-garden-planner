@@ -497,6 +497,7 @@ export class GardenPlannerPanel extends LitElement {
       this.positionSensorOptions,
     );
     this.renderRoot.removeEventListener("close", this.restoreDialogFocus, true);
+    this.api?.close();
     this.connectionGeneration++;
     this.loadGeneration++;
     this.boundConnection?.removeEventListener?.("ready", this.reconnect);
@@ -513,6 +514,7 @@ export class GardenPlannerPanel extends LitElement {
         this.hass?.user?.id !== this.boundUser)
     )
       void this.bind();
+    else if (changed.has("hass") && this.hass) this.api?.updateHass(this.hass);
   }
   protected updated(): void {
     this.observeOverviewLayout();
@@ -549,6 +551,7 @@ export class GardenPlannerPanel extends LitElement {
     this.boundConnection?.removeEventListener?.("ready", this.reconnect);
     void this.unsubscribe?.().catch(() => undefined);
     this.unsubscribe = undefined;
+    this.api?.close();
     this.boundConnection = this.hass?.connection;
     this.boundUser = this.hass?.user?.id ?? "";
     this.api = this.hass?.user ? new PlannerApi(this.hass) : undefined;
@@ -617,7 +620,22 @@ export class GardenPlannerPanel extends LitElement {
     }
     if (generation === this.connectionGeneration) await this.refresh();
   }
-  private async refresh(): Promise<void> {
+  private refreshing?: Promise<void>;
+  private refreshPending = false;
+  private refresh(): Promise<void> {
+    this.refreshPending = true;
+    if (!this.refreshing)
+      this.refreshing = (async () => {
+        do {
+          this.refreshPending = false;
+          await this.refreshOnce();
+        } while (this.refreshPending && this.isConnected);
+      })().finally(() => {
+        this.refreshing = undefined;
+      });
+    return this.refreshing;
+  }
+  private async refreshOnce(): Promise<void> {
     if (!this.api) return;
     const generation = ++this.loadGeneration;
     try {
@@ -1336,7 +1354,7 @@ export class GardenPlannerPanel extends LitElement {
         )
       )
         throw Error("Invalid image URL");
-      const response = await this.hass!.fetchWithAuth!(result.url);
+      const response = await this.api.fetchImage(result.url, this.hass!);
       if (!response.ok) throw Error("Image download failed");
       const blob = await response.blob();
       const image = await imagePreview(

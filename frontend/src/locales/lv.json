@@ -177,6 +177,7 @@
     "not_found": "Šis ieraksts vairs nepastāv. Atsvaidziniet skatu.",
     "conflict": "Dati ir mainījušies vai joprojām ir saistīti ieraksti. Pirms mēģināt vēlreiz, atsvaidziniet un pārskatiet.",
     "storage_error": "Datus nevarēja apstrādāt. Pārbaudiet krātuvi un dublējumus.",
+    "auth_required": "Neizdevās apstiprināt Home Assistant pieteikšanos. Pieprasījumi ir apturēti. Saglabājiet neierakstītos datus, pārlādējiet lapu un piesakieties vēlreiz.",
     "unauthorized": "Jums nav atļaujas veikt šo darbību.",
     "not_loaded": "Garden Planner vēl nav ielādēts.",
     "unexpected": "Šo darbību nevarēja pabeigt. Lūdzu, mēģiniet vēlreiz.",

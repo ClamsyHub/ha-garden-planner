@@ -177,6 +177,7 @@
     "not_found": "Questo record non esiste più. Aggiorna la vista.",
     "conflict": "I dati sono cambiati o presentano ancora record collegati. Aggiorna e rivedi prima di riprovare.",
     "storage_error": "Impossibile elaborare i dati. Controlla spazio di archiviazione e backup.",
+    "auth_required": "Impossibile confermare l’accesso a Home Assistant. Le richieste sono state interrotte. Conserva i dati non salvati, ricarica la pagina e accedi di nuovo.",
     "unauthorized": "Non hai l'autorizzazione per questa azione.",
     "not_loaded": "Garden Planner non è ancora caricato.",
     "unexpected": "Impossibile completare questa azione. Per favore riprova.",

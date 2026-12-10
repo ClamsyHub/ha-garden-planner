@@ -36,6 +36,7 @@ export function errorText(language: Language, error: unknown): string {
     "conflict",
     "storage_error",
     "unauthorized",
+    "auth_required",
     "not_loaded",
   ];
   return t(language, known.includes(code) ? code : "unexpected");

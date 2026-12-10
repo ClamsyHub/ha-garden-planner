@@ -1,3 +1,4 @@
+import { errorText } from "./i18n";
 import type { Language } from "./types";
 
 // Machine codes are presentation labels, not model prose to translate by guessing.
@@ -28,6 +29,13 @@ export function aiReviewText(text: string, language: Language): string {
     );
 }
 export function aiFailure(error: unknown, language: Language): string {
+  if (
+    error &&
+    typeof error === "object" &&
+    "code" in error &&
+    error.code === "auth_required"
+  )
+    return errorText(language, error);
   const message =
     error && typeof error === "object" && "message" in error
       ? String(error.message)

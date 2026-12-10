@@ -186,7 +186,7 @@ class AIPlants extends LitElement {
       )
     )
       throw new Error("Invalid image URL");
-    const response = await this.hass!.fetchWithAuth!(result.url);
+    const response = await this.api!.fetchImage(result.url, this.hass!);
     if (!response.ok) throw new Error("Image download failed");
     const blob = await response.blob();
     const preview = await imagePreview(

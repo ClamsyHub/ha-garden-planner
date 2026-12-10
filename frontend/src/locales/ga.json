@@ -177,6 +177,7 @@
     "not_found": "Níl an taifead seo ann a thuilleadh. Athnuaigh an radharc.",
     "conflict": "Tá sonraí athraithe nó tá taifid nasctha fós acu. Athnuaigh agus athbhreithnigh sula mbainfidh tú triail eile as.",
     "storage_error": "Níorbh fhéidir sonraí a phróiseáil. Seiceáil stóráil agus cúltacaí.",
+    "auth_required": "Níorbh fhéidir logáil isteach Home Assistant a dheimhniú. Stopadh na hiarratais. Coinnigh sonraí gan sábháil, athlódáil an leathanach agus logáil isteach arís.",
     "unauthorized": "Níl cead agat don ghníomh seo.",
     "not_loaded": "Níl Garden Planner luchtaithe fós.",
     "unexpected": "Níorbh fhéidir an gníomh seo a chur i gcrích. Bain triail eile as.",

@@ -177,6 +177,7 @@
     "not_found": "Seda kirjet enam ei eksisteeri. Värskenda vaadet.",
     "conflict": "Andmed on muutunud või on endiselt lingitud kirjeid. Enne uuesti proovimist värskendage ja vaadake üle.",
     "storage_error": "Andmeid ei saanud töödelda. Kontrollige salvestusruumi ja varukoopiaid.",
+    "auth_required": "Home Assistanti autentimine ebaõnnestus. Päringud on peatatud. Säilita salvestamata andmed, laadi leht uuesti ja logi sisse.",
     "unauthorized": "Teil pole selle toimingu jaoks luba.",
     "not_loaded": "Garden Planner pole veel laaditud.",
     "unexpected": "Seda toimingut ei saanud lõpule viia. Palun proovi uuesti.",

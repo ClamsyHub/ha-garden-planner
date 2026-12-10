@@ -177,6 +177,7 @@
     "not_found": "Tätä tietuetta ei ole enää olemassa. Päivitä näkymä.",
     "conflict": "Tiedot ovat muuttuneet tai niillä on edelleen linkitettyjä tietueita. Päivitä ja tarkista ennen kuin yrität uudelleen.",
     "storage_error": "Tietoja ei voitu käsitellä. Tarkista tallennustila ja varmuuskopiot.",
+    "auth_required": "Home Assistant -kirjautumista ei voitu vahvistaa. Pyynnöt on pysäytetty. Ota tallentamattomat tiedot talteen, lataa sivu uudelleen ja kirjaudu sisään.",
     "unauthorized": "Sinulla ei ole lupaa tähän toimintoon.",
     "not_loaded": "Garden Planner ei ole vielä ladattu.",
     "unexpected": "Tätä toimintoa ei voitu suorittaa loppuun. Yritä uudelleen.",

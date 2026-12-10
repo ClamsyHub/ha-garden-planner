@@ -141,3 +141,5 @@ gespeichert. Bildprüfung und Bearbeitungsrechte bleiben erforderlich.
 Größere Bilder vergrößern Datenbank und Sicherungen; die Gesamtgrenze für
 JSON-/CSV-Importe bleibt 20 MiB. Vorhandene kleine Bilder werden nicht künstlich
 hochgerechnet. Kultur-/Tagebuchfotos behalten ihre bisherigen Vorschaugrenzen.
+
+Bei Anmeldefehlern werden weitere Garden-Planner-Anfragen gestoppt. Vor erneutem Anmelden bzw. Neuladen ungespeicherte Eingaben sichern. [Analyse und Schutz des HTTP-Transports](authentication-transport.md).

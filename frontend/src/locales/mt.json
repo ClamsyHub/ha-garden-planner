@@ -177,6 +177,7 @@
     "not_found": "Dan ir-rekord m'għadux jeżisti. Aġġorna l-veduta.",
     "conflict": "Id-dejta nbidlet jew għad għandha rekords konnessi. Aġġorna u rrevedi qabel ma terġa' tipprova.",
     "storage_error": "Id-dejta ma setgħetx tiġi pproċessata. Iċċekkja l-ħażna u l-backups.",
+    "auth_required": "Il-login ta’ Home Assistant ma setax jiġi kkonfermat. It-talbiet twaqqfu. Żomm id-data mhux salvata, erġa’ tella’ l-paġna u idħol mill-ġdid.",
     "unauthorized": "M'għandekx permess għal din l-azzjoni.",
     "not_loaded": "Garden Planner għadu mhux mgħobbi.",
     "unexpected": "Din l-azzjoni ma setgħetx titlesta. Jekk jogħġbok erġa' pprova.",

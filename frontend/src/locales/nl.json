@@ -177,6 +177,7 @@
     "not_found": "Dit record bestaat niet meer. Vernieuw de weergave.",
     "conflict": "Gegevens zijn gewijzigd of bevatten nog steeds gekoppelde records. Vernieuw en controleer voordat u het opnieuw probeert.",
     "storage_error": "Gegevens konden niet worden verwerkt. Controleer opslag en back-ups.",
+    "auth_required": "De Home Assistant-aanmelding kon niet worden bevestigd. Verzoeken zijn gestopt. Bewaar niet-opgeslagen invoer, herlaad de pagina en meld je opnieuw aan.",
     "unauthorized": "U heeft geen toestemming voor deze actie.",
     "not_loaded": "Garden Planner is nog niet geladen.",
     "unexpected": "Deze actie kon niet worden voltooid. Probeer het opnieuw.",

@@ -177,6 +177,7 @@
     "not_found": "Ez a rekord már nem létezik. Frissítse a nézetet.",
     "conflict": "Az adatok megváltoztak, vagy még mindig vannak csatolt rekordok. Frissítsen és tekintse át, mielőtt újra próbálkozna.",
     "storage_error": "Az adatokat nem lehetett feldolgozni. Ellenőrizze a tárhelyet és a biztonsági másolatokat.",
+    "auth_required": "A Home Assistant bejelentkezés nem igazolható. A kérések leálltak. Őrizd meg a nem mentett adatokat, töltsd újra az oldalt és jelentkezz be.",
     "unauthorized": "Nincs engedélye ehhez a művelethez.",
     "not_loaded": "A Garden Planner még nincs betöltve.",
     "unexpected": "Ezt a műveletet nem lehetett végrehajtani. Kérjük, próbálja újra.",

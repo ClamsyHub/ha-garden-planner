@@ -1,14 +1,107 @@
 import { TABLES, type Hass, type Tables, type Entity } from "./types";
 
+// Shared across panel/API instances for the same authenticated HA session.
+// A 401/403 opens the circuit until a new connection or page/login session.
+interface Session {
+  tail: Promise<void>;
+  blocked: boolean;
+}
+const sessions = new WeakMap<Hass["connection"], Map<string, Session>>();
+const authRequired = () => ({ code: "auth_required" });
+
 export class PlannerApi {
   private readonly connection: Hass["connection"];
-  constructor(readonly hass: Hass) {
+  private readonly user: string;
+  private readonly session: Session;
+  private loading?: Promise<Tables>;
+  private closed = false;
+  constructor(public hass: Hass) {
+    this.hass = { ...hass };
     this.connection = hass.connection;
+    this.user = hass.user?.id ?? "";
+    let users = sessions.get(this.connection);
+    if (!users) sessions.set(this.connection, (users = new Map()));
+    let session = users.get(this.user);
+    if (!session) {
+      session = { tail: Promise.resolve(), blocked: false };
+      users.set(this.user, session);
+    }
+    this.session = session;
   }
-  command<T>(
+  updateHass(hass: Hass): void {
+    // Never rebind queued work to a different account/connection.
+    if (hass.connection === this.connection && hass.user?.id === this.user)
+      this.hass = hass;
+    else this.close();
+  }
+  close(): void {
+    this.closed = true;
+  }
+  private assertSession(hass = this.hass): void {
+    if (
+      this.closed ||
+      this.session.blocked ||
+      !this.user ||
+      hass.user?.id !== this.user ||
+      hass.connection !== this.connection
+    )
+      throw authRequired();
+    if (hass.connected === false || this.connection.connected === false)
+      throw { code: "not_loaded" };
+  }
+  private http<T>(task: (hass: Hass) => Promise<T>, host?: Hass): Promise<T> {
+    const run = this.session.tail.then(async () => {
+      const hass = host ?? this.hass;
+      this.assertSession(hass);
+      // HA owns tokens. Refresh through its Auth object before near-expiry
+      // requests, not after rejected requests. The session queue coalesces this.
+      const auth = hass.auth;
+      if (
+        auth &&
+        (auth.expired ||
+          (auth.data?.expires !== undefined &&
+            auth.data.expires <= Date.now() + 60_000))
+      ) {
+        try {
+          await auth.refreshAccessToken();
+        } catch {
+          this.session.blocked = true;
+          throw authRequired();
+        }
+      }
+      this.assertSession(hass);
+      return task(hass);
+    });
+    this.session.tail = run.then(
+      () => undefined,
+      () => undefined,
+    );
+    return run;
+  }
+  private checkResponse(response: Response): void {
+    // Check status before JSON: HA auth failures may be plain text/HTML.
+    // Never retry 401/403, including writes with an unknown outcome.
+    if (response.status === 401 || response.status === 403) {
+      this.session.blocked = true;
+      throw authRequired();
+    }
+  }
+  fetchImage(path: string, host?: Hass): Promise<Response> {
+    if (!/^\/(?:api|media|ai_task)\//.test(path))
+      return Promise.reject(new Error("Invalid image URL"));
+    return this.http(async (hass) => {
+      if (!hass.fetchWithAuth) throw { code: "not_loaded" };
+      const response = await hass.fetchWithAuth(path);
+      this.checkResponse(response);
+      if (!response.ok) throw new Error("Image download failed");
+      return response;
+    }, host);
+  }
+  async command<T>(
     operation: string,
     parameters: Record<string, unknown> = {},
   ): Promise<T> {
+    this.assertSession();
     if (
       this.hass.fetchWithAuth &&
       [
@@ -20,37 +113,42 @@ export class PlannerApi {
         "ai_commit",
       ].includes(operation)
     ) {
-      return this.hass
-        .fetchWithAuth("/api/garden_planner/exchange", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ operation, parameters }),
-        })
-        .then(async (response) => {
-          const value: unknown = await response.json();
-          if (!response.ok) throw value;
-          return value as T;
-        });
+      return this.http(async (hass) => {
+        const response = await hass.fetchWithAuth!(
+          "/api/garden_planner/exchange",
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ operation, parameters }),
+          },
+        );
+        this.checkResponse(response);
+        const value: unknown = await response.json();
+        if (!response.ok) throw value;
+        return value as T;
+      });
     }
-    const message = {
-      type: "garden_planner/command",
-      operation,
-      parameters,
-    };
+    const message = { type: "garden_planner/command", operation, parameters };
     return this.connection.sendMessagePromise
       ? this.connection.sendMessagePromise<T>(message)
       : this.hass.callWS<T>(message);
   }
-  async load(): Promise<Tables> {
-    const records = await Promise.all(
-      TABLES.map((table) => this.command<Entity[]>("list", { table })),
-    );
-    return Object.fromEntries(
-      TABLES.map((table, i) => [table, records[i]]),
-    ) as Tables;
+  load(): Promise<Tables> {
+    // Subscription signals and an explicit post-save refresh can coincide.
+    if (this.loading) return this.loading;
+    this.loading = (async () => {
+      const tables = {} as Tables;
+      for (const table of TABLES)
+        tables[table] = await this.command<Entity[]>("list", { table });
+      return tables;
+    })().finally(() => {
+      this.loading = undefined;
+    });
+    return this.loading;
   }
-  subscribe(callback: () => void): Promise<() => Promise<void>> {
-    return this.hass.connection.subscribeMessage(callback, {
+  async subscribe(callback: () => void): Promise<() => Promise<void>> {
+    this.assertSession();
+    return this.connection.subscribeMessage(callback, {
       type: "garden_planner/subscribe",
     });
   }

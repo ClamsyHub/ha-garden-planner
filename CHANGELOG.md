@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.20 — 2026-12-10
+
+- Prevent parallel Exchange authentication failures with a per-session HTTP queue, pre-expiry HA token refresh and a persistent stop after 401/403. AI downloads share the same guard; failed requests are not retried automatically. See [authentication analysis](docs/authentication-transport.md).
+- Coalesce overlapping panel refreshes; preserve session identity and initialization guards.
+- Show plant site, light, water and frost information as full-width multiline inputs; source and source URL each occupy a full row.
+
 ## 0.1.19 — 2026-12-10
 
 - Higher-resolution plant photos (2048 px / 2 MiB) and pruning diagrams (2048 px / 768 KiB), with bounded PNG validation and authenticated HTTP saves for large AI image batches.

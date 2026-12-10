@@ -235,6 +235,10 @@ for (const { fail, pruning } of [
             end_month: 10,
           });
         element.api = {
+          fetchImage: (
+            path: string,
+            host: { fetchWithAuth(path: string): Promise<Response> },
+          ) => host.fetchWithAuth(path),
           command: async (
             operation: string,
             parameters: Record<string, unknown>,

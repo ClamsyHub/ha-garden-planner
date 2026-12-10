@@ -177,6 +177,7 @@
     "not_found": "This record no longer exists. Refresh the view.",
     "conflict": "Data has changed or still has linked records. Refresh and review before trying again.",
     "storage_error": "Data could not be processed. Check storage and backups.",
+    "auth_required": "Home Assistant authentication could not be confirmed. Further requests have been stopped. Reload the page and sign in again if needed. Preserve unsaved input first.",
     "unauthorized": "You do not have permission for this action.",
     "not_loaded": "Garden Planner is not loaded yet.",
     "unexpected": "This action could not be completed. Please try again.",

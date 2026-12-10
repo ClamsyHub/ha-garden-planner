@@ -177,6 +177,7 @@
     "not_found": "Ten zapis już nie istnieje. Odśwież widok.",
     "conflict": "Dane uległy zmianie lub nadal mają powiązane rekordy. Odśwież i przejrzyj, zanim spróbujesz ponownie.",
     "storage_error": "Nie można przetworzyć danych. Sprawdź pamięć i kopie zapasowe.",
+    "auth_required": "Nie udało się potwierdzić logowania Home Assistant. Żądania zostały zatrzymane. Zachowaj niezapisane dane, odśwież stronę i zaloguj się ponownie.",
     "unauthorized": "Nie masz uprawnień do tej akcji.",
     "not_loaded": "Garden Planner nie jest jeszcze załadowany.",
     "unexpected": "Nie udało się ukończyć tej akcji. Spróbuj ponownie.",

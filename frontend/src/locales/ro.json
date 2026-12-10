@@ -177,6 +177,7 @@
     "not_found": "Această înregistrare nu mai există. Reîmprospătați vizualizarea.",
     "conflict": "Datele s-au schimbat sau au încă înregistrări legate. Actualizați și examinați înainte de a încerca din nou.",
     "storage_error": "Datele nu au putut fi procesate. Verificați stocarea și backup-urile.",
+    "auth_required": "Autentificarea Home Assistant nu a putut fi confirmată. Cererile au fost oprite. Păstrați datele nesalvate, reîncărcați pagina și autentificați-vă din nou.",
     "unauthorized": "Nu aveți permisiunea pentru această acțiune.",
     "not_loaded": "Garden Planner nu este încă încărcat.",
     "unexpected": "Această acțiune nu a putut fi finalizată. Vă rugăm să încercați din nou.",
