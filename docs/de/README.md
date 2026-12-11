@@ -2,7 +2,7 @@
 
 [Projektübersicht](../../README.md) · [English](../en/README.md)
 
-## Stand dieser Dokumentation: v0.1.22
+## Stand dieser Dokumentation: v0.1.23
 
 Backend, Oberfläche und native HA-Anbindung sind implementiert. Die Integration
 registriert ihr Seitenleisten-Panel automatisch und stellt fünf Zählsensoren
@@ -230,3 +230,5 @@ die manuelle Bedienung benötigt keine KI. Kosten und Datenübertragung:
 
 Bilder lassen sich durch Antippen bildschirmfüllend öffnen und durch erneutes
 Antippen, × oder Escape schließen. Ansicht und Scrollposition bleiben erhalten.
+
+Ab v0.1.23 lassen sich unter **Einstellungen → Pflanzenkategorien** Kategorien anlegen, umbenennen und nach Neuzuordnung der betroffenen Pflanzen löschen. Schema 6 übernimmt vorhandene Kategorien; auch leere Kategorien sind in JSON-/CSV-Exporten enthalten. Vor dem Update eine vollständige HA-Sicherung erstellen. [Kategorienverwaltung und Migration](../plant-categories.md) · [Updatehinweise](../releases/v0.1.23.md).

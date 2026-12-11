@@ -246,7 +246,12 @@
     "monthlyHidden": "Ocultos",
     "hideMonthlyActivity": "Ocultar",
     "showMonthlyActivity": "Mostrar",
-    "monthlyVisibilityHint": "Se guarda solo para ti. Los recordatorios y las tareas no cambian."
+    "monthlyVisibilityHint": "Se guarda solo para ti. Los recordatorios y las tareas no cambian.",
+    "plantCategories": "Categorías de plantas",
+    "newCategory": "Añadir categoría",
+    "categoryManagementHint": "Las categorías son compartidas. Renombrarlas conserva las asignaciones.",
+    "categoryUsedHint": "Asigna primero estas plantas, incluidas las archivadas, a otra categoría.",
+    "category_in_use": "La categoría «{name}» está en uso: {plants}. Asigna primero estas plantas a otra categoría."
   },
   "host": {
     "postponeTask": "posponer",

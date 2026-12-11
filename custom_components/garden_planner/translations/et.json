@@ -58,6 +58,9 @@
   "exceptions": {
     "plant_exists": {
       "message": "Taim nimega „{name}“ on juba olemas."
+    },
+    "category_in_use": {
+      "message": "Kategooriat „{name}“ kasutavad: {plants}. Määra need esmalt teise kategooriasse."
     }
   }
 }

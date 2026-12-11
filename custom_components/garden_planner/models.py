@@ -11,7 +11,7 @@ from .images import validate_image
 MAX_TEXT = 20000
 MAX_RECORDS = 50000
 MAX_IMPORT_BYTES = 20 * 1024 * 1024
-SCHEMA_VERSION = 5
+SCHEMA_VERSION = 6
 FORMAT_VERSION = 1
 STATUSES = (
     "planned",
@@ -63,6 +63,17 @@ class ConflictError(PlannerError):
     code = "conflict"
 
 
+class CategoryInUseError(ConflictError):
+    """A category cannot be removed while plants, including archived ones, use it."""
+
+    code = "category_in_use"
+
+    def __init__(self, name: str, plants: list[str]) -> None:
+        super().__init__("Reassign plants before deleting their category.")
+        self.name = name
+        self.plants = ", ".join(sorted(plants)[:50])[:10000]
+
+
 class StorageError(PlannerError):
     """Storage cannot safely proceed."""
 
@@ -92,6 +103,7 @@ TEXT_FIELDS = {
     "lot_label",
     "title",
     "sensor_entity_id",
+    "category_value",
 }
 NUMBER_FIELDS = {
     "germination_min_c",
@@ -313,11 +325,16 @@ FIELDS: dict[str, set[str]] = {
         "completed",
     },
 }
+FIELDS["plant_categories"] = {"name", "category_value"}
 NEW_TABLES = ("seed_lots", "cultivation_journal")
 PLAN_TABLES = ("bed_layouts", "bed_plantings")
-TABLE_VERSIONS = {**{t: 4 for t in NEW_TABLES}, **{t: 5 for t in PLAN_TABLES}}
+TABLE_VERSIONS = {
+    **{t: 4 for t in NEW_TABLES},
+    **{t: 5 for t in PLAN_TABLES},
+    "plant_categories": 6,
+}
 LEGACY_TABLES = tuple(t for t in FIELDS if t not in TABLE_VERSIONS)
-TABLES = (*LEGACY_TABLES, *NEW_TABLES, *PLAN_TABLES)
+TABLES = ("plant_categories", *LEGACY_TABLES, *NEW_TABLES, *PLAN_TABLES)
 PARENTS: dict[str, dict[str, str]] = {
     "bed_layouts": {"location_id": "locations"},
     "bed_plantings": {
@@ -379,6 +396,10 @@ REQUIRED = {
 }
 
 
+PARENTS["plant_categories"] = {}
+REQUIRED["plant_categories"] = {"name", "category_value"}
+
+
 def identifier(value: Any) -> str:
     """Require a safe stable identifier, not arbitrary SQL or a path."""
     if not isinstance(value, str) or not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", value):
@@ -423,6 +444,15 @@ def validate_data(table: str, data: Any, *, internal: bool = False) -> dict[str,
         raise ValidationError("Record data must be an object.")
     if set(data) - FIELDS[table] or REQUIRED[table] - set(data):
         raise ValidationError("Unknown or missing record fields.")
+    if table == "plant_categories" and any(
+        not isinstance(data.get(key), str)
+        or not data[key].strip()
+        or len(data[key]) > (MAX_TEXT if internal else 200)
+        for key in ("name", "category_value")
+    ):
+        raise ValidationError(
+            "Category names and values must contain 1–200 characters."
+        )
     result: dict[str, Any] = dict(data)
     if table in PLAN_TABLES:
         from .bed_geometry import validate_plan_data

@@ -1,3 +1,5 @@
+import { categoryLabel, categoryOptions } from "./categories";
+import type { Entity } from "./types";
 import type { AiProgress } from "./types";
 import { LitElement, css, html, nothing } from "lit";
 import { styles } from "./styles";
@@ -29,6 +31,7 @@ interface Profile {
 
 class AIPlants extends LitElement {
   static properties = {
+    categoryRecords: { attribute: false },
     api: { attribute: false },
     hass: { attribute: false },
     language: {},
@@ -77,6 +80,7 @@ class AIPlants extends LitElement {
   private error = "";
   private identification?: Identification;
   private profile?: Profile;
+  categoryRecords: Entity[] = [];
   private config?: Record<string, string>;
   private images: { plant?: string; pruning: Record<string, string> } = {
     pruning: {},
@@ -467,7 +471,8 @@ class AIPlants extends LitElement {
                     ?disabled=${this.busy}
                     @change=${(e: Event) => this.updateField(key, (e.target as HTMLSelectElement).value, index)}
                   >
-                    ${["vegetables", "herbs", "flowers", "fruit", "other"].map((v) => html`<option value=${v} ?selected=${value === v}>${label(this.language, v)}</option>`)}
+                    <option value=""></option>
+                    ${categoryOptions(this.categoryRecords, this.language).map((v) => html`<option value=${v.value} ?selected=${value === v.value}>${v.label}</option>`)}
                   </select>`;
                 else if (
                   ["name", "family", "source", "source_url"].includes(key)
@@ -496,7 +501,7 @@ class AIPlants extends LitElement {
                     <strong>${title}</strong
                     >${!readonly ? html`<button type="button" aria-label=${`${this.tr("Bearbeiten", "Edit")}: ${title}`} ?disabled=${this.busy} @click=${toggle}>${this.fieldEdits.has(fieldId) ? "✓" : "✎"}</button>` : nothing}
                   </div>
-                  ${editing ? input : html`<p style="margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere">${typeof value === "boolean" ? (value ? this.tr("Ja", "Yes") : this.tr("Nein", "No")) : ["category", "activity", "environment", "method"].includes(key) ? label(this.language, String(value)) : String(value)}</p>`}
+                  ${editing ? input : html`<p style="margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere">${typeof value === "boolean" ? (value ? this.tr("Ja", "Yes") : this.tr("Nein", "No")) : key === "category" ? categoryLabel(String(value), this.categoryRecords, this.language) : ["activity", "environment", "method"].includes(key) ? label(this.language, String(value)) : String(value)}</p>`}
                 </div>`;
               })}
           </div>

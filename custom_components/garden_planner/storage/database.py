@@ -114,6 +114,28 @@ class Database:
                 for target in range(version + 1, SCHEMA_VERSION + 1):
                     for statement in MIGRATIONS[target]:
                         conn.execute(statement)
+                    if target == 6:
+                        from ..categories import canonical_legacy, legacy_categories
+
+                        values = {
+                            row[0]
+                            for row in conn.execute(
+                                "SELECT DISTINCT json_extract(data,'$.category') "
+                                "FROM plants"
+                            )
+                            if isinstance(row[0], str) and row[0]
+                        }
+                        for value in values:
+                            canonical = canonical_legacy(value)
+                            if canonical != value:
+                                conn.execute(
+                                    "UPDATE plants SET "
+                                    "data=json_set(data,'$.category',?) "
+                                    "WHERE json_extract(data,'$.category')=?",
+                                    (canonical, value),
+                                )
+                        for category in legacy_categories(values, now()):
+                            self._insert("plant_categories", category)
                     conn.execute(
                         "INSERT INTO schema_migrations VALUES (?, ?)", (target, now())
                     )
@@ -337,7 +359,34 @@ class Database:
             ]
         return records
 
+    def _category_unique(self, data: dict[str, Any], excluding: str = "") -> None:
+        from ..categories import canonical_legacy
+
+        for record in self.list_records("plant_categories"):
+            if record["id"] != excluding and (
+                " ".join(record["data"]["name"].split()).casefold()
+                == " ".join(data["name"].split()).casefold()
+                or record["data"]["category_value"] == data["category_value"]
+                or (
+                    record["data"]["name"] == record["data"]["category_value"]
+                    and canonical_legacy(data["name"]).casefold()
+                    == record["data"]["category_value"].casefold()
+                )
+            ):
+                raise ValidationError(
+                    "A category with this name or value already exists."
+                )
+
     def _references(self, table: str, data: dict[str, Any]) -> None:
+        if (
+            table == "plants"
+            and data.get("category")
+            and not any(
+                record["data"]["category_value"] == data["category"]
+                for record in self.list_records("plant_categories")
+            )
+        ):
+            raise ValidationError("Choose an existing plant category.")
         for field, target in PARENTS[table].items():
             if data.get(field) is not None:
                 self.get(target, data[field])
@@ -622,10 +671,14 @@ class Database:
 
     def create(self, table: str, data: dict[str, Any]) -> dict[str, Any]:
         """Create validated records and an initial lifecycle event atomically."""
+        if table == "plant_categories" and isinstance(data, dict):
+            data = {**data, "category_value": "category_" + uuid4().hex}
         clean = validate_data(table, clean_master_data(table, data))
         if table == "plants" and any(clean.get(k) for k in NEIGHBOR_FIELDS):
             raise ValidationError("Create a plant before assigning its neighbors.")
         with self.transaction():
+            if table == "plant_categories":
+                self._category_unique(clean)
             if table == "plants":
                 existing = find_existing_plant(
                     self.list_records("plants", include_images=False),
@@ -692,6 +745,12 @@ class Database:
             record = self.get(table, record_id)
             if record["revision"] != revision:
                 raise ConflictError("Record was changed; reload before editing.")
+            if table == "plant_categories":
+                if (
+                    "category_value" in patch
+                    and patch["category_value"] != record["data"]["category_value"]
+                ):
+                    raise ValidationError("Category values are immutable.")
             if table == "plants" and any(
                 k in patch and patch[k] != record["data"].get(k)
                 for k in NEIGHBOR_FIELDS
@@ -704,6 +763,8 @@ class Database:
                 clean_master_data(table, {**record["data"], **patch}),
                 internal=True,
             )
+            if table == "plant_categories":
+                self._category_unique(clean, record_id)
             if table == "bed_plantings" and (
                 clean["plant_id"] != record["data"]["plant_id"]
                 or record["data"]["state"] == "planned"
@@ -830,6 +891,16 @@ class Database:
                 record = self.get(table, record_id)
                 if record["revision"] != revision:
                     raise ConflictError("Record was changed; reload before deleting.")
+                if table == "plant_categories":
+                    plants = [
+                        p["data"]["name"]
+                        for p in self.list_records("plants", include_images=False)
+                        if p["data"].get("category") == record["data"]["category_value"]
+                    ]
+                    if plants:
+                        from ..models import CategoryInUseError
+
+                        raise CategoryInUseError(record["data"]["name"], plants)
                 if (
                     table == "cultivation_events"
                     and record["data"].get("origin") == "initial"
@@ -1019,6 +1090,18 @@ class Database:
                         "Imported culture lacks its historical snapshot."
                     )
                 result[table].append({**record, "data": clean})
+        if payload["schema_version"] < 6:
+            from ..categories import canonical_legacy, legacy_categories
+
+            for plant in result["plants"]:
+                if plant["data"].get("category"):
+                    plant["data"]["category"] = canonical_legacy(
+                        plant["data"]["category"]
+                    )
+            result["plant_categories"] = legacy_categories(
+                {r["data"].get("category", "") for r in result["plants"]},
+                payload["exported_at"],
+            )
         return result
 
     def _plan(
@@ -1099,6 +1182,16 @@ class Database:
                     or culture.get("location_id") != layout["location_id"]
                 ):
                     raise ValidationError("Imported planting and culture disagree.")
+        category_values = [
+            r["data"]["category_value"] for r in desired["plant_categories"].values()
+        ]
+        if len(set(category_values)) != len(category_values):
+            raise ValidationError("Imported categories must have unique values.")
+        if any(
+            p["data"].get("category") and p["data"]["category"] not in category_values
+            for p in desired["plants"].values()
+        ):
+            raise ValidationError("Imported plant category is missing.")
         self._neighbor_graph(desired["plants"])
         initial_events: dict[str, list[dict[str, Any]]] = {}
         for event in desired["cultivation_events"].values():

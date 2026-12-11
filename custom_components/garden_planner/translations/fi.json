@@ -58,6 +58,9 @@
   "exceptions": {
     "plant_exists": {
       "message": "Kasvi nimeltä ”{name}” on jo olemassa."
+    },
+    "category_in_use": {
+      "message": "Luokkaa ”{name}” käyttävät: {plants}. Siirrä ne ensin toiseen luokkaan."
     }
   }
 }

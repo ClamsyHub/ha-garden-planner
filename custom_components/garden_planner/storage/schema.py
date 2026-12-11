@@ -97,7 +97,20 @@ def stock_and_journal(tables: tuple[str, ...] = NEW_TABLES) -> list[str]:
     return result
 
 
+def plant_categories() -> list[str]:
+    """The worker seeds deterministic defaults and legacy values transactionally."""
+    return [
+        "CREATE TABLE plant_categories (id TEXT PRIMARY KEY, "
+        "revision INTEGER NOT NULL CHECK(revision>0), "
+        "created_at TEXT NOT NULL, updated_at TEXT NOT NULL, "
+        "data TEXT NOT NULL CHECK(json_valid(data)))",
+        "CREATE UNIQUE INDEX idx_category_value ON "
+        "plant_categories(json_extract(data,'$.category_value'))",
+    ]
+
+
 MIGRATIONS = {
+    6: plant_categories(),
     1: initial_schema(),
     2: performance_indexes(),
     3: plant_level_traits(),

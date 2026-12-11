@@ -58,6 +58,9 @@
   "exceptions": {
     "plant_exists": {
       "message": "Már létezik „{name}“ nevű növény."
+    },
+    "category_in_use": {
+      "message": "A(z) „{name}“ kategóriát használják: {plants}. Először sorold őket másik kategóriába."
     }
   }
 }

@@ -170,7 +170,8 @@ class BedPlanTests(unittest.TestCase):
         with closing(sqlite3.connect(path)) as c, c:
             c.execute("DROP TABLE bed_plantings")
             c.execute("DROP TABLE bed_layouts")
-            c.execute("DELETE FROM schema_migrations WHERE version=5")
+            c.execute("DROP TABLE plant_categories")
+            c.execute("DELETE FROM schema_migrations WHERE version>=5")
             c.execute("PRAGMA user_version=4")
         with patch.dict(
             MIGRATIONS, {5: ["CREATE TABLE broken_plan(id)", "INVALID SQL"]}
@@ -186,7 +187,7 @@ class BedPlanTests(unittest.TestCase):
             )
         self.db.open()
         self.assertEqual(self.db.get("plants", self.plant["id"]), self.plant)
-        self.assertEqual(self.db.db.execute("PRAGMA user_version").fetchone()[0], 5)
+        self.assertEqual(self.db.db.execute("PRAGMA user_version").fetchone()[0], 6)
         payload = self.db.export_data()
         old = {
             **payload,
@@ -199,7 +200,7 @@ class BedPlanTests(unittest.TestCase):
         }
         oldfiles = export_csv(payload)
         oldfiles["metadata.json"] = oldfiles["metadata.json"].replace(
-            '"schema_version":5', '"schema_version":4'
+            '"schema_version":6', '"schema_version":4'
         )
         oldfiles.pop("bed_layouts.csv")
         oldfiles.pop("bed_plantings.csv")

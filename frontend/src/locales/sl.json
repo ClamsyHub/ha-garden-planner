@@ -246,7 +246,12 @@
     "monthlyHidden": "Skrito",
     "hideMonthlyActivity": "Skrij",
     "showMonthlyActivity": "Prikaži",
-    "monthlyVisibilityHint": "Shranjeno samo za vas. Opomniki in opravila ostanejo nespremenjeni."
+    "monthlyVisibilityHint": "Shranjeno samo za vas. Opomniki in opravila ostanejo nespremenjeni.",
+    "plantCategories": "Kategorije rastlin",
+    "newCategory": "Dodaj kategorijo",
+    "categoryManagementHint": "Kategorije so skupne. Preimenovanje ohrani dodelitve rastlin.",
+    "categoryUsedHint": "Te rastline, tudi arhivirane, najprej dodelite drugi kategoriji.",
+    "category_in_use": "Kategorijo »{name}« uporabljajo: {plants}. Najprej jih dodelite drugi kategoriji."
   },
   "host": {
     "postponeTask": "Odloži",

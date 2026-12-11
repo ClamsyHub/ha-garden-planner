@@ -246,7 +246,12 @@
     "monthlyHidden": "Piilotettu",
     "hideMonthlyActivity": "Piilota",
     "showMonthlyActivity": "Näytä",
-    "monthlyVisibilityHint": "Tallennetaan vain sinulle. Muistutukset ja tehtävät eivät muutu."
+    "monthlyVisibilityHint": "Tallennetaan vain sinulle. Muistutukset ja tehtävät eivät muutu.",
+    "plantCategories": "Kasviluokat",
+    "newCategory": "Lisää luokka",
+    "categoryManagementHint": "Luokat ovat yhteisiä. Nimeäminen säilyttää kasvien luokitukset.",
+    "categoryUsedHint": "Siirrä nämä kasvit, myös arkistoidut, ensin toiseen luokkaan.",
+    "category_in_use": "Luokkaa ”{name}” käyttävät: {plants}. Siirrä ne ensin toiseen luokkaan."
   },
   "host": {
     "postponeTask": "Lykkää",

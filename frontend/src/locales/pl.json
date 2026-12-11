@@ -246,7 +246,12 @@
     "monthlyHidden": "Ukryte",
     "hideMonthlyActivity": "Ukryj",
     "showMonthlyActivity": "Pokaż",
-    "monthlyVisibilityHint": "Zapisane tylko dla Ciebie. Przypomnienia i zadania pozostają bez zmian."
+    "monthlyVisibilityHint": "Zapisane tylko dla Ciebie. Przypomnienia i zadania pozostają bez zmian.",
+    "plantCategories": "Kategorie roślin",
+    "newCategory": "Dodaj kategorię",
+    "categoryManagementHint": "Kategorie są wspólne. Zmiana nazwy zachowuje przypisania roślin.",
+    "categoryUsedHint": "Najpierw przypisz te rośliny, także zarchiwizowane, do innej kategorii.",
+    "category_in_use": "Kategorii „{name}” używają: {plants}. Najpierw przypisz te rośliny do innej kategorii."
   },
   "host": {
     "postponeTask": "Odłóż",

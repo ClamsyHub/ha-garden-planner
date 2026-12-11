@@ -246,7 +246,12 @@
     "monthlyHidden": "Skryté",
     "hideMonthlyActivity": "Skryť",
     "showMonthlyActivity": "Zobraziť",
-    "monthlyVisibilityHint": "Uložené iba pre vás. Pripomienky a úlohy zostávajú nezmenené."
+    "monthlyVisibilityHint": "Uložené iba pre vás. Pripomienky a úlohy zostávajú nezmenené.",
+    "plantCategories": "Kategórie rastlín",
+    "newCategory": "Pridať kategóriu",
+    "categoryManagementHint": "Kategórie sú spoločné. Premenovanie zachová priradenia rastlín.",
+    "categoryUsedHint": "Najprv priraďte tieto rastliny vrátane archivovaných do inej kategórie.",
+    "category_in_use": "Kategóriu „{name}“ používajú: {plants}. Najprv ich priraďte do inej kategórie."
   },
   "host": {
     "postponeTask": "Odložiť",

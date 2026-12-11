@@ -58,6 +58,9 @@
   "exceptions": {
     "plant_exists": {
       "message": "Ya existe una planta con el nombre «{name}»."
+    },
+    "category_in_use": {
+      "message": "La categoría «{name}» está en uso: {plants}. Asigna primero estas plantas a otra categoría."
     }
   }
 }

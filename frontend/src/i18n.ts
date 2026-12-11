@@ -30,6 +30,14 @@ export function errorText(language: Language, error: unknown): string {
     error && typeof error === "object" && "code" in error
       ? String(error.code)
       : "";
+  if (code === "category_in_use") {
+    const values = (
+      error as { translation_placeholders?: { name?: string; plants?: string } }
+    ).translation_placeholders;
+    return t(language, "category_in_use")
+      .replace("{name}", () => label(language, values?.name || ""))
+      .replace("{plants}", () => values?.plants || "");
+  }
   if (code === "plant_exists") {
     const placeholders =
       "translation_placeholders" in (error as object)

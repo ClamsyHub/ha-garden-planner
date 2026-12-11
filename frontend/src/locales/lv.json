@@ -246,7 +246,12 @@
     "monthlyHidden": "Slēptie",
     "hideMonthlyActivity": "Paslēpt",
     "showMonthlyActivity": "Parādīt",
-    "monthlyVisibilityHint": "Saglabāts tikai jums. Atgādinājumi un uzdevumi nemainās."
+    "monthlyVisibilityHint": "Saglabāts tikai jums. Atgādinājumi un uzdevumi nemainās.",
+    "plantCategories": "Augu kategorijas",
+    "newCategory": "Pievienot kategoriju",
+    "categoryManagementHint": "Kategorijas ir kopīgas. Pārdēvēšana saglabā augu piesaisti.",
+    "categoryUsedHint": "Vispirms piešķiriet šos augus, arī arhivētos, citai kategorijai.",
+    "category_in_use": "Kategoriju „{name}“ izmanto: {plants}. Vispirms piešķiriet tos citai kategorijai."
   },
   "host": {
     "postponeTask": "Atlikt",

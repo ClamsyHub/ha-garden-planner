@@ -246,7 +246,12 @@
     "monthlyHidden": "Nascosti",
     "hideMonthlyActivity": "Nascondi",
     "showMonthlyActivity": "Mostra",
-    "monthlyVisibilityHint": "Salvato solo per te. Promemoria e attività restano invariati."
+    "monthlyVisibilityHint": "Salvato solo per te. Promemoria e attività restano invariati.",
+    "plantCategories": "Categorie di piante",
+    "newCategory": "Aggiungi categoria",
+    "categoryManagementHint": "Le categorie sono condivise. Rinominarle mantiene le assegnazioni.",
+    "categoryUsedHint": "Assegna prima queste piante, incluse quelle archiviate, a un’altra categoria.",
+    "category_in_use": "La categoria «{name}» è utilizzata da: {plants}. Assegna prima queste piante a un’altra categoria."
   },
   "host": {
     "postponeTask": "Rimandare",

@@ -246,7 +246,12 @@
     "monthlyHidden": "Paslėpti",
     "hideMonthlyActivity": "Slėpti",
     "showMonthlyActivity": "Rodyti",
-    "monthlyVisibilityHint": "Išsaugoma tik jums. Priminimai ir užduotys nesikeičia."
+    "monthlyVisibilityHint": "Išsaugoma tik jums. Priminimai ir užduotys nesikeičia.",
+    "plantCategories": "Augalų kategorijos",
+    "newCategory": "Pridėti kategoriją",
+    "categoryManagementHint": "Kategorijos bendros. Pervadinimas išsaugo augalų priskyrimą.",
+    "categoryUsedHint": "Pirmiausia priskirkite šiuos augalus, įskaitant archyvuotus, kitai kategorijai.",
+    "category_in_use": "Kategoriją „{name}“ naudoja: {plants}. Pirmiausia priskirkite juos kitai kategorijai."
   },
   "host": {
     "postponeTask": "Atidėti",

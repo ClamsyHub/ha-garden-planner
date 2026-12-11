@@ -16,8 +16,8 @@ Garden Planner ist im offiziellen HACS-Community-Katalog verfügbar. Live-Verzei
 
 [![In HACS / Marketplace öffnen](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=ClamsyHub&repository=ha-garden-planner&category=integration)
 
-**Änderungen v0.1.22:** Kleine, hochwertige Bildvorschauen mit Großbildabruf erst beim Vergrößern. Pflanzenfotos füllen ihre Vorschaufläche wieder aus. Persönlich gespeicherte Monatsfilter mit ausblendbaren Tätigkeitszeiträumen.
-[Updatehinweise und Datensicherung](docs/releases/v0.1.22.md) · [Analyse der Authentifizierung](docs/authentication-transport.md) · [KI-Einrichtung](docs/ai-plants.md). Datenbankschema 5 bleibt unverändert. [Sprachen und Übersetzungshinweise](docs/languages.md).
+**Änderungen v0.1.23:** Pflanzenkategorien unter Einstellungen anlegen, umbenennen und löschen. Zuordnungen bleiben beim Umbenennen erhalten; belegte Kategorien zeigen die betroffenen Pflanzen und bleiben gesperrt. Formulare, Filter und KI nutzen den gemeinsamen Katalog.
+[Updatehinweise und Datensicherung](docs/releases/v0.1.23.md) · [Analyse der Authentifizierung](docs/authentication-transport.md) · [KI-Einrichtung](docs/ai-plants.md). Datenbankschema 6 übernimmt vorhandene Kategorien nach automatischer Datenbanksicherung. [Kategorienverwaltung](docs/plant-categories.md). [Sprachen und Übersetzungshinweise](docs/languages.md).
 
 ## Oberfläche
 

@@ -246,7 +246,12 @@
     "monthlyHidden": "Rejtett",
     "hideMonthlyActivity": "Elrejtés",
     "showMonthlyActivity": "Megjelenítés",
-    "monthlyVisibilityHint": "Csak neked mentve. Az emlékeztetők és feladatok változatlanok maradnak."
+    "monthlyVisibilityHint": "Csak neked mentve. Az emlékeztetők és feladatok változatlanok maradnak.",
+    "plantCategories": "Növénykategóriák",
+    "newCategory": "Kategória hozzáadása",
+    "categoryManagementHint": "A kategóriák közösek. Az átnevezés megőrzi a növények besorolását.",
+    "categoryUsedHint": "Először sorold ezeket a növényeket, az archiváltakat is, másik kategóriába.",
+    "category_in_use": "A(z) „{name}“ kategóriát használják: {plants}. Először sorold őket másik kategóriába."
   },
   "host": {
     "postponeTask": "Elhalasztani",

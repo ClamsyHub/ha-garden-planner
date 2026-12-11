@@ -246,7 +246,12 @@
     "monthlyHidden": "Dolda",
     "hideMonthlyActivity": "Dölj",
     "showMonthlyActivity": "Visa",
-    "monthlyVisibilityHint": "Sparas bara för dig. Påminnelser och uppgifter ändras inte."
+    "monthlyVisibilityHint": "Sparas bara för dig. Påminnelser och uppgifter ändras inte.",
+    "plantCategories": "Växtkategorier",
+    "newCategory": "Lägg till kategori",
+    "categoryManagementHint": "Kategorier delas. Namnbyte behåller växternas tilldelningar.",
+    "categoryUsedHint": "Tilldela först dessa växter, även arkiverade, en annan kategori.",
+    "category_in_use": "Kategorin ”{name}” används av: {plants}. Tilldela dem först en annan kategori."
   },
   "host": {
     "postponeTask": "skjuta upp",

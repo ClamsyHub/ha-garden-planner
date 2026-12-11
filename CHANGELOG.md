@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.23 — 2026-12-11
+
+- Add shared plant category management in Settings, including dynamic plant forms, filters and AI choices. Preserve assignments on rename and block deletion with named dependents, including archived plants. Schema 6 migrates existing categories after an automatic backup and includes the category catalog in JSON/CSV exchange.
+
 ## 0.1.22 — 2026-12-11
 
 - Serve small authenticated WebP previews from a bounded persistent cache and load full original images only when opening the viewer. Keep original files and exports unchanged; fill plant photo frames while preserving complete pruning diagrams.

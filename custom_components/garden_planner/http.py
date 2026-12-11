@@ -10,7 +10,12 @@ from homeassistant.helpers.dispatcher import async_dispatcher_send
 from homeassistant.helpers.http import HomeAssistantView
 
 from .const import DOMAIN
-from .models import MAX_IMPORT_BYTES, DuplicatePlantError, PlannerError
+from .models import (
+    MAX_IMPORT_BYTES,
+    CategoryInUseError,
+    DuplicatePlantError,
+    PlannerError,
+)
 from .service import WRITE_OPERATIONS, Actor, PlannerService
 from .websocket_api import SIGNAL_CHANGED
 
@@ -64,9 +69,19 @@ class ExchangeView(HomeAssistantView):
         except (ValueError, TypeError, RecursionError):
             return self.json({"code": "invalid_data"}, status_code=400)
         except PlannerError as err:
-            if isinstance(err, DuplicatePlantError):
+            if isinstance(err, (DuplicatePlantError, CategoryInUseError)):
                 return self.json(
-                    {"code": err.code, "translation_placeholders": {"name": err.name}},
+                    {
+                        "code": err.code,
+                        "translation_placeholders": {
+                            "name": err.name,
+                            **(
+                                {"plants": err.plants}
+                                if isinstance(err, CategoryInUseError)
+                                else {}
+                            ),
+                        },
+                    },
                     status_code=400,
                 )
             return self.json({"code": err.code}, status_code=400)

@@ -246,7 +246,12 @@
     "monthlyHidden": "Ausgeblendet",
     "hideMonthlyActivity": "Ausblenden",
     "showMonthlyActivity": "Einblenden",
-    "monthlyVisibilityHint": "Nur für dich gespeichert. Erinnerungen und Aufgaben bleiben unverändert."
+    "monthlyVisibilityHint": "Nur für dich gespeichert. Erinnerungen und Aufgaben bleiben unverändert.",
+    "plantCategories": "Pflanzenkategorien",
+    "newCategory": "Kategorie anlegen",
+    "categoryManagementHint": "Kategorien gelten für alle Benutzer. Umbenennen erhält die Zuordnung der Pflanzen.",
+    "categoryUsedHint": "Diese Pflanzen sind noch zugeordnet. Bitte weise ihnen zuerst eine andere Kategorie zu (auch archivierte Pflanzen).",
+    "category_in_use": "Die Kategorie „{name}“ wird noch verwendet: {plants}. Bitte ordne diese Pflanzen zuerst einer anderen Kategorie zu."
   },
   "host": {
     "postponeTask": "Verschieben",
