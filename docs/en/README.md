@@ -8,7 +8,7 @@ Local garden calendar for sowing, planting, care, fertilizing, pruning and harve
 [Source](https://github.com/ClamsyHub/ha-garden-planner) is public. Not a stable 1.0
 release. Available in the official HACS community catalog. [Publication evidence](../publication.md).
 
-**New in v0.1.21:** Faster large catalogs with on-demand photos, real AI preparation steps, named duplicate warnings and clearer AI validation/errors. [Release and backup notes](../releases/v0.1.21.md).
+**New in v0.1.22:** Small high-quality image previews, originals loaded only on zoom, filled plant photo frames and private monthly visibility filters. [Release and backup notes](../releases/v0.1.22.md).
 
 ## Interface and features
 

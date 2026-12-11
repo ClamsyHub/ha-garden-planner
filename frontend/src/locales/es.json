@@ -239,7 +239,14 @@
     "growRemember": "CRECER Y RECORDAR",
     "pruningImages": "Imágenes de ejemplo de poda",
     "pruningImagesLimit": "Imágenes de ejemplo de poda (0–3)",
-    "plant_exists": "Ya existe una planta con el nombre «{name}»."
+    "plant_exists": "Ya existe una planta con el nombre «{name}».",
+    "monthlyFilter": "Mostrar",
+    "monthlyAll": "Todos",
+    "monthlyVisible": "No ocultos",
+    "monthlyHidden": "Ocultos",
+    "hideMonthlyActivity": "Ocultar",
+    "showMonthlyActivity": "Mostrar",
+    "monthlyVisibilityHint": "Se guarda solo para ti. Los recordatorios y las tareas no cambian."
   },
   "host": {
     "postponeTask": "posponer",

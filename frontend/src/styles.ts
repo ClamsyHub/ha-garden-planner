@@ -1804,8 +1804,8 @@ export const styles = css`
   .profile-photo {
     width: 180px;
     height: 220px;
-    object-fit: contain;
-    padding: 6px;
+    object-fit: cover;
+    padding: 0;
     box-sizing: border-box;
     border: 1px solid var(--divider-color);
   }
@@ -2425,7 +2425,9 @@ export const styles = css`
   }
 
   garden-journal-photo.plant-photo,
+  garden-journal-photo.variety-photo,
   garden-journal-photo.profile-photo {
+    --gp-photo-fit: cover;
     --gp-photo-min-height: 0px;
     --gp-photo-ratio: 1;
   }
@@ -2501,6 +2503,30 @@ export const styles = css`
   .overview-window {
     display: grid;
     grid-template-columns: 46px minmax(0, 1fr);
+  }
+  .monthly-controls {
+    display: grid;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .monthly-controls label {
+    display: grid;
+    gap: 6px;
+  }
+  .monthly-controls select {
+    width: 100%;
+    min-width: 0;
+  }
+  .monthly-controls p {
+    margin: 0;
+  }
+  .monthly-visibility-action {
+    grid-column: 1/-1;
+    display: flex;
+    justify-content: flex-end;
+  }
+  .monthly-is-hidden {
+    border-style: dashed;
   }
   .overview-window .window-notes {
     grid-column: 1/-1;

@@ -34,6 +34,7 @@ export class JournalPhoto extends LitElement {
   private observer?: IntersectionObserver;
   static styles = css`
     :host {
+      position: relative;
       display: block;
       aspect-ratio: var(--gp-photo-ratio, 4/3);
       min-height: var(--gp-photo-min-height, 120px);
@@ -43,10 +44,12 @@ export class JournalPhoto extends LitElement {
       overflow: hidden;
     }
     img {
+      position: absolute;
+      inset: 0;
       display: block;
       width: 100%;
       height: 100%;
-      object-fit: contain;
+      object-fit: var(--gp-photo-fit, contain);
       cursor: zoom-in;
     }
     div {
@@ -94,6 +97,7 @@ export class JournalPhoto extends LitElement {
     if (
       changed.has("api") ||
       changed.has("table") ||
+      changed.has("imageIndex") ||
       (changed.has("record") &&
         (previous?.id !== this.record?.id ||
           previous?.revision !== this.record?.revision))
@@ -114,15 +118,10 @@ export class JournalPhoto extends LitElement {
     this.loading = true;
     this.failed = false;
     try {
-      const full = await api.record(this.table, record);
+      const image = await api.thumbnail(this.table, record, this.imageIndex);
       if (token !== this.generation || api !== this.api || !this.isConnected)
         return;
-      const images = full.data.pruning_images;
-      const image =
-        this.table === "growing_windows" && Array.isArray(images)
-          ? String(images[this.imageIndex] || "")
-          : text(full, "image_data");
-      if (!image.startsWith("data:image/png;base64,"))
+      if (!image.startsWith("data:image/webp;base64,"))
         throw new Error("missing_image");
       this.image = image;
     } catch {
@@ -130,6 +129,23 @@ export class JournalPhoto extends LitElement {
     } finally {
       if (token === this.generation) this.loading = false;
     }
+  }
+  async fullImage(): Promise<string> {
+    const api = this.api,
+      record = this.record,
+      generation = this.generation;
+    if (!api || !record) throw new Error("missing_image");
+    const full = await api.record(this.table, record);
+    if (api !== this.api || generation !== this.generation || !this.isConnected)
+      throw new Error("stale_image");
+    const images = full.data.pruning_images;
+    const image =
+      this.table === "growing_windows" && Array.isArray(images)
+        ? String(images[this.imageIndex] || "")
+        : text(full, "image_data");
+    if (!image.startsWith("data:image/png;base64,"))
+      throw new Error("missing_image");
+    return image;
   }
   protected render() {
     return this.image

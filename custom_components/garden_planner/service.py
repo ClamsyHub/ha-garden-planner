@@ -9,7 +9,9 @@ from .exchange import export_csv, import_csv
 from .models import NotFoundError, PlannerError, ValidationError
 from .storage.worker import PlannerWorker
 
-READ_OPERATIONS = frozenset({"get", "list", "snapshot", "history", "summary"})
+READ_OPERATIONS = frozenset(
+    {"get", "thumbnail", "list", "snapshot", "history", "summary"}
+)
 WRITE_OPERATIONS = frozenset(
     {
         "ai_identify",
@@ -71,6 +73,8 @@ PARAMETERS: dict[str, tuple[set[str], set[str]]] = {
     "capabilities": (set(), set()),
     "set_neighbors": ({"plant_id", "revision", "neighbors"}, set()),
     "set_seed_inventory": ({"changes"}, set()),
+    "get_monthly_visibility": (set(), set()),
+    "set_monthly_visibility": ({"id", "hidden"}, set()),
     "get_user_reminders": (set(), set()),
     "set_personal_task_completed": ({"id", "revision", "completed"}, set()),
     "set_user_reminders": ({"changes"}, set()),
@@ -80,6 +84,7 @@ PARAMETERS: dict[str, tuple[set[str], set[str]]] = {
     "get_settings": (set(), set()),
     "set_settings": ({"settings", "confirm"}, set()),
     "reminder_log": (set(), set()),
+    "thumbnail": ({"table", "id"}, {"image_index"}),
     "get": ({"table", "id"}, set()),
     "list": ({"table"}, {"filters", "include_images"}),
     "create": ({"table", "data"}, set()),
@@ -176,6 +181,8 @@ class PlannerService:
             "postpone_personal_task",
             "get_settings",
             "set_settings",
+            "get_monthly_visibility",
+            "set_monthly_visibility",
             "get_user_reminders",
             "set_user_reminder",
             "set_user_reminders",
@@ -197,6 +204,13 @@ class PlannerService:
                 )
             case "set_seed_inventory":
                 return await call("set_seed_inventory", params["changes"])
+            case "thumbnail":
+                return await call(
+                    "thumbnail",
+                    params["table"],
+                    params["id"],
+                    params.get("image_index", 0),
+                )
             case "get":
                 if (
                     params["table"] == "tasks"

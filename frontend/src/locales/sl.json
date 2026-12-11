@@ -239,7 +239,14 @@
     "growRemember": "RASTITE & ZAPOMNITE SE",
     "pruningImages": "Primeri obrezovanja na slikah",
     "pruningImagesLimit": "Primeri obrezovanja na slikah (0–3)",
-    "plant_exists": "Rastlina z imenom »{name}« že obstaja."
+    "plant_exists": "Rastlina z imenom »{name}« že obstaja.",
+    "monthlyFilter": "Prikaz",
+    "monthlyAll": "Vse",
+    "monthlyVisible": "Neskrito",
+    "monthlyHidden": "Skrito",
+    "hideMonthlyActivity": "Skrij",
+    "showMonthlyActivity": "Prikaži",
+    "monthlyVisibilityHint": "Shranjeno samo za vas. Opomniki in opravila ostanejo nespremenjeni."
   },
   "host": {
     "postponeTask": "Odloži",

@@ -239,7 +239,14 @@
     "growRemember": "CREȘTE ȘI ȚINE minte",
     "pruningImages": "Imagini exemplificative de tăiere",
     "pruningImagesLimit": "Imagini exemplificative de tăiere (0–3)",
-    "plant_exists": "Există deja o plantă cu numele „{name}”."
+    "plant_exists": "Există deja o plantă cu numele „{name}”.",
+    "monthlyFilter": "Afișare",
+    "monthlyAll": "Toate",
+    "monthlyVisible": "Neascunse",
+    "monthlyHidden": "Ascunse",
+    "hideMonthlyActivity": "Ascunde",
+    "showMonthlyActivity": "Afișează",
+    "monthlyVisibilityHint": "Salvat doar pentru tine. Mementourile și sarcinile rămân neschimbate."
   },
   "host": {
     "postponeTask": "Amână",

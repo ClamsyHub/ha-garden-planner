@@ -239,7 +239,14 @@
     "growRemember": "ROZWIJAJ SIĘ I PAMIĘTAJ",
     "pruningImages": "Przykładowe zdjęcia przycinania",
     "pruningImagesLimit": "Przykładowe zdjęcia przycinania (0–3)",
-    "plant_exists": "Roślina o nazwie „{name}” już istnieje."
+    "plant_exists": "Roślina o nazwie „{name}” już istnieje.",
+    "monthlyFilter": "Widok",
+    "monthlyAll": "Wszystkie",
+    "monthlyVisible": "Nieukryte",
+    "monthlyHidden": "Ukryte",
+    "hideMonthlyActivity": "Ukryj",
+    "showMonthlyActivity": "Pokaż",
+    "monthlyVisibilityHint": "Zapisane tylko dla Ciebie. Przypomnienia i zadania pozostają bez zmian."
   },
   "host": {
     "postponeTask": "Odłóż",

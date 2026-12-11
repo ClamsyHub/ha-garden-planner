@@ -19,6 +19,12 @@ from custom_components.garden_planner.models import (
     PlannerError,
     ValidationError,
 )
+from custom_components.garden_planner.monthly_visibility import (
+    hidden_windows,
+)
+from custom_components.garden_planner.monthly_visibility import (
+    updated as update_monthly,
+)
 from custom_components.garden_planner.options import validate_options
 from custom_components.garden_planner.reminder_preferences import (
     availability,
@@ -140,6 +146,7 @@ async def main() -> None:
                 if body.get("host"):
                     settings_state = validate_options({})
                     personal: dict[str, Any] = {}
+                    monthly: dict[str, Any] = {}
                     task_ledgers: dict[str, dict[str, Any]] = {}
 
                     async def test_host(
@@ -149,9 +156,28 @@ async def main() -> None:
                         if operation == "capabilities":
                             return {
                                 "reminders": True,
+                                "monthly_visibility": True,
                                 "http_transfer": False,
                                 "weather": True,
                             }
+                        if operation in {
+                            "get_monthly_visibility",
+                            "set_monthly_visibility",
+                        }:
+                            windows = await worker.async_call(
+                                "list_records", "growing_windows", include_images=False
+                            )
+                            monthly_available = {window["id"] for window in windows}
+                            stored = monthly.get(actor.user_id, [])
+                            if operation == "set_monthly_visibility":
+                                stored = update_monthly(
+                                    stored,
+                                    monthly_available,
+                                    parameters["id"],
+                                    parameters["hidden"],
+                                )
+                                monthly[actor.user_id] = stored
+                            return {"hidden": hidden_windows(stored, monthly_available)}
                         if operation == "get_weather":
                             return {"status": "disabled", "alerts": []}
                         if operation in {

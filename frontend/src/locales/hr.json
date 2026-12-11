@@ -239,7 +239,14 @@
     "growRemember": "RASTITE I ZAPAMTITE",
     "pruningImages": "Primjeri rezidbe na slikama",
     "pruningImagesLimit": "Primjeri rezidbe na slikama (0–3)",
-    "plant_exists": "Biljka pod nazivom „{name}“ već postoji."
+    "plant_exists": "Biljka pod nazivom „{name}“ već postoji.",
+    "monthlyFilter": "Prikaz",
+    "monthlyAll": "Sve",
+    "monthlyVisible": "Neskriveno",
+    "monthlyHidden": "Skriveno",
+    "hideMonthlyActivity": "Sakrij",
+    "showMonthlyActivity": "Prikaži",
+    "monthlyVisibilityHint": "Spremljeno samo za vas. Podsjetnici i zadaci ostaju nepromijenjeni."
   },
   "host": {
     "postponeTask": "odgoditi",

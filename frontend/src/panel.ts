@@ -149,6 +149,9 @@ export class GardenPlannerPanel extends LitElement {
   static properties = {
     hass: { attribute: false },
     narrow: { type: Boolean },
+    monthlyHidden: { state: true },
+    monthlyFilter: { state: true },
+    monthlySaving: { state: true },
     reminderSaving: { state: true },
     personalReminders: { state: true },
     reminderQuery: { state: true },
@@ -215,6 +218,10 @@ export class GardenPlannerPanel extends LitElement {
   };
   declare hass?: Hass;
   declare narrow: boolean;
+  private monthlyHidden: string[] | null = null;
+  private monthlyFilter: "all" | "visible" | "hidden" = "visible";
+  private monthlySaving = new Set<string>();
+  private monthlyGeneration = 0;
   private personalReminders: PersonalReminders | null = null;
   private reminderConfirmed: PersonalReminders | null = null;
   private reminderPending = new Map<string, ReminderChange>();
@@ -557,6 +564,10 @@ export class GardenPlannerPanel extends LitElement {
     this.api = this.hass?.user ? new PlannerApi(this.hass) : undefined;
     this.renderRoot.querySelector<ImageViewer>("garden-image-viewer")?.close();
     this.tables = emptyTables();
+    this.monthlyHidden = null;
+    this.monthlyFilter = "visible";
+    this.monthlySaving = new Set();
+    this.monthlyGeneration++;
     this.personalReminders = null;
     this.reminderConfirmed = null;
     this.reminderPending = new Map();
@@ -657,6 +668,7 @@ export class GardenPlannerPanel extends LitElement {
       this.loaded = true;
       if (this.capabilities?.weather) void this.loadWeather();
       this.error = "";
+      if (this.page === "overview") void this.loadMonthlyVisibility();
       if (this.page === "reminders") await this.loadPersonalReminders();
     } catch (error) {
       if (generation === this.loadGeneration) {
@@ -672,6 +684,8 @@ export class GardenPlannerPanel extends LitElement {
             ?.close();
           this.api?.clearRecords();
           this.tables = emptyTables();
+          this.monthlyHidden = null;
+          this.monthlyGeneration++;
           this.personalReminders = null;
           this.completing = null;
           this.neighborEditor = null;
@@ -765,6 +779,7 @@ export class GardenPlannerPanel extends LitElement {
     )
       return;
     this.page = page;
+    if (page === "overview") void this.loadMonthlyVisibility();
     if (page === "cultures") {
       this.cultureScope = "current";
       this.cultureView = "list";
@@ -1984,6 +1999,78 @@ export class GardenPlannerPanel extends LitElement {
       }
     </section>`;
   }
+  private async loadMonthlyVisibility(): Promise<void> {
+    const api = this.api;
+    if (
+      !api ||
+      !this.capabilities?.monthly_visibility ||
+      this.monthlySaving.size
+    )
+      return;
+    const generation = ++this.monthlyGeneration;
+    try {
+      const value = await api.command<{ hidden: string[] }>(
+        "get_monthly_visibility",
+      );
+      if (
+        generation === this.monthlyGeneration &&
+        api === this.api &&
+        this.isConnected
+      )
+        this.monthlyHidden = value.hidden;
+    } catch (error) {
+      if (generation === this.monthlyGeneration && api === this.api)
+        this.error = errorText(this.language, error);
+    }
+  }
+  private async setMonthlyHidden(
+    window: Entity,
+    hidden: boolean,
+  ): Promise<void> {
+    const api = this.api;
+    if (
+      !api ||
+      this.monthlyHidden === null ||
+      this.monthlySaving.has(window.id)
+    )
+      return;
+    this.monthlyGeneration++;
+    const previous = this.monthlyHidden.includes(window.id);
+    const apply = (value: boolean) => {
+      const next = new Set(this.monthlyHidden ?? []);
+      if (value) next.add(window.id);
+      else next.delete(window.id);
+      this.monthlyHidden = [...next];
+    };
+    const trigger = this.shadowRoot?.activeElement;
+    apply(hidden);
+    this.monthlySaving = new Set([...this.monthlySaving, window.id]);
+    void this.updateComplete.then(() => {
+      if (api === this.api && trigger && !trigger.isConnected)
+        this.renderRoot
+          .querySelector<HTMLSelectElement>(".monthly-controls select")
+          ?.focus({ preventScroll: true });
+    });
+    try {
+      await api.command("set_monthly_visibility", { id: window.id, hidden });
+    } catch (error) {
+      if (
+        api === this.api &&
+        this.isConnected &&
+        this.capabilities?.monthly_visibility
+      ) {
+        apply(previous);
+        this.error = errorText(this.language, error);
+      }
+    } finally {
+      if (api === this.api) {
+        this.monthlySaving = new Set(
+          [...this.monthlySaving].filter((id) => id !== window.id),
+        );
+        if (!this.monthlySaving.size) void this.loadMonthlyVisibility();
+      }
+    }
+  }
   private renderOverview(): TemplateResult {
     const windows = this.tables.growing_windows
       .filter(
@@ -1996,6 +2083,12 @@ export class GardenPlannerPanel extends LitElement {
           ),
       )
       .sort((a, b) => this.compareWindows(a, b));
+    const hidden = new Set(this.monthlyHidden ?? []);
+    const visibleWindows = windows.filter(
+      (w) =>
+        this.monthlyFilter === "all" ||
+        hidden.has(w.id) === (this.monthlyFilter === "hidden"),
+    );
     const cultures = this.tables.cultivations;
     const stats: [string, number][] = [
       ["managedPlants", this.plantList.length],
@@ -2043,44 +2136,82 @@ export class GardenPlannerPanel extends LitElement {
           </div>
           <p class="muted">${this.tr("recommendation")}</p>
           ${
-            windows.length
-              ? windows.map(
-                  (w) =>
-                    html`<div
-                      class=${`item activity overview-window ${text(w, "activity")}`}
+            this.capabilities?.monthly_visibility
+              ? html`<div class="monthly-controls">
+                  <label
+                    >${this.tr("monthlyFilter")}<select
+                      .value=${this.monthlyFilter}
+                      @change=${(event: Event) => {
+                        this.monthlyFilter = (event.target as HTMLSelectElement)
+                          .value as "all" | "visible" | "hidden";
+                      }}
                     >
-                      <span class="plant-symbol">${icon("plants")}</span>
-                      <div class="item-content">
-                        <button
-                          class="link"
-                          @click=${() => {
-                            this.selected = {
-                              kind: "plant",
-                              id: text(w, "plant_id"),
-                            };
-                          }}
-                        >
-                          ${this.nameFor(text(w, "plant_id"), "plants")}
-                        </button>
-                        <p>
-                          <span class="badge"
-                            >${this.lab(text(w, "activity"))}</span
+                      <option value="all">
+                        ${this.tr("monthlyAll")} (${windows.length})
+                      </option>
+                      <option value="visible">
+                        ${this.tr("monthlyVisible")}
+                        (${windows.filter((w) => !hidden.has(w.id)).length})
+                      </option>
+                      <option value="hidden">
+                        ${this.tr("monthlyHidden")}
+                        (${windows.filter((w) => hidden.has(w.id)).length})
+                      </option>
+                    </select></label
+                  >
+                  <small class="muted"
+                    >${this.tr("monthlyVisibilityHint")}</small
+                  >
+                  <p role="status" aria-live="polite">
+                    ${this.monthlySaving.size ? this.tr("saving") : nothing}
+                  </p>
+                </div>`
+              : nothing
+          }
+          ${
+            this.capabilities?.monthly_visibility && this.monthlyHidden === null
+              ? html`<p role="status">${this.tr("loading")}</p>`
+              : visibleWindows.length
+                ? visibleWindows.map(
+                    (w) =>
+                      html`<div
+                        class=${`item activity overview-window ${text(w, "activity")} ${hidden.has(w.id) ? "monthly-is-hidden" : ""}`}
+                      >
+                        <span class="plant-symbol">${icon("plants")}</span>
+                        <div class="item-content">
+                          <button
+                            class="link"
+                            @click=${() => {
+                              this.selected = {
+                                kind: "plant",
+                                id: text(w, "plant_id"),
+                              };
+                            }}
                           >
-                          · ${this.lab(text(w, "environment"))}
-                        </p>
-                        <small>${windowLabel(w, this.language)}</small>
-                      </div>
-                      ${
-                        text(w, "notes").trim()
-                          ? html`<details class="window-notes">
-                              <summary>${this.tr("notes")}</summary>
-                              <p>${text(w, "notes")}</p>
-                            </details>`
-                          : nothing
-                      }
-                    </div>`,
-                )
-              : html`<p class="empty">${this.tr("noWindows")}</p>`
+                            ${this.nameFor(text(w, "plant_id"), "plants")}
+                          </button>
+                          <p>
+                            <span class="badge"
+                              >${this.lab(text(w, "activity"))}</span
+                            >
+                            · ${this.lab(text(w, "environment"))}
+                          </p>
+                          <small>${windowLabel(w, this.language)}</small>
+                        </div>
+                        ${this.capabilities?.monthly_visibility ? html`<div class="monthly-visibility-action"><button type="button" ?disabled=${this.monthlySaving.has(w.id)} @click=${() => this.setMonthlyHidden(w, !hidden.has(w.id))}>${this.tr(hidden.has(w.id) ? "showMonthlyActivity" : "hideMonthlyActivity")}</button></div>` : nothing}
+                        ${
+                          text(w, "notes").trim()
+                            ? html`<details class="window-notes">
+                                <summary>${this.tr("notes")}</summary>
+                                <p>${text(w, "notes")}</p>
+                              </details>`
+                            : nothing
+                        }
+                      </div>`,
+                  )
+                : html`<p class="empty">
+                    ${this.tr(windows.length ? "noResults" : "noWindows")}
+                  </p>`
           }
         </section>
         <section

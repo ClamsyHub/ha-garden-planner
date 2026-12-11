@@ -239,7 +239,14 @@
     "growRemember": "KASVAA & MUISTA",
     "pruningImages": "Leikkaamisen esimerkkikuvat",
     "pruningImagesLimit": "Leikkaamisen esimerkkikuvat (0–3)",
-    "plant_exists": "Kasvi nimeltä ”{name}” on jo olemassa."
+    "plant_exists": "Kasvi nimeltä ”{name}” on jo olemassa.",
+    "monthlyFilter": "Näytä",
+    "monthlyAll": "Kaikki",
+    "monthlyVisible": "Ei piilotettu",
+    "monthlyHidden": "Piilotettu",
+    "hideMonthlyActivity": "Piilota",
+    "showMonthlyActivity": "Näytä",
+    "monthlyVisibilityHint": "Tallennetaan vain sinulle. Muistutukset ja tehtävät eivät muutu."
   },
   "host": {
     "postponeTask": "Lykkää",

@@ -239,7 +239,14 @@
     "growRemember": "GRANDIR ET SE SOUVENIR",
     "pruningImages": "Exemples de taille en images",
     "pruningImagesLimit": "Exemples de taille en images (0–3)",
-    "plant_exists": "Une plante nommée « {name} » existe déjà."
+    "plant_exists": "Une plante nommée « {name} » existe déjà.",
+    "monthlyFilter": "Affichage",
+    "monthlyAll": "Tous",
+    "monthlyVisible": "Non masqués",
+    "monthlyHidden": "Masqués",
+    "hideMonthlyActivity": "Masquer",
+    "showMonthlyActivity": "Afficher",
+    "monthlyVisibilityHint": "Enregistré uniquement pour vous. Les rappels et les tâches restent inchangés."
   },
   "host": {
     "postponeTask": "Reporter",

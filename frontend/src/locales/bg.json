@@ -239,7 +239,14 @@
     "growRemember": "РАСТЕТЕ И ЗАПОМНЕТЕ",
     "pruningImages": "Примерни снимки за резитба",
     "pruningImagesLimit": "Примерни снимки за резитба (0–3)",
-    "plant_exists": "Вече има растение с името „{name}“."
+    "plant_exists": "Вече има растение с името „{name}“.",
+    "monthlyFilter": "Показване",
+    "monthlyAll": "Всички",
+    "monthlyVisible": "Нескрити",
+    "monthlyHidden": "Скрити",
+    "hideMonthlyActivity": "Скрий",
+    "showMonthlyActivity": "Покажи",
+    "monthlyVisibilityHint": "Запазва се само за вас. Напомнянията и задачите остават непроменени."
   },
   "host": {
     "postponeTask": "Отложи",

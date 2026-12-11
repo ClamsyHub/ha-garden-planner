@@ -239,7 +239,14 @@
     "growRemember": "AUGINTI IR ATMINKITE",
     "pruningImages": "Genėjimo pavyzdžių nuotraukos",
     "pruningImagesLimit": "Genėjimo pavyzdžių nuotraukos (0–3)",
-    "plant_exists": "Augalas pavadinimu „{name}“ jau yra."
+    "plant_exists": "Augalas pavadinimu „{name}“ jau yra.",
+    "monthlyFilter": "Rodyti",
+    "monthlyAll": "Visi",
+    "monthlyVisible": "Nepaslėpti",
+    "monthlyHidden": "Paslėpti",
+    "hideMonthlyActivity": "Slėpti",
+    "showMonthlyActivity": "Rodyti",
+    "monthlyVisibilityHint": "Išsaugoma tik jums. Priminimai ir užduotys nesikeičia."
   },
   "host": {
     "postponeTask": "Atidėti",
