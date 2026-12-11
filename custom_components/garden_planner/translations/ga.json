@@ -58,6 +58,9 @@
   "exceptions": {
     "plant_exists": {
       "message": "Tá planda darb ainm “{name}” ann cheana féin."
+    },
+    "category_in_use": {
+      "message": "Úsáideann na plandaí seo „{name}“: {plants}. Cuir i gcatagóir eile iad ar dtús."
     }
   }
 }

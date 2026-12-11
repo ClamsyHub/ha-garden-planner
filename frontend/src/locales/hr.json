@@ -246,7 +246,12 @@
     "monthlyHidden": "Skriveno",
     "hideMonthlyActivity": "Sakrij",
     "showMonthlyActivity": "Prikaži",
-    "monthlyVisibilityHint": "Spremljeno samo za vas. Podsjetnici i zadaci ostaju nepromijenjeni."
+    "monthlyVisibilityHint": "Spremljeno samo za vas. Podsjetnici i zadaci ostaju nepromijenjeni.",
+    "plantCategories": "Kategorije biljaka",
+    "newCategory": "Dodaj kategoriju",
+    "categoryManagementHint": "Kategorije su zajedničke. Preimenovanje čuva dodjele biljaka.",
+    "categoryUsedHint": "Prvo dodijelite ove biljke, uključujući arhivirane, drugoj kategoriji.",
+    "category_in_use": "Kategoriju „{name}“ koriste: {plants}. Prvo ih dodijelite drugoj kategoriji."
   },
   "host": {
     "postponeTask": "odgoditi",

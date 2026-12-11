@@ -58,6 +58,9 @@
   "exceptions": {
     "plant_exists": {
       "message": "Rastlina s názvom „{name}“ už existuje."
+    },
+    "category_in_use": {
+      "message": "Kategóriu „{name}“ používajú: {plants}. Najprv ich priraďte do inej kategórie."
     }
   }
 }

@@ -58,6 +58,9 @@
   "exceptions": {
     "plant_exists": {
       "message": "Augalas pavadinimu „{name}“ jau yra."
+    },
+    "category_in_use": {
+      "message": "Kategoriją „{name}“ naudoja: {plants}. Pirmiausia priskirkite juos kitai kategorijai."
     }
   }
 }

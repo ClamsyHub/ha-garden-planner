@@ -1,3 +1,4 @@
+import { categoryOptions } from "./categories";
 import { label, t } from "./i18n";
 import { monthLabel, todayInZone, validDay } from "./dates";
 import {
@@ -85,6 +86,8 @@ export function fieldsFor(
   language: Language,
   editing: boolean,
 ): Field[] {
+  if (table === "plant_categories")
+    return [{ key: "name", required: true, wide: true }];
   const select = (key: string, values: string[], required = false): Field => ({
     key,
     type: "select",
@@ -209,21 +212,7 @@ export function fieldsFor(
           ? {
               key,
               type: "select" as const,
-              options: options(
-                [
-                  ...new Set([
-                    "vegetables",
-                    "herbs",
-                    "flowers",
-                    "fruit",
-                    "other",
-                    ...tables.plants
-                      .map((p) => text(p, "category"))
-                      .filter(Boolean),
-                  ]),
-                ],
-                language,
-              ),
+              options: categoryOptions(tables.plant_categories, language),
             }
           : ["site", "light", "water", "frost"].includes(key)
             ? { ...scalarField(key), type: "textarea" as const }

@@ -58,6 +58,9 @@
   "exceptions": {
     "plant_exists": {
       "message": "Det finns redan en växt med namnet ”{name}”."
+    },
+    "category_in_use": {
+      "message": "Kategorin ”{name}” används av: {plants}. Tilldela dem först en annan kategori."
     }
   }
 }

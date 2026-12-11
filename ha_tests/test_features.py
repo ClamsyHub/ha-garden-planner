@@ -61,6 +61,51 @@ class FeatureTests(IntegrationHarness):
 
         self.hass.services.async_register("notify", "test_local", notify)
 
+    async def test_category_transport_lists_dependents_and_checks_write_access(
+        self,
+    ) -> None:
+        admin = self.connection.user
+        created = await self.request(
+            "create", {"table": "plant_categories", "data": {"name": "Beeren"}}
+        )
+        self.assertTrue(created["success"], created)
+        category = created["result"]
+        await self.hass.data[DOMAIN].worker.async_call(
+            "create",
+            "plants",
+            {
+                "name": "Archivierte Josta",
+                "category": category["data"]["category_value"],
+                "archived": True,
+            },
+        )
+        self.connection.user = self.editor
+        self.assertFalse(
+            (
+                await self.request(
+                    "create", {"table": "plant_categories", "data": {"name": "Denied"}}
+                )
+            )["success"]
+        )
+        self.assertTrue(
+            (await self.request("list", {"table": "plant_categories"}))["success"]
+        )
+        self.connection.user = admin
+        result = await self.request(
+            "delete",
+            {
+                "table": "plant_categories",
+                "id": category["id"],
+                "revision": 1,
+                "confirm": True,
+            },
+        )
+        self.assertFalse(result["success"])
+        self.assertEqual(result["error"]["code"], "category_in_use")
+        self.assertIn(
+            "Archivierte Josta", result["error"]["translation_placeholders"]["plants"]
+        )
+
     async def test_thumbnail_transport_keeps_original_private_and_checks_access(
         self,
     ) -> None:

@@ -246,7 +246,12 @@
     "monthlyHidden": "Ascunse",
     "hideMonthlyActivity": "Ascunde",
     "showMonthlyActivity": "Afișează",
-    "monthlyVisibilityHint": "Salvat doar pentru tine. Mementourile și sarcinile rămân neschimbate."
+    "monthlyVisibilityHint": "Salvat doar pentru tine. Mementourile și sarcinile rămân neschimbate.",
+    "plantCategories": "Categorii de plante",
+    "newCategory": "Adaugă categorie",
+    "categoryManagementHint": "Categoriile sunt comune. Redenumirea păstrează asocierile plantelor.",
+    "categoryUsedHint": "Atribuie întâi aceste plante, inclusiv cele arhivate, altei categorii.",
+    "category_in_use": "Categoria „{name}” este utilizată de: {plants}. Atribuie întâi aceste plante altei categorii."
   },
   "host": {
     "postponeTask": "Amână",

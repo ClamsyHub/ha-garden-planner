@@ -58,6 +58,9 @@
   "exceptions": {
     "plant_exists": {
       "message": "Augs ar nosaukumu „{name}“ jau pastāv."
+    },
+    "category_in_use": {
+      "message": "Kategoriju „{name}“ izmanto: {plants}. Vispirms piešķiriet tos citai kategorijai."
     }
   }
 }

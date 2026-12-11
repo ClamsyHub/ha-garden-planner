@@ -11,6 +11,7 @@ export interface Entity {
   data: Data;
 }
 export const TABLES = [
+  "plant_categories",
   "plants",
   "varieties",
   "growing_windows",
@@ -112,6 +113,7 @@ export const numberValue = (
   return typeof value === "number" ? value : undefined;
 };
 export const emptyTables = (): Tables => ({
+  plant_categories: [],
   plants: [],
   varieties: [],
   growing_windows: [],

@@ -210,7 +210,7 @@ class ServiceTests(unittest.IsolatedAsyncioTestCase):
         await self.call("create", {"table": "plants", "data": {"name": "Example"}})
         files = await self.call("export", {"format": "csv"})
         preview = await self.call("preview_import", {"payload": files, "format": "csv"})
-        self.assertEqual(preview["skipped"], 1)
+        self.assertEqual(preview["skipped"], 6)
         await self.call(
             "import", {"payload": files, "format": "csv", "token": preview["token"]}
         )

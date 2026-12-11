@@ -246,7 +246,12 @@
     "monthlyHidden": "Skjulte",
     "hideMonthlyActivity": "Skjul",
     "showMonthlyActivity": "Vis",
-    "monthlyVisibilityHint": "Gemmes kun for dig. Påmindelser og opgaver ændres ikke."
+    "monthlyVisibilityHint": "Gemmes kun for dig. Påmindelser og opgaver ændres ikke.",
+    "plantCategories": "Plantekategorier",
+    "newCategory": "Tilføj kategori",
+    "categoryManagementHint": "Kategorier deles. Omdøbning bevarer planternes tilknytning.",
+    "categoryUsedHint": "Flyt først disse planter, også arkiverede, til en anden kategori.",
+    "category_in_use": "Kategorien „{name}“ bruges af: {plants}. Flyt dem først til en anden kategori."
   },
   "host": {
     "postponeTask": "Udsæt",

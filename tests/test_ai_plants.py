@@ -204,6 +204,43 @@ class AssistantTests(unittest.IsolatedAsyncioTestCase):
         )
         self.assistant = PlantAssistant(SimpleNamespace(), self.entry, self.worker)
 
+    async def test_preparation_uses_managed_category_choices(self) -> None:
+        category = await self.worker.async_call(
+            "create", "plant_categories", {"name": "Beerenobst"}
+        )
+        await self.worker.async_call(
+            "delete", "plant_categories", "flowers", 1, confirm=True
+        )
+        stages = stage_responses(["outdoors"])
+        stages[0]["plant"]["category"] = category["data"]["category_value"]
+        with patch.object(
+            self.assistant, "generate", AsyncMock(side_effect=stages)
+        ) as generate:
+            value = await self.assistant.prepare_profile(
+                {"name": "Test chives", "botanical_name": "Allium test"},
+                {},
+                "de",
+                ["outdoors"],
+                [],
+                "owner",
+            )
+        self.assertEqual(value["plant"]["category"], category["data"]["category_value"])
+        prompt, _, structure = generate.call_args_list[0].args
+        self.assertNotIn(
+            "flowers",
+            structure["plant"]["selector"]["object"]["fields"]["category"]["selector"][
+                "select"
+            ]["options"],
+        )
+        self.assertIn("Beerenobst", prompt)
+        self.assertNotIn("category MUST be one of vegetables", prompt)
+        self.assertIn(
+            category["data"]["category_value"],
+            structure["plant"]["selector"]["object"]["fields"]["category"]["selector"][
+                "select"
+            ]["options"],
+        )
+
     async def test_woodruff_author_variants_preserve_selected_identity(
         self,
     ) -> None:

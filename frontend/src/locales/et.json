@@ -246,7 +246,12 @@
     "monthlyHidden": "Peidetud",
     "hideMonthlyActivity": "Peida",
     "showMonthlyActivity": "Näita",
-    "monthlyVisibilityHint": "Salvestatakse ainult sulle. Meeldetuletused ja ülesanded ei muutu."
+    "monthlyVisibilityHint": "Salvestatakse ainult sulle. Meeldetuletused ja ülesanded ei muutu.",
+    "plantCategories": "Taimekategooriad",
+    "newCategory": "Lisa kategooria",
+    "categoryManagementHint": "Kategooriad on ühised. Ümbernimetamine säilitab taimede seosed.",
+    "categoryUsedHint": "Määra need taimed, ka arhiveeritud, esmalt teise kategooriasse.",
+    "category_in_use": "Kategooriat „{name}“ kasutavad: {plants}. Määra need esmalt teise kategooriasse."
   },
   "host": {
     "postponeTask": "Lükka edasi",

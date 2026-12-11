@@ -1,3 +1,4 @@
+import { categoryLabel, categoryOptions } from "./categories";
 import {
   languageNames,
   languages,
@@ -357,11 +358,21 @@ export class GardenPlannerPanel extends LitElement {
     return Number((this.anchor || this.today).slice(5, 7));
   }
   private get categories(): string[] {
-    return [
-      ...new Set(
-        this.tables.plants.map((p) => text(p, "category")).filter(Boolean),
-      ),
-    ].sort();
+    return categoryOptions(this.tables.plant_categories, this.language).map(
+      (c) => c.value,
+    );
+  }
+  private categoryLabel(value: string): string {
+    return categoryLabel(value, this.tables.plant_categories, this.language);
+  }
+  private get categoryPlants(): Entity[] {
+    return this.deleting?.table === "plant_categories"
+      ? this.tables.plants.filter(
+          (p) =>
+            text(p, "category") ===
+            text(this.deleting!.record, "category_value"),
+        )
+      : [];
   }
 
   private lastTrigger?: HTMLElement;
@@ -868,6 +879,18 @@ export class GardenPlannerPanel extends LitElement {
         ? structuredClone(record.data)
         : initialData(table, this.timeZone, seed),
     };
+    if (table === "plant_categories" && record && this.editor)
+      this.editor.draft.name = this.categoryLabel(
+        text(record, "category_value"),
+      );
+    if (
+      table === "plants" &&
+      !record &&
+      this.editor &&
+      !seed.category &&
+      !this.categories.includes(String(this.editor.draft.category))
+    )
+      this.editor.draft.category = this.categories[0] || "";
     if (table === "cultivations" && this.editor) {
       const snapshot = record?.data.snapshot as { plant?: Data } | undefined;
       const plant = this.tables.plants.find(
@@ -947,6 +970,12 @@ export class GardenPlannerPanel extends LitElement {
       this.error = this.tr("numberRange");
       return;
     }
+    if (
+      editor.table === "plant_categories" &&
+      editor.record &&
+      data.name === this.categoryLabel(text(editor.record, "category_value"))
+    )
+      data.name = text(editor.record, "name");
     const result = await this.action<Entity>(
       editor.record ? "update" : "create",
       {
@@ -1518,6 +1547,7 @@ export class GardenPlannerPanel extends LitElement {
   private renderEditor(): TemplateResult {
     const editor = this.editor;
     const titles: Partial<Record<Table, string>> = {
+      plant_categories: "newCategory",
       seed_lots: "newSeedLot",
       cultivation_journal: "newJournal",
       plants: "newPlant",
@@ -1632,7 +1662,7 @@ export class GardenPlannerPanel extends LitElement {
                     if (kind === "category") this.calendarCategories = next;
                     else this.calendarActivities = next;
                   }}
-                />${this.lab(value)}</label
+                />${kind === "category" ? this.categoryLabel(value) : this.lab(value)}</label
               >`,
           )}
           <button
@@ -1675,7 +1705,7 @@ export class GardenPlannerPanel extends LitElement {
                   }}
                 >
                   <option value="">${this.tr("allCategories")}</option>
-                  ${this.categories.map((c) => html`<option value=${c} .selected=${this.category === c}>${this.lab(c)}</option>`)}
+                  ${this.categories.map((c) => html`<option value=${c} .selected=${this.category === c}>${this.categoryLabel(c)}</option>`)}
                 </select></label
               >
               <label
@@ -1837,7 +1867,7 @@ export class GardenPlannerPanel extends LitElement {
           <i>${text(plant, "botanical_name")}</i>
           <div>
             <span class="badge"
-              >${this.lab(text(plant, "category")) || this.tr("other")}</span
+              >${this.categoryLabel(text(plant, "category")) || this.tr("other")}</span
             >${plant.data.archived ? html`<span class="badge unknown">${this.tr("archived")}</span>` : nothing}
           </div>
         </div>
@@ -4262,7 +4292,7 @@ export class GardenPlannerPanel extends LitElement {
           ([key, value]) =>
             html`<dt>${this.tr(key)}</dt>
               <dd>
-                ${["category", "method", "environment", "initial_status", "result", "germination_result", "harvest_result", "measurement_kind"].includes(key) ? this.lab(String(value)) : typeof value === "boolean" ? (value ? "✓" : "—") : ["best_before", "opened_on", "germination_tested_on"].includes(key) ? formatDate(String(value), this.language) : String(value)}
+                ${key === "category" ? this.categoryLabel(String(value)) : ["method", "environment", "initial_status", "result", "germination_result", "harvest_result", "measurement_kind"].includes(key) ? this.lab(String(value)) : typeof value === "boolean" ? (value ? "✓" : "—") : ["best_before", "opened_on", "germination_tested_on"].includes(key) ? formatDate(String(value), this.language) : String(value)}
               </dd>`,
         )}
     </dl>`;
@@ -4515,7 +4545,7 @@ export class GardenPlannerPanel extends LitElement {
     ];
     return html`<div class="plant-summary-heading">
         ${text(plant, "botanical_name") ? html`<p><i>${text(plant, "botanical_name")}</i></p>` : nothing}
-        ${text(plant, "category") ? html`<span class="badge">${this.lab(text(plant, "category"))}</span>` : nothing}
+        ${text(plant, "category") ? html`<span class="badge">${this.categoryLabel(text(plant, "category"))}</span>` : nothing}
       </div>
       <dl class="plant-quick-facts">
         ${facts
@@ -4586,7 +4616,9 @@ export class GardenPlannerPanel extends LitElement {
       <div class="profile-heading">
         ${this.plantImage(plant, "profile-photo")}
         <div>
-          <span class="badge">${this.lab(text(plant, "category"))}</span>
+          <span class="badge"
+            >${this.categoryLabel(text(plant, "category"))}</span
+          >
           <h3>${text(plant, "name")}</h3>
           <i>${text(plant, "botanical_name")}</i>
           ${["site", "light", "water", "frost"].filter((k) => text(plant, k)).map((k) => html`<p class="profile-condition"><strong>${this.tr(k)}</strong><span>${text(plant, k)}</span></p>`)}
@@ -5527,6 +5559,50 @@ export class GardenPlannerPanel extends LitElement {
   }
   private renderSettings(): TemplateResult {
     return html`<div class="settings-grid">
+      <section class="panel" aria-labelledby="categories-title">
+        <div class="section-head">
+          <h2 id="categories-title">${this.tr("plantCategories")}</h2>
+          ${this.editable ? html`<button @click=${() => this.startEditor("plant_categories")}>${icon("plus")}${this.tr("newCategory")}</button>` : nothing}
+        </div>
+        <p class="muted">${this.tr("categoryManagementHint")}</p>
+        ${categoryOptions(this.tables.plant_categories, this.language).map(
+          (option) => {
+            const record = this.tables.plant_categories.find(
+              (r) => text(r, "category_value") === option.value,
+            )!;
+            const count = this.tables.plants.filter(
+              (p) => text(p, "category") === option.value,
+            ).length;
+            return html`<div class="item row category-row">
+              <div>
+                <strong>${option.label}</strong>
+                <p class="muted">${this.tr("plants")}: ${count}</p>
+              </div>
+              ${
+                this.editable
+                  ? html`<div class="actions">
+                      <button
+                        aria-label=${`${this.tr("edit")}: ${option.label}`}
+                        @click=${() => this.startEditor("plant_categories", record)}
+                      >
+                        ${this.tr("edit")}</button
+                      ><button
+                        class="danger"
+                        aria-label=${`${this.tr("delete")}: ${option.label}`}
+                        @click=${() => {
+                          this.error = "";
+                          this.deleting = { table: "plant_categories", record };
+                        }}
+                      >
+                        ${this.tr("delete")}
+                      </button>
+                    </div>`
+                  : nothing
+              }
+            </div>`;
+          },
+        )}
+      </section>
       <section class="panel">
         <h2>${this.tr("language")}</h2>
         <p class="muted">${this.tr("languageHint")}</p>
@@ -5694,7 +5770,7 @@ export class GardenPlannerPanel extends LitElement {
                         @planner-changed=${() => this.refresh()}
                       ></garden-bed-planner>`
                     : this.page === "plants"
-                      ? html`${this.editable && this.capabilities?.ai_plants ? html`<garden-ai-plants .api=${this.api} .hass=${this.hass} .language=${this.language} @planner-changed=${() => this.refresh()}></garden-ai-plants>` : nothing}${this.renderFilters()}${
+                      ? html`${this.editable && this.capabilities?.ai_plants ? html`<garden-ai-plants .api=${this.api} .hass=${this.hass} .categoryRecords=${this.tables.plant_categories} .language=${this.language} @planner-changed=${() => this.refresh()}></garden-ai-plants>` : nothing}${this.renderFilters()}${
                           !this.tables.plants.length
                             ? this.empty(
                                 "emptyPlants",
@@ -5745,7 +5821,19 @@ export class GardenPlannerPanel extends LitElement {
           <h2 id="delete-title">${this.tr("deleteTitle")}</h2>
         </div>
         <div class="dialog-body">
-          <p>${this.tr("deleteBody")}</p>
+          <p>
+            ${this.deleting?.table === "plant_categories" ? this.categoryLabel(text(this.deleting.record, "category_value")) : this.tr("deleteBody")}
+          </p>
+          ${
+            this.categoryPlants.length
+              ? html`<div class="notice" role="alert">
+                  <p>${this.tr("categoryUsedHint")}</p>
+                  <ul>
+                    ${this.categoryPlants.map((plant) => html`<li>${text(plant, "name")}</li>`)}
+                  </ul>
+                </div>`
+              : nothing
+          }
           ${this.deleting?.table === "plants" ? html`<p class="notice">${this.language === "de" ? "Eigene Tätigkeitszeiträume, Sorten und Nachbarschaftsverknüpfungen werden mit entfernt. Bei verknüpften Kulturen, Aufgaben, Beetbelegungen oder Saatgutbeständen bleibt das Löschen gesperrt; archiviere die Pflanze, um diese Daten zu erhalten." : "Owned activity periods, varieties and neighbor links are removed too. Linked cultures, tasks, bed placements or seed stock block deletion; archive the plant to preserve those records."}</p>` : nothing}
           ${this.error ? html`<p class="notice error" role="alert">${this.error}</p>` : nothing}
         </div>
@@ -5759,7 +5847,7 @@ export class GardenPlannerPanel extends LitElement {
             ${this.tr("cancel")}</button
           ><button
             class="danger"
-            ?disabled=${this.busy}
+            ?disabled=${this.busy || this.categoryPlants.length > 0}
             @click=${this.removeRecord}
           >
             ${this.tr("confirmDelete")}

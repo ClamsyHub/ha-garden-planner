@@ -246,7 +246,12 @@
     "monthlyHidden": "Hidden",
     "hideMonthlyActivity": "Hide",
     "showMonthlyActivity": "Show",
-    "monthlyVisibilityHint": "Saved only for you. Reminders and tasks remain unchanged."
+    "monthlyVisibilityHint": "Saved only for you. Reminders and tasks remain unchanged.",
+    "plantCategories": "Plant categories",
+    "newCategory": "Add category",
+    "categoryManagementHint": "Categories are shared by all users. Renaming preserves plant assignments.",
+    "categoryUsedHint": "These plants still use this category. Assign them to another category first, including archived plants.",
+    "category_in_use": "Category “{name}” is still used by: {plants}. Assign these plants to another category first."
   },
   "host": {
     "postponeTask": "Postpone",

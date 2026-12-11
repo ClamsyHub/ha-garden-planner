@@ -16,7 +16,7 @@ from homeassistant.helpers.dispatcher import (
 )
 
 from .const import DOMAIN
-from .models import DuplicatePlantError, PlannerError
+from .models import CategoryInUseError, DuplicatePlantError, PlannerError
 from .service import WRITE_OPERATIONS, Actor, PlannerService
 
 SIGNAL_CHANGED = f"{DOMAIN}_changed"
@@ -52,14 +52,21 @@ async def command(
     try:
         result = await service.async_execute(msg["operation"], msg["parameters"], actor)
     except PlannerError as err:
-        if isinstance(err, DuplicatePlantError):
+        if isinstance(err, (DuplicatePlantError, CategoryInUseError)):
             connection.send_error(
                 msg["id"],
                 err.code,
                 str(err),
-                translation_key="plant_exists",
+                translation_key=err.code,
                 translation_domain=DOMAIN,
-                translation_placeholders={"name": err.name},
+                translation_placeholders={
+                    "name": err.name,
+                    **(
+                        {"plants": err.plants}
+                        if isinstance(err, CategoryInUseError)
+                        else {}
+                    ),
+                },
             )
         else:
             connection.send_error(msg["id"], err.code, str(err))

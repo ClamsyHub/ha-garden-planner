@@ -58,6 +58,9 @@
   "exceptions": {
     "plant_exists": {
       "message": "Biljka pod nazivom „{name}“ već postoji."
+    },
+    "category_in_use": {
+      "message": "Kategoriju „{name}“ koriste: {plants}. Prvo ih dodijelite drugoj kategoriji."
     }
   }
 }

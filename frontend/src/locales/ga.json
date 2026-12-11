@@ -246,7 +246,12 @@
     "monthlyHidden": "Folaithe",
     "hideMonthlyActivity": "Folaigh",
     "showMonthlyActivity": "Taispeáin",
-    "monthlyVisibilityHint": "Sábháilte duitse amháin. Ní athraítear meabhrúcháin ná tascanna."
+    "monthlyVisibilityHint": "Sábháilte duitse amháin. Ní athraítear meabhrúcháin ná tascanna.",
+    "plantCategories": "Catagóirí plandaí",
+    "newCategory": "Cuir catagóir leis",
+    "categoryManagementHint": "Roinntear catagóirí. Coinníonn athainmniú na naisc leis na plandaí.",
+    "categoryUsedHint": "Cuir na plandaí seo, na cinn chartlannaithe san áireamh, i gcatagóir eile ar dtús.",
+    "category_in_use": "Úsáideann na plandaí seo „{name}“: {plants}. Cuir i gcatagóir eile iad ar dtús."
   },
   "host": {
     "postponeTask": "chur siar",

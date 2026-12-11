@@ -246,7 +246,12 @@
     "monthlyHidden": "Moħbija",
     "hideMonthlyActivity": "Aħbi",
     "showMonthlyActivity": "Uri",
-    "monthlyVisibilityHint": "Issejvjat għalik biss. It-tfakkiriet u l-kompiti jibqgħu l-istess."
+    "monthlyVisibilityHint": "Issejvjat għalik biss. It-tfakkiriet u l-kompiti jibqgħu l-istess.",
+    "plantCategories": "Kategoriji tal-pjanti",
+    "newCategory": "Żid kategorija",
+    "categoryManagementHint": "Il-kategoriji huma komuni. Tibdil fl-isem iżomm l-assenjazzjonijiet.",
+    "categoryUsedHint": "L-ewwel assenja dawn il-pjanti, inklużi dawk arkivjati, lil kategorija oħra.",
+    "category_in_use": "Il-kategorija “{name}” tintuża minn: {plants}. L-ewwel assenjahom lil kategorija oħra."
   },
   "host": {
     "postponeTask": "Posponi",

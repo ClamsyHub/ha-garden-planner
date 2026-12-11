@@ -2504,6 +2504,16 @@ export const styles = css`
     display: grid;
     grid-template-columns: 46px minmax(0, 1fr);
   }
+  .category-row {
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .category-row > div {
+    min-width: 0;
+  }
+  .category-row strong {
+    overflow-wrap: anywhere;
+  }
   .monthly-controls {
     display: grid;
     gap: 8px;

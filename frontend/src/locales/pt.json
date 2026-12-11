@@ -246,7 +246,12 @@
     "monthlyHidden": "Ocultos",
     "hideMonthlyActivity": "Ocultar",
     "showMonthlyActivity": "Mostrar",
-    "monthlyVisibilityHint": "Guardado apenas para si. Os lembretes e as tarefas não são alterados."
+    "monthlyVisibilityHint": "Guardado apenas para si. Os lembretes e as tarefas não são alterados.",
+    "plantCategories": "Categorias de plantas",
+    "newCategory": "Adicionar categoria",
+    "categoryManagementHint": "As categorias são partilhadas. Renomear mantém as associações.",
+    "categoryUsedHint": "Atribua primeiro estas plantas, incluindo as arquivadas, a outra categoria.",
+    "category_in_use": "A categoria «{name}» é utilizada por: {plants}. Atribua primeiro estas plantas a outra categoria."
   },
   "host": {
     "postponeTask": "Adiar",

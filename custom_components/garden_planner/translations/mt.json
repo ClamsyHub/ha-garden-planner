@@ -58,6 +58,9 @@
   "exceptions": {
     "plant_exists": {
       "message": "Diġà teżisti pjanta bl-isem “{name}”."
+    },
+    "category_in_use": {
+      "message": "Il-kategorija “{name}” tintuża minn: {plants}. L-ewwel assenjahom lil kategorija oħra."
     }
   }
 }

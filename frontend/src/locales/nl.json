@@ -246,7 +246,12 @@
     "monthlyHidden": "Verborgen",
     "hideMonthlyActivity": "Verbergen",
     "showMonthlyActivity": "Tonen",
-    "monthlyVisibilityHint": "Alleen voor jou opgeslagen. Herinneringen en taken blijven ongewijzigd."
+    "monthlyVisibilityHint": "Alleen voor jou opgeslagen. Herinneringen en taken blijven ongewijzigd.",
+    "plantCategories": "Plantcategorieën",
+    "newCategory": "Categorie toevoegen",
+    "categoryManagementHint": "Categorieën zijn gedeeld. Hernoemen behoudt de indeling van planten.",
+    "categoryUsedHint": "Wijs deze planten, ook gearchiveerde, eerst aan een andere categorie toe.",
+    "category_in_use": "Categorie “{name}” wordt gebruikt door: {plants}. Wijs deze planten eerst aan een andere categorie toe."
   },
   "host": {
     "postponeTask": "Uitstellen",

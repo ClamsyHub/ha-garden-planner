@@ -245,6 +245,7 @@ class StockJournalTests(unittest.TestCase):
     def test_schema_three_migration_and_failure_are_atomic(self) -> None:
         self.db.close()
         with closing(sqlite3.connect(self.directory / "garden_planner.sqlite3")) as con:
+            con.execute("DROP TABLE plant_categories")
             con.execute("DROP TABLE bed_plantings")
             con.execute("DROP TABLE bed_layouts")
             con.execute("DROP TABLE cultivation_journal")
