@@ -13,6 +13,7 @@ from .database import Database
 OPERATIONS = frozenset(
     {
         "get",
+        "thumbnail",
         "claim_reminder",
         "finish_reminder",
         "reminder_log",

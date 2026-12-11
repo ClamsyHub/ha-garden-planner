@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.22 — 2026-12-11
+
+- Serve small authenticated WebP previews from a bounded persistent cache and load full original images only when opening the viewer. Keep original files and exports unchanged; fill plant photo frames while preserving complete pruning diagrams.
+
+- Add per-user hiding of individual monthly activity windows, with All / Not hidden / Hidden filters and counts. Keep reminders and tasks independent; preserve choices across reloads.
+
 ## 0.1.21 — 2026-12-10
 
 - Show real, user-scoped AI preparation steps over the authenticated WebSocket, including each selected environment and correction rounds; unsubscribe on completion or dialog close. No polling or extra AI calls.

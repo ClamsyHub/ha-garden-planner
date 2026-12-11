@@ -239,7 +239,14 @@
     "historicalName": "Name zum Zeitpunkt der Aussaat",
     "pruningImages": "Rückschnitt-Beispielbilder",
     "pruningImagesLimit": "Optional: bis zu 3 Bilder. Nur für Rückschnitt.",
-    "plant_exists": "Es gibt bereits eine Pflanze mit dem Namen „{name}“."
+    "plant_exists": "Es gibt bereits eine Pflanze mit dem Namen „{name}“.",
+    "monthlyFilter": "Anzeige",
+    "monthlyAll": "Alle",
+    "monthlyVisible": "Nicht ausgeblendet",
+    "monthlyHidden": "Ausgeblendet",
+    "hideMonthlyActivity": "Ausblenden",
+    "showMonthlyActivity": "Einblenden",
+    "monthlyVisibilityHint": "Nur für dich gespeichert. Erinnerungen und Aufgaben bleiben unverändert."
   },
   "host": {
     "postponeTask": "Verschieben",

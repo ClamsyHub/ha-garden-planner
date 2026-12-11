@@ -239,7 +239,14 @@
     "growRemember": "RASTÚŤ A PAMÄTAŤ",
     "pruningImages": "Ukážkové obrázky rezu",
     "pruningImagesLimit": "Ukážkové obrázky rezu (0–3)",
-    "plant_exists": "Rastlina s názvom „{name}“ už existuje."
+    "plant_exists": "Rastlina s názvom „{name}“ už existuje.",
+    "monthlyFilter": "Zobrazenie",
+    "monthlyAll": "Všetky",
+    "monthlyVisible": "Neskryté",
+    "monthlyHidden": "Skryté",
+    "hideMonthlyActivity": "Skryť",
+    "showMonthlyActivity": "Zobraziť",
+    "monthlyVisibilityHint": "Uložené iba pre vás. Pripomienky a úlohy zostávajú nezmenené."
   },
   "host": {
     "postponeTask": "Odložiť",

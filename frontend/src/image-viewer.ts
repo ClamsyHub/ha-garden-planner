@@ -1,14 +1,21 @@
 import { LitElement, html, css } from "lit";
 import type { Language } from "./types";
+import { t } from "./i18n";
 
 /** A top-layer modal preserves the originating page, dialog and scroll position. */
 export class ImageViewer extends LitElement {
   static properties = {
+    loading: { state: true },
+    failed: { state: true },
     language: {},
     image: { state: true },
     description: { state: true },
   };
   language: Language = "de";
+  private loading = false;
+  private failed = false;
+  private generation = 0;
+  private loader?: () => Promise<string>;
   private image = "";
   private description = "";
   private source?: HTMLImageElement;
@@ -64,6 +71,15 @@ export class ImageViewer extends LitElement {
       font-size: 30px;
       cursor: pointer;
     }
+    button.retry {
+      position: static;
+      width: auto;
+      height: auto;
+      min-height: 44px;
+      margin-left: 12px;
+      padding: 8px 14px;
+      font-size: 14px;
+    }
     button:focus-visible {
       outline: 3px solid #a6dfb4;
       outline-offset: 3px;
@@ -102,14 +118,43 @@ export class ImageViewer extends LitElement {
       return;
     const image = path.find((node) => node instanceof HTMLImageElement) as
       HTMLImageElement | undefined;
-    if (!image || !image.src.startsWith("data:image/png;base64,")) return;
+    if (!image || !/^data:image\/(png|webp);base64,/.test(image.src)) return;
     if (event instanceof KeyboardEvent && !["Enter", " "].includes(event.key))
       return;
     event.preventDefault();
     event.stopPropagation();
-    void this.open(image);
+    const photo = path.find(
+      (node) =>
+        node instanceof HTMLElement &&
+        node.localName === "garden-journal-photo",
+    ) as (HTMLElement & { fullImage: () => Promise<string> }) | undefined;
+    void this.open(image, photo ? () => photo.fullImage() : undefined);
   };
-  private async open(source: HTMLImageElement) {
+  private async loadOriginal(): Promise<void> {
+    const loader = this.loader,
+      generation = ++this.generation;
+    if (!loader) return;
+    this.loading = true;
+    this.failed = false;
+    try {
+      const image = await loader();
+      if (
+        generation === this.generation &&
+        this.isConnected &&
+        this.source?.isConnected
+      )
+        this.image = image;
+    } catch {
+      if (generation === this.generation) this.failed = true;
+    } finally {
+      if (generation === this.generation) this.loading = false;
+    }
+  }
+  private async open(source: HTMLImageElement, loader?: () => Promise<string>) {
+    this.generation++;
+    this.loader = loader;
+    this.loading = !!loader;
+    this.failed = false;
     this.source = source;
     this.positions = [];
     let node: Node | null = source;
@@ -128,8 +173,13 @@ export class ImageViewer extends LitElement {
     await this.updateComplete;
     if (!this.isConnected || !source.isConnected) return;
     this.renderRoot.querySelector("dialog")?.showModal();
+    if (loader) void this.loadOriginal();
   }
   close() {
+    this.generation++;
+    this.loader = undefined;
+    this.loading = false;
+    this.failed = false;
     this.renderRoot.querySelector("dialog")?.close();
     this.image = "";
     if (this.source?.isConnected) this.source.focus({ preventScroll: true });
@@ -161,7 +211,28 @@ export class ImageViewer extends LitElement {
         ×
       </button>
       <p>
-        ${de ? "Zum Zurückkehren erneut auf das Bild tippen oder Escape drücken." : "Tap the image again or press Escape to return."}
+        ${
+          this.loading
+            ? html`<span role="status"
+                >${t(this.language, "photoLoading")}</span
+              >`
+            : this.failed
+              ? html`<span role="alert"
+                    >${t(this.language, "photoLoadError")}</span
+                  ><button
+                    type="button"
+                    class="retry"
+                    @click=${(event: Event) => {
+                      event.stopPropagation();
+                      void this.loadOriginal();
+                    }}
+                  >
+                    ${t(this.language, "retry")}
+                  </button>`
+              : de
+                ? "Zum Zurückkehren erneut auf das Bild tippen oder Escape drücken."
+                : "Tap the image again or press Escape to return."
+        }
       </p>
     </dialog>`;
   }

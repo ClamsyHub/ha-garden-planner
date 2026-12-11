@@ -61,6 +61,124 @@ class FeatureTests(IntegrationHarness):
 
         self.hass.services.async_register("notify", "test_local", notify)
 
+    async def test_thumbnail_transport_keeps_original_private_and_checks_access(
+        self,
+    ) -> None:
+        from ha_tests.test_thumbnails import photo
+
+        plant = await self.hass.data[DOMAIN].worker.async_call(
+            "create", "plants", {"name": "Thumbnail transport", "image_data": photo()}
+        )
+        self.connection.user = self.editor
+        response = await self.request(
+            "thumbnail", {"table": "plants", "id": plant["id"]}
+        )
+        self.assertTrue(response["success"], response)
+        self.assertEqual(set(response["result"]), {"image_data", "revision"})
+        self.assertTrue(
+            response["result"]["image_data"].startswith("data:image/webp;base64,")
+        )
+        self.hass.data[DOMAIN].readers = frozenset()
+        self.assertFalse(
+            (await self.request("thumbnail", {"table": "plants", "id": plant["id"]}))[
+                "success"
+            ]
+        )
+
+    async def test_concurrent_monthly_changes_preserve_both_ids(self) -> None:
+        service = self.hass.data[DOMAIN]
+        plant = await service.worker.async_call(
+            "create", "plants", {"name": "Concurrent visibility"}
+        )
+        windows = [
+            await service.worker.async_call(
+                "create",
+                "growing_windows",
+                {
+                    "plant_id": plant["id"],
+                    "activity": activity,
+                    "environment": "outdoors",
+                    "start_month": 1,
+                    "start_day": 1,
+                    "end_month": 12,
+                    "end_day": 31,
+                },
+            )
+            for activity in ("care", "prune")
+        ]
+        actor = Actor(self.editor.id)
+        await asyncio.gather(
+            *(
+                service.async_execute(
+                    "set_monthly_visibility",
+                    {"id": window["id"], "hidden": True},
+                    actor,
+                )
+                for window in windows
+            )
+        )
+        self.assertEqual(
+            await service.async_execute("get_monthly_visibility", {}, actor),
+            {"hidden": sorted(window["id"] for window in windows)},
+        )
+
+    async def test_monthly_visibility_is_private_and_readers_can_save(self) -> None:
+        worker = self.hass.data[DOMAIN].worker
+        plant = await worker.async_call(
+            "create", "plants", {"name": "Visibility plant"}
+        )
+        window = await worker.async_call(
+            "create",
+            "growing_windows",
+            {
+                "plant_id": plant["id"],
+                "activity": "prune",
+                "environment": "outdoors",
+                "start_month": 1,
+                "start_day": 1,
+                "end_month": 12,
+                "end_day": 31,
+            },
+        )
+        before = await worker.async_call("export_data")
+        self.connection.user = self.editor
+        self.assertEqual(
+            (await self.request("get_monthly_visibility"))["result"], {"hidden": []}
+        )
+        result = await self.request(
+            "set_monthly_visibility", {"id": window["id"], "hidden": True}
+        )
+        self.assertTrue(result["success"], result)
+        self.assertEqual(result["result"], {"hidden": [window["id"]]})
+        self.connection.user = self.owner
+        self.assertEqual(
+            (await self.request("get_monthly_visibility"))["result"], {"hidden": []}
+        )
+        self.connection.user = self.editor
+        self.assertEqual(
+            (await self.request("get_monthly_visibility"))["result"],
+            {"hidden": [window["id"]]},
+        )
+        for parameters in [
+            {"id": window["id"], "hidden": "true"},
+            {"id": "missing", "hidden": True},
+            {"id": window["id"], "hidden": True, "user_id": self.owner.id},
+        ]:
+            self.assertFalse(
+                (await self.request("set_monthly_visibility", parameters))["success"]
+            )
+        self.assertEqual(
+            (await worker.async_call("export_data"))["tables"], before["tables"]
+        )
+        reminders = (await self.request("get_user_reminders"))["result"]
+        self.assertTrue(reminders["cells"][plant["id"]]["prune"])
+        result = await self.request(
+            "set_monthly_visibility", {"id": window["id"], "hidden": False}
+        )
+        self.assertEqual(result["result"], {"hidden": []})
+        self.hass.data[DOMAIN].readers = frozenset()
+        self.assertFalse((await self.request("get_monthly_visibility"))["success"])
+
     async def test_sidebar_revocation_restores_only_our_link_and_keeps_admin_access(
         self,
     ) -> None:

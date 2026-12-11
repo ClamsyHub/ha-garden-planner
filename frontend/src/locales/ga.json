@@ -239,7 +239,14 @@
     "growRemember": "FÁS & CUIMHNIGH",
     "pruningImages": "Íomhánna samplacha bearrtha",
     "pruningImagesLimit": "Íomhánna samplacha bearrtha (0–3)",
-    "plant_exists": "Tá planda darb ainm “{name}” ann cheana féin."
+    "plant_exists": "Tá planda darb ainm “{name}” ann cheana féin.",
+    "monthlyFilter": "Taispeáin",
+    "monthlyAll": "Gach ceann",
+    "monthlyVisible": "Gan fholach",
+    "monthlyHidden": "Folaithe",
+    "hideMonthlyActivity": "Folaigh",
+    "showMonthlyActivity": "Taispeáin",
+    "monthlyVisibilityHint": "Sábháilte duitse amháin. Ní athraítear meabhrúcháin ná tascanna."
   },
   "host": {
     "postponeTask": "chur siar",

@@ -239,7 +239,14 @@
     "growRemember": "GROW & REMEMBER",
     "pruningImages": "Pruning example images",
     "pruningImagesLimit": "Optional: up to 3 images. Pruning only.",
-    "plant_exists": "A plant named “{name}” already exists."
+    "plant_exists": "A plant named “{name}” already exists.",
+    "monthlyFilter": "Show",
+    "monthlyAll": "All",
+    "monthlyVisible": "Not hidden",
+    "monthlyHidden": "Hidden",
+    "hideMonthlyActivity": "Hide",
+    "showMonthlyActivity": "Show",
+    "monthlyVisibilityHint": "Saved only for you. Reminders and tasks remain unchanged."
   },
   "host": {
     "postponeTask": "Postpone",

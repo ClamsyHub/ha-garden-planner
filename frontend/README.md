@@ -10,6 +10,7 @@ registers the native HA panel and supplies its normal `hass` property.
 Node >=22.12 (CI: 24), Python >=3.14.2 for the test backend. From this directory:
 
 ```sh
+python -m pip install "Pillow==12.2.0" # HA provides Pillow in production
 npm ci --ignore-scripts
 npm run typecheck
 npm run format:check

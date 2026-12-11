@@ -14,6 +14,9 @@ from homeassistant.util import dt as dt_util
 
 from .coordinator import GardenCoordinator
 from .models import NotFoundError, StorageError, ValidationError
+from .monthly_visibility import STORE_KEY as MONTHLY_KEY
+from .monthly_visibility import hidden_windows
+from .monthly_visibility import updated as update_monthly
 from .options import notification_destinations, validate_options
 from .reminder_preferences import STORE_KEY, availability, selections, updated_many
 from .reminders import Reminders
@@ -62,7 +65,26 @@ class Runtime:
                 "reminders": True,
                 "weather": True,
                 "ai_plants": True,
+                "monthly_visibility": True,
             }
+        if operation in {"get_monthly_visibility", "set_monthly_visibility"}:
+            async with self.preference_lock:
+                if self.closing:
+                    raise StorageError("Garden Planner is unloading.")
+                windows = await self.service.worker.async_call(
+                    "list_records", "growing_windows", include_images=False
+                )
+                monthly_available = {window["id"] for window in windows}
+                store = await async_user_store(self.hass, actor.user_id)
+                stored = store.data.get(MONTHLY_KEY, [])
+                if operation == "set_monthly_visibility":
+                    monthly_next = update_monthly(
+                        stored, monthly_available, params["id"], params["hidden"]
+                    )
+                    if monthly_next != stored:
+                        await store.async_set_item(MONTHLY_KEY, monthly_next)
+                    stored = monthly_next
+                return {"hidden": hidden_windows(stored, monthly_available)}
         if operation == "get_weather":
             if self.weather is None:
                 self.weather = WeatherHints(self.hass, self.service.worker)

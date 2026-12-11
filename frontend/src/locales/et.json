@@ -239,7 +239,14 @@
     "growRemember": "KASVATAGE JA JÄTA MEELDE",
     "pruningImages": "Lõikamise näidispildid",
     "pruningImagesLimit": "Lõikamise näidispildid (0–3)",
-    "plant_exists": "Taim nimega „{name}“ on juba olemas."
+    "plant_exists": "Taim nimega „{name}“ on juba olemas.",
+    "monthlyFilter": "Kuva",
+    "monthlyAll": "Kõik",
+    "monthlyVisible": "Peitmata",
+    "monthlyHidden": "Peidetud",
+    "hideMonthlyActivity": "Peida",
+    "showMonthlyActivity": "Näita",
+    "monthlyVisibilityHint": "Salvestatakse ainult sulle. Meeldetuletused ja ülesanded ei muutu."
   },
   "host": {
     "postponeTask": "Lükka edasi",

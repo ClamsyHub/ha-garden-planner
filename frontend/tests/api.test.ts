@@ -281,3 +281,33 @@ it("loads the entire metadata catalog in one authenticated request", async () =>
     }),
   );
 });
+
+it("deduplicates bounded preview reads separately from full records", async () => {
+  const hass = host();
+  const record = {
+    id: "photo",
+    revision: 1,
+    data: {},
+  } as import("../src/types").Entity;
+  const send = vi
+    .mocked(hass.connection.sendMessagePromise!)
+    .mockResolvedValue({ image_data: "data:image/webp;base64,test" });
+  const api = new PlannerApi(hass);
+  await Promise.all([
+    api.thumbnail("plants", record),
+    api.thumbnail("plants", record),
+  ]);
+  expect(send).toHaveBeenCalledTimes(1);
+  expect(send).toHaveBeenCalledWith(
+    expect.objectContaining({ operation: "thumbnail" }),
+  );
+  await api.thumbnail("plants", { ...record, revision: 2 });
+  expect(send).toHaveBeenCalledTimes(2);
+  for (let n = 0; n < 65; n++)
+    await api.thumbnail("plants", { ...record, id: `photo-${n}` });
+  const calls = send.mock.calls.length;
+  await api.thumbnail("plants", record);
+  expect(send).toHaveBeenCalledTimes(calls + 1);
+  api.close();
+  expect(() => api.thumbnail("plants", record)).toThrow();
+});

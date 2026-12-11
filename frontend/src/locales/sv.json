@@ -239,7 +239,14 @@
     "growRemember": "VÄX & KOM IHÅG",
     "pruningImages": "Exempelbilder för beskärning",
     "pruningImagesLimit": "Exempelbilder för beskärning (0–3)",
-    "plant_exists": "Det finns redan en växt med namnet ”{name}”."
+    "plant_exists": "Det finns redan en växt med namnet ”{name}”.",
+    "monthlyFilter": "Visa",
+    "monthlyAll": "Alla",
+    "monthlyVisible": "Inte dolda",
+    "monthlyHidden": "Dolda",
+    "hideMonthlyActivity": "Dölj",
+    "showMonthlyActivity": "Visa",
+    "monthlyVisibilityHint": "Sparas bara för dig. Påminnelser och uppgifter ändras inte."
   },
   "host": {
     "postponeTask": "skjuta upp",

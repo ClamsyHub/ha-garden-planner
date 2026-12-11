@@ -239,7 +239,14 @@
     "growRemember": "IKBER U FTAkar",
     "pruningImages": "Stampi ta’ eżempji taż-żbir",
     "pruningImagesLimit": "Stampi ta’ eżempji taż-żbir (0–3)",
-    "plant_exists": "Diġà teżisti pjanta bl-isem “{name}”."
+    "plant_exists": "Diġà teżisti pjanta bl-isem “{name}”.",
+    "monthlyFilter": "Uri",
+    "monthlyAll": "Kollha",
+    "monthlyVisible": "Mhux moħbija",
+    "monthlyHidden": "Moħbija",
+    "hideMonthlyActivity": "Aħbi",
+    "showMonthlyActivity": "Uri",
+    "monthlyVisibilityHint": "Issejvjat għalik biss. It-tfakkiriet u l-kompiti jibqgħu l-istess."
   },
   "host": {
     "postponeTask": "Posponi",

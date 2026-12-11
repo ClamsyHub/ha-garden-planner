@@ -239,7 +239,14 @@
     "growRemember": "AUG UN ATCERIES",
     "pruningImages": "Apgriešanas piemēru attēli",
     "pruningImagesLimit": "Apgriešanas piemēru attēli (0–3)",
-    "plant_exists": "Augs ar nosaukumu „{name}“ jau pastāv."
+    "plant_exists": "Augs ar nosaukumu „{name}“ jau pastāv.",
+    "monthlyFilter": "Rādīt",
+    "monthlyAll": "Visi",
+    "monthlyVisible": "Neslēptie",
+    "monthlyHidden": "Slēptie",
+    "hideMonthlyActivity": "Paslēpt",
+    "showMonthlyActivity": "Parādīt",
+    "monthlyVisibilityHint": "Saglabāts tikai jums. Atgādinājumi un uzdevumi nemainās."
   },
   "host": {
     "postponeTask": "Atlikt",

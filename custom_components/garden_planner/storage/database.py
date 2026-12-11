@@ -195,6 +195,46 @@ class Database:
             record["pruning_image_count"] = int(row["pruning_image_count"] or 0)
         return record
 
+    def thumbnail(
+        self, table: str, record_id: str, image_index: int = 0
+    ) -> dict[str, Any]:
+        """Return a derived preview without exposing the full record."""
+        from ..thumbnails import preview
+
+        if table not in {
+            "plants",
+            "varieties",
+            "cultivations",
+            "cultivation_journal",
+            "cultivation_events",
+            "growing_windows",
+        }:
+            raise ValidationError("Choose a photo-bearing table.")
+        identifier(record_id)
+        if (
+            type(image_index) is not int
+            or not 0 <= image_index <= 2
+            or (table != "growing_windows" and image_index != 0)
+        ):
+            raise ValidationError("Invalid image index.")
+        field = (
+            f"$.pruning_images[{image_index}]"
+            if table == "growing_windows"
+            else "$.image_data"
+        )
+        row = self.db.execute(
+            f"SELECT revision, json_extract(data, ?) AS image FROM {table} WHERE id=?",
+            (field, record_id),
+        ).fetchone()
+        if row is None:
+            raise NotFoundError("Record not found.")
+        if not isinstance(row["image"], str) or not row["image"]:
+            raise NotFoundError("Image not found.")
+        return {
+            "revision": row["revision"],
+            "image_data": preview(row["image"], self.directory / "thumbnails"),
+        }
+
     def snapshot(self) -> dict[str, list[dict[str, Any]]]:
         """One worker call for metadata only; full photos stay on demand."""
         return {

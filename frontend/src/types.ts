@@ -126,6 +126,7 @@ export const emptyTables = (): Tables => ({
 });
 
 export interface Capabilities {
+  monthly_visibility?: boolean;
   ai_plants?: boolean;
   weather?: boolean;
   can_edit: boolean;

@@ -239,7 +239,14 @@
     "growRemember": "GROEI & HERINNER",
     "pruningImages": "Voorbeeldafbeeldingen voor snoeien",
     "pruningImagesLimit": "Voorbeeldafbeeldingen voor snoeien (0–3)",
-    "plant_exists": "Er bestaat al een plant met de naam ‘{name}’."
+    "plant_exists": "Er bestaat al een plant met de naam ‘{name}’.",
+    "monthlyFilter": "Weergave",
+    "monthlyAll": "Alle",
+    "monthlyVisible": "Niet verborgen",
+    "monthlyHidden": "Verborgen",
+    "hideMonthlyActivity": "Verbergen",
+    "showMonthlyActivity": "Tonen",
+    "monthlyVisibilityHint": "Alleen voor jou opgeslagen. Herinneringen en taken blijven ongewijzigd."
   },
   "host": {
     "postponeTask": "Uitstellen",

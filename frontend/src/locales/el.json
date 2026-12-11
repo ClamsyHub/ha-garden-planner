@@ -239,7 +239,14 @@
     "growRemember": "ΜΕΓΑΛΩΣΤΕ ΚΑΙ ΘΥΜΗΘΕΙΤΕ",
     "pruningImages": "Ενδεικτικές εικόνες κλαδέματος",
     "pruningImagesLimit": "Ενδεικτικές εικόνες κλαδέματος (0–3)",
-    "plant_exists": "Υπάρχει ήδη φυτό με το όνομα «{name}»."
+    "plant_exists": "Υπάρχει ήδη φυτό με το όνομα «{name}».",
+    "monthlyFilter": "Εμφάνιση",
+    "monthlyAll": "Όλα",
+    "monthlyVisible": "Μη κρυμμένα",
+    "monthlyHidden": "Κρυμμένα",
+    "hideMonthlyActivity": "Απόκρυψη",
+    "showMonthlyActivity": "Εμφάνιση",
+    "monthlyVisibilityHint": "Αποθηκεύεται μόνο για εσάς. Οι υπενθυμίσεις και οι εργασίες δεν αλλάζουν."
   },
   "host": {
     "postponeTask": "Αναβολή",

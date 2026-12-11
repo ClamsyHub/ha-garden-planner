@@ -149,6 +149,27 @@ export class PlannerApi {
     });
     return this.loading;
   }
+  private previews = new Map<string, Promise<string>>();
+  thumbnail(table: Table, record: Entity, imageIndex = 0): Promise<string> {
+    this.assertSession();
+    const key = `${table}:${record.id}:${record.revision}:${imageIndex}`;
+    const cached = this.previews.get(key);
+    if (cached) return cached;
+    const value = this.command<{ image_data: string }>("thumbnail", {
+      table,
+      id: record.id,
+      image_index: imageIndex,
+    })
+      .then((result) => result.image_data)
+      .catch((error) => {
+        if (this.previews.get(key) === value) this.previews.delete(key);
+        throw error;
+      });
+    this.previews.set(key, value);
+    while (this.previews.size > 64)
+      this.previews.delete(this.previews.keys().next().value!);
+    return value;
+  }
   private records = new Map<
     string,
     { value: Promise<Entity>; bytes: number }
@@ -198,6 +219,7 @@ export class PlannerApi {
     return entry.value;
   }
   clearRecords(): void {
+    this.previews.clear();
     this.records.clear();
     this.recordBytes = 0;
   }

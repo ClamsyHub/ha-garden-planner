@@ -239,7 +239,14 @@
     "growRemember": "Voks & HUSK",
     "pruningImages": "Eksempelbilleder til beskæring",
     "pruningImagesLimit": "Eksempelbilleder til beskæring (0–3)",
-    "plant_exists": "Der findes allerede en plante med navnet „{name}“."
+    "plant_exists": "Der findes allerede en plante med navnet „{name}“.",
+    "monthlyFilter": "Visning",
+    "monthlyAll": "Alle",
+    "monthlyVisible": "Ikke skjulte",
+    "monthlyHidden": "Skjulte",
+    "hideMonthlyActivity": "Skjul",
+    "showMonthlyActivity": "Vis",
+    "monthlyVisibilityHint": "Gemmes kun for dig. Påmindelser og opgaver ændres ikke."
   },
   "host": {
     "postponeTask": "Udsæt",

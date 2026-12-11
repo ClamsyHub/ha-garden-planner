@@ -239,7 +239,14 @@
     "growRemember": "NÖVEKEDJ ÉS EMLÉKEZZ",
     "pruningImages": "Metszési mintaképek",
     "pruningImagesLimit": "Metszési mintaképek (0–3)",
-    "plant_exists": "Már létezik „{name}“ nevű növény."
+    "plant_exists": "Már létezik „{name}“ nevű növény.",
+    "monthlyFilter": "Megjelenítés",
+    "monthlyAll": "Összes",
+    "monthlyVisible": "Nem rejtett",
+    "monthlyHidden": "Rejtett",
+    "hideMonthlyActivity": "Elrejtés",
+    "showMonthlyActivity": "Megjelenítés",
+    "monthlyVisibilityHint": "Csak neked mentve. Az emlékeztetők és feladatok változatlanok maradnak."
   },
   "host": {
     "postponeTask": "Elhalasztani",
