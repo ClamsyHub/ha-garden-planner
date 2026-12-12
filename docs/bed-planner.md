@@ -61,3 +61,11 @@ Mit „Im Beet platzieren“ schließt der Dialog. Das Beet behält seine Größ
 The add action is above the canvas. Choose plant, variety, count, row layout and dates in one dialog, with an expandable plant profile and annual activity chart. Unique direct-sowing/transplant-to-harvest combinations are suggested; ambiguous combinations require an explicit choice. Missing periods are not invented and saved/manual dates are preserved. Annual proposals cover up to 366 days; longer occupancies can still be entered manually.
 
 Continue with “Position in bed”, place by tapping/dragging, and save from the bar directly on the unchanged canvas. Edit/cancel actions remain there. Live green/red markers, symbols and named feedback use stored relationships and overlapping occupancy dates. Unknown relationships remain unknown.
+
+## Bedienungsüberarbeitung v0.1.24
+
+Die Fläche hat eine angepasste Ausgangsansicht ohne eigene Scrollleisten. Das Mausrad scrollt die Seite. Bei vergrößerter Ansicht **Ansicht verschieben** wählen und die Fläche ziehen; **Beet einpassen** stellt die vollständige Ausgangsansicht wieder her. Nummern in der Zeichnung gehören zu den direkt darunter aufgeführten Belegungen. Die Liste bietet auch bei überlagerten Belegungen einen eindeutigen Einstieg zum Bearbeiten.
+
+Punktfarben unterscheiden Pflanzenarten und bleiben unabhängig von der Reihenfolge des Katalogs gleich. Grüne/rote Linien und Ränder kennzeichnen gepflegte gute/ungünstige Nachbarschaften; sie verbinden alle Einzelpflanzenpaare innerhalb des Prüfradius, sofern sich die Belegungszeiträume überschneiden. Ovale zeigen die eingestellten Abstände; gestrichelte Umrisse bedeuten geplant, durchgezogene tatsächlich bepflanzt/abgeschlossen.
+
+**Einzelne Pflanzen verschieben** aktivieren, um einen einzelnen Punkt statt der Gruppe zu ziehen. Erst **Belegung speichern** übernimmt diese Änderungen. Pflanze, Sorte, Termine und die Gruppenzugehörigkeit bleiben erhalten. Ohne Einzelmodus wird weiterhin die Gruppe verschoben. Neue optionale `offsets_cm` sind im JSON-Dokument der Belegung gespeichert und werden von Server, Grenzprüfung, Hinweisen und Export berücksichtigt; dafür ist keine Änderung des Datenbankschemas nötig.

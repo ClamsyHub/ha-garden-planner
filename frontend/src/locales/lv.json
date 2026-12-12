@@ -601,6 +601,9 @@
     "allYear": "Visu gadu",
     "family": "Augu ģimene",
     "edit": "Rediģēt",
-    "shortHelp": "Formās un pozīcijās tiek izmantoti reāli centimetri; tālummaiņa maina tikai skatu. Katram noslogojumam ir savs datumu diapazons, un tas tiek saglabāts gadiem ilgi."
+    "shortHelp": "Formās un pozīcijās tiek izmantoti reāli centimetri; tālummaiņa maina tikai skatu. Katram noslogojumam ir savs datumu diapazons, un tas tiek saglabāts gadiem ilgi.",
+    "fitView": "Ietilpināt dobi",
+    "moveSingle": "Pārvietot atsevišķus augus",
+    "colorLegend": "Punkta krāsa: augu suga (numurs → saraksts). Zaļš/sarkans: labi/slikti kaimiņi. Ovāli: nepieciešamā vieta. Pārtraukta līnija: plānots; nepārtraukta: iestādīts/pabeigts."
   }
 }

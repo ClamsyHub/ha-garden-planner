@@ -601,6 +601,9 @@
     "allYear": "Bliain ar fad",
     "family": "Teaghlaigh plandaí",
     "edit": "Cuir in eagar",
-    "shortHelp": "Úsáideann cruthanna agus suíomhanna fíor-ceintiméadar; athraíonn súmáil an t-amharc amháin. Tá a raon dátaí féin ag gach áitíocht agus coinnítear í thar na blianta."
+    "shortHelp": "Úsáideann cruthanna agus suíomhanna fíor-ceintiméadar; athraíonn súmáil an t-amharc amháin. Tá a raon dátaí féin ag gach áitíocht agus coinnítear í thar na blianta.",
+    "fitView": "Oiriúnaigh an ceapach",
+    "moveSingle": "Bog plandaí aonair",
+    "colorLegend": "Dath ponc: speiceas (uimhir → liosta). Glas/dearg: comharsana maithe/olca. Ubhchruthanna: spásáil. Líne bhriste: pleanáilte; líne sholadach: curtha/críochnaithe."
   }
 }

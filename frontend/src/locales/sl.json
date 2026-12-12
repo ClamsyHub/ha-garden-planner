@@ -601,6 +601,9 @@
     "allYear": "Celo leto",
     "family": "Družina rastlin",
     "edit": "Uredi",
-    "shortHelp": "Oblike in položaji uporabljajo realne centimetre; zoom spremeni samo pogled. Vsaka zasedenost ima svoje časovno obdobje in se ohranja skozi leta."
+    "shortHelp": "Oblike in položaji uporabljajo realne centimetre; zoom spremeni samo pogled. Vsaka zasedenost ima svoje časovno obdobje in se ohranja skozi leta.",
+    "fitView": "Prilagodi gredo",
+    "moveSingle": "Premakni posamezne rastline",
+    "colorLegend": "Barva pike: vrsta rastline (številka → seznam). Zelena/rdeča: dobri/slabi sosedi. Ovali: potreben prostor. Črtkano: načrtovano; polna črta: posajeno/zaključeno."
   }
 }

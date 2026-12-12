@@ -601,6 +601,9 @@
     "allYear": "Egész évben",
     "family": "Növénycsalád",
     "edit": "Szerkesztés",
-    "shortHelp": "A formák és pozíciók valós centimétereket használnak; a zoom csak a nézetet változtatja meg. Minden foglalásnak megvan a saját dátumtartománya, és éveken át őrzik."
+    "shortHelp": "A formák és pozíciók valós centimétereket használnak; a zoom csak a nézetet változtatja meg. Minden foglalásnak megvan a saját dátumtartománya, és éveken át őrzik.",
+    "fitView": "Ágyás igazítása",
+    "moveSingle": "Növények egyenkénti mozgatása",
+    "colorLegend": "Pontszín: növényfaj (szám → lista). Zöld/piros: jó/rossz szomszédok. Oválisok: helyigény. Szaggatott: tervezett; folytonos: elültetett/befejezett."
   }
 }

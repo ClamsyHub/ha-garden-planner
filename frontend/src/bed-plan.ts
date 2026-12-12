@@ -1,3 +1,4 @@
+import { alphabeticalOptions } from "./select-options";
 import deCatalog from "./locales/de.json" with { type: "json" };
 import enCatalog from "./locales/en.json" with { type: "json" };
 import { translatedText } from "./locale-catalog";
@@ -29,6 +30,8 @@ import {
   toData,
   preset,
   centers,
+  neighborSegments,
+  moveIndividual,
   overlaps,
   usable,
   path,
@@ -69,6 +72,8 @@ export class BedPlanner extends LitElement {
     draftDirty: { state: true },
     dialogOpen: { state: true },
     periodChoice: { state: true },
+    moveSingle: { state: true },
+    viewportWidth: { state: true },
   };
   declare api?: PlannerApi;
   declare tables: Tables;
@@ -94,6 +99,10 @@ export class BedPlanner extends LitElement {
   private message = "";
   private error = "";
   private zoom = 1;
+  private moveSingle = false;
+  private viewportWidth = 320;
+  private viewportResize?: ResizeObserver;
+  private panStart?: { client: Point; scroll: Point };
   private showSpacing = true;
   private layoutDirty = false;
   private draftDirty = false;
@@ -184,6 +193,13 @@ export class BedPlanner extends LitElement {
     this.periodTouched = true;
   }
   protected updated(): void {
+    const viewport = this.renderRoot.querySelector<HTMLElement>(".viewport");
+    if (viewport && !this.viewportResize) {
+      this.viewportResize = new ResizeObserver(([entry]) => {
+        if (entry) this.viewportWidth = entry.contentRect.width;
+      });
+      this.viewportResize.observe(viewport);
+    }
     const dialog = this.renderRoot.querySelector<HTMLDialogElement>(
       "#bed-planting-dialog",
     );
@@ -230,6 +246,7 @@ export class BedPlanner extends LitElement {
     index: number;
     start: Point;
     origin: Point;
+    single?: number;
   };
   constructor() {
     super();
@@ -285,8 +302,10 @@ export class BedPlanner extends LitElement {
   private get season(): Entity[] {
     return this.entries
       .filter((e) => this.inYear(e))
-      .sort((a, b) =>
-        String(a.data.start_date).localeCompare(String(b.data.start_date)),
+      .sort(
+        (a, b) =>
+          String(a.data.start_date).localeCompare(String(b.data.start_date)) ||
+          a.id.localeCompare(b.id),
       );
   }
   private get displayed(): Entity[] {
@@ -331,6 +350,8 @@ export class BedPlanner extends LitElement {
     this.addEventListener("keydown", this.escapeDrawing);
   }
   disconnectedCallback(): void {
+    this.viewportResize?.disconnect();
+    this.viewportResize = undefined;
     window.removeEventListener("beforeunload", this.beforeUnload);
     this.removeEventListener("keydown", this.escapeDrawing);
     super.disconnectedCallback();
@@ -503,7 +524,11 @@ export class BedPlanner extends LitElement {
     ];
   }
   private select(e: Entity, showDialog = true): void {
-    if (this.busy || (this.draftDirty && e.id === this.selected)) return;
+    if (this.busy) return;
+    if (this.draftDirty && e.id === this.selected) {
+      if (showDialog) this.openEditor();
+      return;
+    }
     if (
       this.draftDirty &&
       e.id !== this.selected &&
@@ -522,6 +547,15 @@ export class BedPlanner extends LitElement {
   }
   private pointerDown(e: PointerEvent): void {
     if (this.busy) return;
+    if (this.tool === "pan") {
+      const viewport = this.renderRoot.querySelector<HTMLElement>(".viewport")!;
+      this.panStart = {
+        client: [e.clientX, e.clientY],
+        scroll: [viewport.scrollLeft, viewport.scrollTop],
+      };
+      (e.currentTarget as Element).setPointerCapture(e.pointerId);
+      return;
+    }
     const p = this.point(e);
     const target = e.target as Element;
     if (this.isDrawing) {
@@ -532,15 +566,27 @@ export class BedPlanner extends LitElement {
     }
     const id = target.closest("[data-entry]")?.getAttribute("data-entry");
     if (
-      this.placementActive &&
-      this.editable &&
-      this.tool !== "pan" &&
-      this.draft
+      id &&
+      id !== (this.selected || "draft") &&
+      (!this.placementActive || (!!this.selected && !this.draftDirty)) &&
+      !this.isDrawing
     ) {
+      const record = this.entries.find((r) => r.id === id);
+      if (record) this.select(record, !this.editable);
+      if (!this.editable || this.selected !== id) return;
+    }
+    if (this.placementActive && this.editable && this.draft) {
       if (id === (this.selected || "draft")) {
         this.drag = {
           kind: "plant",
           index: 0,
+          single: this.moveSingle
+            ? Number(
+                target
+                  .closest("[data-plant-index]")
+                  ?.getAttribute("data-plant-index") ?? 0,
+              )
+            : undefined,
           start: p,
           origin: [this.draft.x_cm, this.draft.y_cm],
         };
@@ -590,14 +636,27 @@ export class BedPlanner extends LitElement {
     }
   }
   private pointerMove(e: PointerEvent): void {
+    if (this.panStart) {
+      const viewport = this.renderRoot.querySelector<HTMLElement>(".viewport")!;
+      viewport.scrollLeft =
+        this.panStart.scroll[0] + this.panStart.client[0] - e.clientX;
+      viewport.scrollTop =
+        this.panStart.scroll[1] + this.panStart.client[1] - e.clientY;
+      return;
+    }
     if (!this.drag || !this.editable) return;
     const p = this.point(e);
     if (this.drag.kind === "plant" && this.draft) {
-      this.draft = {
-        ...this.draft,
-        x_cm: Math.max(0, this.drag.origin[0] + p[0] - this.drag.start[0]),
-        y_cm: Math.max(0, this.drag.origin[1] + p[1] - this.drag.start[1]),
-      };
+      if (Math.hypot(p[0] - this.drag.start[0], p[1] - this.drag.start[1]) < 1)
+        return;
+      if (this.drag.single !== undefined)
+        this.draft = moveIndividual(this.draft, this.drag.single, p);
+      else
+        this.draft = {
+          ...this.draft,
+          x_cm: Math.max(0, this.drag.origin[0] + p[0] - this.drag.start[0]),
+          y_cm: Math.max(0, this.drag.origin[1] + p[1] - this.drag.start[1]),
+        };
       this.draftDirty = true;
     } else if (this.drag.kind === "corner") {
       const l = structuredClone(this.layout);
@@ -613,6 +672,7 @@ export class BedPlanner extends LitElement {
     }
   }
   private pointerUp(): void {
+    this.panStart = undefined;
     this.drag = undefined;
     this.requestUpdate();
   }
@@ -682,8 +742,14 @@ export class BedPlanner extends LitElement {
       }
     }
     if (key === "variety_id") this.draft.cultivation_id = null;
-    if (key === "plant_count")
+    if (key === "plant_count") {
       this.draft.columns = Math.min(this.draft.columns, this.draft.plant_count);
+      if (this.draft.offsets_cm)
+        this.draft.offsets_cm = Array.from(
+          { length: this.draft.plant_count },
+          (_, i) => this.draft!.offsets_cm?.[i] ?? [0, 0],
+        );
+    }
     this.draftDirty = true;
   }
   private async save(
@@ -720,6 +786,9 @@ export class BedPlanner extends LitElement {
         this.draft = undefined;
         this.dialogOpen = false;
         this.selected = "";
+        this.editingRecord = undefined;
+        this.tool = "select";
+        this.drag = undefined;
         this.draftDirty = false;
       }
       this.message = this.t("saved");
@@ -848,84 +917,145 @@ export class BedPlanner extends LitElement {
     );
     const pad = Math.max(l.width_cm, l.height_cm) * 0.055;
     const radius = Math.max(l.width_cm, l.height_cm) / 65;
+    const dotRadius = Math.max(
+      radius * 0.65,
+      ((l.width_cm + 2 * pad) / Math.max(1, this.viewportWidth) / this.zoom) *
+        8,
+    );
     const ticks = Array.from({ length: 7 }, (_, i) => i / 6);
-    return html`<div class="viewport">
-      <svg
-        class="map ${this.editable && this.tool !== "pan" ? "drawing" : ""}"
-        style=${`width:${this.zoom * 100}%;min-width:${320 * this.zoom}px`}
-        viewBox=${`${-pad} ${-pad} ${l.width_cm + 2 * pad} ${l.height_cm + 2 * pad}`}
-        aria-label=${this.t("scale")}
-        @pointerdown=${this.pointerDown}
-        @pointermove=${this.pointerMove}
-        @pointerup=${this.pointerUp}
-        @pointercancel=${this.pointerUp}
+    return html`<div
+        class="viewport"
+        style=${`--bed-ratio:${(l.width_cm + 2 * pad) / (l.height_cm + 2 * pad)}`}
       >
-        <defs>
-          <pattern
-            id="bed-grid"
-            width="10"
-            height="10"
-            patternUnits="userSpaceOnUse"
-          >
-            <path
-              d="M10 0H0V10"
-              fill="none"
-              stroke="var(--divider-color,#d0d9cc)"
-              stroke-width=".4"
-            />
-          </pattern>
-        </defs>
-        <rect
-          x="0"
-          y="0"
-          width=${l.width_cm}
-          height=${l.height_cm}
-          fill="url(#bed-grid)"
-        />
-        <path
-          d=${path(l)}
-          fill="var(--gp-accent,#3e8254)"
-          fill-opacity=".14"
-          fill-rule="evenodd"
-          stroke="var(--gp-accent,#3e8254)"
-          stroke-width="2"
-          vector-effect="non-scaling-stroke"
-        />
-        ${ticks.map((v) => svg`<text x=${v * l.width_cm} y=${-pad / 3} text-anchor="middle" font-size=${pad * 0.3}>${Math.round(v * l.width_cm)}</text><text x=${-pad / 3} y=${v * l.height_cm} text-anchor="end" font-size=${pad * 0.3}>${Math.round(v * l.height_cm)}</text>`)}
-        ${relations.map((w) => {
-          const a = plantingData(entries.find((e) => e.id === w.ids[0])!),
-            b = plantingData(entries.find((e) => e.id === w.ids[1])!);
-          return svg`<line x1=${a.x_cm} y1=${a.y_cm} x2=${b.x_cm} y2=${b.y_cm} stroke=${w.kind === "good" ? "#32834b" : "#c04437"} stroke-width="2" stroke-dasharray="5 3" vector-effect="non-scaling-stroke" pointer-events="none"><title>${this.t(w.kind === "good" ? "good" : "bad")}: ${w.detail}</title></line>`;
-        })}
-        ${entries.map((e) => {
-          const p = plantingData(e),
-            color = `hsl(${(this.tables.plants.findIndex((x) => x.id === p.plant_id) * 47) % 360} 45% 42%)`;
-          const related = relations.filter((w) => w.ids.includes(e.id));
-          const status = related.some((w) => w.kind === "bad")
-            ? "bad"
-            : related.some((w) => w.kind === "good")
-              ? "good"
-              : "unknown";
-          const neighborColor =
-            status === "bad"
-              ? "#c04437"
-              : status === "good"
-                ? "#32834b"
-                : color;
-          return svg`<g data-neighbor-status=${status} data-entry=${e.id} tabindex="0" role="button" aria-label=${`${this.name(p.plant_id)} · ${p.plant_count} · ${this.date(p.start_date)} – ${this.date(p.end_date)}`} @keydown=${(
-            ev: KeyboardEvent,
-          ) => {
-            if (ev.key === "Enter" || ev.key === " ") {
-              ev.preventDefault();
-              const original = this.entries.find((x) => x.id === e.id);
-              if (original) this.select(original);
-            }
-          }} style="cursor:grab"><title>${this.name(p.plant_id)} · ${this.date(p.start_date)} – ${this.date(p.end_date)} · ${p.notes ?? ""}</title><rect x=${p.x_cm - radius * 3} y=${p.y_cm - radius * 3} width=${(Math.min(p.columns, p.plant_count) - 1) * p.spacing_cm + radius * 6} height=${(Math.ceil(p.plant_count / p.columns) - 1) * p.row_spacing_cm + radius * 6} fill="transparent"/>${centers(p).map(([x, y]) => svg`${this.showSpacing ? svg`<ellipse cx=${x} cy=${y} rx=${p.spacing_cm / 2} ry=${p.row_spacing_cm / 2} fill=${color} fill-opacity=".12" stroke=${neighborColor} stroke-opacity=${status === "unknown" ? ".45" : "1"} stroke-dasharray=${p.state === "planned" ? "3 3" : "none"} stroke-width="1" vector-effect="non-scaling-stroke"/>` : nothing}<circle cx=${x} cy=${y} r=${radius * 0.65} fill=${neighborColor} stroke=${neighborColor} stroke-width="2" vector-effect="non-scaling-stroke"/>`)}<text x=${p.x_cm} y=${p.y_cm - radius * 1.5} font-size=${radius * 1.2} fill="var(--primary-text-color,#222)">${this.name(p.plant_id)} (${p.plant_count})${status === "bad" ? " ✕" : status === "good" ? " ✓" : ""}</text></g>`;
-        })}
-        ${this.editable && this.tool === "select" && !this.placementActive ? l.outline.map(([x, y], i) => svg`<circle data-vertex=${i} cx=${x} cy=${y} r=${radius * 0.65} fill=${i === this.corner ? "#efaa30" : "white"} stroke="#3e8254" stroke-width="2" vector-effect="non-scaling-stroke"><title>${this.t("selectedCorner")} ${i + 1}</title></circle>`) : nothing}
-        ${this.drawing.length ? svg`<polyline points=${this.drawing.map((p) => p.join(",")).join(" ")} fill="none" stroke="#cf792b" stroke-width="3" vector-effect="non-scaling-stroke"/>${this.drawing.map(([x, y]) => svg`<circle cx=${x} cy=${y} r=${radius / 2} fill="#cf792b"/>`)}` : nothing}
-      </svg>
-    </div>`;
+        <svg
+          data-tool=${this.tool}
+          class="map ${this.editable && this.tool !== "pan" ? "drawing" : ""}"
+          style=${`width:${this.zoom * 100}%;height:${this.zoom * 100}%`}
+          viewBox=${`${-pad} ${-pad} ${l.width_cm + 2 * pad} ${l.height_cm + 2 * pad}`}
+          aria-label=${this.t("scale")}
+          @pointerdown=${this.pointerDown}
+          @pointermove=${this.pointerMove}
+          @pointerup=${this.pointerUp}
+          @pointercancel=${this.pointerUp}
+        >
+          <defs>
+            <pattern
+              id="bed-grid"
+              width="10"
+              height="10"
+              patternUnits="userSpaceOnUse"
+            >
+              <path
+                d="M10 0H0V10"
+                fill="none"
+                stroke="var(--divider-color,#d0d9cc)"
+                stroke-width=".4"
+              />
+            </pattern>
+          </defs>
+          <rect
+            x="0"
+            y="0"
+            width=${l.width_cm}
+            height=${l.height_cm}
+            fill="url(#bed-grid)"
+          />
+          <path
+            d=${path(l)}
+            fill="var(--gp-accent,#3e8254)"
+            fill-opacity=".14"
+            fill-rule="evenodd"
+            stroke="var(--gp-accent,#3e8254)"
+            stroke-width="2"
+            vector-effect="non-scaling-stroke"
+          />
+          ${ticks.map((v) => svg`<text x=${v * l.width_cm} y=${-pad / 3} text-anchor="middle" font-size=${pad * 0.3}>${Math.round(v * l.width_cm)}</text><text x=${-pad / 3} y=${v * l.height_cm} text-anchor="end" font-size=${pad * 0.3}>${Math.round(v * l.height_cm)}</text>`)}
+          ${relations.map((w) => {
+            const a = plantingData(entries.find((e) => e.id === w.ids[0])!),
+              b = plantingData(entries.find((e) => e.id === w.ids[1])!);
+            return neighborSegments(a, b, l.neighbor_distance_cm).map(
+              ([x, y]) =>
+                svg`<line x1=${x[0]} y1=${x[1]} x2=${y[0]} y2=${y[1]} stroke=${w.kind === "good" ? "#32834b" : "#c04437"} stroke-width="2" stroke-dasharray="5 3" vector-effect="non-scaling-stroke" pointer-events="none"><title>${this.t(w.kind === "good" ? "good" : "bad")}: ${w.detail}</title></line>`,
+            );
+          })}
+          ${entries.map((e) => {
+            const p = plantingData(e),
+              color = this.plantColor(p.plant_id);
+            const related = relations.filter((w) => w.ids.includes(e.id));
+            const status = related.some((w) => w.kind === "bad")
+              ? "bad"
+              : related.some((w) => w.kind === "good")
+                ? "good"
+                : "unknown";
+            const neighborColor =
+              status === "bad"
+                ? "#c04437"
+                : status === "good"
+                  ? "#32834b"
+                  : color;
+            return svg`<g data-neighbor-status=${status} data-entry=${e.id} tabindex="0" role="button" aria-label=${`${this.name(p.plant_id)} · ${p.plant_count} · ${this.date(p.start_date)} – ${this.date(p.end_date)}`} @keydown=${(
+              ev: KeyboardEvent,
+            ) => {
+              if (ev.key === "Enter" || ev.key === " ") {
+                ev.preventDefault();
+                const original = this.entries.find((x) => x.id === e.id);
+                if (original) this.select(original);
+              }
+            }} style="cursor:grab"><title>${this.name(p.plant_id)} · ${this.date(p.start_date)} – ${this.date(p.end_date)} · ${p.notes ?? ""}</title>${centers(p).map(([x, y], index) => svg`<g data-plant-index=${index}>${this.showSpacing ? svg`<ellipse cx=${x} cy=${y} rx=${p.spacing_cm / 2} ry=${p.row_spacing_cm / 2} pointer-events="none" fill=${color} fill-opacity=".12" stroke=${neighborColor} stroke-opacity=${status === "unknown" ? ".45" : "1"} stroke-dasharray=${p.state === "planned" ? "3 3" : "none"} stroke-width="1" vector-effect="non-scaling-stroke"/>` : nothing}<circle cx=${x} cy=${y} r=${dotRadius} fill=${color} stroke=${neighborColor} stroke-width="2" vector-effect="non-scaling-stroke"/><text x=${x} y=${y + dotRadius * 0.35} font-size=${dotRadius * 1.25} text-anchor="middle" fill="white">${this.entryNumber(e.id)}</text></g>`)}</g>`;
+          })}
+          ${this.editable && this.tool === "select" && !this.placementActive ? l.outline.map(([x, y], i) => svg`<circle data-vertex=${i} cx=${x} cy=${y} r=${radius * 0.65} fill=${i === this.corner ? "#efaa30" : "white"} stroke="#3e8254" stroke-width="2" vector-effect="non-scaling-stroke"><title>${this.t("selectedCorner")} ${i + 1}</title></circle>`) : nothing}
+          ${this.drawing.length ? svg`<polyline points=${this.drawing.map((p) => p.join(",")).join(" ")} fill="none" stroke="#cf792b" stroke-width="3" vector-effect="non-scaling-stroke"/>${this.drawing.map(([x, y]) => svg`<circle cx=${x} cy=${y} r=${radius / 2} fill="#cf792b"/>`)}` : nothing}
+        </svg>
+      </div>
+      <ol class="map-key">
+        ${[...entries]
+          .sort((a, b) => this.entryNumber(a.id) - this.entryNumber(b.id))
+          .map((e) => {
+            const p = plantingData(e);
+            return html`<li>
+              <button
+                @click=${() => {
+                  const record = this.entries.find((r) => r.id === e.id);
+                  if (record) this.select(record);
+                }}
+                ?disabled=${this.busy || e.id === "draft"}
+              >
+                <span style=${`color:${this.plantColor(p.plant_id)}`}>●</span>
+                <b>${this.entryNumber(e.id)}.</b>
+                ${this.name(p.plant_id)}${p.variety_id ? ` · ${this.name(p.variety_id, "varieties")}` : ""}
+                × ${p.plant_count}<small
+                  >${this.date(p.start_date)} – ${this.date(p.end_date)}</small
+                >
+              </button>
+            </li>`;
+          })}
+      </ol>`;
+  }
+  private entryNumber(id: string): number {
+    const index = this.season.findIndex((e) => e.id === id);
+    return index < 0 ? this.season.length + 1 : index + 1;
+  }
+  private setZoom(next: number): void {
+    const v = this.renderRoot.querySelector<HTMLElement>(".viewport");
+    const ratio = next / this.zoom;
+    const center: Point = v
+      ? [
+          (v.scrollLeft + v.clientWidth / 2) * ratio - v.clientWidth / 2,
+          (v.scrollTop + v.clientHeight / 2) * ratio - v.clientHeight / 2,
+        ]
+      : [0, 0];
+    this.zoom = next;
+    void this.updateComplete.then(() => {
+      if (v) {
+        v.scrollLeft = center[0];
+        v.scrollTop = center[1];
+      }
+    });
+  }
+  private plantColor(id: string): string {
+    let hash = 0;
+    for (const c of id) hash = (hash * 31 + c.charCodeAt(0)) | 0;
+    return `hsl(${Math.abs(hash) % 360} 45% 38%)`;
   }
   private number(
     label: keyof typeof de,
@@ -1039,7 +1169,12 @@ export class BedPlanner extends LitElement {
                     );
                   }}
                 >
-                  ${choices.map((c, i) => html`<option value=${i}>${c.activities.map((a) => label(this.language, a)).join(" / ")} · ${this.date(c.start)} – ${this.date(c.end)}</option>`)}
+                  ${alphabeticalOptions(
+                    html`
+                      ${choices.map((c, i) => html`<option value=${i} .selected=${i === this.periodChoice}>${c.activities.map((a) => label(this.language, a)).join(" / ")} · ${this.date(c.start)} – ${this.date(c.end)}</option>`)}
+                    `,
+                    this.language,
+                  )}
                 </select></label
               ><button
                 type="button"
@@ -1085,7 +1220,12 @@ export class BedPlanner extends LitElement {
                       ?disabled=${!this.editable || this.busy}
                       @change=${(e: Event) => this.field("plant_id", (e.target as HTMLSelectElement).value)}
                     >
-                      ${this.tables.plants.filter((e) => !e.data.archived || e.id === p.plant_id).map((e) => html`<option value=${e.id}>${text(e, "name")}</option>`)}
+                      ${alphabeticalOptions(
+                        html`
+                          ${this.tables.plants.filter((e) => !e.data.archived || e.id === p.plant_id).map((e) => html`<option value=${e.id} .selected=${e.id === p.plant_id}>${text(e, "name")}</option>`)}
+                        `,
+                        this.language,
+                      )}
                     </select></label
                   >
                   <label
@@ -1095,8 +1235,15 @@ export class BedPlanner extends LitElement {
                       ?disabled=${!this.editable || this.busy}
                       @change=${(e: Event) => this.field("variety_id", (e.target as HTMLSelectElement).value)}
                     >
-                      <option value="">${this.t("none")}</option>
-                      ${this.tables.varieties.filter((e) => e.data.plant_id === p.plant_id).map((e) => html`<option value=${e.id}>${text(e, "name")}</option>`)}
+                      ${alphabeticalOptions(
+                        html`
+                          <option value="" .selected=${!p.variety_id}>
+                            ${this.t("none")}
+                          </option>
+                          ${this.tables.varieties.filter((e) => e.data.plant_id === p.plant_id).map((e) => html`<option value=${e.id} .selected=${e.id === p.variety_id}>${text(e, "name")}</option>`)}
+                        `,
+                        this.language,
+                      )}
                     </select></label
                   >
                   ${this.number("count", p.plant_count, (n) => this.field("plant_count", n), 1, 200)}${this.number("columns", p.columns, (n) => this.field("columns", n), 1, p.plant_count)}
@@ -1132,7 +1279,12 @@ export class BedPlanner extends LitElement {
                         ?disabled=${!this.editable || this.busy}
                         @change=${(e: Event) => this.field("state", (e.target as HTMLSelectElement).value)}
                       >
-                        ${(["planned", "planted", "completed"] as const).map((v) => html`<option value=${v}>${this.t(v)}</option>`)}
+                        ${alphabeticalOptions(
+                          html`
+                            ${(["planned", "planted", "completed"] as const).map((v) => html`<option value=${v} .selected=${v === p.state}>${this.t(v)}</option>`)}
+                          `,
+                          this.language,
+                        )}
                       </select></label
                     >
                     <label
@@ -1142,8 +1294,15 @@ export class BedPlanner extends LitElement {
                         ?disabled=${!this.editable || this.busy}
                         @change=${(e: Event) => this.field("cultivation_id", (e.target as HTMLSelectElement).value)}
                       >
-                        <option value="">${this.t("none")}</option>
-                        ${this.tables.cultivations.filter((e) => e.data.plant_id === p.plant_id && (e.data.variety_id ?? "") === (p.variety_id ?? "") && e.data.location_id === this.bed).map((e) => html`<option value=${e.id}>${text(e, "date")} · ${this.name(p.plant_id)}</option>`)}
+                        ${alphabeticalOptions(
+                          html`
+                            <option value="" .selected=${!p.cultivation_id}>
+                              ${this.t("none")}
+                            </option>
+                            ${this.tables.cultivations.filter((e) => e.data.plant_id === p.plant_id && (e.data.variety_id ?? "") === (p.variety_id ?? "") && e.data.location_id === this.bed).map((e) => html`<option value=${e.id} .selected=${e.id === p.cultivation_id}>${text(e, "date")} · ${this.name(p.plant_id)}</option>`)}
+                          `,
+                          this.language,
+                        )}
                       </select></label
                     >
                   </div>
@@ -1356,7 +1515,12 @@ export class BedPlanner extends LitElement {
               else this.requestUpdate();
             }}
           >
-            ${this.tables.locations.filter((e) => !e.data.archived || e.id === this.bed).map((e) => html`<option value=${e.id}>${text(e, "name")}</option>`)}
+            ${alphabeticalOptions(
+              html`
+                ${this.tables.locations.filter((e) => !e.data.archived || e.id === this.bed).map((e) => html`<option value=${e.id} .selected=${e.id === this.bed}>${text(e, "name")}</option>`)}
+              `,
+              this.language,
+            )}
           </select></label
         ><label
           >${this.t("year")}<input
@@ -1377,8 +1541,15 @@ export class BedPlanner extends LitElement {
               this.month = Number((e.target as HTMLSelectElement).value);
             }}
           >
-            <option value="0">${this.t("allYear")}</option>
-            ${months.map((m, i) => html`<option value=${i + 1}>${m}</option>`)}
+            ${alphabeticalOptions(
+              html`
+                <option value="0" .selected=${this.month === 0}>
+                  ${this.t("allYear")}
+                </option>
+                ${months.map((m, i) => html`<option value=${i + 1} .selected=${this.month === i + 1}>${m}</option>`)}
+              `,
+              this.language,
+            )}
           </select></label
         >
       </div>
@@ -1394,7 +1565,7 @@ export class BedPlanner extends LitElement {
               ${((area(l.outline) - l.holes.reduce((s, h) => s + area(h), 0)) / 10000).toLocaleString(this.language, { maximumFractionDigits: 2 })}
               m²</span
             ><label
-              >${this.t("zoom")}<input
+              >${this.t("zoom")} ${Math.round(this.zoom * 100)}%<input
                 aria-label=${this.t("zoom")}
                 type="range"
                 min="0.5"
@@ -1402,7 +1573,7 @@ export class BedPlanner extends LitElement {
                 step="0.25"
                 .value=${String(this.zoom)}
                 @input=${(e: Event) => {
-                  this.zoom = Number((e.target as HTMLInputElement).value);
+                  this.setZoom(Number((e.target as HTMLInputElement).value));
                 }}
             /></label>
           </div>
@@ -1420,8 +1591,31 @@ export class BedPlanner extends LitElement {
               : nothing
           }${this.drawingGuidance()}
           ${this.editable && !this.isDrawing ? html`<div class="shape-save"><button class="primary" @click=${() => this.save("bed_layouts", l, this.layoutDraft ? this.layoutBase : this.record)} ?disabled=${this.busy || this.draftDirty || (!this.layoutDirty && !!this.record)}>${this.t("saveShape")}</button>${this.layoutDirty ? html`<span role="status">${this.t("unsavedShape")}</span>` : nothing}</div>` : nothing}
-          ${this.map()} ${this.placementControls()}
-          <p class="neighbor-legend">${this.t("neighborLegend")}</p>
+          <div class="buttons">
+            <button
+              @click=${() => {
+                this.zoom = 1;
+                const v =
+                  this.renderRoot.querySelector<HTMLElement>(".viewport");
+                if (v) {
+                  v.scrollLeft = 0;
+                  v.scrollTop = 0;
+                }
+              }}
+            >
+              ${this.t("fitView")}</button
+            ><label class="check"
+              ><input
+                type="checkbox"
+                .checked=${this.moveSingle}
+                @change=${(e: Event) => {
+                  this.moveSingle = (e.target as HTMLInputElement).checked;
+                }}
+              />${this.t("moveSingle")}</label
+            >
+          </div>
+          ${this.placementControls()} ${this.map()}
+          <p class="neighbor-legend">${this.t("colorLegend")}</p>
           ${!this.placementActive ? this.neighborFeedback() : nothing}
           <p class="muted">
             ${this.t(this.tool === "select" ? "moveHint" : "drawHint")}
@@ -1778,12 +1972,10 @@ export class BedPlanner extends LitElement {
       margin: 6px 0;
       font-size: 13px;
     }
-    .canvas:has(.placement-controls) .viewport {
-      max-height: 48dvh;
-    }
+
     .placement-controls {
       position: sticky;
-      bottom: 8px;
+      top: 8px;
       z-index: 8;
       border: 2px solid var(--gp-accent, #326c49);
       background: var(--card-background-color, #fff);
@@ -1889,22 +2081,55 @@ export class BedPlanner extends LitElement {
       padding: 0;
     }
     .viewport {
-      overflow: auto;
-      max-height: 65vh;
+      overflow: hidden;
+      height: auto;
+      aspect-ratio: var(--bed-ratio, 2);
+      min-height: 180px;
+      max-height: 52dvh;
       border-radius: 12px;
       background: var(--secondary-background-color, #f4f7f1);
       margin-top: 14px;
-      overscroll-behavior: contain;
+      overscroll-behavior-x: contain;
+      overscroll-behavior-y: auto;
     }
     .map {
       display: block;
       max-width: none;
       touch-action: pan-x pan-y;
-      min-height: 180px;
+      min-height: 0;
     }
     .map.drawing {
+      touch-action: pan-y;
+    }
+    .map[data-tool="pan"],
+    .map[data-tool="freehand"],
+    .map[data-tool="outline"],
+    .map[data-tool="hole"] {
       touch-action: none;
     }
+    .map [data-plant-index],
+    .map [data-vertex] {
+      touch-action: none;
+    }
+    .map.drawing:has([data-entry]:active),
+    .map.drawing:has([data-vertex]:active) {
+      touch-action: none;
+    }
+    .map-key {
+      list-style: none;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 6px;
+    }
+    .map-key button {
+      width: 100%;
+      text-align: left;
+    }
+    .map-key small {
+      display: block;
+    }
+
     .map:has([data-vertex]:active),
     .map:has([data-entry]:active) {
       touch-action: none;
@@ -2025,7 +2250,7 @@ export class BedPlanner extends LitElement {
         min-height: 44px;
       }
       .map {
-        min-height: 160px;
+        min-height: 0;
       }
       tr > th:first-child {
         min-width: 125px;

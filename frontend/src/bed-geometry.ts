@@ -26,6 +26,7 @@ export type Planting = {
   state: "planned" | "planted" | "completed";
   notes?: string;
   family_snapshot?: string;
+  offsets_cm?: Point[];
 };
 export const layoutData = (e: Entity): Layout => e.data as unknown as Layout;
 export const plantingData = (e: Entity): Planting =>
@@ -80,9 +81,38 @@ export const usable = (p: Point, l: Layout): boolean =>
   inside(p, l.outline) && !l.holes.some((h) => inside(p, h));
 export const centers = (p: Planting): Point[] =>
   Array.from({ length: p.plant_count }, (_, i) => [
-    p.x_cm + (i % p.columns) * p.spacing_cm,
-    p.y_cm + Math.floor(i / p.columns) * p.row_spacing_cm,
+    p.x_cm + (i % p.columns) * p.spacing_cm + (p.offsets_cm?.[i]?.[0] ?? 0),
+    p.y_cm +
+      Math.floor(i / p.columns) * p.row_spacing_cm +
+      (p.offsets_cm?.[i]?.[1] ?? 0),
   ]);
+/** Every affected pair, not just group origins; radius is in real centimetres. */
+export function neighborSegments(
+  a: Planting,
+  b: Planting,
+  radius: number,
+): [Point, Point][] {
+  if (!overlaps(a, b)) return [];
+  return centers(a).flatMap((x) =>
+    centers(b)
+      .filter((y) => Math.hypot(x[0] - y[0], x[1] - y[1]) <= radius)
+      .map((y) => [x, y] as [Point, Point]),
+  );
+}
+export function moveIndividual(
+  p: Planting,
+  index: number,
+  position: Point,
+): Planting {
+  const offsets = Array.from({ length: p.plant_count }, (_, i): Point => [
+    ...(p.offsets_cm?.[i] ?? [0, 0]),
+  ]);
+  offsets[index] = [
+    position[0] - p.x_cm - (index % p.columns) * p.spacing_cm,
+    position[1] - p.y_cm - Math.floor(index / p.columns) * p.row_spacing_cm,
+  ];
+  return { ...p, offsets_cm: offsets };
+}
 export const overlaps = (a: Planting, b: Planting): boolean =>
   a.start_date <= b.end_date && b.start_date <= a.end_date;
 export function preset(kind: string, w: number, h: number): Point[] {

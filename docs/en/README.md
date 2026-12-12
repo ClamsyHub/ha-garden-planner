@@ -8,7 +8,7 @@ Local garden calendar for sowing, planting, care, fertilizing, pruning and harve
 [Source](https://github.com/ClamsyHub/ha-garden-planner) is public. Not a stable 1.0
 release. Available in the official HACS community catalog. [Publication evidence](../publication.md).
 
-**New in v0.1.23:** Manage shared plant categories in Settings. Renames preserve assignments; deletion lists dependent plants and remains blocked until reassigned. Forms, filters and AI use the catalog. Schema 6 migrates existing categories after an automatic database backup. [Release and backup notes](../releases/v0.1.23.md) · [Category management](../plant-categories.md).
+**New in v0.1.24:** Improved bed planning with individual plant positions, complete neighbor lines, numbered keys and a colour legend. Alphabetical dropdowns and cultivations; photos prefer the latest journal image, then cultivation, variety and plant images. Schema 6 is unchanged. [Release and backup notes](../releases/v0.1.24.md).
 
 ## Interface and features
 

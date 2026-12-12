@@ -601,6 +601,9 @@
     "allYear": "Hela året",
     "family": "Växtfamilj",
     "edit": "Redigera",
-    "shortHelp": "Former och positioner använder riktiga centimeter; zoom ändrar endast vyn. Varje boende har sitt eget datumintervall och bevaras över år."
+    "shortHelp": "Former och positioner använder riktiga centimeter; zoom ändrar endast vyn. Varje boende har sitt eget datumintervall och bevaras över år.",
+    "fitView": "Anpassa bädd",
+    "moveSingle": "Flytta enskilda plantor",
+    "colorLegend": "Punktfärg: växtart (nummer → lista). Grönt/rött: bra/dåliga grannar. Ovaler: utrymmesbehov. Streckat: planerat; heldraget: planterat/avslutat."
   }
 }

@@ -2,7 +2,7 @@
 
 [Projektübersicht](../../README.md) · [English](../en/README.md)
 
-## Stand dieser Dokumentation: v0.1.23
+## Stand dieser Dokumentation: v0.1.24
 
 Backend, Oberfläche und native HA-Anbindung sind implementiert. Die Integration
 registriert ihr Seitenleisten-Panel automatisch und stellt fünf Zählsensoren
@@ -232,3 +232,5 @@ Bilder lassen sich durch Antippen bildschirmfüllend öffnen und durch erneutes
 Antippen, × oder Escape schließen. Ansicht und Scrollposition bleiben erhalten.
 
 Ab v0.1.23 lassen sich unter **Einstellungen → Pflanzenkategorien** Kategorien anlegen, umbenennen und nach Neuzuordnung der betroffenen Pflanzen löschen. Schema 6 übernimmt vorhandene Kategorien; auch leere Kategorien sind in JSON-/CSV-Exporten enthalten. Vor dem Update eine vollständige HA-Sicherung erstellen. [Kategorienverwaltung und Migration](../plant-categories.md) · [Updatehinweise](../releases/v0.1.23.md).
+
+Ab v0.1.24 bietet der Beetplan individuelle Pflanzenpositionen, vollständige Nachbarschaftslinien, nummerierte Listen und eine Farbenlegende. Auswahlfelder und aktuelle Kulturen werden alphabetisch sortiert. Kulturbilder verwenden zuerst das neueste Tagebuchfoto, danach das eigene Kulturbild, Sortenbild oder Pflanzenbild. [Update und Datensicherung](../releases/v0.1.24.md).

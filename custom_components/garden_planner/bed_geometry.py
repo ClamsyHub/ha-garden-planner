@@ -121,6 +121,15 @@ def validate_plan_data(table: str, data: dict[str, Any]) -> None:
         numeric(data.get("x_cm"), 0, 10000)
         numeric(data.get("y_cm"), 0, 10000)
         count = numeric(data.get("plant_count"), 1, 200, integer=True)
+        offsets = data.get("offsets_cm")
+        if offsets is not None:
+            if not isinstance(offsets, list) or len(offsets) != count:
+                raise ValueError("Expected one offset per plant.")
+            for point in offsets:
+                if not isinstance(point, list) or len(point) != 2:
+                    raise ValueError("Expected a pair of plant offsets.")
+                for coordinate in point:
+                    numeric(coordinate, -10000, 10000)
         numeric(data.get("columns"), 1, min(200, count), integer=True)
         numeric(data.get("spacing_cm"), 1, 1000)
         numeric(data.get("row_spacing_cm"), 1, 1000)
@@ -140,8 +149,12 @@ def validate_plan_data(table: str, data: dict[str, Any]) -> None:
 def centers(data: dict[str, Any]) -> list[Point]:
     return [
         (
-            data["x_cm"] + i % data["columns"] * data["spacing_cm"],
-            data["y_cm"] + i // data["columns"] * data["row_spacing_cm"],
+            data["x_cm"]
+            + i % data["columns"] * data["spacing_cm"]
+            + (data.get("offsets_cm") or [[0, 0]] * data["plant_count"])[i][0],
+            data["y_cm"]
+            + i // data["columns"] * data["row_spacing_cm"]
+            + (data.get("offsets_cm") or [[0, 0]] * data["plant_count"])[i][1],
         )
         for i in range(data["plant_count"])
     ]

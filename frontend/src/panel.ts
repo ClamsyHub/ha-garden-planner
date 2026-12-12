@@ -1,3 +1,4 @@
+import { alphabeticalOptions } from "./select-options";
 import { categoryLabel, categoryOptions } from "./categories";
 import {
   languageNames,
@@ -1203,14 +1204,19 @@ export class GardenPlannerPanel extends LitElement {
               ?disabled=${field.disabled || this.busy}
               @change=${input}
             >
-              <option
-                value=""
-                ?disabled=${field.required}
-                .selected=${value === "" || value === undefined || value === null}
-              >
-                ${this.tr("optional")}
-              </option>
-              ${field.options?.map((option) => html`<option value=${option.value} .selected=${String(value ?? "") === option.value}>${option.label}</option>`)}
+              ${alphabeticalOptions(
+                html`
+                  <option
+                    value=""
+                    ?disabled=${field.required}
+                    .selected=${value === "" || value === undefined || value === null}
+                  >
+                    ${this.tr("optional")}
+                  </option>
+                  ${field.options?.map((option) => html`<option value=${option.value} .selected=${String(value ?? "") === option.value}>${option.label}</option>`)}
+                `,
+                this.language,
+              )}
             </select>`
           : field.type === "textarea"
             ? html`<textarea
@@ -1273,6 +1279,53 @@ export class GardenPlannerPanel extends LitElement {
       input.value = "";
     }
   }
+  private cultureImageSource(culture: Entity):
+    | {
+        record: Entity;
+        table: "cultivation_journal" | "cultivations" | "varieties" | "plants";
+      }
+    | undefined {
+    const hasImage = (e: Entity | undefined): boolean =>
+      !!e &&
+      (!!e.image_present ||
+        text(e, "image_data").startsWith("data:image/png;base64,"));
+    const journalPhoto = this.tables.cultivation_journal
+      .filter((e) => text(e, "cultivation_id") === culture.id && hasImage(e))
+      .sort(
+        (a, b) =>
+          text(b, "date").localeCompare(text(a, "date")) ||
+          b.created_at.localeCompare(a.created_at) ||
+          b.id.localeCompare(a.id),
+      )[0];
+    if (journalPhoto)
+      return { record: journalPhoto, table: "cultivation_journal" };
+    if (hasImage(culture)) return { record: culture, table: "cultivations" };
+    const variety = this.tables.varieties.find(
+      (v) =>
+        v.id === text(culture, "variety_id") &&
+        v.data.plant_id === culture.data.plant_id,
+    );
+    if (variety && hasImage(variety))
+      return { record: variety, table: "varieties" };
+    const plant = this.tables.plants.find(
+      (p) => p.id === text(culture, "plant_id"),
+    );
+    return plant && hasImage(plant)
+      ? { record: plant, table: "plants" }
+      : undefined;
+  }
+  private compareCultures(a: Entity, b: Entity): number {
+    const names = this.plantName(a).localeCompare(
+      this.plantName(b),
+      this.language,
+      { numeric: true, sensitivity: "base" },
+    );
+    return (
+      names ||
+      text(a, "date").localeCompare(text(b, "date")) ||
+      a.id.localeCompare(b.id)
+    );
+  }
   private plantImage(
     record: Entity,
     className = "plant-photo",
@@ -1283,6 +1336,11 @@ export class GardenPlannerPanel extends LitElement {
       | "cultivation_journal"
       | "cultivation_events" = "plants",
   ): TemplateResult {
+    if (table === "cultivations") {
+      const source = this.cultureImageSource(record);
+      if (source && source.table !== "cultivations")
+        return this.plantImage(source.record, className, source.table);
+    }
     if (record.image_present)
       return html`<garden-journal-photo
         class=${className}
@@ -1649,22 +1707,32 @@ export class GardenPlannerPanel extends LitElement {
         </summary>
         <div class="multi-filter-options">
           <p class="muted">${this.tr("multiFilterHint")}</p>
-          ${values.map(
-            (value) =>
-              html`<label class="check"
-                ><input
-                  type="checkbox"
-                  .checked=${selected.includes(value)}
-                  @change=${(event: Event) => {
-                    const next = (event.target as HTMLInputElement).checked
-                      ? [...selected, value]
-                      : selected.filter((item) => item !== value);
-                    if (kind === "category") this.calendarCategories = next;
-                    else this.calendarActivities = next;
-                  }}
-                />${kind === "category" ? this.categoryLabel(value) : this.lab(value)}</label
-              >`,
-          )}
+          ${[...values]
+            .sort((a, b) =>
+              (kind === "category"
+                ? this.categoryLabel(a)
+                : this.lab(a)
+              ).localeCompare(
+                kind === "category" ? this.categoryLabel(b) : this.lab(b),
+                this.language,
+              ),
+            )
+            .map(
+              (value) =>
+                html`<label class="check"
+                  ><input
+                    type="checkbox"
+                    .checked=${selected.includes(value)}
+                    @change=${(event: Event) => {
+                      const next = (event.target as HTMLInputElement).checked
+                        ? [...selected, value]
+                        : selected.filter((item) => item !== value);
+                      if (kind === "category") this.calendarCategories = next;
+                      else this.calendarActivities = next;
+                    }}
+                  />${kind === "category" ? this.categoryLabel(value) : this.lab(value)}</label
+                >`,
+            )}
           <button
             type="button"
             @click=${() => {
@@ -1704,8 +1772,13 @@ export class GardenPlannerPanel extends LitElement {
                     this.category = (e.target as HTMLSelectElement).value;
                   }}
                 >
-                  <option value="">${this.tr("allCategories")}</option>
-                  ${this.categories.map((c) => html`<option value=${c} .selected=${this.category === c}>${this.categoryLabel(c)}</option>`)}
+                  ${alphabeticalOptions(
+                    html`
+                      <option value="">${this.tr("allCategories")}</option>
+                      ${this.categories.map((c) => html`<option value=${c} .selected=${this.category === c}>${this.categoryLabel(c)}</option>`)}
+                    `,
+                    this.language,
+                  )}
                 </select></label
               >
               <label
@@ -1715,8 +1788,13 @@ export class GardenPlannerPanel extends LitElement {
                     this.method = (e.target as HTMLSelectElement).value;
                   }}
                 >
-                  <option value="">${this.tr("allMethods")}</option>
-                  ${["direct", "indoors", "transplant"].map((value) => html`<option value=${value} .selected=${this.method === value}>${this.lab(value)}</option>`)}
+                  ${alphabeticalOptions(
+                    html`
+                      <option value="">${this.tr("allMethods")}</option>
+                      ${["direct", "indoors", "transplant"].map((value) => html`<option value=${value} .selected=${this.method === value}>${this.lab(value)}</option>`)}
+                    `,
+                    this.language,
+                  )}
                 </select></label
               >
             `
@@ -1729,10 +1807,17 @@ export class GardenPlannerPanel extends LitElement {
                     this.sort = (e.target as HTMLSelectElement).value;
                   }}
                 >
-                  <option value="name">${this.tr("alphabetical")}</option>
-                  <option value="next" .selected=${this.sort === "next"}>
-                    ${this.tr("nextSowing")}
-                  </option>
+                  ${alphabeticalOptions(
+                    html`
+                      <option value="name" .selected=${this.sort === "name"}>
+                        ${this.tr("alphabetical")}
+                      </option>
+                      <option value="next" .selected=${this.sort === "next"}>
+                        ${this.tr("nextSowing")}
+                      </option>
+                    `,
+                    this.language,
+                  )}
                 </select></label
               ><label class="check"
                 ><input
@@ -2176,17 +2261,31 @@ export class GardenPlannerPanel extends LitElement {
                           .value as "all" | "visible" | "hidden";
                       }}
                     >
-                      <option value="all">
-                        ${this.tr("monthlyAll")} (${windows.length})
-                      </option>
-                      <option value="visible">
-                        ${this.tr("monthlyVisible")}
-                        (${windows.filter((w) => !hidden.has(w.id)).length})
-                      </option>
-                      <option value="hidden">
-                        ${this.tr("monthlyHidden")}
-                        (${windows.filter((w) => hidden.has(w.id)).length})
-                      </option>
+                      ${alphabeticalOptions(
+                        html`
+                          <option
+                            value="all"
+                            .selected=${this.monthlyFilter === "all"}
+                          >
+                            ${this.tr("monthlyAll")} (${windows.length})
+                          </option>
+                          <option
+                            value="visible"
+                            .selected=${this.monthlyFilter === "visible"}
+                          >
+                            ${this.tr("monthlyVisible")}
+                            (${windows.filter((w) => !hidden.has(w.id)).length})
+                          </option>
+                          <option
+                            value="hidden"
+                            .selected=${this.monthlyFilter === "hidden"}
+                          >
+                            ${this.tr("monthlyHidden")}
+                            (${windows.filter((w) => hidden.has(w.id)).length})
+                          </option>
+                        `,
+                        this.language,
+                      )}
                     </select></label
                   >
                   <small class="muted"
@@ -2609,7 +2708,12 @@ export class GardenPlannerPanel extends LitElement {
                       ).value;
                     }}
                   >
-                    ${plants.map((p) => html`<option value=${p.id} .selected=${p.id === plant.id}>${text(p, "name")}</option>`)}
+                    ${alphabeticalOptions(
+                      html`
+                        ${plants.map((p) => html`<option value=${p.id} .selected=${p.id === plant.id}>${text(p, "name")}</option>`)}
+                      `,
+                      this.language,
+                    )}
                   </select></label
                 >${this.editable ? html`<button class="primary" @click=${() => this.beginNeighbors(plant)}>${this.tr("editNeighbors")}</button>` : nothing}
               </div>
@@ -3036,7 +3140,7 @@ export class GardenPlannerPanel extends LitElement {
   }
   private renderGardenMode(): TemplateResult {
     const cultures = [...this.tables.cultivations].sort((a, b) =>
-      text(b, "date").localeCompare(text(a, "date")),
+      this.compareCultures(a, b),
     );
     const culture =
       cultures.find((c) => c.id === this.gardenCulture) ||
@@ -3057,7 +3161,12 @@ export class GardenPlannerPanel extends LitElement {
                       ).value;
                     }}
                   >
-                    ${cultures.map((c) => html`<option value=${c.id} .selected=${c.id === culture.id}>${this.plantName(c)} · ${text(c, "date")} · ${this.nameFor(text(c, "location_id"), "locations")}</option>`)}
+                    ${alphabeticalOptions(
+                      html`
+                        ${cultures.map((c) => html`<option value=${c.id} .selected=${c.id === culture.id}>${this.plantName(c)} · ${text(c, "date")} · ${this.nameFor(text(c, "location_id"), "locations")}</option>`)}
+                      `,
+                      this.language,
+                    )}
                   </select></label
                 >
                 <h3>${this.plantName(culture)}</h3>
@@ -3125,8 +3234,13 @@ export class GardenPlannerPanel extends LitElement {
             this[key] = (e.target as HTMLSelectElement).value;
           }}
         >
-          <option value="">${this.tr("allValues")}</option>
-          ${items.map((i) => html`<option value=${i.id} .selected=${i.id === this[key]}>${i.name}</option>`)}
+          ${alphabeticalOptions(
+            html`
+              <option value="">${this.tr("allValues")}</option>
+              ${items.map((i) => html`<option value=${i.id} .selected=${i.id === this[key]}>${i.name}</option>`)}
+            `,
+            this.language,
+          )}
         </select></label
       >`;
     const contextOptions = (key: string, name: string) => {
@@ -3160,7 +3274,12 @@ export class GardenPlannerPanel extends LitElement {
                 .value as HarvestBy;
             }}
           >
-            ${(["plant", "variety", "location", "year", "culture"] as HarvestBy[]).map((by) => html`<option value=${by} .selected=${this.harvestBy === by}>${this.tr("group_" + by)}</option>`)}
+            ${alphabeticalOptions(
+              html`
+                ${(["plant", "variety", "location", "year", "culture"] as HarvestBy[]).map((by) => html`<option value=${by} .selected=${this.harvestBy === by}>${this.tr("group_" + by)}</option>`)}
+              `,
+              this.language,
+            )}
           </select></label
         >
         ${choice(
@@ -3240,8 +3359,13 @@ export class GardenPlannerPanel extends LitElement {
               this.seedFilter = (e.target as HTMLSelectElement).value;
             }}
           >
-            <option value="">${this.tr("seedAll")}</option>
-            ${states.map((state) => html`<option value=${state}>${this.tr("seed_" + state)}</option>`)}
+            ${alphabeticalOptions(
+              html`
+                <option value="">${this.tr("seedAll")}</option>
+                ${states.map((state) => html`<option value=${state} .selected=${this.seedFilter === state}>${this.tr("seed_" + state)}</option>`)}
+              `,
+              this.language,
+            )}
           </select></label
         >
       </div>
@@ -3763,6 +3887,7 @@ export class GardenPlannerPanel extends LitElement {
   private renderCultureCard(culture: Entity): TemplateResult {
     const snapshot = culture.data.snapshot as
       { plant?: Data; variety?: Data } | undefined;
+    const imageSource = this.cultureImageSource(culture);
     return html`<article class="plant catalog-card culture-card">
       <div class="catalog-card-heading">
         ${this.plantImage(culture, "plant-photo", "cultivations")}
@@ -3779,6 +3904,7 @@ export class GardenPlannerPanel extends LitElement {
           </h2>
           <i>${String(snapshot?.plant?.botanical_name || "")}</i
           ><span class="badge">${this.lab(this.status(culture))}</span>
+          ${imageSource ? html`<small class="culture-image-source muted">${this.tr("imagePreview")}: ${imageSource.table === "cultivation_journal" ? `${this.tr("cultureJournal")} · ${formatDate(text(imageSource.record, "date"), this.language)}` : this.lab(imageSource.table === "varieties" ? "variety_id" : imageSource.table === "plants" ? "plant_id" : "cultivation_id")}${["varieties", "plants"].includes(imageSource.table) ? ` · ${text(imageSource.record, "name")}` : ""}</small>` : nothing}
         </div>
       </div>
       <dl class="catalog-facts">
@@ -3814,13 +3940,15 @@ export class GardenPlannerPanel extends LitElement {
     </article>`;
   }
   private renderCultures(): TemplateResult {
-    const cultures = this.tables.cultivations.filter((c) =>
-      this.cultureScope === "planned"
-        ? this.status(c) === "planned"
-        : this.cultureScope === "active"
-          ? !["planned", "completed", "failed"].includes(this.status(c))
-          : !["completed", "failed"].includes(this.status(c)),
-    );
+    const cultures = this.tables.cultivations
+      .filter((c) =>
+        this.cultureScope === "planned"
+          ? this.status(c) === "planned"
+          : this.cultureScope === "active"
+            ? !["planned", "completed", "failed"].includes(this.status(c))
+            : !["completed", "failed"].includes(this.status(c)),
+      )
+      .sort((a, b) => this.compareCultures(a, b));
     if (this.cultureView === "garden")
       return html`${this.cultureTools()}${this.renderGardenMode()}`;
     if (this.cultureView === "harvest")
@@ -3835,9 +3963,29 @@ export class GardenPlannerPanel extends LitElement {
               this.cultureScope = (e.target as HTMLSelectElement).value;
             }}
           >
-            <option value="current">${this.tr("currentCultures")}</option>
-            <option value="planned">${this.tr("planned")}</option>
-            <option value="active">${this.tr("active")}</option>
+            ${alphabeticalOptions(
+              html`
+                <option
+                  value="current"
+                  .selected=${this.cultureScope === "current"}
+                >
+                  ${this.tr("currentCultures")}
+                </option>
+                <option
+                  value="planned"
+                  .selected=${this.cultureScope === "planned"}
+                >
+                  ${this.tr("planned")}
+                </option>
+                <option
+                  value="active"
+                  .selected=${this.cultureScope === "active"}
+                >
+                  ${this.tr("active")}
+                </option>
+              `,
+              this.language,
+            )}
           </select></label
         >
       </div>
@@ -3918,8 +4066,13 @@ export class GardenPlannerPanel extends LitElement {
                     this.historyPlant = (e.target as HTMLSelectElement).value;
                   }}
                 >
-                  <option value="">${this.tr("allPlants")}</option>
-                  ${this.tables.plants.map((p) => html`<option value=${p.id} .selected=${this.historyPlant === p.id}>${text(p, "name")}</option>`)}
+                  ${alphabeticalOptions(
+                    html`
+                      <option value="">${this.tr("allPlants")}</option>
+                      ${this.tables.plants.map((p) => html`<option value=${p.id} .selected=${this.historyPlant === p.id}>${text(p, "name")}</option>`)}
+                    `,
+                    this.language,
+                  )}
                 </select></label
               ><label
                 >${this.tr("year")}<select
@@ -3927,8 +4080,13 @@ export class GardenPlannerPanel extends LitElement {
                     this.historyYear = (e.target as HTMLSelectElement).value;
                   }}
                 >
-                  <option value="">${this.tr("history")}</option>
-                  ${years.map((year) => html`<option value=${year} .selected=${this.historyYear === year}>${year}</option>`)}
+                  ${alphabeticalOptions(
+                    html`
+                      <option value="">${this.tr("history")}</option>
+                      ${years.map((year) => html`<option value=${year} .selected=${this.historyYear === year}>${year}</option>`)}
+                    `,
+                    this.language,
+                  )}
                 </select></label
               >
             </div>`
@@ -5307,12 +5465,17 @@ export class GardenPlannerPanel extends LitElement {
                     );
                   }}
                 >
-                  <option value="" .selected=${!destination}>
-                    ${this.tr("noChannel")}
-                  </option>
-                  ${response.channels.filter((c) => c !== "notify.send_message").map((c) => html`<option value=${c} .selected=${destination === c}>${c}</option>`)}
-                  ${(response.notify_entities ?? []).map((n) => html`<option value=${`entity:${n.id}`} .selected=${destination === `entity:${n.id}`}>${n.name} (${n.id})</option>`)}
-                  ${destination && !response.channels.includes(destination) && !(response.notify_entities ?? []).some((n) => destination === `entity:${n.id}`) ? html`<option value=${destination} selected>${destination} · ${this.tr("missingDestination")}</option>` : nothing}
+                  ${alphabeticalOptions(
+                    html`
+                      <option value="" .selected=${!destination}>
+                        ${this.tr("noChannel")}
+                      </option>
+                      ${response.channels.filter((c) => c !== "notify.send_message").map((c) => html`<option value=${c} .selected=${destination === c}>${c}</option>`)}
+                      ${(response.notify_entities ?? []).map((n) => html`<option value=${`entity:${n.id}`} .selected=${destination === `entity:${n.id}`}>${n.name} (${n.id})</option>`)}
+                      ${destination && !response.channels.includes(destination) && !(response.notify_entities ?? []).some((n) => destination === `entity:${n.id}`) ? html`<option value=${destination} selected>${destination} · ${this.tr("missingDestination")}</option>` : nothing}
+                    `,
+                    this.language,
+                  )}
                 </select></label
               >
               ${
@@ -5425,18 +5588,23 @@ export class GardenPlannerPanel extends LitElement {
               .value=${draft.weather_entity ?? ""}
               @change=${(e: Event) => set("weather_entity", (e.target as HTMLSelectElement).value)}
             >
-              <option value="">${this.tr("weatherDisabled")}</option>
-              ${Object.entries(this.hass?.states ?? {})
-                .filter(([id]) => id.startsWith("weather."))
-                .map(
-                  ([id, state]) =>
-                    html`<option
-                      value=${id}
-                      .selected=${id === draft.weather_entity}
-                    >
-                      ${String(state.attributes.friendly_name || id)}
-                    </option>`,
-                )}
+              ${alphabeticalOptions(
+                html`
+                  <option value="">${this.tr("weatherDisabled")}</option>
+                  ${Object.entries(this.hass?.states ?? {})
+                    .filter(([id]) => id.startsWith("weather."))
+                    .map(
+                      ([id, state]) =>
+                        html`<option
+                          value=${id}
+                          .selected=${id === draft.weather_entity}
+                        >
+                          ${String(state.attributes.friendly_name || id)}
+                        </option>`,
+                    )}
+                `,
+                this.language,
+              )}
             </select></label
           ><label
             >${this.tr("weatherHours")}<input
@@ -5517,10 +5685,15 @@ export class GardenPlannerPanel extends LitElement {
                 this.hostDraft = { ...this.hostDraft!, notify_entity: "" };
               }}
             >
-              <option value="" .selected=${!draft.notify_service}>
-                ${this.tr("noChannel")}
-              </option>
-              ${[...new Set([...response.channels, ...(draft.notify_service ? [draft.notify_service] : [])])].map((c) => html`<option value=${c} .selected=${draft.notify_service === c}>${c}</option>`)}
+              ${alphabeticalOptions(
+                html`
+                  <option value="" .selected=${!draft.notify_service}>
+                    ${this.tr("noChannel")}
+                  </option>
+                  ${[...new Set([...response.channels, ...(draft.notify_service ? [draft.notify_service] : [])])].map((c) => html`<option value=${c} .selected=${draft.notify_service === c}>${c}</option>`)}
+                `,
+                this.language,
+              )}
             </select></label
           >
           <label
@@ -5537,7 +5710,12 @@ export class GardenPlannerPanel extends LitElement {
               aria-label=${this.tr("reminderLanguage")}
               @change=${(e: Event) => set("language", (e.target as HTMLSelectElement).value)}
             >
-              ${languages.map((code) => html`<option value=${code} .selected=${draft.language === code}>${languageNames[code]}</option>`)}
+              ${alphabeticalOptions(
+                html`
+                  ${languages.map((code) => html`<option value=${code} .selected=${draft.language === code}>${languageNames[code]}</option>`)}
+                `,
+                this.language,
+              )}
             </select></label
           >
         </div>
@@ -5621,10 +5799,15 @@ export class GardenPlannerPanel extends LitElement {
               }
             }}
           >
-            <option value="" .selected=${this.languagePreference === ""}>
-              ${this.tr("automatic")}
-            </option>
-            ${languages.map((code) => html`<option value=${code} .selected=${this.languagePreference === code}>${languageNames[code]}</option>`)}
+            ${alphabeticalOptions(
+              html`
+                <option value="" .selected=${this.languagePreference === ""}>
+                  ${this.tr("automatic")}
+                </option>
+                ${languages.map((code) => html`<option value=${code} .selected=${this.languagePreference === code}>${languageNames[code]}</option>`)}
+              `,
+              this.language,
+            )}
           </select></label
         >
         <dl>
@@ -5670,8 +5853,23 @@ export class GardenPlannerPanel extends LitElement {
                           .value as "merge" | "replace";
                       }}
                     >
-                      <option value="merge">${this.tr("merge")}</option>
-                      <option value="replace">${this.tr("replace")}</option>
+                      ${alphabeticalOptions(
+                        html`
+                          <option
+                            value="merge"
+                            .selected=${this.importMode === "merge"}
+                          >
+                            ${this.tr("merge")}
+                          </option>
+                          <option
+                            value="replace"
+                            .selected=${this.importMode === "replace"}
+                          >
+                            ${this.tr("replace")}
+                          </option>
+                        `,
+                        this.language,
+                      )}
                     </select></label
                   ><label
                     >${this.tr("importData")}<input

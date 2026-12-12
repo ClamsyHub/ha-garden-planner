@@ -197,3 +197,38 @@ describe("metric bed planning", () => {
     expect(seedNeeds([e], t)[0]?.buy).toBe(true);
   });
 });
+
+describe("individual bed positions and neighbor connections", () => {
+  it("moves one plant independently and keeps the remaining grid and group identity", async () => {
+    const { centers, moveIndividual, neighborSegments } =
+      await import("../src/bed-geometry");
+    const original = planting("a", { plant_count: 3, columns: 3 });
+    const moved = moveIndividual(original, 1, [75, 90]);
+    expect(centers(moved)).toEqual([
+      [30, 30],
+      [75, 90],
+      [110, 30],
+    ]);
+    expect(centers(original)).toEqual([
+      [30, 30],
+      [70, 30],
+      [110, 30],
+    ]);
+    expect(moved.plant_id).toBe(original.plant_id);
+    expect(centers({ ...moved, x_cm: 40 })).toEqual([
+      [40, 30],
+      [85, 90],
+      [120, 30],
+    ]);
+    const b = planting("b", { plant_count: 2, columns: 2, y_cm: 60 });
+    expect(neighborSegments(original, b, 100)).toHaveLength(6);
+    expect(
+      neighborSegments(
+        original,
+        { ...b, start_date: "2028-01-01", end_date: "2028-02-01" },
+        100,
+      ),
+    ).toEqual([]);
+    expect(neighborSegments(original, b, 20)).toEqual([]);
+  });
+});

@@ -601,6 +601,9 @@
     "allYear": "Celý rok",
     "family": "Rodina rostlin",
     "edit": "Upravit",
-    "shortHelp": "Tvary a pozice používají skutečné centimetry; zoom změní pouze pohled. Každá obsazenost má své vlastní časové období a je zachována po léta."
+    "shortHelp": "Tvary a pozice používají skutečné centimetry; zoom změní pouze pohled. Každá obsazenost má své vlastní časové období a je zachována po léta.",
+    "fitView": "Přizpůsobit záhon",
+    "moveSingle": "Přesouvat jednotlivé rostliny",
+    "colorLegend": "Barva bodu: druh rostliny (číslo → seznam). Zelená/červená: dobří/špatní sousedé. Ovály: potřebný prostor. Přerušovaná čára: plánováno; plná: vysazeno/dokončeno."
   }
 }

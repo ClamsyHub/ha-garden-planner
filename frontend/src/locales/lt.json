@@ -601,6 +601,9 @@
     "allYear": "Visus metus",
     "family": "Augalų šeima",
     "edit": "Redaguoti",
-    "shortHelp": "Formose ir padėtyse naudojami tikri centimetrai; priartinimas keičia tik vaizdą. Kiekvienas užimtumas turi savo datų intervalą ir yra saugomas daugelį metų."
+    "shortHelp": "Formose ir padėtyse naudojami tikri centimetrai; priartinimas keičia tik vaizdą. Kiekvienas užimtumas turi savo datų intervalą ir yra saugomas daugelį metų.",
+    "fitView": "Sutalpinti lysvę",
+    "moveSingle": "Perkelti atskirus augalus",
+    "colorLegend": "Taško spalva: augalų rūšis (numeris → sąrašas). Žalia/raudona: geri/blogi kaimynai. Ovalai: reikalingas plotas. Brūkšniuota: suplanuota; ištisinė: pasodinta/baigta."
   }
 }

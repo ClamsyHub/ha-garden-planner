@@ -601,6 +601,9 @@
     "allYear": "Cały rok",
     "family": "Rodzina roślin",
     "edit": "Edytuj",
-    "shortHelp": "Kształty i pozycje wykorzystują prawdziwe centymetry; Zoom zmienia tylko widok. Każde obłożenie ma swój własny zakres dat i jest zachowywane przez lata."
+    "shortHelp": "Kształty i pozycje wykorzystują prawdziwe centymetry; Zoom zmienia tylko widok. Każde obłożenie ma swój własny zakres dat i jest zachowywane przez lata.",
+    "fitView": "Dopasuj grządkę",
+    "moveSingle": "Przesuwaj pojedyncze rośliny",
+    "colorLegend": "Kolor punktu: gatunek (numer → lista). Zielony/czerwony: dobrzy/źli sąsiedzi. Owale: potrzebne miejsce. Linia przerywana: planowane; ciągła: posadzone/zakończone."
   }
 }

@@ -215,6 +215,7 @@ FIELDS: dict[str, set[str]] = {
         "y_cm",
         "plant_count",
         "columns",
+        "offsets_cm",
         "spacing_cm",
         "row_spacing_cm",
         "state",

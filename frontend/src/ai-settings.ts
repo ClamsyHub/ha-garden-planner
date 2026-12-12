@@ -1,3 +1,4 @@
+import { alphabeticalOptions } from "./select-options";
 import { LitElement, css, html, nothing } from "lit";
 import { styles } from "./styles";
 import type { Hass, HostSettings, Language } from "./types";
@@ -78,10 +79,15 @@ class AISettings extends LitElement {
           .value=${draft[key] ?? ""}
           @change=${(e: Event) => this.change(key, (e.target as HTMLSelectElement).value)}
         >
-          <option value="">
-            ${tr("Nicht eingerichtet", "Not configured")}
-          </option>
-          ${entities.filter(([, state]) => (Number(state.attributes.supported_features) & (key === "ai_entity" ? 1 : 4)) !== 0).map(([id, state]) => html`<option value=${id} .selected=${draft[key] === id}>${String(state.attributes.friendly_name ?? id)} (${id})</option>`)}
+          ${alphabeticalOptions(
+            html`
+              <option value="">
+                ${tr("Nicht eingerichtet", "Not configured")}
+              </option>
+              ${entities.filter(([, state]) => (Number(state.attributes.supported_features) & (key === "ai_entity" ? 1 : 4)) !== 0).map(([id, state]) => html`<option value=${id} .selected=${draft[key] === id}>${String(state.attributes.friendly_name ?? id)} (${id})</option>`)}
+            `,
+            this.language,
+          )}
         </select></label
       >`;
     return html`<section style="margin-bottom:24px">
@@ -139,8 +145,15 @@ class AISettings extends LitElement {
               );
             }}
           >
-            <option value="">${tr("Land auswählen", "Choose country")}</option>
-            ${[...countries].sort((a, b) => (display.of(a) ?? a).localeCompare(display.of(b) ?? b, this.language)).map((code) => html`<option value=${code} .selected=${draft.region_country === code}>${display.of(code)}</option>`)}
+            ${alphabeticalOptions(
+              html`
+                <option value="">
+                  ${tr("Land auswählen", "Choose country")}
+                </option>
+                ${[...countries].sort((a, b) => (display.of(a) ?? a).localeCompare(display.of(b) ?? b, this.language)).map((code) => html`<option value=${code} .selected=${draft.region_country === code}>${display.of(code)}</option>`)}
+              `,
+              this.language,
+            )}
           </select></label
         >
         ${draft.region_country ? html`${fields.postal ? input("region_postal_code", fields.postalLabel) : nothing}${input("region_locality", tr("Ort / Stadt", "Town / city"))}${input("region_subdivision", fields.regionLabel)}` : nothing}

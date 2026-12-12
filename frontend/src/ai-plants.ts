@@ -1,3 +1,4 @@
+import { alphabeticalOptions } from "./select-options";
 import { categoryLabel, categoryOptions } from "./categories";
 import type { Entity } from "./types";
 import type { AiProgress } from "./types";
@@ -471,8 +472,13 @@ class AIPlants extends LitElement {
                     ?disabled=${this.busy}
                     @change=${(e: Event) => this.updateField(key, (e.target as HTMLSelectElement).value, index)}
                   >
-                    <option value=""></option>
-                    ${categoryOptions(this.categoryRecords, this.language).map((v) => html`<option value=${v.value} ?selected=${value === v.value}>${v.label}</option>`)}
+                    ${alphabeticalOptions(
+                      html`
+                        <option value=""></option>
+                        ${categoryOptions(this.categoryRecords, this.language).map((v) => html`<option value=${v.value} ?selected=${value === v.value}>${v.label}</option>`)}
+                      `,
+                      this.language,
+                    )}
                   </select>`;
                 else if (
                   ["name", "family", "source", "source_url"].includes(key)

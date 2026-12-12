@@ -601,6 +601,9 @@
     "allYear": "Koko vuoden",
     "family": "Kasvien perhe",
     "edit": "Muokkaa",
-    "shortHelp": "Muodot ja asennot käyttävät todellisia senttimetrejä; zoomaus muuttaa vain näkymää. Jokaisella käyttöasteella on oma ajanjaksonsa, ja se säilyy vuosien ajan."
+    "shortHelp": "Muodot ja asennot käyttävät todellisia senttimetrejä; zoomaus muuttaa vain näkymää. Jokaisella käyttöasteella on oma ajanjaksonsa, ja se säilyy vuosien ajan.",
+    "fitView": "Sovita penkki",
+    "moveSingle": "Siirrä yksittäisiä kasveja",
+    "colorLegend": "Pisteen väri: kasvilaji (numero → luettelo). Vihreä/punainen: hyvät/huonot naapurit. Soikiot: tilantarve. Katkoviiva: suunniteltu; yhtenäinen: istutettu/valmis."
   }
 }

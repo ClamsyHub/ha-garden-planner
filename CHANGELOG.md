@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.24 — 2026-12-12
+
+- Sort translated dropdown choices and current cultivations alphabetically, preserving selected values.
+- Prefer the latest dated cultivation journal photo, then cultivation, variety and plant photos; show the source and update after uploads.
+- Improve bed canvas fitting, panning and zoom; preserve plant/variety when editing and return to selection after saving.
+- Connect all affected individual neighbor pairs within radius and overlapping dates. Use stable numbered keys, sorted lists and a colour legend.
+- Persist and validate individual plant offsets within groups, including lossless JSON/CSV exchange; schema 6 remains unchanged.
+
 ## 0.1.23 — 2026-12-11
 
 - Add shared plant category management in Settings, including dynamic plant forms, filters and AI choices. Preserve assignments on rename and block deletion with named dependents, including archived plants. Schema 6 migrates existing categories after an automatic backup and includes the category catalog in JSON/CSV exchange.

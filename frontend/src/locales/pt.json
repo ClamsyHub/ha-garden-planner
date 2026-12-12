@@ -601,6 +601,9 @@
     "allYear": "Ano inteiro",
     "family": "Família de plantas",
     "edit": "Editar",
-    "shortHelp": "As formas e posições utilizam centímetros reais; o zoom altera apenas a visualização. Cada ocupação tem seu próprio intervalo de datas e é preservada ao longo dos anos."
+    "shortHelp": "As formas e posições utilizam centímetros reais; o zoom altera apenas a visualização. Cada ocupação tem seu próprio intervalo de datas e é preservada ao longo dos anos.",
+    "fitView": "Ajustar canteiro",
+    "moveSingle": "Mover plantas individualmente",
+    "colorLegend": "Cor do ponto: espécie (número → lista). Verde/vermelho: bons/maus vizinhos. Ovais: espaço necessário. Tracejado: planeado; contínuo: plantado/concluído."
   }
 }
