@@ -2431,6 +2431,12 @@ export const styles = css`
     --gp-photo-min-height: 0px;
     --gp-photo-ratio: 1;
   }
+  .culture-image-source {
+    display: block;
+    margin-top: 6px;
+    font-size: 0.75rem;
+    line-height: 1.4;
+  }
   .culture-card .catalog-facts dt {
     font-size: 11px;
     color: var(--gp-muted);

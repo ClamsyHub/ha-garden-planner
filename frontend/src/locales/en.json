@@ -499,7 +499,7 @@
     "knownGood": "Good neighbors nearby",
     "knownBad": "Unfavorable neighbors nearby",
     "unknownNeighbors": "No assessed relationship within range. Unknown does not mean compatible.",
-    "neighborLegend": "Green: good · Red: unfavorable · Gray: unknown",
+    "neighborLegend": "Lines and borders: green = good neighbours, red = bad neighbours. No line: no stored relationship within the check radius.",
     "neighborsNow": "Neighbors while placing",
     "invalidPeriod": "Check the plant, valid dates, counts and row layout.",
     "plantBasics": "Plant profile",
@@ -597,10 +597,13 @@
     "cornerX": "Corner X (cm)",
     "cornerY": "Corner Y (cm)",
     "deleteCorner": "Remove corner",
-    "pan": "Scroll view",
+    "pan": "Pan view",
     "allYear": "Whole year",
     "family": "Plant family",
     "edit": "Edit",
-    "shortHelp": "Shapes and positions use real centimeters; zoom changes the view only. Every occupancy has its own date range and is preserved over years."
+    "shortHelp": "Shapes and positions use real centimeters; zoom changes the view only. Every occupancy has its own date range and is preserved over years.",
+    "fitView": "Fit bed",
+    "moveSingle": "Move individual plants",
+    "colorLegend": "Dot colour: plant species (number → list). Green/red: good/bad neighbours. Ovals: spacing. Dashed: planned; solid: planted/completed."
   }
 }

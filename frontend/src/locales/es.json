@@ -601,6 +601,9 @@
     "allYear": "Todo el año",
     "family": "familia de plantas",
     "edit": "Editar",
-    "shortHelp": "Las formas y posiciones utilizan centímetros reales; el zoom cambia solo la vista. Cada ocupación tiene su propio rango de fechas y se conserva a lo largo de los años."
+    "shortHelp": "Las formas y posiciones utilizan centímetros reales; el zoom cambia solo la vista. Cada ocupación tiene su propio rango de fechas y se conserva a lo largo de los años.",
+    "fitView": "Ajustar bancal",
+    "moveSingle": "Mover plantas individuales",
+    "colorLegend": "Color del punto: especie (número → lista). Verde/rojo: buenos/malos vecinos. Óvalos: espacio necesario. Discontinuo: previsto; continuo: plantado/finalizado."
   }
 }

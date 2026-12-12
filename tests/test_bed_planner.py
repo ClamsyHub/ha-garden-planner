@@ -57,6 +57,33 @@ class BedPlanTests(unittest.TestCase):
             },
         )
 
+    def test_individual_positions_persist_validate_and_export(self) -> None:
+        from custom_components.garden_planner.bed_geometry import centers
+
+        offsets = [[0, 0], [5, 15], [0, 0], [0, 0], [0, 0], [0, 0]]
+        entry = self.planting(offsets_cm=offsets)
+        self.assertEqual(centers(entry["data"])[1], (65, 45))
+        self.assertEqual(
+            self.db.get("bed_plantings", entry["id"])["data"]["offsets_cm"], offsets
+        )
+        payload = self.db.export_data()
+        self.assertEqual(import_csv(export_csv(payload)), payload)
+        plan = self.db.preview_import(payload, "replace")
+        self.db.import_data(payload, plan["token"], "replace")
+        for bad in (
+            [[0, 0]],
+            [[0, 0]] * 5 + [[True, 0]],
+            [[0, 0]] * 5 + [[float("nan"), 0]],
+            [[0, 0]] * 5 + [[10000, 0]],
+        ):
+            with self.assertRaises(ValidationError):
+                self.planting(offsets_cm=bad)
+        self.db.close()
+        self.db.open()
+        self.assertEqual(
+            centers(self.db.get("bed_plantings", entry["id"])["data"])[1], (65, 45)
+        )
+
     def test_shape_and_multiple_crops_persist_with_frozen_family(self) -> None:
         old = self.planting(
             state="completed", start_date="2025-03-01", end_date="2025-05-31"

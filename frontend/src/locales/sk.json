@@ -601,6 +601,9 @@
     "allYear": "Celý rok",
     "family": "Rodina rastlín",
     "edit": "Upraviť",
-    "shortHelp": "Tvary a polohy používajú skutočné centimetre; zoom zmení iba pohľad. Každá obsadenosť má svoj vlastný rozsah dátumov a uchováva sa roky."
+    "shortHelp": "Tvary a polohy používajú skutočné centimetre; zoom zmení iba pohľad. Každá obsadenosť má svoj vlastný rozsah dátumov a uchováva sa roky.",
+    "fitView": "Prispôsobiť záhon",
+    "moveSingle": "Presúvať jednotlivé rastliny",
+    "colorLegend": "Farba bodu: druh rastliny (číslo → zoznam). Zelená/červená: dobrí/zlí susedia. Ovály: potrebný priestor. Prerušovaná čiara: plánované; plná: vysadené/dokončené."
   }
 }

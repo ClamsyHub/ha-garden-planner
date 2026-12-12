@@ -601,6 +601,9 @@
     "allYear": "Hele året",
     "family": "Plantefamilie",
     "edit": "Rediger",
-    "shortHelp": "Former og positioner bruger rigtige centimeter; zoom ændrer kun visningen. Hver beboelse har sit eget datointerval og bevares over år."
+    "shortHelp": "Former og positioner bruger rigtige centimeter; zoom ændrer kun visningen. Hver beboelse har sit eget datointerval og bevares over år.",
+    "fitView": "Tilpas bed",
+    "moveSingle": "Flyt enkelte planter",
+    "colorLegend": "Punktfarve: planteart (nummer → liste). Grøn/rød: gode/dårlige naboer. Ovaler: pladsbehov. Stiplet: planlagt; fuldt optrukket: plantet/afsluttet."
   }
 }

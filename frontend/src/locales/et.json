@@ -601,6 +601,9 @@
     "allYear": "Terve aasta",
     "family": "Taimede perekond",
     "edit": "Muuda",
-    "shortHelp": "Kujundid ja asendid kasutavad reaalseid sentimeetreid; suumimine muudab ainult vaadet. Igal hõivamisel on oma kuupäevavahemik ja see säilib aastate jooksul."
+    "shortHelp": "Kujundid ja asendid kasutavad reaalseid sentimeetreid; suumimine muudab ainult vaadet. Igal hõivamisel on oma kuupäevavahemik ja see säilib aastate jooksul.",
+    "fitView": "Mahuta peenar",
+    "moveSingle": "Liiguta üksikuid taimi",
+    "colorLegend": "Punkti värv: taimeliik (number → loend). Roheline/punane: head/halvad naabrid. Ovaalid: ruumivajadus. Katkendjoon: plaanitud; pidevjoon: istutatud/lõpetatud."
   }
 }

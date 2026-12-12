@@ -499,7 +499,7 @@
     "knownGood": "Gute Nachbarn in der Nähe",
     "knownBad": "Ungünstige Nachbarn in der Nähe",
     "unknownNeighbors": "Keine bewertete Nachbarschaft im Prüfradius. Unbekannt bedeutet nicht verträglich.",
-    "neighborLegend": "Grün: gut · Rot: ungünstig · Grau: keine Angabe",
+    "neighborLegend": "Linien und Ränder: Grün = gute Nachbarn, Rot = ungünstige Nachbarn. Ohne Linie: keine gespeicherte Beziehung im Prüfradius.",
     "neighborsNow": "Nachbarschaft beim Platzieren",
     "invalidPeriod": "Bitte Pflanze, gültigen Zeitraum und passende Mengen / Reihen prüfen.",
     "plantBasics": "Pflanzen-Steckbrief",
@@ -597,10 +597,13 @@
     "cornerX": "Eckpunkt X (cm)",
     "cornerY": "Eckpunkt Y (cm)",
     "deleteCorner": "Eckpunkt entfernen",
-    "pan": "Ansicht scrollen",
+    "pan": "Ansicht verschieben",
     "allYear": "Ganzes Jahr",
     "family": "Pflanzenfamilie",
     "edit": "Bearbeiten",
-    "shortHelp": "Formen und Punkte verwenden reale Zentimeter; die Ansicht ist zoombar. Jede Belegung hat einen eigenen Zeitraum und bleibt über Jahre gespeichert."
+    "shortHelp": "Formen und Punkte verwenden reale Zentimeter; die Ansicht ist zoombar. Jede Belegung hat einen eigenen Zeitraum und bleibt über Jahre gespeichert.",
+    "fitView": "Beet einpassen",
+    "moveSingle": "Einzelne Pflanzen verschieben",
+    "colorLegend": "Punktfarbe: Pflanzenart (Nummer → Liste). Grün/Rot: gute/ungünstige Nachbarschaft. Ovale: Platzbedarf. Gestrichelt: geplant; durchgezogen: gepflanzt/abgeschlossen."
   }
 }

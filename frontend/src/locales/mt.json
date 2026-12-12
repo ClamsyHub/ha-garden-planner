@@ -601,6 +601,9 @@
     "allYear": "Sena kollha",
     "family": "Familja tal-pjanti",
     "edit": "Editja",
-    "shortHelp": "Forom u pożizzjonijiet jużaw ċentimetri reali; zoom jibdel il-veduta biss. Kull okkupanza għandha l-firxa tad-data tagħha stess u hija ppreservata matul is-snin."
+    "shortHelp": "Forom u pożizzjonijiet jużaw ċentimetri reali; zoom jibdel il-veduta biss. Kull okkupanza għandha l-firxa tad-data tagħha stess u hija ppreservata matul is-snin.",
+    "fitView": "Adatta s-sodda",
+    "moveSingle": "Mexxi pjanti individwali",
+    "colorLegend": "Kulur tat-tikka: speċi (numru → lista). Aħdar/aħmar: ġirien tajbin/ħżiena. Ovali: spazju meħtieġ. Linja miksura: ippjanat; sħiħa: imħawwel/lest."
   }
 }

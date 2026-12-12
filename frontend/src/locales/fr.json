@@ -601,6 +601,9 @@
     "allYear": "Toute l'année",
     "family": "Famille végétale",
     "edit": "Modifier",
-    "shortHelp": "Les formes et les positions utilisent de vrais centimètres ; le zoom modifie uniquement la vue. Chaque occupation a sa propre plage de dates et est préservée au fil des années."
+    "shortHelp": "Les formes et les positions utilisent de vrais centimètres ; le zoom modifie uniquement la vue. Chaque occupation a sa propre plage de dates et est préservée au fil des années.",
+    "fitView": "Ajuster le massif",
+    "moveSingle": "Déplacer les plantes individuellement",
+    "colorLegend": "Couleur du point : espèce (numéro → liste). Vert/rouge : bons/mauvais voisins. Ovales : espacement. Pointillés : prévu ; trait plein : planté/terminé."
   }
 }

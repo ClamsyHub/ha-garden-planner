@@ -601,6 +601,9 @@
     "allYear": "Anul întreg",
     "family": "Familia de plante",
     "edit": "Editați",
-    "shortHelp": "Formele și pozițiile folosesc centimetri reali; zoom schimbă doar vizualizarea. Fiecare locație are propriul interval de date și este păstrată de-a lungul anilor."
+    "shortHelp": "Formele și pozițiile folosesc centimetri reali; zoom schimbă doar vizualizarea. Fiecare locație are propriul interval de date și este păstrată de-a lungul anilor.",
+    "fitView": "Încadrează stratul",
+    "moveSingle": "Mută plante individuale",
+    "colorLegend": "Culoarea punctului: specie (număr → listă). Verde/roșu: vecini buni/nefavorabili. Ovale: spațiu necesar. Linie întreruptă: planificat; continuă: plantat/finalizat."
   }
 }

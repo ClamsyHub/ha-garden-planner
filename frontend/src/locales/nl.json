@@ -601,6 +601,9 @@
     "allYear": "Het hele jaar",
     "family": "Plantenfamilie",
     "edit": "Bewerken",
-    "shortHelp": "Vormen en posities gebruiken echte centimeters; zoom verandert alleen de weergave. Elke bezetting heeft zijn eigen datumbereik en wordt door de jaren heen bewaard."
+    "shortHelp": "Vormen en posities gebruiken echte centimeters; zoom verandert alleen de weergave. Elke bezetting heeft zijn eigen datumbereik en wordt door de jaren heen bewaard.",
+    "fitView": "Bed passend maken",
+    "moveSingle": "Afzonderlijke planten verplaatsen",
+    "colorLegend": "Puntkleur: plantensoort (nummer → lijst). Groen/rood: goede/slechte buren. Ovalen: benodigde ruimte. Stippellijn: gepland; doorgetrokken: geplant/afgerond."
   }
 }

@@ -601,6 +601,9 @@
     "allYear": "Cijelu godinu",
     "family": "Obitelj biljaka",
     "edit": "Uredi",
-    "shortHelp": "Oblici i položaji koriste stvarne centimetre; zum mijenja samo prikaz. Svaka popunjenost ima svoj datumski raspon i čuva se tijekom godina."
+    "shortHelp": "Oblici i položaji koriste stvarne centimetre; zum mijenja samo prikaz. Svaka popunjenost ima svoj datumski raspon i čuva se tijekom godina.",
+    "fitView": "Prilagodi gredicu",
+    "moveSingle": "Premještaj pojedine biljke",
+    "colorLegend": "Boja točke: biljna vrsta (broj → popis). Zeleno/crveno: dobri/loši susjedi. Ovali: potreban prostor. Isprekidano: planirano; puna crta: posađeno/završeno."
   }
 }
