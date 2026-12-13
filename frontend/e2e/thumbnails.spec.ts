@@ -44,7 +44,9 @@ async function open(page: Page) {
     .getByRole("navigation")
     .getByRole("button", { name: "Meine Pflanzen", exact: true })
     .click();
-  const preview = page.locator("garden-journal-photo.plant-photo img");
+  const photo = page.locator("garden-journal-photo.plant-photo");
+  await photo.scrollIntoViewIfNeeded();
+  const preview = photo.locator("img");
   await expect(preview).toBeVisible();
   return { preview, operations };
 }
