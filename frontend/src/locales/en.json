@@ -460,7 +460,7 @@
     "settingsSaved": "Settings saved.",
     "reminders_enabled": "Explicitly enable reminders",
     "lead_days": "Lead time (days)",
-    "reminder_hour": "Send from hour (HA timezone)",
+    "reminder_hour": "Send from time (HA timezone)",
     "notify_service": "Existing shared channel (optional)",
     "notify_entity": "Notification entity",
     "reminderLanguage": "Reminder language",

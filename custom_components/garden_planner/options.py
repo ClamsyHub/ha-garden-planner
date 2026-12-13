@@ -24,6 +24,7 @@ DEFAULT_OPTIONS: dict[str, Any] = {
     "reminders_enabled": False,
     "lead_days": 3,
     "reminder_hour": 9,
+    "reminder_minute": 0,
     "notify_service": "",
     "notify_entity": "",
     "language": "de",
@@ -86,6 +87,11 @@ def validate_options(value: Any) -> dict[str, Any]:
         or not 0 <= result["reminder_hour"] <= 23
     ):
         raise ValidationError("Reminder hour must be 0–23.")
+    if (
+        type(result["reminder_minute"]) is not int
+        or not 0 <= result["reminder_minute"] <= 59
+    ):
+        raise ValidationError("Reminder minute must be 0–59.")
     if result["language"] not in SUPPORTED_LANGUAGES:
         raise ValidationError("Unsupported reminder language.")
     if not isinstance(result["writers"], list) or not all(

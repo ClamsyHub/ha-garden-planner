@@ -1738,14 +1738,14 @@ class ReminderDateTests(unittest.TestCase):
 
     def planned(
         self, data: dict[str, Any], today: date, lead: int, language: str
-    ) -> list[tuple[str, str]]:
+    ) -> list[tuple[str, dict[str, Any]]]:
         plants = data.get("plants", [{"id": "p", "data": {"name": "Crop"}}])
         windows = data.get("growing_windows", [])
         cells = selections(availability(plants, windows), {})
         tasks = visible(
             reconcile({}, plants, windows, cells, "user", today, language, "now")
         )
-        return candidates({"tasks": tasks}, today, lead, language)
+        return candidates({"tasks": tasks}, today, lead)
 
     def test_window_opening_catchup_and_archive(self) -> None:
         data: dict[str, Any] = {
@@ -1764,11 +1764,18 @@ class ReminderDateTests(unittest.TestCase):
                 }
             ],
         }
-        self.assertEqual(candidates(data, date(2027, 1, 1), 0, "en"), [])
-        self.assertEqual(
-            self.planned(data, date(2027, 1, 1), 0, "en"),
-            [("window:w:2026-12-31", "Crop: Direct sowing · 2026-12-31")],
-        )
+        self.assertEqual(candidates(data, date(2027, 1, 1), 0), [])
+        [(key, task)] = self.planned(data, date(2027, 1, 1), 0, "en")
+        self.assertEqual(key, "window:w:2026-12-31")
+        self.assertEqual(task["end_date"], "2027-02-01")
+        from custom_components.garden_planner.reminders import email_content
+
+        _, plain, html = email_content({**task, "notes": "<Laub> & Reisig"}, "de")
+        self.assertIn("31.12.2026 – 01.02.2027", plain)
+        self.assertIn("&lt;Laub&gt; &amp; Reisig", html)
+        self.assertNotIn("href=", html)
+        _, plain, _ = email_content({**task, "end_date": task["date"]}, "de")
+        self.assertIn("Termin: 31.12.2026", plain)
         self.assertEqual(self.planned(data, date(2027, 1, 8), 0, "de"), [])
         data["plants"][0]["data"]["archived"] = True
         self.assertEqual(self.planned(data, date(2027, 1, 1), 0, "de"), [])

@@ -1,6 +1,5 @@
 """Home Assistant lifecycle, automatic panel, entities and opt-in reminders."""
 
-from datetime import timedelta
 from pathlib import Path
 from typing import Any
 
@@ -13,7 +12,7 @@ from homeassistant.helpers.dispatcher import (
     async_dispatcher_connect,
     async_dispatcher_send,
 )
-from homeassistant.helpers.event import async_track_time_interval
+from homeassistant.helpers.event import async_track_time_change
 
 from .const import DOMAIN
 from .coordinator import GardenCoordinator
@@ -76,6 +75,12 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         async def tick(instant: Any) -> None:
             if not runtime or runtime.closing:
                 return
+            settings = entry.options
+            if instant.minute % 15 and (instant.hour, instant.minute) != (
+                settings.get("reminder_hour", 9),
+                settings.get("reminder_minute", 0),
+            ):
+                return
             await reminders.async_check(instant)
             async_dispatcher_send(hass, SIGNAL_CHANGED)
 
@@ -99,7 +104,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         runtime.cancel.extend(
             [
                 async_dispatcher_connect(hass, SIGNAL_CHANGED, changed),
-                async_track_time_interval(hass, tick, timedelta(minutes=15)),
+                async_track_time_change(hass, tick, second=0),
                 hass.bus.async_listen(EVENT_HOMEASSISTANT_STOP, stop),
                 entry.add_update_listener(options_changed),
                 hass.bus.async_listen(EVENT_USER_ADDED, users_changed),

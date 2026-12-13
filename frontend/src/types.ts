@@ -162,6 +162,7 @@ export interface HostSettings {
   reminders_enabled: boolean;
   lead_days: number;
   reminder_hour: number;
+  reminder_minute: number;
   notify_service: string;
   notify_entity: string;
   language: Language;

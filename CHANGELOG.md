@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.25 — 2026-12-13
+
+- Format reminder emails with the full activity period, or a single appointment date, and include the task notes.
+- Set reminder delivery time to the minute. Existing hour settings retain their time at minute zero.
+
 ## 0.1.24 — 2026-12-12
 
 - Sort translated dropdown choices and current cultivations alphabetically, preserving selected values.

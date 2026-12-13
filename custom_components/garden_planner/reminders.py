@@ -5,10 +5,12 @@ import hashlib
 import json
 import logging
 from datetime import date, datetime
+from html import escape
 from typing import Any
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
+from homeassistant.helpers import entity_registry
 from homeassistant.util import dt as dt_util
 
 from .models import PlannerError
@@ -20,8 +22,8 @@ _LOGGER = logging.getLogger(__name__)
 
 
 def candidates(
-    data: dict[str, Any], today: date, lead: int, language: str
-) -> list[tuple[str, str]]:
+    data: dict[str, Any], today: date, lead: int
+) -> list[tuple[str, dict[str, Any]]]:
     """Only saved tasks can notify; raw growing windows never dispatch directly."""
     result = []
     for task in data.get("tasks", []):
@@ -35,10 +37,65 @@ def candidates(
                         if item.get("personal_generated")
                         else f"task:{task['id']}:{due.isoformat()}"
                     ),
-                    f"{item['title']} · {due.isoformat()}",
+                    item,
                 )
             )
     return result
+
+
+def email_content(item: dict[str, Any], language: str) -> tuple[str, str, str]:
+    """Build matching plain and HTML reminder bodies."""
+    german = language == "de"
+    start = date.fromisoformat(item["date"])
+    end = date.fromisoformat(item["end_date"]) if item.get("end_date") else start
+    pattern = "%d.%m.%Y" if german else "%d/%m/%Y"
+    period = start.strftime(pattern)
+    if end > start:
+        period += " – " + end.strftime(pattern)
+    title = " ".join(item["title"].splitlines())
+    notes = str(item.get("notes") or "").strip()
+    heading = "Gartenarbeit" if german else "Garden task"
+    notes_label = "Notizen" if german else "Notes"
+    date_label = (
+        ("Zeitraum" if german else "Period")
+        if end > start
+        else ("Termin" if german else "Date")
+    )
+    plain = f"{title}\n{date_label}: {period}"
+    notes_html = ""
+    if notes:
+        plain += f"\n\n{notes_label}\n{notes}"
+        notes_html = (
+            f'<h3 style="margin-bottom:8px">{notes_label}</h3>'
+            f'<p style="line-height:1.55">{escape(notes).replace(chr(10), "<br>")}</p>'
+        )
+    html = (
+        f'<!doctype html><html lang="{"de" if german else "en"}"><head>'
+        '<meta name="viewport" content="width=device-width,initial-scale=1">'
+        '</head><body style="margin:0;background:#f2f5ef;color:#172c22;'
+        'font-family:Arial,sans-serif">'
+        '<table role="presentation" width="100%" cellpadding="0" cellspacing="0">'
+        '<tr><td align="center" style="padding:24px 12px">'
+        '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" '
+        'style="max-width:560px;background:#fff;border:1px solid #dfe8df;'
+        'border-radius:20px;text-align:left">'
+        '<tr><td style="padding:24px 28px;background:#153e30;color:#fff;'
+        'border-radius:19px 19px 0 0">'
+        '<strong style="font-size:21px">Garden Planner</strong></td></tr>'
+        '<tr><td style="padding:28px">'
+        f'<p style="margin:0;color:#3e6952;font-size:12px;font-weight:bold;'
+        f'letter-spacing:1.6px;text-transform:uppercase">{heading}</p>'
+        f'<h1 style="font-size:29px;line-height:1.2;margin:8px 0 22px">'
+        f"{escape(title)}</h1>"
+        '<table role="presentation" width="100%" cellspacing="0" cellpadding="0">'
+        '<tr><td style="background:#e8f2e7;border-left:4px solid #39734f;'
+        'border-radius:8px;padding:14px 16px">'
+        f'<strong style="font-size:13px;color:#315b44">{date_label}</strong><br>'
+        f'<span style="font-size:19px;line-height:1.6">{period}</span>'
+        f"</td></tr></table>{notes_html}</td></tr></table>"
+        "</td></tr></table></body></html>"
+    )
+    return f"Garden Planner · {title}"[:180], plain, html
 
 
 class Reminders:
@@ -84,9 +141,9 @@ class Reminders:
                             "Personal tasks unavailable; continuing other deliveries"
                         )
             # Planning is independent of notification activation and dispatch hour.
-            if (
-                not settings["reminders_enabled"]
-                or current.hour < settings["reminder_hour"]
+            if not settings["reminders_enabled"] or (current.hour, current.minute) < (
+                settings["reminder_hour"],
+                settings["reminder_minute"],
             ):
                 return
             destinations = []
@@ -131,13 +188,12 @@ class Reminders:
             if not destinations:
                 return
             shared_tasks = await self.service.worker.async_call("list_records", "tasks")
-            jobs: list[tuple[str, str, str | None]] = [
+            jobs: list[tuple[str, dict[str, Any], str | None]] = [
                 (key, message, None)
                 for key, message in candidates(
                     {"tasks": shared_tasks},
                     current.date(),
                     settings["lead_days"],
-                    settings["language"],
                 )
             ]
             for user_id, records in personal.items():
@@ -147,11 +203,11 @@ class Reminders:
                         {"tasks": records},
                         current.date(),
                         settings["lead_days"],
-                        settings["language"],
                     )
                 )
             seen: set[tuple[str, str]] = set()
-            for key, message, owner in jobs:
+            for key, item, owner in jobs:
+                message = f"{item['title']} · {item['date']}"
                 if len(message) > 1000:
                     message = message[:999] + "…"
                 for destination, domain, action, signature in destinations:
@@ -177,9 +233,30 @@ class Reminders:
                         payload["entity_id"] = destination["entity"]
                     if destination["target"]:
                         payload["target"] = [destination["target"]]
+                    send_domain, send_action = domain, action
+                    if destination.get("kind") == "email":
+                        payload["title"], payload["message"], html = email_content(
+                            item, settings["language"]
+                        )
+                        entity = destination["entity"]
+                        if entity:
+                            entry = entity_registry.async_get(self.hass).async_get(
+                                entity
+                            )
+                            if (
+                                entry is not None
+                                and entry.platform == "smtp"
+                                and self.hass.services.has_service(
+                                    "smtp", "send_message"
+                                )
+                            ):
+                                send_domain, send_action = "smtp", "send_message"
+                                payload["html"] = html
+                        else:
+                            payload["data"] = {"html": html}
                     try:
                         await self.hass.services.async_call(
-                            domain, action, payload, blocking=True
+                            send_domain, send_action, payload, blocking=True
                         )
                     except Exception:
                         await self.service.worker.async_call(
