@@ -1,59 +1,65 @@
 # Garden Planner
 
-**Vom ersten Saatkorn bis zur letzten Ernte. Plane deinen Garten direkt in Home Assistant.**
+**Plan what to grow, lay out your beds, and record your harvests in Home Assistant.**
 
-Auf einen Blick siehst du, was du diesen Monat aussäen, pflegen oder ernten kannst und welche Arbeiten als Nächstes anstehen. Ob Kübel auf dem Balkon, Hochbeet oder mehrere Gartenbeete: Garden Planner verbindet deine Pflanzen, Termine und Erfahrungen aus vergangenen Saisons.
+See what you can sow, plant, tend, or harvest this month and which jobs are due next. Garden Planner brings your plant collection, seasonal plans, and growing history together, whether you grow in balcony pots, raised beds, or an allotment.
 
-[![Garden Planner in HACS öffnen](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=ClamsyHub&repository=ha-garden-planner&category=integration)
+[Deutsch: Beschreibung und Anleitung](docs/de/README.md)
 
-![Übersicht mit Monatsblick und anstehenden Gartenarbeiten](docs/screenshots/marketplace-overview.png)
+<!-- ha-marketplace:exclude-start -->
+[![Open Garden Planner in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=ClamsyHub&repository=ha-garden-planner&category=integration)
+<!-- ha-marketplace:exclude-end -->
 
-## Was du im Garten planen kannst
+![Garden Planner overview with this month's activities and upcoming tasks](docs/screenshots/marketplace-overview.png)
 
-**Gartenkalender.** Jahres-, Monats- und Wochenansichten zeigen deine Aussaat-, Pflanz-, Pflege-, Dünge-, Rückschnitt- und Erntefenster. Filtere nach Kategorie oder Tätigkeit. Öffne einen Zeitraum für die Notizen und den zugehörigen Pflanzensteckbrief.
+## Plan your garden
 
-![Jahreskalender mit farbigen Tätigkeitszeiträumen](docs/screenshots/marketplace-calendar.png)
+**Garden calendar.** Switch between year, month, and week views to see when to sow, transplant, fertilize, prune, and harvest. Filter by plant category or activity, then open a period to see its notes and plant profile.
 
-**Beetplan.** Zeichne Beete im Maßstab, auch mit freien Umrissen und Aussparungen. Lege fest, wann Pflanzen das Beet belegen, und verschiebe ganze Gruppen oder einzelne Pflanzen. Der Plan zeigt Abstände und gespeicherte Nachbarschaften. Die Saisonplanung macht Vor- und Nachkulturen sichtbar und hilft bei der Fruchtfolge.
+![Year view with colour-coded activity periods](docs/screenshots/marketplace-calendar.png)
 
-![Beetplan mit Pflanzenpositionen und Nachbarschaftslinien](docs/screenshots/marketplace-bed.png)
+**Bed planner.** Draw beds to scale with custom outlines and cutouts, then place and move individual plants or groups. See planting distances and the companion relationships you have recorded. Plan successive crops, spot overlapping plantings, and use previous seasons to guide crop rotation.
 
-**Dein Pflanzenkatalog.** Lege Pflanzen und Sorten mit eigenen Bildern, Kategorien, Keimbedingungen und Pflegehinweisen an. Im Steckbrief siehst du die Tätigkeiten des Jahres. Wenn du bereits einen KI-Dienst in Home Assistant eingerichtet hast, kannst du optional Vorschläge für neue Pflanzen und regionale Zeiträume erstellen und vor dem Speichern prüfen.
+![Bed plan with plant positions and companion planting lines](docs/screenshots/marketplace-bed.png)
 
-![Kompakter Pflanzensteckbrief auf dem Smartphone](docs/screenshots/plant-summary-mobile.png)
+**Plant catalog.** Keep plant and variety profiles with photos, categories, germination requirements, and care notes. See each plant's annual activity schedule at a glance. If you have configured a compatible Home Assistant AI Task, you can optionally generate a draft plant profile and regional activity dates, then review them before saving.
 
-## Was du im Garten festhalten kannst
+![Plant profile on a phone](docs/screenshots/plant-summary-mobile.png)
 
-**Aktuelle Kulturen und Gartentagebuch.** Halte Aussaat, Wachstum, Beobachtungen und Fotos pro Kultur fest. Der Gartenmodus bringt Fotoaufnahme, Notizen und Ernteerfassung näher an den Beetalltag. In der Aussaat-Historie findest du frühere Kulturen und ihre Ergebnisse wieder.
+## Keep a record of what you grow
 
-![Karten der aktuellen Kulturen](docs/screenshots/marketplace-cultures.png)
+**Active crops and garden journal.** Record sowing dates, growth, observations, and photos for each crop. Use the mobile garden mode to take a photo, add a note, or log a harvest while you are outside. Revisit past crops in the cultivation history.
 
-![Gartentagebuch mit Fotos und Beobachtungen](docs/screenshots/marketplace-journal.png)
+![Cards for active crops](docs/screenshots/marketplace-cultures.png)
 
-**Ernten vergleichen.** Erfasse auch mehrere Einzel-Ernten in Gramm, Kilogramm oder Stück. Vergleiche die Summen nach Pflanze, Sorte, Beet oder Jahr. Bei gepflegter Pflanzenanzahl kannst du den Ertrag pro Pflanze sehen.
+![Garden journal with photos and observations](docs/screenshots/marketplace-journal.png)
 
-![Ernteauswertung mit Summen und Ertrag pro Pflanze](docs/screenshots/marketplace-harvest.png)
+**Harvest totals and comparisons.** Log multiple pickings in grams, kilograms, or pieces. Compare totals by plant, variety, bed, or year. When you record how many plants you grew, Garden Planner can also show the yield per plant.
 
-**Saatgut und Nachbarschaften.** Führe eine Einkaufsliste und pflege Saatgutlose mit Menge, Kaufjahr, Keimfähigkeit und Lagerort. In der Nachbarschaftsmatrix hältst du fest, welche Pflanzen gut zusammenpassen. Diese Zuordnungen erscheinen im Beetplan.
+![Harvest totals and yield per plant](docs/screenshots/marketplace-harvest.png)
 
-![Saatgutbestände und Einkaufsliste](docs/screenshots/marketplace-seeds.png)
+**Seeds and companion planting.** Keep a shopping list and track seed lots by quantity, purchase year, germination rate, and storage location. Record beneficial and unfavourable plant pairings in a matrix and see those relationships on your bed plan.
 
-![Matrix für gute und ungünstige Pflanznachbarn](docs/screenshots/marketplace-neighbors.png)
+![Seed inventory and shopping list](docs/screenshots/marketplace-seeds.png)
 
-**Aufgaben und Erinnerungen.** Wähle pro Pflanze, welche Tätigkeiten auf deiner persönlichen Aufgabenliste erscheinen. Hake Arbeiten ab oder verschiebe sie. Optional erinnert dich Home Assistant per Push oder E-Mail. Vorlauf und Uhrzeit lassen sich einstellen. Du kannst Beeten zusätzlich Temperatursensoren zuordnen und Wetterhinweise für frostempfindliche Kulturen nutzen.
+![Companion planting matrix](docs/screenshots/marketplace-neighbors.png)
 
-![Persönliche Auswahl der Erinnerungen nach Pflanze und Tätigkeit](docs/screenshots/marketplace-reminders.png)
+**Tasks and reminders.** Choose which activities for each plant should appear on your personal task list. Mark jobs complete or reschedule them. You can receive optional push and email reminders at your chosen time and lead time. You can also link temperature sensors to beds and use weather-based frost alerts for sensitive crops.
 
-## Schritt für Schritt einsteigen
+![Personal reminder choices by plant and activity](docs/screenshots/marketplace-reminders.png)
 
-Beim ersten Öffnen zeigt dir eine kurze Tour die Übersicht. Weitere Touren erscheinen beim Wechsel in einen Bereich und in wichtigen Formularen wie **Pflanze anlegen** und **Pflanze mit KI vorbereiten**. Du kannst jede Tour jederzeit beenden oder ausblenden. Unter **Einstellungen → Einführungstouren** kannst du einzelne oder alle Touren erneut aktivieren.
+## Get started with guided tours
 
+The overview tour introduces the dashboard the first time you open it. Separate tours explain the other sections and workflows, including how to add a plant manually or prepare a draft with AI. You can dismiss or hide any tour and turn individual tours or all tours back on under **Settings → Guided tours**.
+
+Garden Planner requires **Home Assistant 2026.7.0 or later**. Garden records are stored in your Home Assistant installation and can be exported as JSON or CSV. The interface works on phones, tablets, and desktops in light or dark mode. Screenshots show example data.
+
+<!-- ha-marketplace:exclude-start -->
 ## Installation
 
-1. Suche in **Home Assistant Marketplace** oder **HACS** nach **Garden Planner** und installiere die Integration.
-2. Starte Home Assistant neu. Öffne **Einstellungen → Geräte & Dienste → Integration hinzufügen** und wähle **Garden Planner**.
-3. Öffne **Garden Planner** in der Seitenleiste. Beginne mit einer Pflanze und einem passenden Tätigkeitszeitraum.
+1. Search for **Garden Planner** in **Home Assistant Marketplace** or **HACS** and install the integration.
+2. Restart Home Assistant. Go to **Settings → Devices & services → Add integration** and select **Garden Planner**.
+3. Open **Garden Planner** from the sidebar and add a plant with an activity period.
 
-Voraussetzung ist **Home Assistant ab 2026.7.0**. Deine Gartendaten bleiben in deiner Home-Assistant-Installation und lassen sich als JSON oder CSV exportieren. Die Oberfläche unterstützt Smartphone, Tablet und Desktop sowie Hell- und Dunkelmodus. Die Screenshots zeigen Beispieldaten.
-
-[Deutsche Anleitung](docs/de/README.md) · [English guide](docs/en/README.md) · [Änderungen](CHANGELOG.md) · [Mitwirken](CONTRIBUTING.md) · [MIT-Lizenz](LICENSE)
+[English guide](docs/en/README.md) · [Deutsche Anleitung](docs/de/README.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [MIT License](LICENSE)
+<!-- ha-marketplace:exclude-end -->

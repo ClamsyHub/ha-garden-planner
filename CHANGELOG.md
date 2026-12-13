@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1 — 2026-12-13
+
+- Present the Marketplace and HACS listing in English with a prominent link to the German overview and installation guide.
+
 ## 1.0.0 — 2026-12-13
 
 - First stable 1.0 release.
