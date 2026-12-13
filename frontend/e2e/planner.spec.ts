@@ -1895,9 +1895,11 @@ test("calendar filters keep their width and close on outside click and Escape", 
       .locator(".calendar-navigation input")
       .boundingBox();
     const previous = await page
+      .locator(".calendar-navigation")
       .getByRole("button", { name: "Zurück", exact: true })
       .boundingBox();
     const next = await page
+      .locator(".calendar-navigation")
       .getByRole("button", { name: "Weiter", exact: true })
       .boundingBox();
     expect(input!.x).toBeGreaterThanOrEqual(previous!.x + previous!.width);

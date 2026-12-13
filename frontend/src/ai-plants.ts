@@ -1,3 +1,4 @@
+import "./tours";
 import { alphabeticalOptions } from "./select-options";
 import { categoryLabel, categoryOptions } from "./categories";
 import type { Entity } from "./types";
@@ -543,6 +544,7 @@ class AIPlants extends LitElement {
           </button>
         </div>
         <div class="dialog-body">
+          <garden-tour topic="aiPlant" .language=${this.language}></garden-tour>
           <p class="notice">
             ${this.tr("Die KI liefert einen Vorschlag. Prüfe Pflanzenart, regionale Zeiträume, Nachbarn und Schnittanleitungen vor dem Speichern. Unpassende Angaben bleiben leer. API-Aufrufe können Kosten verursachen.", "AI creates a suggestion. Review species, regional periods, neighbors and pruning guidance before saving. Irrelevant fields remain empty. API calls may incur costs.")}
           </p>

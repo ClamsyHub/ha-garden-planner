@@ -372,3 +372,49 @@ test("cultivation image uses newest journal photo, own, variety, then plant thum
     )
     .toBe(true);
 });
+
+test("tours can be paused, hidden and selectively re-enabled", async ({
+  page,
+}) => {
+  await open(page);
+  const nav = page.getByRole("navigation");
+  const tour = page.getByRole("region", {
+    name: "Einführungstour",
+    exact: true,
+  });
+  await expect(tour).toContainText("Übersicht");
+  await tour.getByRole("button", { name: "Weiter", exact: true }).click();
+  await expect(tour).toContainText("2 / 6");
+  await tour.getByRole("button", { name: "Tour abbrechen" }).click();
+  await tour.getByRole("button", { name: "Nur jetzt schließen" }).click();
+  await expect(tour).toHaveCount(0);
+  await nav
+    .getByRole("button", { name: "Meine Pflanzen", exact: true })
+    .click();
+  await expect(tour).toContainText("Meine Pflanzen");
+  await tour.getByRole("button", { name: "Tour abbrechen" }).click();
+  await tour.getByRole("button", { name: "Tour ausblenden" }).click();
+  await page.reload();
+  await nav
+    .getByRole("button", { name: "Meine Pflanzen", exact: true })
+    .click();
+  await expect(tour).toHaveCount(0);
+  await nav.getByRole("button", { name: "Einstellungen", exact: true }).click();
+  await page.getByText("Einzelne Touren verwalten", { exact: true }).click();
+  await page
+    .locator("garden-tour[management] li")
+    .filter({ hasText: "Meine Pflanzen" })
+    .getByRole("button", { name: "Erneut aktivieren" })
+    .click();
+  await nav
+    .getByRole("button", { name: "Meine Pflanzen", exact: true })
+    .click();
+  await expect(tour).toContainText("Meine Pflanzen");
+  await page
+    .getByRole("button", { name: "Pflanze anlegen", exact: true })
+    .first()
+    .click();
+  await expect(
+    page.getByRole("dialog").getByRole("region", { name: "Einführungstour" }),
+  ).toContainText("Pflanze anlegen");
+});
