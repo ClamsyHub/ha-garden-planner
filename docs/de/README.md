@@ -1,16 +1,54 @@
-# Installation und Betrieb – Deutsch
+# Garden Planner auf Deutsch
 
-[Projektübersicht](../../README.md) · [English](../en/README.md)
+[English overview](../../README.md) · [Zur Installation](#installation-über-hacs-oder-marketplace)
 
-## Stand dieser Dokumentation: v1.0.0
+**Vom ersten Saatkorn bis zur letzten Ernte. Plane deinen Garten direkt in Home Assistant.**
 
-Backend, Oberfläche und native HA-Anbindung sind implementiert. Die Integration
-registriert ihr Seitenleisten-Panel automatisch und stellt fünf Zählsensoren
-sowie einen Kalender für konkrete Aufgaben und dokumentierte Kulturereignisse
-bereit. [Repository](https://github.com/ClamsyHub/ha-garden-planner) und
-[aktuelle Veröffentlichung](https://github.com/ClamsyHub/ha-garden-planner/releases/latest)
-sind öffentlich. Garden Planner ist im offiziellen
-HACS-Community-Katalog aufgenommen. Entwicklung und Tests erfolgen außerhalb produktiver Dateien.
+Auf einen Blick siehst du, was du diesen Monat aussäen, pflegen oder ernten kannst und welche Arbeiten als Nächstes anstehen. Ob Kübel auf dem Balkon, Hochbeet oder mehrere Gartenbeete: Garden Planner verbindet deine Pflanzen, Termine und Erfahrungen aus vergangenen Saisons.
+
+[![Garden Planner in HACS öffnen](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=ClamsyHub&repository=ha-garden-planner&category=integration)
+
+![Übersicht mit Monatsblick und anstehenden Gartenarbeiten](../screenshots/marketplace-overview.png)
+
+## Was du im Garten planen kannst
+
+**Gartenkalender.** Jahres-, Monats- und Wochenansichten zeigen deine Aussaat-, Pflanz-, Pflege-, Dünge-, Rückschnitt- und Erntefenster. Filtere nach Kategorie oder Tätigkeit. Öffne einen Zeitraum für die Notizen und den zugehörigen Pflanzensteckbrief.
+
+![Jahreskalender mit farbigen Tätigkeitszeiträumen](../screenshots/marketplace-calendar.png)
+
+**Beetplan.** Zeichne Beete im Maßstab, auch mit freien Umrissen und Aussparungen. Lege fest, wann Pflanzen das Beet belegen, und verschiebe ganze Gruppen oder einzelne Pflanzen. Der Plan zeigt Abstände und gespeicherte Nachbarschaften. Die Saisonplanung macht Vor- und Nachkulturen sichtbar und hilft bei der Fruchtfolge.
+
+![Beetplan mit Pflanzenpositionen und Nachbarschaftslinien](../screenshots/marketplace-bed.png)
+
+**Dein Pflanzenkatalog.** Lege Pflanzen und Sorten mit eigenen Bildern, Kategorien, Keimbedingungen und Pflegehinweisen an. Im Steckbrief siehst du die Tätigkeiten des Jahres. Wenn du bereits einen KI-Dienst in Home Assistant eingerichtet hast, kannst du optional Vorschläge für neue Pflanzen und regionale Zeiträume erstellen und vor dem Speichern prüfen.
+
+![Kompakter Pflanzensteckbrief auf dem Smartphone](../screenshots/plant-summary-mobile.png)
+
+## Was du im Garten festhalten kannst
+
+**Aktuelle Kulturen und Gartentagebuch.** Halte Aussaat, Wachstum, Beobachtungen und Fotos pro Kultur fest. Der Gartenmodus bringt Fotoaufnahme, Notizen und Ernteerfassung näher an den Beetalltag. In der Aussaat-Historie findest du frühere Kulturen und ihre Ergebnisse wieder.
+
+![Karten der aktuellen Kulturen](../screenshots/marketplace-cultures.png)
+
+![Gartentagebuch mit Fotos und Beobachtungen](../screenshots/marketplace-journal.png)
+
+**Ernten vergleichen.** Erfasse auch mehrere Einzel-Ernten in Gramm, Kilogramm oder Stück. Vergleiche die Summen nach Pflanze, Sorte, Beet oder Jahr. Bei gepflegter Pflanzenanzahl kannst du den Ertrag pro Pflanze sehen.
+
+![Ernteauswertung mit Summen und Ertrag pro Pflanze](../screenshots/marketplace-harvest.png)
+
+**Saatgut und Nachbarschaften.** Führe eine Einkaufsliste und pflege Saatgutlose mit Menge, Kaufjahr, Keimfähigkeit und Lagerort. In der Nachbarschaftsmatrix hältst du fest, welche Pflanzen gut zusammenpassen. Diese Zuordnungen erscheinen im Beetplan.
+
+![Saatgutbestände und Einkaufsliste](../screenshots/marketplace-seeds.png)
+
+![Matrix für gute und ungünstige Pflanznachbarn](../screenshots/marketplace-neighbors.png)
+
+**Aufgaben und Erinnerungen.** Wähle pro Pflanze, welche Tätigkeiten auf deiner persönlichen Aufgabenliste erscheinen. Hake Arbeiten ab oder verschiebe sie. Optional erinnert dich Home Assistant per Push oder E-Mail. Vorlauf und Uhrzeit lassen sich einstellen. Du kannst Beeten zusätzlich Temperatursensoren zuordnen und Wetterhinweise für frostempfindliche Kulturen nutzen.
+
+![Persönliche Auswahl der Erinnerungen nach Pflanze und Tätigkeit](../screenshots/marketplace-reminders.png)
+
+## Schritt für Schritt einsteigen
+
+Beim ersten Öffnen zeigt dir eine kurze Tour die Übersicht. Weitere Touren erscheinen beim Wechsel in einen Bereich und in wichtigen Formularen wie **Pflanze anlegen** und **Pflanze mit KI vorbereiten**. Du kannst jede Tour jederzeit beenden oder ausblenden. Unter **Einstellungen → Einführungstouren** kannst du einzelne oder alle Touren erneut aktivieren.
 
 ## Installation über HACS oder Marketplace
 

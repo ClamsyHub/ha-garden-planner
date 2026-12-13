@@ -1,13 +1,11 @@
 # Garden Planner
 
-[Deutsch](../../README.md)
+[Project overview](../../README.md) · [Deutsch](../de/README.md)
 
 Local garden calendar for sowing, planting, care, fertilizing, pruning and harvest in Home Assistant.
 
 **Latest stable release: [latest release](https://github.com/ClamsyHub/ha-garden-planner/releases/latest).**
 [Source code](https://github.com/ClamsyHub/ha-garden-planner).
-
-**New in v0.1.24:** Improved bed planning with individual plant positions, complete neighbor lines, numbered keys and a colour legend. Alphabetical dropdowns and cultivations; photos prefer the latest journal image, then cultivation, variety and plant images. Schema 6 is unchanged. [Release and backup notes](../releases/v0.1.24.md).
 
 ## Interface and features
 
