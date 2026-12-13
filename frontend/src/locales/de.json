@@ -460,7 +460,7 @@
     "settingsSaved": "Einstellungen gespeichert.",
     "reminders_enabled": "Erinnerungen ausdrücklich aktivieren",
     "lead_days": "Vorlaufzeit (Tage)",
-    "reminder_hour": "Versand ab Stunde (HA-Zeitzone)",
+    "reminder_hour": "Versand ab Uhrzeit (HA-Zeitzone)",
     "notify_service": "Bisheriger gemeinsamer Kanal (optional)",
     "notify_entity": "Benachrichtigungs-Entität",
     "reminderLanguage": "Sprache der Erinnerungen",

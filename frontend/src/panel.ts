@@ -5662,12 +5662,19 @@ export class GardenPlannerPanel extends LitElement {
           /></label>
           <label
             >${this.tr("reminder_hour")}<input
-              type="number"
-              min="0"
-              max="23"
+              type="time"
               required
-              .value=${String(draft.reminder_hour)}
-              @input=${(e: Event) => set("reminder_hour", Number((e.target as HTMLInputElement).value))}
+              step="60"
+              .value=${[draft.reminder_hour, draft.reminder_minute ?? 0].map((part) => String(part).padStart(2, "0")).join(":")}
+              @change=${(e: Event) => {
+                const value = (e.target as HTMLInputElement).value;
+                if (!/^\d{2}:\d{2}$/.test(value)) return;
+                const [hour, minute] = value.split(":").map(Number);
+                if (hour !== undefined && minute !== undefined) {
+                  set("reminder_hour", hour);
+                  set("reminder_minute", minute);
+                }
+              }}
           /></label>
           <label class="check wide"
             ><input
