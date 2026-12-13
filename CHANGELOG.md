@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.0 — 2026-12-13
+
+- First stable 1.0 release.
+- Add German and English guided tours for all navigation sections and key workflows, with per-tour dismissal and reactivation.
+- Rewrite the Marketplace listing and add nine screenshots made with example data.
+
 ## 0.1.25 — 2026-12-13
 
 - Format reminder emails with the full activity period, or a single appointment date, and include the task notes.

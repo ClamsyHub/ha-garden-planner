@@ -1,3 +1,4 @@
+import "./tours";
 import { alphabeticalOptions } from "./select-options";
 import { categoryLabel, categoryOptions } from "./categories";
 import {
@@ -1646,6 +1647,7 @@ export class GardenPlannerPanel extends LitElement {
                 </button>
               </div>
               <div class="dialog-body">
+                ${!editor.record ? html`<garden-tour .topic=${editor.table === "plants" ? "plantCreate" : editor.table === "cultivations" ? "sowing" : editor.table} .language=${this.language}></garden-tour>` : nothing}
                 ${this.error ? html`<p class="notice error" role="alert">${this.error}</p>` : nothing}
                 ${["plants", "varieties", "growing_windows", "cultivations", "locations"].includes(editor.table) ? html`<p class="notice">${this.tr("temperatureHint")}</p>` : nothing}
                 ${editor.draft.origin === "initial" ? html`<p class="notice">${this.tr("initialEventHint")}</p>` : nothing}
@@ -5743,162 +5745,169 @@ export class GardenPlannerPanel extends LitElement {
     </section>`;
   }
   private renderSettings(): TemplateResult {
-    return html`<div class="settings-grid">
-      <section class="panel" aria-labelledby="categories-title">
-        <div class="section-head">
-          <h2 id="categories-title">${this.tr("plantCategories")}</h2>
-          ${this.editable ? html`<button @click=${() => this.startEditor("plant_categories")}>${icon("plus")}${this.tr("newCategory")}</button>` : nothing}
-        </div>
-        <p class="muted">${this.tr("categoryManagementHint")}</p>
-        ${categoryOptions(this.tables.plant_categories, this.language).map(
-          (option) => {
-            const record = this.tables.plant_categories.find(
-              (r) => text(r, "category_value") === option.value,
-            )!;
-            const count = this.tables.plants.filter(
-              (p) => text(p, "category") === option.value,
-            ).length;
-            return html`<div class="item row category-row">
-              <div>
-                <strong>${option.label}</strong>
-                <p class="muted">${this.tr("plants")}: ${count}</p>
-              </div>
-              ${
-                this.editable
-                  ? html`<div class="actions">
-                      <button
-                        aria-label=${`${this.tr("edit")}: ${option.label}`}
-                        @click=${() => this.startEditor("plant_categories", record)}
-                      >
-                        ${this.tr("edit")}</button
-                      ><button
-                        class="danger"
-                        aria-label=${`${this.tr("delete")}: ${option.label}`}
-                        @click=${() => {
-                          this.error = "";
-                          this.deleting = { table: "plant_categories", record };
-                        }}
-                      >
-                        ${this.tr("delete")}
-                      </button>
-                    </div>`
-                  : nothing
-              }
-            </div>`;
-          },
-        )}
-      </section>
-      <section class="panel">
-        <h2>${this.tr("language")}</h2>
-        <p class="muted">${this.tr("languageHint")}</p>
-        <label
-          >${this.tr("language")}<select
-            aria-label=${this.tr("language")}
-            @change=${(e: Event) => {
-              this.languagePreference = (e.target as HTMLSelectElement).value;
-              try {
-                localStorage.setItem(
-                  "garden-planner-language",
-                  this.languagePreference,
-                );
-              } catch {
-                /* browser may disable storage */
-              }
-            }}
-          >
-            ${alphabeticalOptions(
-              html`
-                <option value="" .selected=${this.languagePreference === ""}>
-                  ${this.tr("automatic")}
-                </option>
-                ${languages.map((code) => html`<option value=${code} .selected=${this.languagePreference === code}>${languageNames[code]}</option>`)}
-              `,
-              this.language,
-            )}
-          </select></label
-        >
-        <dl>
-          <dt>${this.tr("timezone")}</dt>
-          <dd>${this.timeZone}</dd>
-        </dl>
-      </section>
-      <section class="panel">
-        <h2>${this.tr("dataSafety")}</h2>
-        <p class="muted">${this.tr("dataSafetyBody")}</p>
-        ${
-          this.admin
-            ? html`<div class="actions" style="justify-content:flex-start">
-                  <button
-                    ?disabled=${this.busy}
-                    @click=${() => this.exportFile("json")}
-                  >
-                    ${this.tr("exportJson")}</button
-                  ><button
-                    ?disabled=${this.busy}
-                    @click=${() => this.exportFile("csv")}
-                  >
-                    ${this.tr("exportCsv")}</button
-                  ><button
-                    ?disabled=${this.busy}
-                    @click=${async () => {
-                      const name = await this.action<string>(
-                        "backup",
-                        {},
-                        "backupSaved",
-                      );
-                      if (name) await this.loadBackups();
-                    }}
-                  >
-                    ${this.tr("backup")}
-                  </button>
+    return html`<garden-tour
+        management
+        .language=${this.language}
+      ></garden-tour>
+      <div class="settings-grid">
+        <section class="panel" aria-labelledby="categories-title">
+          <div class="section-head">
+            <h2 id="categories-title">${this.tr("plantCategories")}</h2>
+            ${this.editable ? html`<button @click=${() => this.startEditor("plant_categories")}>${icon("plus")}${this.tr("newCategory")}</button>` : nothing}
+          </div>
+          <p class="muted">${this.tr("categoryManagementHint")}</p>
+          ${categoryOptions(this.tables.plant_categories, this.language).map(
+            (option) => {
+              const record = this.tables.plant_categories.find(
+                (r) => text(r, "category_value") === option.value,
+              )!;
+              const count = this.tables.plants.filter(
+                (p) => text(p, "category") === option.value,
+              ).length;
+              return html`<div class="item row category-row">
+                <div>
+                  <strong>${option.label}</strong>
+                  <p class="muted">${this.tr("plants")}: ${count}</p>
                 </div>
-                <div class="filters" style="margin-top:20px">
-                  <label
-                    >${this.tr("importMode")}<select
-                      @change=${(e: Event) => {
-                        this.importMode = (e.target as HTMLSelectElement)
-                          .value as "merge" | "replace";
+                ${
+                  this.editable
+                    ? html`<div class="actions">
+                        <button
+                          aria-label=${`${this.tr("edit")}: ${option.label}`}
+                          @click=${() => this.startEditor("plant_categories", record)}
+                        >
+                          ${this.tr("edit")}</button
+                        ><button
+                          class="danger"
+                          aria-label=${`${this.tr("delete")}: ${option.label}`}
+                          @click=${() => {
+                            this.error = "";
+                            this.deleting = {
+                              table: "plant_categories",
+                              record,
+                            };
+                          }}
+                        >
+                          ${this.tr("delete")}
+                        </button>
+                      </div>`
+                    : nothing
+                }
+              </div>`;
+            },
+          )}
+        </section>
+        <section class="panel">
+          <h2>${this.tr("language")}</h2>
+          <p class="muted">${this.tr("languageHint")}</p>
+          <label
+            >${this.tr("language")}<select
+              aria-label=${this.tr("language")}
+              @change=${(e: Event) => {
+                this.languagePreference = (e.target as HTMLSelectElement).value;
+                try {
+                  localStorage.setItem(
+                    "garden-planner-language",
+                    this.languagePreference,
+                  );
+                } catch {
+                  /* browser may disable storage */
+                }
+              }}
+            >
+              ${alphabeticalOptions(
+                html`
+                  <option value="" .selected=${this.languagePreference === ""}>
+                    ${this.tr("automatic")}
+                  </option>
+                  ${languages.map((code) => html`<option value=${code} .selected=${this.languagePreference === code}>${languageNames[code]}</option>`)}
+                `,
+                this.language,
+              )}
+            </select></label
+          >
+          <dl>
+            <dt>${this.tr("timezone")}</dt>
+            <dd>${this.timeZone}</dd>
+          </dl>
+        </section>
+        <section class="panel">
+          <h2>${this.tr("dataSafety")}</h2>
+          <p class="muted">${this.tr("dataSafetyBody")}</p>
+          ${
+            this.admin
+              ? html`<div class="actions" style="justify-content:flex-start">
+                    <button
+                      ?disabled=${this.busy}
+                      @click=${() => this.exportFile("json")}
+                    >
+                      ${this.tr("exportJson")}</button
+                    ><button
+                      ?disabled=${this.busy}
+                      @click=${() => this.exportFile("csv")}
+                    >
+                      ${this.tr("exportCsv")}</button
+                    ><button
+                      ?disabled=${this.busy}
+                      @click=${async () => {
+                        const name = await this.action<string>(
+                          "backup",
+                          {},
+                          "backupSaved",
+                        );
+                        if (name) await this.loadBackups();
                       }}
                     >
-                      ${alphabeticalOptions(
-                        html`
-                          <option
-                            value="merge"
-                            .selected=${this.importMode === "merge"}
-                          >
-                            ${this.tr("merge")}
-                          </option>
-                          <option
-                            value="replace"
-                            .selected=${this.importMode === "replace"}
-                          >
-                            ${this.tr("replace")}
-                          </option>
-                        `,
-                        this.language,
-                      )}
-                    </select></label
-                  ><label
-                    >${this.tr("importData")}<input
-                      class="file-input"
-                      type="file"
-                      accept=".json,.zip"
-                      ?disabled=${this.busy}
-                      @change=${this.selectImport}
-                  /></label>
-                </div>
-                <p class="muted">${this.tr("limitedTransport")}</p>
-                <h3>${this.tr("backups")}</h3>
-                ${this.backups.map((name) => html`<div class="item"><small class="item-content break">${name}</small><button ?disabled=${this.busy} @click=${() => this.previewRestore(name)}>${this.tr("restorePreview")}</button></div>`)}`
-            : html`<p class="notice">${this.tr("adminOnly")}</p>`
-        }
-      </section>
-      ${this.renderHostSettings()}
-      <section class="panel" ?hidden=${this.capabilities?.reminders === true}>
-        <h2>${this.tr("notifications")}</h2>
-        <p class="muted">${this.tr("notificationsHint")}</p>
-      </section>
-    </div>`;
+                      ${this.tr("backup")}
+                    </button>
+                  </div>
+                  <div class="filters" style="margin-top:20px">
+                    <label
+                      >${this.tr("importMode")}<select
+                        @change=${(e: Event) => {
+                          this.importMode = (e.target as HTMLSelectElement)
+                            .value as "merge" | "replace";
+                        }}
+                      >
+                        ${alphabeticalOptions(
+                          html`
+                            <option
+                              value="merge"
+                              .selected=${this.importMode === "merge"}
+                            >
+                              ${this.tr("merge")}
+                            </option>
+                            <option
+                              value="replace"
+                              .selected=${this.importMode === "replace"}
+                            >
+                              ${this.tr("replace")}
+                            </option>
+                          `,
+                          this.language,
+                        )}
+                      </select></label
+                    ><label
+                      >${this.tr("importData")}<input
+                        class="file-input"
+                        type="file"
+                        accept=".json,.zip"
+                        ?disabled=${this.busy}
+                        @change=${this.selectImport}
+                    /></label>
+                  </div>
+                  <p class="muted">${this.tr("limitedTransport")}</p>
+                  <h3>${this.tr("backups")}</h3>
+                  ${this.backups.map((name) => html`<div class="item"><small class="item-content break">${name}</small><button ?disabled=${this.busy} @click=${() => this.previewRestore(name)}>${this.tr("restorePreview")}</button></div>`)}`
+              : html`<p class="notice">${this.tr("adminOnly")}</p>`
+          }
+        </section>
+        ${this.renderHostSettings()}
+        <section class="panel" ?hidden=${this.capabilities?.reminders === true}>
+          <h2>${this.tr("notifications")}</h2>
+          <p class="muted">${this.tr("notificationsHint")}</p>
+        </section>
+      </div>`;
   }
   protected render(): TemplateResult {
     const newAction: [string, Table] =
@@ -5957,6 +5966,7 @@ export class GardenPlannerPanel extends LitElement {
             </div>
           </header>
           ${this.error ? html`<p class="notice error" role="alert">${this.error}<button class="link" @click=${() => this.refresh()}>${this.tr("retry")}</button></p>` : nothing}
+          ${this.loaded ? html`<garden-tour .topic=${this.page} .language=${this.language}></garden-tour>` : nothing}
           ${this.loaded && !this.editable && this.page !== "reminders" ? html`<p class="notice">${this.tr("readOnly")}</p>` : nothing}
           ${
             !this.loaded
