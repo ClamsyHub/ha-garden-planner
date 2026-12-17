@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.2 — 2026-12-17
+
+- Use a provider-compatible schema for AI neighbor recommendations, including empty plant catalogs.
+- Clarify AI Task setup and OpenAI API billing.
+
 ## 1.0.1 — 2026-12-13
 
 - Present the Marketplace and HACS listing in English with a prominent link to the German overview and installation guide.

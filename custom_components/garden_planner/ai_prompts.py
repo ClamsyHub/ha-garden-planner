@@ -241,10 +241,9 @@ including any
 conditions. Do not assign both good and bad to the same species without
 resolving the context;
 prefer neutral/uncertain when context-dependent or contradictory.
-When matching an existing catalog entry, return its exact name and catalog_id.
-Keep duplicate
-catalog entries distinct; never silently equate different species or
-varieties. Do not recommend
+For a catalog match, copy the exact name and ID from the catalog into name and
+catalog_id. Omit catalog_id for external plants or an empty catalog. Never invent
+an ID. Keep duplicate catalog entries distinct. Do not recommend
 the target species as its own neighbor, including synonyms and entries with a
 test-name suffix.
 Only recommend an external plant name when it adds a useful, defensible

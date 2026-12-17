@@ -4,7 +4,7 @@ Verfügbar ab v0.1.18; optional. Available since v0.1.18; optional.
 
 ## Deutsch
 
-1. In Home Assistant unter Einstellungen → Geräte & Dienste die OpenAI-Integration einrichten. Ein API-Konto mit aktiviertem Billing ist erforderlich; ein ChatGPT-Abonnement ersetzt dies nicht.
+1. In Home Assistant unter Einstellungen → Geräte & Dienste einen Anbieter mit AI Task einrichten, etwa OpenAI, Google Gemini oder Anthropic. Bei OpenAI brauchst du einen API-Schlüssel und ein API-Projekt mit verfügbarem Guthaben oder aktiver Abrechnung. ChatGPT Free allein gewährt keinen API-Zugang. Berechtigte Pro-Konten können API-Guthaben separat mit einer API-Organisation verknüpfen.
 2. In dieser Integration eine AI Task für strukturierte Daten einrichten. Ein Conversation Agent allein genügt nicht. Optional eine bildfähige AI Task hinzufügen. Andere Anbieter mit kompatiblen HA-AI-Tasks können ebenfalls verwendet werden; der tatsächlich verfügbare Funktionsumfang hängt von Modell und HA-Version ab.
 3. Garden Planner → Einstellungen → KI-Pflanzenanlage & Gartenregion: Text- und optional Bildaufgabe auswählen. Land, Ort und optional Postleitzahl/Region eintragen und die Home-Assistant-Einstellungen speichern. Die Anbaubedingungen werden pro Pflanze im KI-Dialog als Mehrfachauswahl gewählt (Freiland, Gewächshaus, Frühbeet, Vorziehen). Das Hilfesymbol erklärt diese Schritte auch direkt in der Oberfläche.
 4. Meine Pflanzen → Pflanze mit KI vorbereiten: Namen eingeben. Immer die gewünschte Art anklicken, auch bei nur einem Treffer; unbekannte Namen erzeugen einen Hinweis statt einer Anlage. Erst nach der Auswahl beginnt die Vorbereitung.
@@ -20,14 +20,17 @@ Generierte Bilder werden nach der Vorschau als begrenzte PNGs lokal in Garden Pl
 
 ## English
 
-Configure an AI Task for structured data in Home Assistant (for example through the OpenAI integration), plus an optional image-capable AI Task. Select them and save the garden country, locality, optional postal code/region in Garden Planner settings. Select one or more growing environments per plant in the AI dialog. The inline help explains setup and API costs.
+Configure an AI Task for structured data in Home Assistant (for example through OpenAI, Google Gemini, or Anthropic), plus an optional image-capable AI Task. Select them and save the garden country, locality, optional postal code/region in Garden Planner settings. Select one or more growing environments per plant in the AI dialog. The inline help explains setup and API costs.
 
 Use My plants → Prepare plant with AI. Every result requires selecting a species, even a unique match; unknown names are not created. Review the plant, periods and neighbors, optionally request a plant image or pruning images using separate buttons with a configured image task, then explicitly confirm creation. Profiles are private, in-memory drafts that expire after 30 minutes. Creation and reciprocal catalog-neighbor links are transactional; matching botanical species are not duplicated. Additional neighbors are retained as names.
 
-Only garden editors may invoke AI tasks. Plant names, regional settings and up to 500 existing plant names are sent to the configured provider, without credentials, users or sensor values. API billing is separate from ChatGPT subscriptions. Manual workflows continue working without AI. Country-dependent fields do not provide address lookup or postal-code validation. Review horticultural claims, citations and pruning diagrams. Saved images are local bounded PNGs; original generated media also remain in Home Assistant until managed there.
+Only garden editors may invoke AI tasks. Plant names, regional settings and up to 500 existing plant names are sent to the configured provider, without credentials, users or sensor values. OpenAI requires an API key and a project with available credits or active billing. ChatGPT Free alone does not provide API access. Eligible Pro accounts can link API credits separately. Manual workflows continue working without AI. Country-dependent fields do not provide address lookup or postal-code validation. Review horticultural claims, citations and pruning diagrams. Saved images are local bounded PNGs; original generated media also remain in Home Assistant until managed there.
 
 Official references:
 - https://www.home-assistant.io/integrations/openai_conversation/
+- https://www.home-assistant.io/integrations/google_generative_ai_conversation/
+- https://www.home-assistant.io/integrations/anthropic/
+- https://help.openai.com/en/articles/9039756-managing-billing-for-chatgpt-and-the-api-platform
 - https://www.home-assistant.io/integrations/ai_task/
 - https://www.home-assistant.io/actions/ai_task.generate_data/
 - https://www.home-assistant.io/actions/ai_task.generate_image/
