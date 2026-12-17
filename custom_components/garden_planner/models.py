@@ -41,6 +41,12 @@ class ValidationError(PlannerError):
     code = "invalid_data"
 
 
+class ImportValidationError(ValidationError):
+    """Report why an import could not be validated."""
+
+    code = "invalid_import"
+
+
 class DuplicatePlantError(ValidationError):
     """Report an authorized existing record without changing either plant."""
 
@@ -544,7 +550,9 @@ def validate_data(table: str, data: Any, *, internal: bool = False) -> dict[str,
                 "packets",
             }
         ):
-            raise ValidationError("Choose a seed lot label and supported unit.")
+            raise ValidationError(
+                "Choose a seed lot label and use seeds, g, or packets for unit."
+            )
         if result["quantity"] > 1000000 or (
             result["unit"] == "seeds" and type(result["quantity"]) is not int
         ):

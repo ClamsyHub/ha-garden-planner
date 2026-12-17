@@ -4187,6 +4187,7 @@ function U(e, t) {
 }
 function W(e, t) {
 	let n = t && typeof t == "object" && "code" in t ? String(t.code) : "";
+	if (n === "invalid_import" && t && typeof t == "object" && "message" in t && typeof t.message == "string") return e === "de" ? `Importprüfung fehlgeschlagen. ${t.message}` : t.message;
 	if (n === "category_in_use") {
 		let n = t.translation_placeholders;
 		return H(e, "category_in_use").replace("{name}", () => U(e, n?.name || "")).replace("{plants}", () => n?.plants || "");
@@ -11379,7 +11380,7 @@ function Jr(e) {
 	return n;
 }
 // src/panel.ts
-var Yr = [
+var Yr = 268435456, Xr = 196608, Zr = [
 	"overview",
 	"calendar",
 	"bedplan",
@@ -11391,7 +11392,7 @@ var Yr = [
 	"neighbors",
 	"seeds",
 	"settings"
-], Xr = [
+], Qr = [
 	"indoors",
 	"direct",
 	"prick_out",
@@ -11401,7 +11402,7 @@ var Yr = [
 	"prune",
 	"harvest",
 	"other"
-], Zr = {
+], $r = {
 	temperature: "M9 14V5a3 3 0 0 1 6 0v9a5 5 0 1 1-6 0M12 8v10",
 	clock: "M12 8v4l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0",
 	ruler: "M3 7l4-4 14 14-4 4zM7 7l2-2M10 10l2-2M13 13l2-2",
@@ -11427,18 +11428,18 @@ var Yr = [
 	check: "M4 12l5 5L20 6"
 };
 function $(e) {
-	return R`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d=${Zr[e] ?? Zr.plants}></path></svg>`;
+	return R`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d=${$r[e] ?? $r.plants}></path></svg>`;
 }
-function Qr() {
+function ei() {
 	try {
 		return localStorage.getItem("garden-planner-language") ?? "";
 	} catch {
 		return "";
 	}
 }
-var $r = class extends Ee {
+var ti = class extends Ee {
 	constructor(...e) {
-		super(...e), this.embedded = !1, this.dashboardBackPath = "", this.monthlyHidden = null, this.monthlyFilter = "visible", this.monthlySaving = /* @__PURE__ */ new Set(), this.monthlyGeneration = 0, this.personalReminders = null, this.reminderConfirmed = null, this.reminderPending = /* @__PURE__ */ new Map(), this.reminderSaving = !1, this.reminderTasksDirty = !1, this.reminderTaskVersion = 0, this.navigationGeneration = 0, this.reminderQuery = "", this.preferencesGeneration = 0, this.capabilities = null, this.hostSettings = null, this.hostDraftRevision = 0, this.hostDraft = null, this.deliveries = [], this.page = "overview", this.tables = ft(), this.loaded = !1, this.busy = !1, this.error = "", this.toast = "", this.languagePreference = Qr(), this.query = "", this.category = "", this.method = "", this.sort = "name", this.showArchived = !1, this.calendarMode = "month", this.anchor = "", this.calendarCategories = [], this.calendarActivities = [], this.selected = null, this.editor = null, this.sensorOpen = !1, this.sensorIndex = -1, this.sensorAbove = !1, this.sensorMaxHeight = 240, this.completing = null, this.neighborPlant = "", this.neighborQuery = "", this.neighborEditor = null, this.postponedTask = null, this.postponeDate = "", this.weatherLoading = !1, this.stockPlant = "", this.cultureView = "list", this.gardenCulture = "", this.harvestBy = "plant", this.harvestYear = "", this.harvestPlant = "", this.harvestVariety = "", this.harvestLocation = "", this.imageLoading = !1, this.editorAiLoading = !1, this.imageGeneration = 0, this.matrixQuery = "", this.cultureScope = "current", this.historySuccessOnly = !1, this.layoutNodes = /* @__PURE__ */ new Set(), this.seedSaving = !1, this.seedFailed = !1, this.seedFlight = /* @__PURE__ */ new Map(), this.seedDraft = /* @__PURE__ */ new Map(), this.seedRevisions = /* @__PURE__ */ new Map(), this.seedQuery = "", this.seedFilter = "", this.deleting = null, this.reviewed = null, this.importMode = "merge", this.replaceConfirmed = !1, this.backups = [], this.historyYear = "", this.historyPlant = "", this.boundUser = "", this.connectionGeneration = 0, this.loadGeneration = 0, this.reconnect = () => {
+		super(...e), this.embedded = !1, this.dashboardBackPath = "", this.monthlyHidden = null, this.monthlyFilter = "visible", this.monthlySaving = /* @__PURE__ */ new Set(), this.monthlyGeneration = 0, this.personalReminders = null, this.reminderConfirmed = null, this.reminderPending = /* @__PURE__ */ new Map(), this.reminderSaving = !1, this.reminderTasksDirty = !1, this.reminderTaskVersion = 0, this.navigationGeneration = 0, this.reminderQuery = "", this.preferencesGeneration = 0, this.capabilities = null, this.hostSettings = null, this.hostDraftRevision = 0, this.hostDraft = null, this.deliveries = [], this.page = "overview", this.tables = ft(), this.loaded = !1, this.busy = !1, this.error = "", this.toast = "", this.languagePreference = ei(), this.query = "", this.category = "", this.method = "", this.sort = "name", this.showArchived = !1, this.calendarMode = "month", this.anchor = "", this.calendarCategories = [], this.calendarActivities = [], this.selected = null, this.editor = null, this.sensorOpen = !1, this.sensorIndex = -1, this.sensorAbove = !1, this.sensorMaxHeight = 240, this.completing = null, this.neighborPlant = "", this.neighborQuery = "", this.neighborEditor = null, this.postponedTask = null, this.postponeDate = "", this.weatherLoading = !1, this.stockPlant = "", this.cultureView = "list", this.gardenCulture = "", this.harvestBy = "plant", this.harvestYear = "", this.harvestPlant = "", this.harvestVariety = "", this.harvestLocation = "", this.imageLoading = !1, this.editorAiLoading = !1, this.imageGeneration = 0, this.matrixQuery = "", this.cultureScope = "current", this.historySuccessOnly = !1, this.layoutNodes = /* @__PURE__ */ new Set(), this.seedSaving = !1, this.seedFailed = !1, this.seedFlight = /* @__PURE__ */ new Map(), this.seedDraft = /* @__PURE__ */ new Map(), this.seedRevisions = /* @__PURE__ */ new Map(), this.seedQuery = "", this.seedFilter = "", this.deleting = null, this.reviewed = null, this.pendingImport = null, this.importProgress = null, this.importError = "", this.importMode = "merge", this.replaceConfirmed = !1, this.backups = [], this.historyYear = "", this.historyPlant = "", this.boundUser = "", this.connectionGeneration = 0, this.loadGeneration = 0, this.reconnect = () => {
 			this.refresh();
 		}, this.dialogTriggers = /* @__PURE__ */ new Map(), this.rememberTrigger = (e) => {
 			let t = e.composedPath().find((e) => e instanceof HTMLElement && e.matches("button, input, select, a[href]"));
@@ -11560,6 +11561,9 @@ var $r = class extends Ee {
 			seedFilter: { state: !0 },
 			reviewed: { state: !0 },
 			importMode: { state: !0 },
+			pendingImport: { state: !0 },
+			importProgress: { state: !0 },
+			importError: { state: !0 },
 			replaceConfirmed: { state: !0 },
 			backups: { state: !0 },
 			historyYear: { state: !0 },
@@ -11630,7 +11634,7 @@ var $r = class extends Ee {
 	async bind() {
 		this.flushReminderChanges(), this.saveSeedInventory();
 		let e = ++this.connectionGeneration;
-		if (this.loadGeneration++, this.boundConnection?.removeEventListener?.("ready", this.reconnect), this.unsubscribe?.().catch(() => void 0), this.unsubscribe = void 0, this.api?.close(), this.boundConnection = this.hass?.connection, this.boundUser = this.hass?.user?.id ?? "", this.api = this.hass?.user ? new Qt(this.hass) : void 0, this.renderRoot.querySelector("garden-image-viewer")?.close(), this.tables = ft(), this.monthlyHidden = null, this.monthlyFilter = "visible", this.monthlySaving = /* @__PURE__ */ new Set(), this.monthlyGeneration++, this.personalReminders = null, this.reminderConfirmed = null, this.reminderPending = /* @__PURE__ */ new Map(), this.reminderFlush = void 0, this.reminderSaving = !1, this.reminderTasksDirty = !1, this.reminderTaskVersion = 0, this.navigationGeneration++, this.preferencesGeneration++, this.capabilities = null, this.hostSettings = null, this.hostDraft = null, this.deliveries = [], this.loaded = !1, this.selected = null, this.editor = null, this.deleting = null, this.completing = null, this.neighborEditor = null, this.neighborPlant = "", this.neighborQuery = "", this.resetSeeds(), this.weather = void 0, this.weatherLoading = !1, this.postponedTask = null, this.stockPlant = "", this.gardenCulture = "", this.cultureView = "list", this.harvestYear = this.harvestPlant = this.harvestVariety = this.harvestLocation = "", this.seedQuery = "", this.seedFilter = "", this.cultureScope = "current", this.historySuccessOnly = !1, this.reviewed = null, this.backups = [], this.lastTrigger = void 0, this.dialogTriggers.clear(), this.error = "", this.toast = "", this.busy = !1, this.toastTimer && clearTimeout(this.toastTimer), this.api && this.boundConnection) {
+		if (this.loadGeneration++, this.boundConnection?.removeEventListener?.("ready", this.reconnect), this.unsubscribe?.().catch(() => void 0), this.unsubscribe = void 0, this.api?.close(), this.boundConnection = this.hass?.connection, this.boundUser = this.hass?.user?.id ?? "", this.api = this.hass?.user ? new Qt(this.hass) : void 0, this.renderRoot.querySelector("garden-image-viewer")?.close(), this.tables = ft(), this.monthlyHidden = null, this.monthlyFilter = "visible", this.monthlySaving = /* @__PURE__ */ new Set(), this.monthlyGeneration++, this.personalReminders = null, this.reminderConfirmed = null, this.reminderPending = /* @__PURE__ */ new Map(), this.reminderFlush = void 0, this.reminderSaving = !1, this.reminderTasksDirty = !1, this.reminderTaskVersion = 0, this.navigationGeneration++, this.preferencesGeneration++, this.capabilities = null, this.hostSettings = null, this.hostDraft = null, this.deliveries = [], this.loaded = !1, this.selected = null, this.editor = null, this.deleting = null, this.completing = null, this.neighborEditor = null, this.neighborPlant = "", this.neighborQuery = "", this.resetSeeds(), this.weather = void 0, this.weatherLoading = !1, this.postponedTask = null, this.stockPlant = "", this.gardenCulture = "", this.cultureView = "list", this.harvestYear = this.harvestPlant = this.harvestVariety = this.harvestLocation = "", this.seedQuery = "", this.seedFilter = "", this.cultureScope = "current", this.historySuccessOnly = !1, this.reviewed = null, this.importController?.abort(), this.importController = void 0, this.pendingImport = this.importProgress = null, this.importError = "", this.backups = [], this.lastTrigger = void 0, this.dialogTriggers.clear(), this.error = "", this.toast = "", this.busy = !1, this.toastTimer && clearTimeout(this.toastTimer), this.api && this.boundConnection) {
 			this.anchor ||= this.today, this.boundConnection.addEventListener?.("ready", this.reconnect);
 			try {
 				let t = await this.api.subscribe(() => {
@@ -11715,7 +11719,7 @@ var $r = class extends Ee {
 		return this.tables.growing_windows.filter((t) => G(t, "plant_id") === e).sort((e, t) => this.compareWindows(e, t));
 	}
 	compareWindows(e, t) {
-		return Xr.indexOf(G(e, "activity")) - Xr.indexOf(G(t, "activity")) || Number(e.data.start_month) - Number(t.data.start_month) || Number(e.data.start_day) - Number(t.data.start_day) || this.nameFor(G(e, "plant_id"), "plants").localeCompare(this.nameFor(G(t, "plant_id"), "plants"), this.language) || e.id.localeCompare(t.id);
+		return Qr.indexOf(G(e, "activity")) - Qr.indexOf(G(t, "activity")) || Number(e.data.start_month) - Number(t.data.start_month) || Number(e.data.start_day) - Number(t.data.start_day) || this.nameFor(G(e, "plant_id"), "plants").localeCompare(this.nameFor(G(t, "plant_id"), "plants"), this.language) || e.id.localeCompare(t.id);
 	}
 	status(e) {
 		return Ft(e, this.tables.cultivation_events);
@@ -12288,7 +12292,7 @@ var $r = class extends Ee {
 			this.query = e.target.value;
 		}}
       /></label>
-      ${e ? L`${this.renderMultiFilter("category", this.categories, this.calendarCategories)}${this.renderMultiFilter("activity", Xr, this.calendarActivities)}` : L`
+      ${e ? L`${this.renderMultiFilter("category", this.categories, this.calendarCategories)}${this.renderMultiFilter("activity", Qr, this.calendarActivities)}` : L`
               <label
                 >${this.tr("category")}<select
                   aria-label=${this.tr("category")}
@@ -13588,7 +13592,7 @@ var $r = class extends Ee {
         </div>
       </div>
       <div class="legend" role="group" aria-label=${this.tr("quickActivities")}>
-        ${Xr.map((e) => {
+        ${Qr.map((e) => {
 			let t = this.calendarActivities.length === 1 && this.calendarActivities[0] === e;
 			return L`<button
             type="button"
@@ -13724,7 +13728,7 @@ var $r = class extends Ee {
         <div class="week-grid">
           ${e.map((e) => {
 			let n = this.tables.tasks.filter((n) => G(n, "date") === e && this.calendarActivityMatches(G(n, "activity")) && (!G(n, "plant_id") || t.has(G(n, "plant_id"))));
-			n.sort((e, t) => Xr.indexOf(G(e, "activity")) - Xr.indexOf(G(t, "activity")));
+			n.sort((e, t) => Qr.indexOf(G(e, "activity")) - Qr.indexOf(G(t, "activity")));
 			let r = this.tables.cultivation_events.filter((n) => G(n, "date") === e && this.tables.cultivations.some((e) => e.id === G(n, "cultivation_id") && t.has(G(e, "plant_id")) && this.calendarActivityMatches(this.eventActivity(n, e)))), i = [...n.map((e) => ({
 				kind: "task",
 				record: e,
@@ -13733,7 +13737,7 @@ var $r = class extends Ee {
 				kind: "event",
 				record: e,
 				activity: this.eventActivity(e, this.tables.cultivations.find((t) => t.id === G(e, "cultivation_id")))
-			}))].sort((e, t) => Xr.indexOf(e.activity) - Xr.indexOf(t.activity) || e.record.id.localeCompare(t.record.id));
+			}))].sort((e, t) => Qr.indexOf(e.activity) - Qr.indexOf(t.activity) || e.record.id.localeCompare(t.record.id));
 			return L`<section
               class=${`week-day ${e === this.today ? "today" : ""}`}
             >
@@ -14064,7 +14068,7 @@ var $r = class extends Ee {
           <thead>
             <tr>
               <th scope="col">${this.tr("plants")}</th>
-              ${Xr.map((e) => L`<th scope="col">${this.lab(e)}</th>`)}
+              ${Qr.map((e) => L`<th scope="col">${this.lab(e)}</th>`)}
             </tr>
           </thead>
           <tbody>
@@ -14077,7 +14081,7 @@ var $r = class extends Ee {
                       <th scope="row" title=${G(t, "name")}>
                         ${G(t, "name")}
                       </th>
-                      ${Xr.map((n) => {
+                      ${Qr.map((n) => {
 			let r = e.cells[t.id]?.[n] !== void 0, i = e.cells[t.id]?.[n] ?? !1;
 			return L`<td
                           class=${r ? "" : "reminder-unavailable"}
@@ -14672,10 +14676,17 @@ var $r = class extends Ee {
 	async selectImport(e) {
 		let t = e.target, n = t.files?.[0];
 		if (!n || !this.api || this.busy) return;
+		if (t.value = "", this.importError = "", this.pendingImport = null, n.size > 20971520) {
+			if (!n.name.toLowerCase().endsWith(".json") || n.size > Yr) {
+				this.importError = this.language === "de" ? "Maximale Dateigröße: JSON 256 MiB, ZIP 20 MiB." : "Maximum file size: JSON 256 MiB, ZIP 20 MiB.";
+				return;
+			}
+			this.pendingImport = n;
+			return;
+		}
 		this.busy = !0, this.error = "";
 		let r = this.api, i = this.connectionGeneration;
 		try {
-			if (n.size > 20971520) throw Error("invalid_file");
 			let e = new Uint8Array(await n.arrayBuffer());
 			if (i !== this.connectionGeneration) return;
 			let t = e[0] === 80 && e[1] === 75 ? "csv" : "json", a = t === "csv" ? Jr(e) : JSON.parse(new TextDecoder("utf-8", { fatal: !0 }).decode(e)), o = await r.command("preview_import", {
@@ -14691,10 +14702,122 @@ var $r = class extends Ee {
 			};
 		} catch (e) {
 			if (i !== this.connectionGeneration) return;
-			this.error = e instanceof SyntaxError || e instanceof Error && e.message === "invalid_file" ? this.tr("invalidFile") : W(this.language, e);
+			this.importError = e instanceof SyntaxError || e instanceof TypeError || e instanceof Error && e.message === "invalid_file" ? this.tr("invalidFile") : W(this.language, e);
 		} finally {
-			t.value = "", i === this.connectionGeneration && (this.busy = !1);
+			i === this.connectionGeneration && (this.busy = !1);
 		}
+	}
+	async uploadLargeImport() {
+		let e = this.pendingImport, t = this.api;
+		if (!e || !t || this.busy) return;
+		let n = new AbortController(), r = this.connectionGeneration, i = () => r === this.connectionGeneration && !n.signal.aborted;
+		this.importController = n, this.pendingImport = null, this.importError = this.error = "", this.busy = !0, this.importProgress = {
+			sent: 0,
+			size: e.size
+		};
+		let a, o, s = !1, c = !1;
+		try {
+			a = await t.command("import_upload_begin", {
+				size: e.size,
+				mode: this.importMode
+			});
+			let n = 0;
+			for (; i() && n < e.size;) {
+				let r = new Uint8Array(await e.slice(n, n + Xr).arrayBuffer());
+				if (!i()) return;
+				let o = "";
+				for (let e = 0; e < r.length; e += 8192) o += String.fromCharCode(...r.subarray(e, e + 8192));
+				let s = await t.command("import_upload_chunk", {
+					id: a,
+					offset: n,
+					chunk: btoa(o)
+				});
+				if (s !== n + r.length) throw Error("Unexpected import upload position");
+				n = s, i() && (this.importProgress = {
+					sent: n,
+					size: e.size
+				});
+			}
+			if (!i()) return;
+			this.importProgress = {
+				sent: n,
+				size: e.size,
+				validation: null
+			}, o = setInterval(async () => {
+				if (!s && i()) {
+					s = !0;
+					try {
+						let r = await t.command("import_upload_status", { id: a });
+						i() && this.importProgress && (this.importProgress = {
+							sent: n,
+							size: e.size,
+							validation: r
+						});
+					} catch {
+						clearInterval(o);
+					} finally {
+						s = !1;
+					}
+				}
+			}, 500);
+			let r = await t.command("import_upload_preview", { id: a });
+			if (!i()) return;
+			this.replaceConfirmed = !1, this.reviewed = {
+				plan: r,
+				upload: a
+			}, c = !0;
+		} catch (e) {
+			i() && (this.importError = W(this.language, e));
+		} finally {
+			clearInterval(o), a && !c && r === this.connectionGeneration && t.command("import_upload_cancel", { id: a }).catch(() => void 0), this.importController === n && (this.importProgress = null, this.importController = void 0, this.busy = !1);
+		}
+	}
+	renderImportProgress() {
+		let e = this.language === "de", t = (t) => new Intl.NumberFormat(e ? "de" : "en", { maximumFractionDigits: 1 }).format(t / 1048576), n = this.importProgress, r = n?.validation, i = this.pendingImport;
+		return L`
+      ${i ? L`<div class="notice">
+              <p>
+                ${e ? `Große JSON-Sicherung (${t(i.size)} MiB). Das Hochladen und Prüfen kann einige Minuten dauern. Halte diese Seite geöffnet.` : `Large JSON backup (${t(i.size)} MiB). Upload and validation may take a few minutes. Keep this page open.`}
+              </p>
+              <button
+                class="primary"
+                ?disabled=${this.busy}
+                @click=${this.uploadLargeImport}
+              >
+                ${e ? "Upload starten" : "Start upload"}
+              </button>
+              <button
+                @click=${() => {
+			this.pendingImport = null;
+		}}
+              >
+                ${this.tr("cancel")}
+              </button>
+            </div>` : B}
+      ${n ? L`<div class="notice">
+              <p role="status">
+                ${n.validation === void 0 ? e ? `${t(n.sent)} von ${t(n.size)} MiB hochgeladen` : `${t(n.sent)} of ${t(n.size)} MiB uploaded` : r?.[0] === "plants" && r[2] > 0 ? e ? `Prüfe Pflanze ${r[1]} von ${r[2]}` : `Checking plant ${r[1]} of ${r[2]}` : r?.[2] ? e ? `Prüfe Datensatz ${r[1]} von ${r[2]}` : `Checking record ${r[1]} of ${r[2]}` : e ? "Sicherung wird geprüft …" : "Validating backup …"}
+              </p>
+              ${n.validation === void 0 ? L`<progress
+                      aria-label="Upload"
+                      .max=${n.size}
+                      .value=${n.sent}
+                    ></progress>` : L`<progress
+                      aria-label=${e ? "Prüfung" : "Validation"}
+                    ></progress>`}
+              <button
+                ?disabled=${this.importController?.signal.aborted}
+                @click=${() => this.importController?.abort()}
+              >
+                ${this.tr("cancel")}
+              </button>
+            </div>` : B}
+      ${this.importError ? L`<p class="notice error break" role="alert">${this.importError}</p>` : B}
+    `;
+	}
+	dismissImportReview() {
+		let e = this.reviewed?.upload;
+		this.reviewed = null, e && this.api?.command("import_upload_cancel", { id: e }).catch(() => void 0);
 	}
 	async previewRestore(e) {
 		if (!this.api || this.busy) return;
@@ -14715,10 +14838,14 @@ var $r = class extends Ee {
 	}
 	async applyReviewed() {
 		let e = this.reviewed;
-		e && (e.plan.mode !== "replace" || this.replaceConfirmed) && await this.action(e.backup ? "restore" : "import", e.backup ? {
+		e && (e.plan.mode !== "replace" || this.replaceConfirmed) && await this.action(e.backup ? "restore" : e.upload ? "import_upload_apply" : "import", e.backup ? {
 			name: e.backup,
 			token: e.plan.token,
 			confirm: !0
+		} : e.upload ? {
+			id: e.upload,
+			token: e.plan.token,
+			confirm: e.plan.mode === "replace"
 		} : {
 			payload: e.payload,
 			token: e.plan.token,
@@ -14736,7 +14863,7 @@ var $r = class extends Ee {
 			this.busy && e.preventDefault();
 		}}
       @close=${() => {
-			this.reviewed = null;
+			this.dismissImportReview();
 		}}
     >
       ${e ? L`<div class="dialog-head">
@@ -14746,7 +14873,7 @@ var $r = class extends Ee {
                   ?disabled=${this.busy}
                   aria-label=${this.tr("close")}
                   @click=${() => {
-			this.reviewed = null;
+			this.dismissImportReview();
 		}}
                 >
                   ${$("close")}
@@ -14784,7 +14911,7 @@ var $r = class extends Ee {
                 <button
                   ?disabled=${this.busy}
                   @click=${() => {
-			this.reviewed = null;
+			this.dismissImportReview();
 		}}
                 >
                   ${this.tr("cancel")}</button
@@ -14793,7 +14920,7 @@ var $r = class extends Ee {
                   ?disabled=${this.busy || e.plan.conflicts.length > 0 || e.plan.mode === "replace" && !this.replaceConfirmed}
                   @click=${this.applyReviewed}
                 >
-                  ${this.tr(e.backup ? "restore" : "applyImport")}
+                  ${this.busy && e.upload ? this.language === "de" ? "Daten werden übernommen …" : "Applying import …" : this.tr(e.backup ? "restore" : "applyImport")}
                 </button>
               </div>` : B}
     </dialog>`;
@@ -15250,7 +15377,10 @@ var $r = class extends Ee {
                         @change=${this.selectImport}
                     /></label>
                   </div>
-                  <p class="muted">${this.tr("limitedTransport")}</p>
+                  ${this.renderImportProgress()}
+                  <p class="muted">
+                    ${this.language === "de" ? "JSON-Sicherungen bis 256 MiB, CSV-ZIP-Dateien bis 20 MiB." : "JSON backups up to 256 MiB, CSV ZIP files up to 20 MiB."}
+                  </p>
                   <h3>${this.tr("backups")}</h3>
                   ${this.backups.map((e) => L`<div class="item"><small class="item-content break">${e}</small><button ?disabled=${this.busy} @click=${() => this.previewRestore(e)}>${this.tr("restorePreview")}</button></div>`)}` : L`<p class="notice">${this.tr("adminOnly")}</p>`}
         </section>
@@ -15288,7 +15418,7 @@ var $r = class extends Ee {
             </div>
           </div>
           <nav aria-label="Garden Planner">
-            ${Yr.map((e) => L`<button aria-current=${this.page === e ? "page" : B} @click=${() => this.navigate(e)}>${$(e)}<span class="nav-label">${this.tr(e)}</span></button>`)}
+            ${Zr.map((e) => L`<button aria-current=${this.page === e ? "page" : B} @click=${() => this.navigate(e)}>${$(e)}<span class="nav-label">${this.tr(e)}</span></button>`)}
           </nav>
           <div class="aside-footer">${this.tr("tagline")}</div>
         </aside>
@@ -15388,5 +15518,5 @@ var $r = class extends Ee {
       </div>`;
 	}
 };
-customElements.get("garden-planner-panel") || customElements.define("garden-planner-panel", $r);
-export { $r as GardenPlannerPanel };
+customElements.get("garden-planner-panel") || customElements.define("garden-planner-panel", ti);
+export { ti as GardenPlannerPanel };

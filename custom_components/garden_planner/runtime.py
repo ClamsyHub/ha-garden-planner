@@ -228,6 +228,7 @@ class Runtime:
         async with self.reminders.lock:
             async with self.preference_lock:
                 async with self.reminders.planner.lock:
+                    await self.service.import_upload.close()
                     await self.service.worker.async_close()
 
 

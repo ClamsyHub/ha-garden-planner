@@ -4,12 +4,12 @@ import copy
 import hashlib
 import json
 import sqlite3
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from contextlib import closing, contextmanager
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from typing import Any
+from typing import Any, BinaryIO
 from uuid import uuid4
 
 from ..models import (
@@ -26,6 +26,7 @@ from ..models import (
     TABLES,
     ConflictError,
     DuplicatePlantError,
+    ImportValidationError,
     NotFoundError,
     StorageError,
     ValidationError,
@@ -1028,8 +1029,14 @@ class Database:
             "tables": {t: self.list_records(t) for t in TABLES},
         }
 
-    def _read_import(self, payload: Any) -> dict[str, list[dict[str, Any]]]:
-        if len(encode(payload).encode()) > MAX_IMPORT_BYTES:
+    def _read_import(
+        self,
+        payload: Any,
+        *,
+        staged: bool = False,
+        progress: Callable[[str, int, int], None] | None = None,
+    ) -> dict[str, list[dict[str, Any]]]:
+        if not staged and len(encode(payload).encode()) > MAX_IMPORT_BYTES:
             raise ValidationError("Import exceeds 20 MiB.")
         if not isinstance(payload, dict) or set(payload) != {
             "format_version",
@@ -1064,7 +1071,10 @@ class Database:
         for table in TABLES:
             seen: set[str] = set()
             result[table] = []
-            for record in tables[table]:
+            total = len(tables[table])
+            if progress and total:
+                progress(table, 0, total)
+            for index, record in enumerate(tables[table], 1):
                 if not isinstance(record, dict) or set(record) != {
                     "id",
                     "revision",
@@ -1080,9 +1090,21 @@ class Database:
                 positive_revision(record["revision"])
                 timestamp(record["created_at"])
                 timestamp(record["updated_at"])
-                clean = validate_data(
-                    table, clean_master_data(table, record["data"]), internal=True
-                )
+                try:
+                    clean = validate_data(
+                        table, clean_master_data(table, record["data"]), internal=True
+                    )
+                except ValidationError as err:
+                    data = record["data"]
+                    name = (
+                        data.get("name") or data.get("lot_label")
+                        if isinstance(data, dict)
+                        else None
+                    )
+                    context = f" ({name[:120]})" if isinstance(name, str) else ""
+                    raise ImportValidationError(
+                        f"{table}[{index}]{context}: {err}"
+                    ) from err
                 if table == "bed_plantings" and "family_snapshot" not in clean:
                     raise ValidationError("Imported bed planting lacks family history.")
                 if table == "cultivations" and "snapshot" not in clean:
@@ -1090,6 +1112,8 @@ class Database:
                         "Imported culture lacks its historical snapshot."
                     )
                 result[table].append({**record, "data": clean})
+                if progress and (index == total or index % 5 == 0):
+                    progress(table, index, total)
         if payload["schema_version"] < 6:
             from ..categories import canonical_legacy, legacy_categories
 
@@ -1105,11 +1129,20 @@ class Database:
         return result
 
     def _plan(
-        self, payload: Any, mode: str
+        self,
+        payload: Any,
+        mode: str,
+        *,
+        upload_digest: str | None = None,
+        progress: Callable[[str, int, int], None] | None = None,
     ) -> tuple[dict[str, list[dict[str, Any]]], dict[str, Any]]:
         if mode not in {"merge", "replace"}:
             raise ValidationError("Import mode must be merge or replace.")
-        tables = self._read_import(payload)
+        tables = self._read_import(
+            payload, staged=upload_digest is not None, progress=progress
+        )
+        if progress:
+            progress("relationships", 0, 0)
         current = {t: {r["id"]: r for r in self.list_records(t)} for t in TABLES}
         desired = {t: dict(current[t]) if mode == "merge" else {} for t in TABLES}
         conflicts = []
@@ -1137,7 +1170,9 @@ class Database:
                         and data[field] not in desired[target]
                     ):
                         raise ValidationError(
-                            "Import contains a dangling relationship."
+                            f"Import contains a dangling relationship: {table} "
+                            f"record {record['id']} references missing {target} "
+                            f"record {data[field]} via {field}."
                         )
                 if data.get("variety_id") and desired["varieties"][data["variety_id"]][
                     "data"
@@ -1215,7 +1250,13 @@ class Database:
         ).fetchone()[0]
         token = hashlib.sha256(
             encode(
-                {"payload": payload, "mode": mode, "generation": generation}
+                {
+                    "payload": payload
+                    if upload_digest is None
+                    else {"upload_digest": upload_digest},
+                    "mode": mode,
+                    "generation": generation,
+                }
             ).encode()
         ).hexdigest()
         deleted = sum(len(set(current[t]) - set(desired[t])) for t in TABLES)
@@ -1235,11 +1276,16 @@ class Database:
         return self._plan(payload, mode)[1]
 
     def import_data(
-        self, payload: Any, token: str, mode: str = "merge"
+        self,
+        payload: Any,
+        token: str,
+        mode: str = "merge",
+        *,
+        upload_digest: str | None = None,
     ) -> dict[str, Any]:
         """Apply a reviewed import atomically; merge never overwrites differences."""
         with self.transaction():
-            tables, plan = self._plan(payload, mode)
+            tables, plan = self._plan(payload, mode, upload_digest=upload_digest)
             if token != plan["token"]:
                 raise ConflictError("Import preview expired; preview again.")
             if plan["conflicts"]:
@@ -1269,6 +1315,39 @@ class Database:
                         self._insert(table, record)
             self._touch(highest_revision)
         return plan
+
+    @staticmethod
+    def _read_uploaded_json(file: BinaryIO) -> Any:
+        file.seek(0)
+        try:
+            return json.load(file)
+        except (ValueError, RecursionError) as err:
+            raise ImportValidationError("The uploaded file is not valid JSON.") from err
+
+    def preview_uploaded_json(
+        self,
+        file: BinaryIO,
+        mode: str,
+        digest: str,
+        progress: Callable[[str, int, int], None],
+    ) -> dict[str, Any]:
+        return self._plan(
+            self._read_uploaded_json(file),
+            mode,
+            upload_digest=digest,
+            progress=progress,
+        )[1]
+
+    def apply_uploaded_json(
+        self,
+        file: BinaryIO,
+        mode: str,
+        digest: str,
+        token: str,
+    ) -> dict[str, Any]:
+        return self.import_data(
+            self._read_uploaded_json(file), token, mode, upload_digest=digest
+        )
 
     def backup(self, reason: str = "manual", *, in_transaction: bool = False) -> str:
         """Create a standalone consistent backup, never copy an active WAL file."""

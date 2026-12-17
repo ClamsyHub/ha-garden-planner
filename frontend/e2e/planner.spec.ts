@@ -425,6 +425,38 @@ test("JSON and CSV imports require a preview and restore deleted data", async ({
   }
 });
 
+test("large JSON uploads are staged and still require an import preview", async ({
+  page,
+}) => {
+  await open(page, { demo: "1" });
+  await navigate(page, "Einstellungen");
+  const waiting = page.waitForEvent("download");
+  await page
+    .getByRole("button", { name: "JSON exportieren", exact: true })
+    .click();
+  const stream = await (await waiting).createReadStream();
+  const chunks: Buffer[] = [];
+  for await (const chunk of stream) chunks.push(chunk);
+  await page.getByLabel("Datei importieren").setInputFiles({
+    name: "large.json",
+    mimeType: "application/json",
+    buffer: Buffer.concat([...chunks, Buffer.alloc(20 * 1024 * 1024, 32)]),
+  });
+  const start = page.getByRole("button", { name: "Upload starten" });
+  await expect(start).toBeVisible();
+  const dialog = page.getByRole("dialog", { name: "Importvorschau" });
+  await expect(dialog).not.toBeVisible();
+  await start.click();
+  await expect(page.getByRole("progressbar", { name: "Upload" })).toBeVisible();
+  await expect(dialog).toBeVisible({ timeout: 45_000 });
+  await dialog
+    .getByRole("button", { name: "Geprüften Import übernehmen" })
+    .click();
+  await expect(
+    page.getByText("Import abgeschlossen.", { exact: true }),
+  ).toBeVisible();
+});
+
 test("plant search and categories filter real data and text is never HTML", async ({
   page,
 }) => {

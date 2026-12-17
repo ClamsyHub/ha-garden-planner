@@ -30,6 +30,17 @@ export function errorText(language: Language, error: unknown): string {
     error && typeof error === "object" && "code" in error
       ? String(error.code)
       : "";
+  if (
+    code === "invalid_import" &&
+    error &&
+    typeof error === "object" &&
+    "message" in error &&
+    typeof error.message === "string"
+  ) {
+    return language === "de"
+      ? `Importprüfung fehlgeschlagen. ${error.message}`
+      : error.message;
+  }
   if (code === "category_in_use") {
     const values = (
       error as { translation_placeholders?: { name?: string; plants?: string } }

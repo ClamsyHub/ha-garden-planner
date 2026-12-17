@@ -5,7 +5,11 @@ import unittest
 from pathlib import Path
 from typing import Any
 
-from custom_components.garden_planner.models import ConflictError, ValidationError
+from custom_components.garden_planner.models import (
+    ConflictError,
+    ImportValidationError,
+    ValidationError,
+)
 from custom_components.garden_planner.service import (
     Actor,
     AuthorizationError,
@@ -24,6 +28,7 @@ class ServiceTests(unittest.IsolatedAsyncioTestCase):
         await worker.async_open()
         self.addAsyncCleanup(worker.async_close)
         self.service = PlannerService(worker, writers=frozenset({"editor"}))
+        self.addAsyncCleanup(self.service.import_upload.close)
         self.admin = Actor("admin", is_admin=True)
         self.reader = Actor("reader")
         self.editor = Actor("editor")
@@ -37,6 +42,33 @@ class ServiceTests(unittest.IsolatedAsyncioTestCase):
         return await self.service.async_execute(
             operation, params or {}, actor or self.admin
         )
+
+    async def test_staged_import_permissions_and_invalid_json(self) -> None:
+        params = {"size": 2, "mode": "merge"}
+        with self.assertRaises(AuthorizationError):
+            await self.call("import_upload_begin", params, self.editor)
+        upload_id = await self.call("import_upload_begin", params)
+        request = {"id": upload_id, "offset": 1, "chunk": "eHg="}
+        with self.assertRaises(ConflictError):
+            await self.call(
+                "import_upload_chunk", request, Actor("other", is_admin=True)
+            )
+        with self.assertRaises(ImportValidationError):
+            await self.call("import_upload_chunk", request)
+        request["offset"] = 0
+        self.assertEqual(await self.call("import_upload_chunk", request), 2)
+        with self.assertRaisesRegex(ImportValidationError, "not valid JSON"):
+            await self.call("import_upload_preview", {"id": upload_id})
+        await self.call("import_upload_cancel", {"id": upload_id})
+        with self.assertRaises(ConflictError):
+            await self.call("import_upload_status", {"id": upload_id})
+
+    async def test_import_error_identifies_failing_plant(self) -> None:
+        await self.call("create", {"table": "plants", "data": {"name": "Basil"}})
+        payload = await self.call("export")
+        payload["tables"]["plants"][0]["data"]["category"] = []
+        with self.assertRaisesRegex(ImportValidationError, r"plants\[1\] \(Basil\)"):
+            await self.call("preview_import", {"payload": payload})
 
     async def test_default_deny_writes_and_explicit_editor_grant(self) -> None:
         params = {"table": "plants", "data": {"name": "Shared"}}

@@ -30,6 +30,8 @@ OPERATIONS = frozenset(
         "summary",
         "export_data",
         "preview_import",
+        "preview_uploaded_json",
+        "apply_uploaded_json",
         "import_data",
         "backup",
         "list_backups",

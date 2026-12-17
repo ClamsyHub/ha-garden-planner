@@ -6,7 +6,8 @@ from dataclasses import dataclass
 from typing import Any
 
 from .exchange import export_csv, import_csv
-from .models import NotFoundError, PlannerError, ValidationError
+from .import_upload import UPLOAD_OPERATIONS, ImportUpload
+from .models import ImportValidationError, NotFoundError, PlannerError, ValidationError
 from .storage.worker import PlannerWorker
 
 READ_OPERATIONS = frozenset(
@@ -27,6 +28,7 @@ WRITE_OPERATIONS = frozenset(
         "set_neighbors",
         "set_seed_inventory",
         "import",
+        "import_upload_apply",
         "restore",
         "set_settings",
     }
@@ -44,6 +46,7 @@ ADMIN_OPERATIONS = frozenset(
         "reminder_log",
         "restore",
     }
+    | UPLOAD_OPERATIONS.keys()
 )
 
 
@@ -63,6 +66,7 @@ class Actor:
 
 
 PARAMETERS: dict[str, tuple[set[str], set[str]]] = {
+    **UPLOAD_OPERATIONS,
     "ai_config": (set(), set()),
     "ai_progress": ({"token"}, set()),
     "ai_identify": ({"query"}, set()),
@@ -114,6 +118,7 @@ class PlannerService:
         readers: frozenset[str] | None = None,
     ) -> None:
         self.worker = worker
+        self.import_upload = ImportUpload(worker)
         self.writers = writers
         self.readers = readers
         self.host_handler: (
@@ -193,6 +198,13 @@ class PlannerService:
                     "Home Assistant settings are not available in this host."
                 )
             return await self.host_handler(operation, params, actor)
+        if operation in UPLOAD_OPERATIONS:
+            try:
+                return await self.import_upload.execute(
+                    operation, params, actor.user_id
+                )
+            except ValidationError as err:
+                raise ImportValidationError(str(err)) from err
         call = self.worker.async_call
         match operation:
             case "set_neighbors":
@@ -288,19 +300,22 @@ class PlannerService:
             case "preview_import" | "import":
                 if params.get("format", "json") not in {"json", "csv"}:
                     raise ValidationError("Import format must be json or csv.")
-                payload = (
-                    await asyncio.to_thread(import_csv, params["payload"])
-                    if params.get("format") == "csv"
-                    else params["payload"]
-                )
-                mode = params.get("mode", "merge")
-                if operation == "preview_import":
-                    return await call("preview_import", payload, mode)
-                if mode == "replace" and params.get("confirm") is not True:
-                    raise ValidationError(
-                        "Replace import requires explicit confirmation."
+                try:
+                    payload = (
+                        await asyncio.to_thread(import_csv, params["payload"])
+                        if params.get("format") == "csv"
+                        else params["payload"]
                     )
-                return await call("import_data", payload, params["token"], mode)
+                    mode = params.get("mode", "merge")
+                    if operation == "preview_import":
+                        return await call("preview_import", payload, mode)
+                    if mode == "replace" and params.get("confirm") is not True:
+                        raise ValidationError(
+                            "Replace import requires explicit confirmation."
+                        )
+                    return await call("import_data", payload, params["token"], mode)
+                except ValidationError as err:
+                    raise ImportValidationError(str(err)) from err
             case "backup":
                 return await call("backup")
             case "backups":
