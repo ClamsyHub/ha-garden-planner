@@ -1,3 +1,4 @@
+import "./dashboard-card";
 import "./tours";
 import { alphabeticalOptions } from "./select-options";
 import { categoryLabel, categoryOptions } from "./categories";
@@ -152,6 +153,8 @@ export class GardenPlannerPanel extends LitElement {
   static properties = {
     hass: { attribute: false },
     narrow: { type: Boolean },
+    embedded: { type: Boolean, reflect: true },
+    initialPage: { attribute: false },
     monthlyHidden: { state: true },
     monthlyFilter: { state: true },
     monthlySaving: { state: true },
@@ -220,6 +223,8 @@ export class GardenPlannerPanel extends LitElement {
     historyPlant: { state: true },
   };
   declare hass?: Hass;
+  embedded = false;
+  initialPage?: Page;
   declare narrow: boolean;
   private monthlyHidden: string[] | null = null;
   private monthlyFilter: "all" | "visible" | "hidden" = "visible";
@@ -527,6 +532,13 @@ export class GardenPlannerPanel extends LitElement {
     if (this.toastTimer) clearTimeout(this.toastTimer);
   }
   protected willUpdate(changed: PropertyValues): void {
+    if (
+      changed.has("initialPage") &&
+      this.embedded &&
+      this.initialPage &&
+      this.initialPage !== this.page
+    )
+      void this.navigate(this.initialPage);
     if (
       changed.has("hass") &&
       this.isConnected &&
@@ -1994,7 +2006,8 @@ export class GardenPlannerPanel extends LitElement {
     const header = this.renderRoot.querySelector<HTMLElement>(".ha-navigation");
     const aside = this.renderRoot.querySelector<HTMLElement>("aside");
     const stats = this.renderRoot.querySelector<HTMLElement>(".stats");
-    const headerHeight = header?.getBoundingClientRect().height ?? 56;
+    const headerHeight =
+      header?.getBoundingClientRect().height ?? (this.embedded ? 0 : 56);
     const top =
       headerHeight +
       (window.matchMedia("(max-width: 760px)").matches
@@ -5916,18 +5929,22 @@ export class GardenPlannerPanel extends LitElement {
         : this.page === "locations"
           ? ["newLocation", "locations"]
           : ["newSowing", "cultivations"];
-    return html`<header class="ha-navigation">
-        <button
-          type="button"
-          class="icon"
-          aria-label=${this.tr("haMenu")}
-          title=${this.tr("haMenu")}
-          @click=${() => this.dispatchEvent(new CustomEvent("hass-toggle-menu", { bubbles: true, composed: true }))}
-        >
-          ${icon("menu")}
-        </button>
-        <span>Home Assistant</span>
-      </header>
+    return html`${
+        this.embedded
+          ? nothing
+          : html`<header class="ha-navigation">
+              <button
+                type="button"
+                class="icon"
+                aria-label=${this.tr("haMenu")}
+                title=${this.tr("haMenu")}
+                @click=${() => this.dispatchEvent(new CustomEvent("hass-toggle-menu", { bubbles: true, composed: true }))}
+              >
+                ${icon("menu")}
+              </button>
+              <span>Home Assistant</span>
+            </header>`
+      }
       <div class="app">
         <aside>
           <div class="brand">

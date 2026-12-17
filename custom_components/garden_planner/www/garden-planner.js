@@ -58,7 +58,7 @@ var e = globalThis, t = e.ShadowRoot && (e.ShadyCSS === void 0 || e.ShadyCSS.nat
 		}
 		return n;
 	}
-}, b = (e, t) => !l(e, t), x = {
+}, b = (e, t) => !l(e, t), te = {
 	attribute: !0,
 	type: String,
 	converter: y,
@@ -67,14 +67,14 @@ var e = globalThis, t = e.ShadowRoot && (e.ShadyCSS === void 0 || e.ShadyCSS.nat
 	hasChanged: b
 };
 Symbol.metadata ??= Symbol("metadata"), h.litPropertyMetadata ??= /* @__PURE__ */ new WeakMap();
-var S = class extends HTMLElement {
+var x = class extends HTMLElement {
 	static addInitializer(e) {
 		this._$Ei(), (this.l ??= []).push(e);
 	}
 	static get observedAttributes() {
 		return this.finalize(), this._$Eh && [...this._$Eh.keys()];
 	}
-	static createProperty(e, t = x) {
+	static createProperty(e, t = te) {
 		if (t.state && (t.attribute = !1), this._$Ei(), this.prototype.hasOwnProperty(e) && ((t = Object.create(t)).wrapped = !0), this.elementProperties.set(e, t), !t.noAccessor) {
 			let n = Symbol(), r = this.getPropertyDescriptor(e, n, t);
 			r !== void 0 && u(this.prototype, e, r);
@@ -100,7 +100,7 @@ var S = class extends HTMLElement {
 		};
 	}
 	static getPropertyOptions(e) {
-		return this.elementProperties.get(e) ?? x;
+		return this.elementProperties.get(e) ?? te;
 	}
 	static _$Ei() {
 		if (this.hasOwnProperty(v("elementProperties"))) return;
@@ -251,88 +251,88 @@ var S = class extends HTMLElement {
 	updated(e) {}
 	firstUpdated(e) {}
 };
-S.elementStyles = [], S.shadowRootOptions = { mode: "open" }, S[v("elementProperties")] = /* @__PURE__ */ new Map(), S[v("finalized")] = /* @__PURE__ */ new Map(), _?.({ ReactiveElement: S }), (h.reactiveElementVersions ??= []).push("2.1.2");
+x.elementStyles = [], x.shadowRootOptions = { mode: "open" }, x[v("elementProperties")] = /* @__PURE__ */ new Map(), x[v("finalized")] = /* @__PURE__ */ new Map(), _?.({ ReactiveElement: x }), (h.reactiveElementVersions ??= []).push("2.1.2");
 // node_modules/lit-html/lit-html.js
-var C = globalThis, w = (e) => e, T = C.trustedTypes, E = T ? T.createPolicy("lit-html", { createHTML: (e) => e }) : void 0, D = "$lit$", O = `lit$${Math.random().toFixed(9).slice(2)}$`, k = "?" + O, A = `<${k}>`, j = document, M = () => j.createComment(""), N = (e) => e === null || typeof e != "object" && typeof e != "function", P = Array.isArray, te = (e) => P(e) || typeof e?.[Symbol.iterator] == "function", F = "[ 	\n\f\r]", ne = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, I = /-->/g, L = />/g, R = RegExp(`>|${F}(?:([^\\s"'>=/]+)(${F}*=${F}*(?:[^ \t\n\f\r"'\`<>=]|("|')|))|$)`, "g"), re = /'/g, ie = /"/g, ae = /^(?:script|style|textarea|title)$/i, oe = (e) => (t, ...n) => ({
+var S = globalThis, C = (e) => e, w = S.trustedTypes, T = w ? w.createPolicy("lit-html", { createHTML: (e) => e }) : void 0, E = "$lit$", D = `lit$${Math.random().toFixed(9).slice(2)}$`, O = "?" + D, k = `<${O}>`, A = document, j = () => A.createComment(""), M = (e) => e === null || typeof e != "object" && typeof e != "function", N = Array.isArray, ne = (e) => N(e) || typeof e?.[Symbol.iterator] == "function", P = "[ 	\n\f\r]", re = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, F = /-->/g, ie = />/g, I = RegExp(`>|${P}(?:([^\\s"'>=/]+)(${P}*=${P}*(?:[^ \t\n\f\r"'\`<>=]|("|')|))|$)`, "g"), ae = /'/g, oe = /"/g, se = /^(?:script|style|textarea|title)$/i, ce = (e) => (t, ...n) => ({
 	_$litType$: e,
 	strings: t,
 	values: n
-}), z = oe(1), se = oe(2), B = Symbol.for("lit-noChange"), V = Symbol.for("lit-nothing"), ce = /* @__PURE__ */ new WeakMap(), le = j.createTreeWalker(j, 129);
-function ue(e, t) {
-	if (!P(e) || !e.hasOwnProperty("raw")) throw Error("invalid template strings array");
-	return E === void 0 ? t : E.createHTML(t);
+}), L = ce(1), le = ce(2), R = Symbol.for("lit-noChange"), z = Symbol.for("lit-nothing"), ue = /* @__PURE__ */ new WeakMap(), de = A.createTreeWalker(A, 129);
+function fe(e, t) {
+	if (!N(e) || !e.hasOwnProperty("raw")) throw Error("invalid template strings array");
+	return T === void 0 ? t : T.createHTML(t);
 }
-var de = (e, t) => {
-	let n = e.length - 1, r = [], i, a = t === 2 ? "<svg>" : t === 3 ? "<math>" : "", o = ne;
+var pe = (e, t) => {
+	let n = e.length - 1, r = [], i, a = t === 2 ? "<svg>" : t === 3 ? "<math>" : "", o = re;
 	for (let t = 0; t < n; t++) {
 		let n = e[t], s, c, l = -1, u = 0;
-		for (; u < n.length && (o.lastIndex = u, c = o.exec(n), c !== null);) u = o.lastIndex, o === ne ? c[1] === "!--" ? o = I : c[1] === void 0 ? c[2] === void 0 ? c[3] !== void 0 && (o = R) : (ae.test(c[2]) && (i = RegExp("</" + c[2], "g")), o = R) : o = L : o === R ? c[0] === ">" ? (o = i ?? ne, l = -1) : c[1] === void 0 ? l = -2 : (l = o.lastIndex - c[2].length, s = c[1], o = c[3] === void 0 ? R : c[3] === "\"" ? ie : re) : o === ie || o === re ? o = R : o === I || o === L ? o = ne : (o = R, i = void 0);
-		let d = o === R && e[t + 1].startsWith("/>") ? " " : "";
-		a += o === ne ? n + A : l >= 0 ? (r.push(s), n.slice(0, l) + D + n.slice(l) + O + d) : n + O + (l === -2 ? t : d);
+		for (; u < n.length && (o.lastIndex = u, c = o.exec(n), c !== null);) u = o.lastIndex, o === re ? c[1] === "!--" ? o = F : c[1] === void 0 ? c[2] === void 0 ? c[3] !== void 0 && (o = I) : (se.test(c[2]) && (i = RegExp("</" + c[2], "g")), o = I) : o = ie : o === I ? c[0] === ">" ? (o = i ?? re, l = -1) : c[1] === void 0 ? l = -2 : (l = o.lastIndex - c[2].length, s = c[1], o = c[3] === void 0 ? I : c[3] === "\"" ? oe : ae) : o === oe || o === ae ? o = I : o === F || o === ie ? o = re : (o = I, i = void 0);
+		let d = o === I && e[t + 1].startsWith("/>") ? " " : "";
+		a += o === re ? n + k : l >= 0 ? (r.push(s), n.slice(0, l) + E + n.slice(l) + D + d) : n + D + (l === -2 ? t : d);
 	}
-	return [ue(e, a + (e[n] || "<?>") + (t === 2 ? "</svg>" : t === 3 ? "</math>" : "")), r];
-}, fe = class e {
+	return [fe(e, a + (e[n] || "<?>") + (t === 2 ? "</svg>" : t === 3 ? "</math>" : "")), r];
+}, me = class e {
 	constructor({ strings: t, _$litType$: n }, r) {
 		let i;
 		this.parts = [];
-		let a = 0, o = 0, s = t.length - 1, c = this.parts, [l, u] = de(t, n);
-		if (this.el = e.createElement(l, r), le.currentNode = this.el.content, n === 2 || n === 3) {
+		let a = 0, o = 0, s = t.length - 1, c = this.parts, [l, u] = pe(t, n);
+		if (this.el = e.createElement(l, r), de.currentNode = this.el.content, n === 2 || n === 3) {
 			let e = this.el.content.firstChild;
 			e.replaceWith(...e.childNodes);
 		}
-		for (; (i = le.nextNode()) !== null && c.length < s;) {
+		for (; (i = de.nextNode()) !== null && c.length < s;) {
 			if (i.nodeType === 1) {
-				if (i.hasAttributes()) for (let e of i.getAttributeNames()) if (e.endsWith(D)) {
-					let t = u[o++], n = i.getAttribute(e).split(O), r = /([.?@])?(.*)/.exec(t);
+				if (i.hasAttributes()) for (let e of i.getAttributeNames()) if (e.endsWith(E)) {
+					let t = u[o++], n = i.getAttribute(e).split(D), r = /([.?@])?(.*)/.exec(t);
 					c.push({
 						type: 1,
 						index: a,
 						name: r[2],
 						strings: n,
-						ctor: r[1] === "." ? _e : r[1] === "?" ? ve : r[1] === "@" ? ye : ge
+						ctor: r[1] === "." ? ye : r[1] === "?" ? be : r[1] === "@" ? xe : ve
 					}), i.removeAttribute(e);
-				} else e.startsWith(O) && (c.push({
+				} else e.startsWith(D) && (c.push({
 					type: 6,
 					index: a
 				}), i.removeAttribute(e));
-				if (ae.test(i.tagName)) {
-					let e = i.textContent.split(O), t = e.length - 1;
+				if (se.test(i.tagName)) {
+					let e = i.textContent.split(D), t = e.length - 1;
 					if (t > 0) {
-						i.textContent = T ? T.emptyScript : "";
-						for (let n = 0; n < t; n++) i.append(e[n], M()), le.nextNode(), c.push({
+						i.textContent = w ? w.emptyScript : "";
+						for (let n = 0; n < t; n++) i.append(e[n], j()), de.nextNode(), c.push({
 							type: 2,
 							index: ++a
 						});
-						i.append(e[t], M());
+						i.append(e[t], j());
 					}
 				}
 			} else if (i.nodeType === 8) {
-				if (i.data === k) c.push({
+				if (i.data === O) c.push({
 					type: 2,
 					index: a
 				});
 				else {
 					let e = -1;
-					for (; (e = i.data.indexOf(O, e + 1)) !== -1;) c.push({
+					for (; (e = i.data.indexOf(D, e + 1)) !== -1;) c.push({
 						type: 7,
 						index: a
-					}), e += O.length - 1;
+					}), e += D.length - 1;
 				}
 			}
 			a++;
 		}
 	}
 	static createElement(e, t) {
-		let n = j.createElement("template");
+		let n = A.createElement("template");
 		return n.innerHTML = e, n;
 	}
 };
-function pe(e, t, n = e, r) {
-	if (t === B) return t;
-	let i = r === void 0 ? n._$Cl : n._$Co?.[r], a = N(t) ? void 0 : t._$litDirective$;
-	return i?.constructor !== a && (i?._$AO?.(!1), a === void 0 ? i = void 0 : (i = new a(e), i._$AT(e, n, r)), r === void 0 ? n._$Cl = i : (n._$Co ??= [])[r] = i), i !== void 0 && (t = pe(e, i._$AS(e, t.values), i, r)), t;
+function he(e, t, n = e, r) {
+	if (t === R) return t;
+	let i = r === void 0 ? n._$Cl : n._$Co?.[r], a = M(t) ? void 0 : t._$litDirective$;
+	return i?.constructor !== a && (i?._$AO?.(!1), a === void 0 ? i = void 0 : (i = new a(e), i._$AT(e, n, r)), r === void 0 ? n._$Cl = i : (n._$Co ??= [])[r] = i), i !== void 0 && (t = he(e, i._$AS(e, t.values), i, r)), t;
 }
-var me = class {
+var ge = class {
 	constructor(e, t) {
 		this._$AV = [], this._$AN = void 0, this._$AD = e, this._$AM = t;
 	}
@@ -343,28 +343,28 @@ var me = class {
 		return this._$AM._$AU;
 	}
 	u(e) {
-		let { el: { content: t }, parts: n } = this._$AD, r = (e?.creationScope ?? j).importNode(t, !0);
-		le.currentNode = r;
-		let i = le.nextNode(), a = 0, o = 0, s = n[0];
+		let { el: { content: t }, parts: n } = this._$AD, r = (e?.creationScope ?? A).importNode(t, !0);
+		de.currentNode = r;
+		let i = de.nextNode(), a = 0, o = 0, s = n[0];
 		for (; s !== void 0;) {
 			if (a === s.index) {
 				let t;
-				s.type === 2 ? t = new he(i, i.nextSibling, this, e) : s.type === 1 ? t = new s.ctor(i, s.name, s.strings, this, e) : s.type === 6 && (t = new be(i, this, e)), this._$AV.push(t), s = n[++o];
+				s.type === 2 ? t = new _e(i, i.nextSibling, this, e) : s.type === 1 ? t = new s.ctor(i, s.name, s.strings, this, e) : s.type === 6 && (t = new Se(i, this, e)), this._$AV.push(t), s = n[++o];
 			}
-			a !== s?.index && (i = le.nextNode(), a++);
+			a !== s?.index && (i = de.nextNode(), a++);
 		}
-		return le.currentNode = j, r;
+		return de.currentNode = A, r;
 	}
 	p(e) {
 		let t = 0;
 		for (let n of this._$AV) n !== void 0 && (n.strings === void 0 ? n._$AI(e[t]) : (n._$AI(e, n, t), t += n.strings.length - 2)), t++;
 	}
-}, he = class e {
+}, _e = class e {
 	get _$AU() {
 		return this._$AM?._$AU ?? this._$Cv;
 	}
 	constructor(e, t, n, r) {
-		this.type = 2, this._$AH = V, this._$AN = void 0, this._$AA = e, this._$AB = t, this._$AM = n, this.options = r, this._$Cv = r?.isConnected ?? !0;
+		this.type = 2, this._$AH = z, this._$AN = void 0, this._$AA = e, this._$AB = t, this._$AM = n, this.options = r, this._$Cv = r?.isConnected ?? !0;
 	}
 	get parentNode() {
 		let e = this._$AA.parentNode, t = this._$AM;
@@ -377,7 +377,7 @@ var me = class {
 		return this._$AB;
 	}
 	_$AI(e, t = this) {
-		e = pe(this, e, t), N(e) ? e === V || e == null || e === "" ? (this._$AH !== V && this._$AR(), this._$AH = V) : e !== this._$AH && e !== B && this._(e) : e._$litType$ === void 0 ? e.nodeType === void 0 ? te(e) ? this.k(e) : this._(e) : this.T(e) : this.$(e);
+		e = he(this, e, t), M(e) ? e === z || e == null || e === "" ? (this._$AH !== z && this._$AR(), this._$AH = z) : e !== this._$AH && e !== R && this._(e) : e._$litType$ === void 0 ? e.nodeType === void 0 ? ne(e) ? this.k(e) : this._(e) : this.T(e) : this.$(e);
 	}
 	O(e) {
 		return this._$AA.parentNode.insertBefore(e, this._$AB);
@@ -386,36 +386,36 @@ var me = class {
 		this._$AH !== e && (this._$AR(), this._$AH = this.O(e));
 	}
 	_(e) {
-		this._$AH !== V && N(this._$AH) ? this._$AA.nextSibling.data = e : this.T(j.createTextNode(e)), this._$AH = e;
+		this._$AH !== z && M(this._$AH) ? this._$AA.nextSibling.data = e : this.T(A.createTextNode(e)), this._$AH = e;
 	}
 	$(e) {
-		let { values: t, _$litType$: n } = e, r = typeof n == "number" ? this._$AC(e) : (n.el === void 0 && (n.el = fe.createElement(ue(n.h, n.h[0]), this.options)), n);
+		let { values: t, _$litType$: n } = e, r = typeof n == "number" ? this._$AC(e) : (n.el === void 0 && (n.el = me.createElement(fe(n.h, n.h[0]), this.options)), n);
 		if (this._$AH?._$AD === r) this._$AH.p(t);
 		else {
-			let e = new me(r, this), n = e.u(this.options);
+			let e = new ge(r, this), n = e.u(this.options);
 			e.p(t), this.T(n), this._$AH = e;
 		}
 	}
 	_$AC(e) {
-		let t = ce.get(e.strings);
-		return t === void 0 && ce.set(e.strings, t = new fe(e)), t;
+		let t = ue.get(e.strings);
+		return t === void 0 && ue.set(e.strings, t = new me(e)), t;
 	}
 	k(t) {
-		P(this._$AH) || (this._$AH = [], this._$AR());
+		N(this._$AH) || (this._$AH = [], this._$AR());
 		let n = this._$AH, r, i = 0;
-		for (let a of t) i === n.length ? n.push(r = new e(this.O(M()), this.O(M()), this, this.options)) : r = n[i], r._$AI(a), i++;
+		for (let a of t) i === n.length ? n.push(r = new e(this.O(j()), this.O(j()), this, this.options)) : r = n[i], r._$AI(a), i++;
 		i < n.length && (this._$AR(r && r._$AB.nextSibling, i), n.length = i);
 	}
 	_$AR(e = this._$AA.nextSibling, t) {
 		for (this._$AP?.(!1, !0, t); e !== this._$AB;) {
-			let t = w(e).nextSibling;
-			w(e).remove(), e = t;
+			let t = C(e).nextSibling;
+			C(e).remove(), e = t;
 		}
 	}
 	setConnected(e) {
 		this._$AM === void 0 && (this._$Cv = e, this._$AP?.(e));
 	}
-}, ge = class {
+}, ve = class {
 	get tagName() {
 		return this.element.tagName;
 	}
@@ -423,47 +423,47 @@ var me = class {
 		return this._$AM._$AU;
 	}
 	constructor(e, t, n, r, i) {
-		this.type = 1, this._$AH = V, this._$AN = void 0, this.element = e, this.name = t, this._$AM = r, this.options = i, n.length > 2 || n[0] !== "" || n[1] !== "" ? (this._$AH = Array(n.length - 1).fill(/* @__PURE__ */ new String()), this.strings = n) : this._$AH = V;
+		this.type = 1, this._$AH = z, this._$AN = void 0, this.element = e, this.name = t, this._$AM = r, this.options = i, n.length > 2 || n[0] !== "" || n[1] !== "" ? (this._$AH = Array(n.length - 1).fill(/* @__PURE__ */ new String()), this.strings = n) : this._$AH = z;
 	}
 	_$AI(e, t = this, n, r) {
 		let i = this.strings, a = !1;
-		if (i === void 0) e = pe(this, e, t, 0), a = !N(e) || e !== this._$AH && e !== B, a && (this._$AH = e);
+		if (i === void 0) e = he(this, e, t, 0), a = !M(e) || e !== this._$AH && e !== R, a && (this._$AH = e);
 		else {
 			let r = e, o, s;
-			for (e = i[0], o = 0; o < i.length - 1; o++) s = pe(this, r[n + o], t, o), s === B && (s = this._$AH[o]), a ||= !N(s) || s !== this._$AH[o], s === V ? e = V : e !== V && (e += (s ?? "") + i[o + 1]), this._$AH[o] = s;
+			for (e = i[0], o = 0; o < i.length - 1; o++) s = he(this, r[n + o], t, o), s === R && (s = this._$AH[o]), a ||= !M(s) || s !== this._$AH[o], s === z ? e = z : e !== z && (e += (s ?? "") + i[o + 1]), this._$AH[o] = s;
 		}
 		a && !r && this.j(e);
 	}
 	j(e) {
-		e === V ? this.element.removeAttribute(this.name) : this.element.setAttribute(this.name, e ?? "");
+		e === z ? this.element.removeAttribute(this.name) : this.element.setAttribute(this.name, e ?? "");
 	}
-}, _e = class extends ge {
+}, ye = class extends ve {
 	constructor() {
 		super(...arguments), this.type = 3;
 	}
 	j(e) {
-		this.element[this.name] = e === V ? void 0 : e;
+		this.element[this.name] = e === z ? void 0 : e;
 	}
-}, ve = class extends ge {
+}, be = class extends ve {
 	constructor() {
 		super(...arguments), this.type = 4;
 	}
 	j(e) {
-		this.element.toggleAttribute(this.name, !!e && e !== V);
+		this.element.toggleAttribute(this.name, !!e && e !== z);
 	}
-}, ye = class extends ge {
+}, xe = class extends ve {
 	constructor(e, t, n, r, i) {
 		super(e, t, n, r, i), this.type = 5;
 	}
 	_$AI(e, t = this) {
-		if ((e = pe(this, e, t, 0) ?? V) === B) return;
-		let n = this._$AH, r = e === V && n !== V || e.capture !== n.capture || e.once !== n.once || e.passive !== n.passive, i = e !== V && (n === V || r);
+		if ((e = he(this, e, t, 0) ?? z) === R) return;
+		let n = this._$AH, r = e === z && n !== z || e.capture !== n.capture || e.once !== n.once || e.passive !== n.passive, i = e !== z && (n === z || r);
 		r && this.element.removeEventListener(this.name, this, n), i && this.element.addEventListener(this.name, this, e), this._$AH = e;
 	}
 	handleEvent(e) {
 		typeof this._$AH == "function" ? this._$AH.call(this.options?.host ?? this.element, e) : this._$AH.handleEvent(e);
 	}
-}, be = class {
+}, Se = class {
 	constructor(e, t, n) {
 		this.element = e, this.type = 6, this._$AN = void 0, this._$AM = t, this.options = n;
 	}
@@ -471,33 +471,33 @@ var me = class {
 		return this._$AM._$AU;
 	}
 	_$AI(e) {
-		pe(this, e);
+		he(this, e);
 	}
-}, xe = {
-	M: D,
-	P: O,
-	A: k,
+}, Ce = {
+	M: E,
+	P: D,
+	A: O,
 	C: 1,
-	L: de,
-	R: me,
-	D: te,
-	V: pe,
-	I: he,
-	H: ge,
-	N: ve,
-	U: ye,
-	B: _e,
-	F: be
-}, Se = C.litHtmlPolyfillSupport;
-Se?.(fe, he), (C.litHtmlVersions ??= []).push("3.3.3");
-var Ce = (e, t, n) => {
+	L: pe,
+	R: ge,
+	D: ne,
+	V: he,
+	I: _e,
+	H: ve,
+	N: be,
+	U: xe,
+	B: ye,
+	F: Se
+}, we = S.litHtmlPolyfillSupport;
+we?.(me, _e), (S.litHtmlVersions ??= []).push("3.3.3");
+var Te = (e, t, n) => {
 	let r = n?.renderBefore ?? t, i = r._$litPart$;
 	if (i === void 0) {
 		let e = n?.renderBefore ?? null;
-		r._$litPart$ = i = new he(t.insertBefore(M(), e), e, void 0, n ?? {});
+		r._$litPart$ = i = new _e(t.insertBefore(j(), e), e, void 0, n ?? {});
 	}
 	return i._$AI(e), i;
-}, we = globalThis, Te = class extends S {
+}, Ee = globalThis, B = class extends x {
 	constructor() {
 		super(...arguments), this.renderOptions = { host: this }, this._$Do = void 0;
 	}
@@ -507,7 +507,7 @@ var Ce = (e, t, n) => {
 	}
 	update(e) {
 		let t = this.render();
-		this.hasUpdated || (this.renderOptions.isConnected = this.isConnected), super.update(e), this._$Do = Ce(t, this.renderRoot, this.renderOptions);
+		this.hasUpdated || (this.renderOptions.isConnected = this.isConnected), super.update(e), this._$Do = Te(t, this.renderRoot, this.renderOptions);
 	}
 	connectedCallback() {
 		super.connectedCallback(), this._$Do?.setConnected(!0);
@@ -516,14 +516,65 @@ var Ce = (e, t, n) => {
 		super.disconnectedCallback(), this._$Do?.setConnected(!1);
 	}
 	render() {
-		return B;
+		return R;
 	}
 };
-Te._$litElement$ = !0, Te.finalized = !0, we.litElementHydrateSupport?.({ LitElement: Te });
-var Ee = we.litElementPolyfillSupport;
-Ee?.({ LitElement: Te }), (we.litElementVersions ??= []).push("4.2.2");
+B._$litElement$ = !0, B.finalized = !0, Ee.litElementHydrateSupport?.({ LitElement: B });
+var De = Ee.litElementPolyfillSupport;
+De?.({ LitElement: B }), (Ee.litElementVersions ??= []).push("4.2.2");
+// src/dashboard-card.ts
+var Oe = [
+	"overview",
+	"cultures",
+	"plants",
+	"history"
+], ke = class extends B {
+	constructor(...e) {
+		super(...e), this.startPage = "overview";
+	}
+	static {
+		this.properties = {
+			hass: { attribute: !1 },
+			startPage: { state: !0 }
+		};
+	}
+	static {
+		this.styles = o`
+    :host {
+      display: block;
+      width: 100%;
+      min-width: 0;
+    }
+  `;
+	}
+	static getStubConfig() {
+		return { type: "custom:garden-planner-card" };
+	}
+	setConfig(e) {
+		if (e?.type !== "custom:garden-planner-card") throw Error("Use type: custom:garden-planner-card");
+		let t = Oe.find((t) => t === (e.start_page ?? "overview"));
+		if (!t) throw Error("start_page must be overview, cultures, plants, or history");
+		this.startPage = t;
+	}
+	render() {
+		return L`<garden-planner-panel
+      embedded
+      .hass=${this.hass}
+      .initialPage=${this.startPage}
+    ></garden-planner-panel>`;
+	}
+};
+if (!customElements.get("garden-planner-card")) {
+	customElements.define("garden-planner-card", ke);
+	let e = window;
+	(e.customCards ??= []).push({
+		type: "garden-planner-card",
+		name: "Garden Planner",
+		description: "Use Garden Planner in a full-width dashboard view."
+	});
+}
 // src/tours.ts
-var De = {
+var Ae = {
 	overview: [
 		"Übersicht",
 		"Overview",
@@ -689,23 +740,23 @@ var De = {
 		["Nutze getrennte Lose für verschiedene Kaufjahre. So kannst du gezielt ältere Bestände verwenden und nach einem Keimtest die Keimfähigkeit festhalten.", "Use separate batches for different purchase years. This helps use older stock first and record germination after a test."],
 		["Wenn du den Bestand mit dem Beetplan vergleichen möchtest, erfasse die Menge in Samen. Gramm und Packungen eignen sich zum Dokumentieren, liefern aber keine direkte Stückzahl.", "If comparing stock with the bed plan, record amounts in seeds. Grams and packets document stock but do not give a direct seed count."]
 	]
-}, Oe = "garden-planner.tours.v1", ke = "garden-planner-tours-changed", Ae = {};
-function je() {
+}, je = "garden-planner.tours.v1", Me = "garden-planner-tours-changed", Ne = {};
+function Pe() {
 	try {
-		let e = JSON.parse(localStorage.getItem(Oe) ?? "{}");
-		return Object.fromEntries(Object.entries(e ?? {}).filter(([e, t]) => Object.hasOwn(De, e) && (t === "done" || t === "hidden")));
+		let e = JSON.parse(localStorage.getItem(je) ?? "{}");
+		return Object.fromEntries(Object.entries(e ?? {}).filter(([e, t]) => Object.hasOwn(Ae, e) && (t === "done" || t === "hidden")));
 	} catch {
-		return Ae;
+		return Ne;
 	}
 }
-function Me(e) {
-	Ae = e;
+function Fe(e) {
+	Ne = e;
 	try {
-		localStorage.setItem(Oe, JSON.stringify(e));
+		localStorage.setItem(je, JSON.stringify(e));
 	} catch {}
-	window.dispatchEvent(new Event(ke));
+	window.dispatchEvent(new Event(Me));
 }
-var Ne = class extends Te {
+var Ie = class extends B {
 	constructor(...e) {
 		super(...e), this.step = 0, this.paused = !1, this.confirming = !1, this.refresh = () => {
 			this.step = 0, this.paused = !1, this.confirming = !1, this.requestUpdate();
@@ -725,30 +776,30 @@ var Ne = class extends Te {
 		e.has("topic") && (this.step = 0, this.paused = !1, this.confirming = !1);
 	}
 	connectedCallback() {
-		super.connectedCallback(), window.addEventListener(ke, this.refresh);
+		super.connectedCallback(), window.addEventListener(Me, this.refresh);
 	}
 	disconnectedCallback() {
-		window.removeEventListener(ke, this.refresh), super.disconnectedCallback();
+		window.removeEventListener(Me, this.refresh), super.disconnectedCallback();
 	}
 	tr(e, t) {
 		return this.language === "de" ? e : t;
 	}
 	finish(e) {
-		Me({
-			...je(),
+		Fe({
+			...Pe(),
 			[this.topic]: e
 		});
 	}
 	render() {
-		let e = je();
-		if (this.management) return z`<section class="guide">
+		let e = Pe();
+		if (this.management) return L`<section class="guide">
         <strong>${this.tr("Einführungstouren", "Guided tours")}</strong>
         <p>
           ${this.tr("Die Auswahl gilt in diesem Browser.", "Preferences apply in this browser.")}
         </p>
         <button
           type="button"
-          @click=${() => Me({})}
+          @click=${() => Fe({})}
           ?disabled=${!Object.keys(e).length}
         >
           ${this.tr("Alle Touren erneut aktivieren", "Re-enable all tours")}
@@ -758,14 +809,14 @@ var Ne = class extends Te {
             ${this.tr("Einzelne Touren verwalten", "Manage individual tours")}
           </summary>
           <ul>
-            ${Object.entries(De).map(([t, n]) => z`<li>
+            ${Object.entries(Ae).map(([t, n]) => L`<li>
                   <span>${this.tr(n[0], n[1])}</span>
                   <button
                     type="button"
                     ?disabled=${!e[t]}
                     @click=${() => {
-			let e = je();
-			delete e[t], Me(e);
+			let e = Pe();
+			delete e[t], Fe(e);
 		}}
                   >
                     ${e[t] ? this.tr("Erneut aktivieren", "Re-enable") : this.tr("Aktiv", "Enabled")}
@@ -774,16 +825,16 @@ var Ne = class extends Te {
           </ul>
         </details>
       </section>`;
-		if (!Object.hasOwn(De, this.topic) || e[this.topic] || this.paused) return V;
-		let [t, n, ...r] = De[this.topic], i = r[this.step] ?? r[0];
-		return z`<section
+		if (!Object.hasOwn(Ae, this.topic) || e[this.topic] || this.paused) return z;
+		let [t, n, ...r] = Ae[this.topic], i = r[this.step] ?? r[0];
+		return L`<section
       class="guide"
       aria-label=${this.tr("Einführungstour", "Guided tour")}
     >
       <strong
         >${this.tr("Einführung", "Introduction")} · ${this.tr(t, n)}</strong
       >
-      ${this.confirming ? z` <p role="status">
+      ${this.confirming ? L` <p role="status">
                 ${this.tr("Diese Tour bei künftigen Besuchen ausblenden?", "Hide this tour on future visits?")}
               </p>
               <div class="actions">
@@ -806,10 +857,10 @@ var Ne = class extends Te {
                 >
                   ${this.tr("Fortsetzen", "Continue")}
                 </button>
-              </div>` : z` <p aria-live="polite">${this.tr(i[0], i[1])}</p>
+              </div>` : L` <p aria-live="polite">${this.tr(i[0], i[1])}</p>
               <div class="actions">
-                ${r.length > 1 ? z`<small>${this.step + 1} / ${r.length}</small>` : V}
-                ${this.step > 0 ? z`<button type="button" @click=${() => this.step--}>${this.tr("Zurück", "Back")}</button>` : V}
+                ${r.length > 1 ? L`<small>${this.step + 1} / ${r.length}</small>` : z}
+                ${this.step > 0 ? L`<button type="button" @click=${() => this.step--}>${this.tr("Zurück", "Back")}</button>` : z}
                 <button
                   type="button"
                   class="primary"
@@ -889,37 +940,37 @@ var Ne = class extends Te {
   `;
 	}
 };
-customElements.define("garden-tour", Ne);
+customElements.get("garden-tour") || customElements.define("garden-tour", Ie);
 // src/select-options.ts
-var Pe = /* @__PURE__ */ new WeakMap(), Fe = /* @__PURE__ */ new Map();
-function Ie(e) {
-	if (Array.isArray(e)) return e.flatMap(Ie);
+var Le = /* @__PURE__ */ new WeakMap(), Re = /* @__PURE__ */ new Map();
+function ze(e) {
+	if (Array.isArray(e)) return e.flatMap(ze);
 	if (!e || typeof e != "object" || !("strings" in e)) return [];
-	let t = e, n = (e) => `\u0001${e}\u0002`, r = t.strings.reduce((e, t, r) => e + (r ? n(r - 1) : "") + t, "").match(/<option\b[\s\S]*?<\/option>|\u0001\d+\u0002/g) ?? [], i = Pe.get(t.strings);
-	return i || (i = [], Pe.set(t.strings, i)), r.flatMap((e, n) => {
-		if (!e.startsWith("<option")) return Ie(t.values[Number(e.slice(1, -1))]);
+	let t = e, n = (e) => `\u0001${e}\u0002`, r = t.strings.reduce((e, t, r) => e + (r ? n(r - 1) : "") + t, "").match(/<option\b[\s\S]*?<\/option>|\u0001\d+\u0002/g) ?? [], i = Le.get(t.strings);
+	return i || (i = [], Le.set(t.strings, i)), r.flatMap((e, n) => {
+		if (!e.startsWith("<option")) return ze(t.values[Number(e.slice(1, -1))]);
 		let r = [...e.matchAll(/\u0001(\d+)\u0002/g)].map((e) => Number(e[1]));
-		return [z(i[n] ??= Object.assign(e.split(/\u0001\d+\u0002/g), { raw: e.split(/\u0001\d+\u0002/g) }), ...r.map((e) => t.values[e]))];
+		return [L(i[n] ??= Object.assign(e.split(/\u0001\d+\u0002/g), { raw: e.split(/\u0001\d+\u0002/g) }), ...r.map((e) => t.values[e]))];
 	});
 }
-function Le(e) {
-	let t = (e) => e === V || e == null || typeof e == "boolean" ? "" : Array.isArray(e) ? e.map(t).join("") : String(e), n = e.strings.reduce((n, r, i) => n + (i ? t(e.values[i - 1]) : "") + r, "");
+function Be(e) {
+	let t = (e) => e === z || e == null || typeof e == "boolean" ? "" : Array.isArray(e) ? e.map(t).join("") : String(e), n = e.strings.reduce((n, r, i) => n + (i ? t(e.values[i - 1]) : "") + r, "");
 	return {
 		label: n.slice(n.indexOf(">") + 1, n.lastIndexOf("</option>")).trim(),
 		empty: /\bvalue=(?:""|''|\s|>)/.test(n)
 	};
 }
-function H(e, t) {
-	let n = Fe.get(t);
+function V(e, t) {
+	let n = Re.get(t);
 	return n || (n = new Intl.Collator(t, {
 		numeric: !0,
 		sensitivity: "base"
-	}), Fe.set(t, n)), Ie(e).map((e) => ({
+	}), Re.set(t, n)), ze(e).map((e) => ({
 		template: e,
-		...Le(e)
+		...Be(e)
 	})).sort((e, t) => Number(t.empty) - Number(e.empty) || n.compare(e.label, t.label)).map((e) => e.template);
 }
-var Re = {
+var Ve = {
 	ui: /* @__PURE__ */ JSON.parse("{\"days\":\"Tage\",\"rangeTo\":\"bis\",\"growRemember\":\"WACHSEN & ERINNERN\",\"overview\":\"Übersicht\",\"calendar\":\"Gartenkalender\",\"bedplan\":\"Beetplan\",\"family\":\"Pflanzenfamilie (für Fruchtfolge)\",\"discardBedPlan\":\"Ungespeicherte Beetplan-Änderungen verwerfen?\",\"plants\":\"Meine Pflanzen\",\"cultures\":\"Aktuelle Kulturen\",\"history\":\"Aussaat-Historie\",\"locations\":\"Beete & Standorte\",\"settings\":\"Einstellungen\",\"tagline\":\"Kleine Schritte. Ein Garten voller Möglichkeiten.\",\"garden\":\"Dein Garten im Blick\",\"welcome\":\"Was wächst als Nächstes?\",\"overviewIntro\":\"Planen, beobachten und aus jeder Gartensaison lernen.\",\"newSowing\":\"Aussaat erfassen\",\"newPlant\":\"Pflanze anlegen\",\"newLocation\":\"Standort anlegen\",\"newTask\":\"Aufgabe anlegen\",\"newWindow\":\"Tätigkeitszeitraum hinzufügen\",\"newVariety\":\"Sorte hinzufügen\",\"newEvent\":\"Ereignis erfassen\",\"thisMonth\":\"Das ist diesen Monat möglich\",\"upcoming\":\"Nächste Gartenarbeiten\",\"allTasks\":\"Alle Aufgaben\",\"allPlants\":\"Alle Pflanzen\",\"noWindows\":\"Für diesen Monat sind keine Tätigkeitszeiträume hinterlegt.\",\"recommendation\":\"Aus deinen hinterlegten Zeiträumen. Boden, Standort und Witterung vor Ort prüfen.\",\"emptyPlants\":\"Dein Garten beginnt mit einer Pflanze.\",\"emptyPlantsBody\":\"Lege deine erste Pflanze an und halte ihre Tätigkeitszeiträume fest. Deine Beobachtungen bleiben über Jahre erhalten.\",\"emptyCultures\":\"Noch keine Aussaat dokumentiert.\",\"emptyHistory\":\"Hier wächst deine Gartengeschichte.\",\"emptyLocations\":\"Gib deinen Pflanzen einen Platz.\",\"noResults\":\"Keine passenden Einträge gefunden.\",\"possibleThisWeek\":\"Diese Woche möglich\",\"noWeekWindows\":\"Keine passenden Tätigkeitszeiträume in dieser Woche. Prüfe bei Bedarf die Filter oder die hinterlegten Zeiträume.\",\"noAppointments\":\"Keine Termine\",\"noSensors\":\"Keine passenden Temperatursensoren. Eine Sensor-ID kann auch manuell eingegeben werden.\",\"noTasks\":\"Gerade steht nichts an. Zeit für einen Blick ins Grüne.\",\"managedPlants\":\"Pflanzen im Garten\",\"planned\":\"Geplant\",\"active\":\"Laufende Kulturen\",\"successful\":\"Erfolgreich dokumentiert\",\"openTasks\":\"Offene Aufgaben\",\"name\":\"Name\",\"botanical_name\":\"Botanischer Name\",\"category\":\"Kategorie\",\"description\":\"Beschreibung\",\"notes\":\"Notizen\",\"light\":\"Lichtbedarf\",\"water\":\"Wasserbedarf\",\"frost\":\"Frostverträglichkeit\",\"care\":\"Pflegehinweise\",\"site\":\"Standortanforderungen\",\"soil\":\"Bodenbeschaffenheit\",\"location_type\":\"Standorttyp\",\"source\":\"Quelle\",\"source_url\":\"Quellen-URL\",\"regional_notes\":\"Regionale Hinweise\",\"title\":\"Titel\",\"sensor_entity_id\":\"Temperatursensor (optional)\",\"germination_min_c\":\"Keimtemperatur: Minimum (°C)\",\"germination_optimal_min_c\":\"Keimtemperatur: optimal ab (°C)\",\"germination_optimal_max_c\":\"Keimtemperatur: optimal bis (°C)\",\"germination_max_c\":\"Keimtemperatur: Maximum (°C)\",\"germination_days_min\":\"Keimdauer: mindestens (Tage)\",\"germination_days_max\":\"Keimdauer: höchstens (Tage)\",\"depth_cm\":\"Saattiefe (cm)\",\"spacing_cm\":\"Pflanzabstand (cm)\",\"row_spacing_cm\":\"Reihenabstand (cm)\",\"duration_days_min\":\"Kulturdauer: mindestens (Tage)\",\"duration_days_max\":\"Kulturdauer: höchstens (Tage)\",\"quantity\":\"Anzahl Samen / Pflanzen\",\"temperature_c\":\"Gemessene Temperatur (°C)\",\"plant_id\":\"Pflanze\",\"variety_id\":\"Sorte (optional)\",\"location_id\":\"Standort / Beet (optional)\",\"cultivation_id\":\"Kultur (optional)\",\"date\":\"Datum\",\"method\":\"Aussaatmethode\",\"environment\":\"Anbauumgebung\",\"activity\":\"Tätigkeit\",\"measurement_kind\":\"Art der Temperaturmessung\",\"status\":\"Kulturereignis\",\"initial_status\":\"Erster Status\",\"result\":\"Gesamtergebnis\",\"germination_result\":\"Keimerfolg\",\"harvest_result\":\"Ernteerfolg\",\"completed\":\"Erledigt\",\"archived\":\"Archiviert\",\"start_month\":\"Startmonat\",\"start_day\":\"Starttag\",\"end_month\":\"Endmonat\",\"end_day\":\"Endtag\",\"vegetables\":\"Gemüse\",\"herbs\":\"Kräuter\",\"flowers\":\"Blumen\",\"fruit\":\"Obst\",\"other\":\"Sonstige\",\"direct\":\"Direktsaat\",\"indoors\":\"Vorziehen\",\"transplant\":\"Auspflanzen\",\"harvest\":\"Ernte\",\"prick_out\":\"Pikieren\",\"careActivity\":\"Pflege\",\"fertilize\":\"Düngen\",\"prune\":\"Rückschnitt\",\"outdoors\":\"Freiland\",\"greenhouse\":\"Gewächshaus\",\"cold_frame\":\"Frühbeet\",\"air\":\"Lufttemperatur\",\"soilTemperature\":\"Bodentemperatur\",\"substrate\":\"Keimsubstrattemperatur\",\"sown\":\"Ausgesät\",\"germinated\":\"Gekeimt\",\"pricked_out\":\"Pikiert\",\"planted_out\":\"Ausgepflanzt\",\"growing\":\"Wachstumsphase\",\"harvesting\":\"Ernte begonnen\",\"completedStatus\":\"Abgeschlossen\",\"failed\":\"Fehlgeschlagen\",\"unknown\":\"Noch nicht bewertet\",\"partial\":\"Teilweise erfolgreich\",\"search\":\"Pflanzen suchen\",\"allCategories\":\"Alle Kategorien\",\"allActivities\":\"Alle Tätigkeiten\",\"allMethods\":\"Alle Methoden\",\"sort\":\"Sortierung\",\"alphabetical\":\"Nach Name\",\"nextSowing\":\"Nächster Tätigkeitszeitraum\",\"showArchived\":\"Archivierte anzeigen\",\"month\":\"Monat\",\"year\":\"Jahr\",\"week\":\"Woche\",\"previous\":\"Zurück\",\"next\":\"Weiter\",\"today\":\"Heute\",\"selectedMonth\":\"Monat auswählen\",\"selectedYear\":\"Jahr auswählen\",\"selectedWeek\":\"Woche auswählen\",\"edit\":\"Bearbeiten\",\"save\":\"Speichern\",\"cancel\":\"Abbrechen\",\"close\":\"Schließen\",\"duplicate\":\"Duplizieren\",\"archive\":\"Archivieren\",\"unarchive\":\"Archivierung aufheben\",\"delete\":\"Löschen\",\"deleteTitle\":\"Eintrag wirklich löschen?\",\"deleteBody\":\"Diese Aktion lässt sich nicht rückgängig machen. Verknüpfte Aufgaben oder Stammdaten können das Löschen verhindern. Beim Löschen einer Kultur wird ihr Ereignisverlauf mitgelöscht.\",\"confirmDelete\":\"Ja, endgültig löschen\",\"plantDetail\":\"Pflanzendetails\",\"cultivationDetail\":\"Kulturverlauf\",\"varieties\":\"Sorten\",\"windows\":\"Tätigkeitszeiträume\",\"observations\":\"Beobachtungen über die Jahre\",\"timeline\":\"Ereignisse & Notizen\",\"snapshot\":\"Angaben bei der Aussaat\",\"snapshotHint\":\"Diese Momentaufnahme bleibt erhalten, auch wenn du die Pflanze später bearbeitest.\",\"recorded\":\"Dokumentiert\",\"plannedDate\":\"Angelegt / geplant am\",\"sowingDate\":\"Tatsächlich ausgesät\",\"details\":\"Details ansehen\",\"noEvents\":\"Noch keine weiteren Ereignisse.\",\"noVarieties\":\"Noch keine Sorten hinterlegt.\",\"noAllWindows\":\"Noch keine Tätigkeitszeiträume hinterlegt.\",\"noNotes\":\"Keine Notizen hinterlegt.\",\"loading\":\"Dein Garten wird geladen …\",\"refresh\":\"Aktualisieren\",\"saved\":\"Gespeichert.\",\"deleted\":\"Eintrag gelöscht.\",\"copied\":\"Pflanze dupliziert.\",\"readOnly\":\"Du kannst diesen gemeinsamen Garten ansehen. Für Änderungen an gemeinsamen Gartendaten brauchst du eine Freigabe. Deine persönlichen Aufgaben kannst du als erledigt markieren.\",\"disconnected\":\"Garden Planner ist gerade nicht erreichbar. Deine Eingaben bleiben geöffnet.\",\"invalid_data\":\"Die Angaben konnten nicht gespeichert werden. Bitte prüfe Pflichtfelder, Datumsangaben, Temperaturbereiche und Beziehungen.\",\"not_found\":\"Dieser Eintrag ist nicht mehr vorhanden. Bitte aktualisiere die Ansicht.\",\"conflict\":\"Die Daten wurden inzwischen geändert oder sind noch verknüpft. Aktualisiere die Ansicht und prüfe die Angaben erneut.\",\"storage_error\":\"Die Daten konnten nicht verarbeitet werden. Bitte Speicher und Sicherungen prüfen.\",\"auth_required\":\"Die Home-Assistant-Anmeldung konnte nicht bestätigt werden. Weitere Anfragen wurden gestoppt. Bitte lade die Seite neu und melde dich bei Bedarf erneut an. Deine ungespeicherten Eingaben vorher sichern.\",\"unauthorized\":\"Für diese Aktion fehlt dir die Berechtigung.\",\"not_loaded\":\"Garden Planner ist noch nicht geladen.\",\"unexpected\":\"Die Aktion konnte nicht abgeschlossen werden. Bitte versuche es erneut.\",\"language\":\"Sprache der Oberfläche\",\"languageHint\":\"Gilt nur für diesen Browser. Ohne Auswahl wird die Home-Assistant-Sprache verwendet.\",\"automatic\":\"Automatisch\",\"dataSafety\":\"Deine Daten gehören dir\",\"dataSafetyBody\":\"Exportiere deine Gartengeschichte oder lege eine lokale Sicherung an. Ein Ersetzungsimport braucht immer eine geprüfte Vorschau.\",\"exportJson\":\"JSON exportieren\",\"exportCsv\":\"CSV-Tabellen exportieren\",\"importData\":\"Datei importieren\",\"importMode\":\"Importverfahren\",\"merge\":\"Zusammenführen, nichts überschreiben\",\"replace\":\"Gesamten Datenbestand ersetzen\",\"preview\":\"Vorschau prüfen\",\"applyImport\":\"Geprüften Import übernehmen\",\"importPreview\":\"Importvorschau\",\"inserted\":\"Neu\",\"updated\":\"Geändert\",\"skipped\":\"Unverändert\",\"removed\":\"Entfernt\",\"conflicts\":\"Konflikte\",\"replaceWarning\":\"Der gesamte Datenbestand wird durch die geprüfte Datei ersetzt. Vorher wird automatisch eine Sicherung erstellt.\",\"confirmReplace\":\"Ich möchte den Datenbestand ersetzen.\",\"backup\":\"Sicherung erstellen\",\"backups\":\"Vorhandene Sicherungen\",\"restorePreview\":\"Wiederherstellung prüfen\",\"restore\":\"Geprüfte Sicherung wiederherstellen\",\"backupSaved\":\"Sicherung erstellt.\",\"restored\":\"Sicherung wiederhergestellt.\",\"importDone\":\"Import abgeschlossen.\",\"invalidFile\":\"Die Datei ist ungültig, unvollständig oder zu groß (maximal 20 MiB).\",\"download\":\"Herunterladen\",\"adminOnly\":\"Datensicherung und Import sind Administratoren vorbehalten.\",\"timezone\":\"Zeitzone\",\"notifications\":\"Erinnerungen\",\"notificationsHint\":\"Erinnerungen sind noch nicht verfügbar. Es werden keine Nachrichten versendet.\",\"observationHint\":\"Ergebnisse sind deine dokumentierten Beobachtungen, keine automatisch ermittelten Ursachen.\",\"temperatureHint\":\"Keimtemperaturen beziehen sich auf das Keimsubstrat. Eine Luftmessung ist damit nicht automatisch vergleichbar.\",\"optional\":\"Keine Auswahl\",\"general\":\"Allgemeine Angaben\",\"growingDetails\":\"Keimung & Abstände\",\"additional\":\"Weitere Angaben\",\"taskDone\":\"Als erledigt markieren\",\"undoTask\":\"Wieder öffnen\",\"initialEventHint\":\"Datum und Status dieses ersten Ereignisses werden über die Aussaat bearbeitet.\",\"limitedTransport\":\"Dateiübertragungen unterliegen zusätzlich der Größenbegrenzung deiner Home-Assistant-Verbindung.\",\"retry\":\"Erneut versuchen\",\"yearlyHint\":\"Jede Zeile zeigt eine Tätigkeit. Tippe auf einen Balken für Zeitraumdetails und Pflanzensteckbrief.\",\"actualWork\":\"Geplante Aufgaben und dokumentierte Ereignisse\",\"untitled\":\"Unbenannter Eintrag\",\"variety\":\"Sorte\",\"numberRange\":\"Bitte prüfe die Zahlenbereiche und gültigen Kalendertage.\",\"busy\":\"Wird gespeichert …\",\"new\":\"Neu\",\"historicalName\":\"Name zum Zeitpunkt der Aussaat\",\"pruningImages\":\"Rückschnitt-Beispielbilder\",\"pruningImagesLimit\":\"Optional: bis zu 3 Bilder. Nur für Rückschnitt.\",\"plant_exists\":\"Es gibt bereits eine Pflanze mit dem Namen „{name}“.\",\"monthlyFilter\":\"Anzeige\",\"monthlyAll\":\"Alle\",\"monthlyVisible\":\"Nicht ausgeblendet\",\"monthlyHidden\":\"Ausgeblendet\",\"hideMonthlyActivity\":\"Ausblenden\",\"showMonthlyActivity\":\"Einblenden\",\"monthlyVisibilityHint\":\"Nur für dich gespeichert. Erinnerungen und Aufgaben bleiben unverändert.\",\"plantCategories\":\"Pflanzenkategorien\",\"newCategory\":\"Kategorie anlegen\",\"categoryManagementHint\":\"Kategorien gelten für alle Benutzer. Umbenennen erhält die Zuordnung der Pflanzen.\",\"categoryUsedHint\":\"Diese Pflanzen sind noch zugeordnet. Bitte weise ihnen zuerst eine andere Kategorie zu (auch archivierte Pflanzen).\",\"category_in_use\":\"Die Kategorie „{name}“ wird noch verwendet: {plants}. Bitte ordne diese Pflanzen zuerst einer anderen Kategorie zu.\"}"),
 	host: /* @__PURE__ */ JSON.parse("{\"postponeTask\":\"Verschieben\",\"postponeHint\":\"Neuen Termin wählen. Die Aufgabe bleibt offen und wird über die vorhandenen Erinnerungsziele zum neuen Termin berücksichtigt. Bei einem Termin nach dem Serienende endet die Wiederholung.\",\"newDueDate\":\"Neuer Termin\",\"repeat_every_days\":\"Wiederholen alle (Tage ab Fälligkeit)\",\"repeat_until\":\"Wiederholen bis (optional)\",\"repeatHint\":\"Ohne Intervall eine einmalige Aufgabe. Nach Erledigung entsteht genau eine Folgeaufgabe im festen Tagesrhythmus ab dem bisherigen Termin. Überfällige Termine werden nicht automatisch übersprungen. Persönliche Pflanzen-Erinnerungen behalten ihren jährlichen Plan.\",\"frost_sensitive\":\"Frostempfindlich\",\"cultureOutdoors\":\"Steht tatsächlich im Freien\",\"cultureWeatherHint\":\"Wetterhinweise gelten nur für aktive, tatsächlich im Freien stehende und als frostempfindlich markierte Kulturen.\",\"plantCountShort\":\"Pflanzenanzahl\",\"weatherHints\":\"Wetterhinweise\",\"weatherUnavailable\":\"Keine auswertbare aktuelle Vorhersage verfügbar. Daraus wird keine Frostfreiheit abgeleitet.\",\"forecastMinimum\":\"Vorhergesagtes Minimum\",\"hoursAhead\":\"Stunden Vorschau\",\"weatherForecastHint\":\"Vorhersage der gewählten HA-Wetterintegration; keine Messung am Beet. Anzeigehinweis, keine automatische Benachrichtigung.\",\"frostAffected\":\"Temperatur unter der Warnschwelle: Diese empfindlichen Freilandkulturen prüfen und gegebenenfalls schützen.\",\"noFrostHint\":\"Aktuell kein Hinweis für die entsprechend markierten Kulturen. Vorhersagen ersetzen die Prüfung vor Ort nicht.\",\"weatherSettingsHint\":\"Optional eine vorhandene Home-Assistant-Wetterentität wählen. Hinweise erscheinen in Übersicht und Gartenmodus. Die Kultur muss als frostempfindlich und tatsächlich im Freien markiert sein; geplante, abgeschlossene und fehlgeschlagene Kulturen werden nicht gewarnt.\",\"weatherEntity\":\"Wetterentität\",\"weatherDisabled\":\"Wetterhinweise deaktiviert\",\"weatherHours\":\"Vorschau (Stunden)\",\"weatherThreshold\":\"Warnschwelle (°C)\",\"harvestUnitsHint\":\"Gewicht und Stück werden getrennt ausgewertet. — bedeutet: Pflanzenanzahl nicht bekannt.\",\"calculationHelp\":\"Wie wird gerechnet?\",\"moreHarvestFilters\":\"Nach Pflanze, Sorte und Beet filtern\",\"photoLoading\":\"Foto wird geladen …\",\"photoLoadError\":\"Das Foto konnte nicht geladen werden.\",\"stockQuantity\":\"Bestandsmenge\",\"newSeedLot\":\"Saatgutlos hinzufügen\",\"seedLots\":\"Saatgutbestände\",\"manageStock\":\"Bestände öffnen\",\"stockTotal\":\"Gesamtbestand nach Einheit\",\"lot_label\":\"Packung / Los\",\"unit\":\"Einheit\",\"unit_seeds\":\"Samen\",\"unit_packets\":\"Packungen\",\"unit_g\":\"g\",\"unit_kg\":\"kg\",\"unit_pieces\":\"Stück\",\"purchase_year\":\"Kaufjahr\",\"best_before\":\"Haltbar / keimfähig bis\",\"opened_on\":\"Angebrochen am\",\"germination_percent\":\"Getestete Keimfähigkeit (%)\",\"germination_tested_on\":\"Keimtest am\",\"storage_location\":\"Lagerort\",\"seedLotHint\":\"Ein Los entspricht zum Beispiel einer Packung. Mengen verschiedener Einheiten werden getrennt summiert. Die Keimfähigkeit wird nur aus deiner Eingabe übernommen. Der Einkaufsstatus bleibt unabhängig davon.\",\"useOlderStock\":\"Zuerst nach angegebenem Haltbarkeitsdatum, dann nach Kaufjahr sortiert. Angebrochene und ältere Lose gezielt aufbrauchen.\",\"seedPastDate\":\"Das angegebene Datum ist überschritten. Ein Keimtest kann helfen; das Datum allein bedeutet nicht, dass keine Samen mehr keimen.\",\"noSeedLots\":\"Für diese Pflanze sind noch keine Saatgutlose erfasst.\",\"plant_count\":\"Pflanzenanzahl für die Ertragsberechnung\",\"plantCountHint\":\"Für Ertrag pro Pflanze bitte die tatsächlich ertragsbezogene Pflanzenanzahl in der Kultur pflegen. Die Aussaatmenge wird nicht automatisch dafür verwendet. Bei unbekannter Anzahl bleibt der Wert offen.\",\"newJournal\":\"Tagebucheintrag\",\"cultureJournal\":\"Gartentagebuch\",\"entry_kind\":\"Eintragsart\",\"kind_observation\":\"Beobachtung\",\"kind_germination\":\"Keimung\",\"kind_growth\":\"Wachstum\",\"kind_pest\":\"Schädlinge / Krankheiten\",\"kind_harvest\":\"Ernte\",\"amount\":\"Erntemenge\",\"pieces\":\"Stück\",\"journalHint\":\"Dieser Eintrag gehört zur ausgewählten Kultur und ändert ihren Status nicht automatisch. Eine Einzelerntenmenge wird zur Gesamternte addiert. Ein Foto pro Eintrag; weitere Fotos als eigene Einträge erfassen.\",\"takePhoto\":\"Foto aufnehmen\",\"addObservation\":\"Beobachtung notieren\",\"recordHarvest\":\"Ernte erfassen\",\"finishWork\":\"Aufgabe erledigen\",\"emptyJournal\":\"Noch keine Tagebucheinträge.\",\"totalHarvest\":\"Gesamternte\",\"singleHarvests\":\"Einzelernten\",\"perPlant\":\"Ertrag pro Pflanze\",\"noHarvests\":\"Noch keine Ernten für diese Auswahl.\",\"cultureTools\":\"Kulturansichten\",\"cultureView_list\":\"Kulturen & Aufgaben\",\"cultureView_garden\":\"Gartenmodus\",\"cultureView_harvest\":\"Ernte & Auswertung\",\"chooseCulture\":\"Kultur auswählen\",\"harvestAnalysisHint\":\"Gramm und Kilogramm werden als Kilogramm zusammengefasst; Stück bleiben getrennt. Pflanzen, Sorten und Beetzuordnungen werden beim Erfassen der Ernte festgehalten. Die Ertragsberechnung verwendet die aktuell gepflegte Pflanzenanzahl jeder beteiligten Kultur genau einmal je Einheit und Gruppe. Fehlt eine Anzahl, bleibt der entsprechende Durchschnitt offen. Jahre beziehen sich auf das Erntedatum.\",\"groupHarvest\":\"Vergleichen nach\",\"harvestYear\":\"Erntejahr\",\"harvestPlant\":\"Erntepflanze\",\"harvestVariety\":\"Erntesorte\",\"harvestLocation\":\"Erntebeet / Standort\",\"allValues\":\"Alle\",\"group_plant\":\"Pflanze\",\"group_variety\":\"Pflanze und Sorte\",\"group_location\":\"Beet / Standort\",\"group_year\":\"Erntejahr\",\"group_culture\":\"Kultur\",\"totalWeight\":\"Gesamtgewicht\",\"totalPieces\":\"Gesamtstückzahl\",\"weightPerPlant\":\"kg pro Pflanze\",\"piecesPerPlant\":\"Stück pro Pflanze\",\"backOverview\":\"Zurück zur Übersicht\",\"uploadImage\":\"Bild hochladen\",\"imagePreview\":\"Bildvorschau\",\"imageHint\":\"JPEG, PNG oder WebP bis 12 MiB. Wird lokal als kleine PNG-Vorschau gespeichert; Originaldatei und Metadaten werden nicht übernommen.\",\"imageProcessing\":\"Bild wird vorbereitet …\",\"removeImage\":\"Bild entfernen\",\"imageInvalid\":\"Das Bild konnte nicht verarbeitet werden. Bitte ein gültiges JPEG-, PNG- oder WebP-Bild bis 12 MiB wählen.\",\"plantNeighbors\":\"Pflanznachbarn\",\"neighborMatrix\":\"Nachbarschaftsmatrix\",\"matrixFilter\":\"Pflanzen in Zeilen und Spalten filtern\",\"matrixHint\":\"Zelle anklicken: nicht zugeordnet → gut → ungünstig → nicht zugeordnet. Jede Änderung gilt automatisch gegenseitig. Freie Namen lassen sich weiterhin unter „Nachbarn bearbeiten“ ergänzen.\",\"neighbor_self\":\"Dieselbe Pflanze\",\"neighbor_good\":\"Gut\",\"neighbor_bad\":\"Ungünstig\",\"neighbor_neutral\":\"Nicht zugeordnet / unklar\",\"noPlantsMatch\":\"Keine Pflanzen für diese Auswahl.\",\"growingAtGlance\":\"Anzucht auf einen Blick\",\"germinationHint\":\"Abhängig von Temperatur und Saatgut\",\"germinationTemperature\":\"Keimtemperatur\",\"optimalShort\":\"optimal\",\"substrateHint\":\"Grün zeigt den optimalen Bereich der Keimsubstrat-Temperatur.\",\"plantYear\":\"Jahresübersicht\",\"compact_managedPlants\":\"Pflanzen\",\"compact_planned\":\"Geplant\",\"compact_active\":\"Laufend\",\"compact_successful\":\"Erfolgreich\",\"compact_openTasks\":\"Aufgaben\",\"cultureScope\":\"Kulturen anzeigen\",\"currentCultures\":\"Alle aktuellen Kulturen\",\"noCulturesMatch\":\"Keine Kulturen für diese Auswahl.\",\"historySuccessOnly\":\"Nur erfolgreich dokumentiert\",\"quickActivities\":\"Tätigkeit schnell filtern\",\"showOnly\":\"Nur anzeigen:\",\"seedSaving\":\"Saatgutauswahl wird gespeichert …\",\"seedSaveFailed\":\"Die Auswahl ist noch nicht bestätigt gespeichert. Bitte erneut versuchen oder die Auswahl verwerfen und neu laden.\",\"retrySeed\":\"Erneut speichern\",\"neighbors\":\"Nachbarn\",\"seeds\":\"Saatgut & Einkauf\",\"goodNeighbors\":\"Gute Nachbarn\",\"badNeighbors\":\"Schlechte Nachbarn\",\"editNeighbors\":\"Nachbarn bearbeiten\",\"neighborIntro\":\"Pflege deine eigenen Mischkultur-Erfahrungen. Katalog-Zuordnungen gelten automatisch für beide Pflanzen.\",\"chooseNeighborPlant\":\"Pflanze auswählen\",\"neighborSearch\":\"Nachbarn suchen\",\"extraGoodNeighbors\":\"Weitere gute Nachbarn (ein Name pro Zeile)\",\"extraBadNeighbors\":\"Weitere schlechte Nachbarn (ein Name pro Zeile)\",\"freeNeighbor\":\"Freie Angabe\",\"noNeighbors\":\"Noch keine Nachbarn zugeordnet.\",\"neighborConflict\":\"Bitte ordne jeden Nachbarn nur einer Gruppe zu und wähle nicht die Pflanze selbst. Bei gleichen Pflanzennamen nutze die Katalogauswahl.\",\"seedIntro\":\"Gemeinsame Saatgutplanung für deinen Pflanzenkatalog. Wähle je Pflanze einen Status. Deine Auswahl wird automatisch gespeichert; warte vor dem Schließen auf das Ende des Speichervorgangs.\",\"seed_available\":\"Vorhanden\",\"seed_buy\":\"Kaufen\",\"seed_unneeded\":\"Nicht benötigt\",\"seed_unplanned\":\"Offen\",\"seedPending\":\"Ungespeicherte Änderungen\",\"saveSeed\":\"Änderungen speichern\",\"discardSeed\":\"Auswahl verwerfen\",\"seedFilter\":\"Status filtern\",\"seedAll\":\"Alle Zustände\",\"seedHint\":\"„Nicht benötigt“ passt zu Bäumen, Sträuchern oder einer Pause. „Offen“ bedeutet: noch nicht entschieden. Bei einem Änderungskonflikt Auswahl verwerfen und neu auswählen.\",\"completeTaskTitle\":\"Gartenarbeit erledigen?\",\"completeTaskBody\":\"Möchtest du diese Aufgabe wirklich als erledigt markieren? Sie wird anschließend aus „Nächste Gartenarbeiten“ ausgeblendet.\",\"confirmTask\":\"Ja, als erledigt markieren\",\"savingReminders\":\"Änderungen werden gespeichert …\",\"matrixScrollHint\":\"Für weitere Tätigkeiten seitlich wischen.\",\"reminders\":\"Erinnerungen\",\"personalTask\":\"Meine geplante Gartenarbeit\",\"personalSubtitle\":\"Wähle, woran du erinnert werden möchtest.\",\"personalUnavailable\":\"Persönliche Erinnerungen sind nur in der Home-Assistant-Integration verfügbar.\",\"personalIntro\":\"Dein persönlicher Aufgabenplan. Markierte Tätigkeitszeiträume erzeugen Gartenarbeiten unter „Nächste Gartenarbeiten“. Deine Auswahl wird automatisch gespeichert.\",\"personalGlobalOn\":\"Der Erinnerungsversand ist global aktiviert.\",\"personalGlobalOff\":\"Der Erinnerungsversand ist global ausgeschaltet. Deine Gartenarbeiten werden trotzdem angelegt; ein Administrator muss den Versand aktivieren.\",\"personalChannelOn\":\"Persönliche Versandziele sind eingerichtet.\",\"personalChannelOff\":\"Für dich ist noch kein persönliches Versandziel aktiviert. Bitte einen Administrator um die Einrichtung von Push oder E-Mail.\",\"personalNoWindow\":\"Kein Tätigkeitszeitraum für diese Tätigkeit vorhanden.\",\"personalHint\":\"Vorhandene Tätigkeiten sind zunächst aktiviert. Ohne Tätigkeitszeitraum bleibt die Checkbox ausgegraut. Kommt eine Tätigkeit neu hinzu, ist sie zunächst aktiviert. Deine Abwahl entfernt zugehörige offene Aufgaben. Erledigte Einträge bleiben erhalten. Aufgaben entstehen für die nächsten zwölf Monate und lassen sich als erledigt markieren. Push und E-Mail folgen den vorhandenen Einstellungen. Beim Speichern wird keine Testnachricht gesendet.\",\"personalSharedHint\":\"Zusätzlich ist ein gemeinsamer Kanal aktiviert. Er erinnert weiterhin an manuelle gemeinsame Aufgaben. Persönlich erzeugte Gartenarbeiten gehen ausschließlich an deine persönlichen Versandziele.\",\"multiFilterHint\":\"Mehrere Werte möglich. Ohne Auswahl werden alle angezeigt.\",\"windowDetail\":\"Tätigkeitszeitraum\",\"recurringWindow\":\"Jährlich wiederkehrender Zeitraum\",\"plantProfile\":\"Pflanzensteckbrief\",\"openPlant\":\"Alle Pflanzendetails\",\"editWindow\":\"Tätigkeitszeitraum bearbeiten\",\"windowExtra\":\"Regionale Hinweise und Quelle\",\"fullWindowNote\":\"Vollständige Notiz anzeigen\",\"jumpWindows\":\"Zeiträume\",\"jumpObservations\":\"Beobachtungen\",\"haMenu\":\"Home-Assistant-Menü öffnen\",\"plantSections\":\"Pflanzenbereiche\",\"allPlantInformation\":\"Alle Pflanzeninformationen anzeigen\",\"optimalGermination\":\"Keimtemperatur (optimal)\",\"germinationLimits\":\"Keimtemperatur (Grenzen)\",\"germinationDuration\":\"Keimdauer\",\"cultivationDuration\":\"Kulturdauer\",\"plantRowSpacing\":\"Pflanz- / Reihenabstand\",\"sharedChannelEnabled\":\"An bisherigen gemeinsamen Kanal senden (ggf. zusätzliche Empfänger)\",\"userRoles\":\"Benutzer und Benachrichtigungen\",\"haUser\":\"Home-Assistant-Benutzer\",\"canView\":\"Garden Planner sehen\",\"canEdit\":\"Garden Planner bearbeiten\",\"administrator\":\"Administrator · volle Rechte\",\"push\":\"Push erhalten\",\"email\":\"E-Mail erhalten\",\"routeDestination\":\"Gerät / Versandziel\",\"missingDestination\":\"nicht verfügbar\",\"emailRecipient\":\"Empfänger-E-Mail-Adresse\",\"sidebarHint\":\"Entzogenes Leserecht blendet den Menüpunkt in der nativen HA-Seitenleiste aus. Andere Menüeinträge bleiben unverändert. Administratoren behalten Zugriff. Bereits geöffnete Ansichten verlieren ihre Datenberechtigung; bei älteren Clients kann Neuladen nötig sein.\",\"rolesHint\":\"Administratoren haben immer volle Rechte. Bearbeiten schließt Sehen ein. Diese Rechte schützen die Garden-Planner-Oberfläche und ihre Datenzugriffe; native HA-Entitäten unterliegen zusätzlich den Home-Assistant-Rechten.\",\"routeHint\":\"Push und E-Mail lassen sich je Benutzer getrennt aktivieren. Wähle das tatsächliche Gerät oder die E-Mail-Entität; Home Assistant ordnet diese Ziele nicht automatisch einem Benutzer zu. Es werden keine Testnachrichten gesendet. Identische Versandziele werden pro Termin nur einmal angesprochen.\",\"integrationSettings\":\"Home-Assistant-Einstellungen\",\"writers\":\"Bearbeiten erlauben\",\"settingsSaved\":\"Einstellungen gespeichert.\",\"reminders_enabled\":\"Erinnerungen ausdrücklich aktivieren\",\"lead_days\":\"Vorlaufzeit (Tage)\",\"reminder_hour\":\"Versand ab Uhrzeit (HA-Zeitzone)\",\"notify_service\":\"Bisheriger gemeinsamer Kanal (optional)\",\"notify_entity\":\"Benachrichtigungs-Entität\",\"reminderLanguage\":\"Sprache der Erinnerungen\",\"reminderInfo\":\"Nur gespeicherte Zeitfenster und Aufgaben werden berücksichtigt. Es werden keine Pflegezeitpunkte geschätzt. Pro Termin erfolgt höchstens ein Versandversuch; ein unklar fehlgeschlagener Versuch wird nicht automatisch wiederholt.\",\"reminderCatchup\":\"Nach einer Unterbrechung werden Termine bis zu sieben Tage rückwirkend berücksichtigt. Die Aktivierung kann solche noch nicht versuchten Termine einschließen.\",\"noChannel\":\"Kein Kanal gewählt\",\"noSensor\":\"Sensor nicht verfügbar\",\"badTemperatureUnit\":\"Keine vergleichbare Temperatureinheit\",\"liveTemperature\":\"Aktuelle Messung\",\"outsideRange\":\"Die Keimsubstrattemperatur liegt außerhalb des hinterlegten optimalen Keimbereichs.\",\"notComparable\":\"Diese Messart ist keine direkte Messung des Keimsubstrats. Es erfolgt kein automatischer Keimtemperatur-Vergleich.\",\"deliveryLog\":\"Versandprotokoll\",\"sent\":\"Versendet\",\"reserved\":\"Reserviert / Ergebnis offen\",\"uncertain\":\"Ergebnis unklar, keine automatische Wiederholung\",\"noDeliveries\":\"Noch keine Versandversuche.\",\"grantedEditor\":\"Du hast eine Bearbeitungsfreigabe für diesen Garten.\",\"notifyEntityHint\":\"Eine Benachrichtigungs-Entität ist eine vorhandene HA-Kennung wie notify.mail_martin, keine E-Mail-Adresse. Bei notify.send_message hier eine solche Entität wählen; SMTP-Empfänger werden in Home Assistant eingerichtet. Bei einem älteren Dienst wie notify.email bleibt dieses Entitätsfeld leer. Für getrennte Empfänger verwende die Benutzertabelle mit eigener E-Mail-Adresse je Benutzer. Bei Aktivierung eines Benutzerziels wird der bisherige gemeinsame Kanal ausgeschaltet. Nur wenn ausdrücklich wieder zugeschaltet, sendet er zusätzlich an seine konfigurierten Standardempfänger.\"}"),
 	bed: {
@@ -1048,7 +1099,7 @@ var Re = {
 		moveSingle: "Einzelne Pflanzen verschieben",
 		colorLegend: "Punktfarbe: Pflanzenart (Nummer → Liste). Grün/Rot: gute/ungünstige Nachbarschaft. Ovale: Platzbedarf. Gestrichelt: geplant; durchgezogen: gepflanzt/abgeschlossen."
 	}
-}, ze = {
+}, He = {
 	ui: {
 		overview: "Overview",
 		calendar: "Garden calendar",
@@ -1430,9 +1481,9 @@ var Re = {
 		moveSingle: "Move individual plants",
 		colorLegend: "Dot colour: plant species (number → list). Green/red: good/bad neighbours. Ovals: spacing. Dashed: planned; solid: planted/completed."
 	}
-}, Be = {
-	de: Re,
-	en: ze,
+}, Ue = {
+	de: Ve,
+	en: He,
 	bg: {
 		ui: /* @__PURE__ */ JSON.parse("{\"overview\":\"Преглед\",\"calendar\":\"Градински календар\",\"bedplan\":\"План на лехите\",\"family\":\"Семейство растения (за ротация)\",\"discardBedPlan\":\"Да се отхвърлят незапазените промени в зеленчуковия план?\",\"plants\":\"Моите растения\",\"cultures\":\"Актуални култури\",\"history\":\"История на сеитбата\",\"locations\":\"парцели и места за зеленчуци\",\"settings\":\"Настройки\",\"tagline\":\"Малки стъпки. Градина, пълна с възможности.\",\"garden\":\"Вашата градина с един поглед\",\"welcome\":\"Какво ще расте след това?\",\"overviewIntro\":\"Планирайте, наблюдавайте и се учете от всеки вегетационен период.\",\"newSowing\":\"Запишете сеитба\",\"newPlant\":\"Добавете растение\",\"newLocation\":\"Добавяне на местоположение\",\"newTask\":\"Добавяне на задача\",\"newWindow\":\"Добавете период на активност\",\"newVariety\":\"Добавете разнообразие\",\"newEvent\":\"Запишете събитие\",\"thisMonth\":\"Какво можете да направите този месец\",\"upcoming\":\"Следващи градински задачи\",\"allTasks\":\"Всички задачи\",\"allPlants\":\"Всички растения\",\"noWindows\":\"За този месец не са записани периоди на активност.\",\"recommendation\":\"Въз основа на вашите периоди на активност. Проверете местната почва, местоположение и времето.\",\"emptyPlants\":\"Вашата градина започва с растение.\",\"emptyPlantsBody\":\"Добавете първото си растение и периодите на неговата активност. Запазете наблюденията си за години напред.\",\"emptyCultures\":\"Все още няма регистрирани сеитби.\",\"emptyHistory\":\"Вашата градинска история расте тук.\",\"emptyLocations\":\"Осигурете на вашите растения място за растеж.\",\"noResults\":\"Няма съответстващи записи.\",\"possibleThisWeek\":\"Възможно тази седмица\",\"noWeekWindows\":\"Няма съответстващи периоди на активност тази седмица. Проверете филтрите или вашите записани периоди.\",\"noAppointments\":\"Без уговорки\",\"noSensors\":\"Няма съответстващи температурни сензори. Можете също да въведете ръчно ID на сензора.\",\"noTasks\":\"В момента няма нищо дължимо. Момент да се насладите на вашата градина.\",\"managedPlants\":\"Растения в градината\",\"planned\":\"Планирано\",\"active\":\"Отглеждане на култури\",\"successful\":\"Записано като успешно\",\"openTasks\":\"Отворени задачи\",\"name\":\"Име\",\"botanical_name\":\"Ботаническо име\",\"category\":\"Категория\",\"description\":\"Описание\",\"notes\":\"Бележки\",\"light\":\"Изисквания към светлината\",\"water\":\"Изисквания към водата\",\"frost\":\"Устойчивост на замръзване\",\"care\":\"Инструкции за грижа\",\"site\":\"Изисквания към сайта\",\"soil\":\"Почвени условия\",\"location_type\":\"Тип местоположение\",\"source\":\"Източник\",\"source_url\":\"URL адрес на източника\",\"regional_notes\":\"Регионални бележки\",\"title\":\"Заглавие\",\"sensor_entity_id\":\"Температурен сензор (по избор)\",\"germination_min_c\":\"Кълняемост: минимум (°C)\",\"germination_optimal_min_c\":\"Покълване: оптимално от (°C)\",\"germination_optimal_max_c\":\"Покълване: оптимално до (°C)\",\"germination_max_c\":\"Кълняемост: максимална (°C)\",\"germination_days_min\":\"Покълване: минимум дни\",\"germination_days_max\":\"Покълване: максимум дни\",\"depth_cm\":\"Дълбочина на засяване (cm)\",\"spacing_cm\":\"Разстояние между растенията (cm)\",\"row_spacing_cm\":\"Разстояние между редовете (cm)\",\"duration_days_min\":\"Продължителност на културата: минимум дни\",\"duration_days_max\":\"Продължителност на културата: максимум дни\",\"quantity\":\"Брой семена / растения\",\"temperature_c\":\"Измерена температура (°C)\",\"plant_id\":\"Растение\",\"variety_id\":\"Разнообразие (по избор)\",\"location_id\":\"зеленчуков парцел / местоположение (по избор)\",\"cultivation_id\":\"Изрязване (по избор)\",\"date\":\"Дата\",\"method\":\"Метод на засяване\",\"environment\":\"Среда за отглеждане\",\"activity\":\"активност\",\"measurement_kind\":\"Вид измерване на температурата\",\"status\":\"Събитие за изрязване\",\"initial_status\":\"Първоначално състояние\",\"result\":\"Общ резултат\",\"germination_result\":\"Резултат от покълване\",\"harvest_result\":\"Резултат от реколтата\",\"completed\":\"Завършено\",\"archived\":\"Архивирано\",\"start_month\":\"Начален месец\",\"start_day\":\"Начален ден\",\"end_month\":\"Краен месец\",\"end_day\":\"Краен ден\",\"vegetables\":\"зеленчуци\",\"herbs\":\"Билки\",\"flowers\":\"Цветя\",\"fruit\":\"Плодове\",\"other\":\"други\",\"direct\":\"Директна сеитба\",\"indoors\":\"Започнете на закрито\",\"transplant\":\"Разсадете\",\"harvest\":\"Реколта\",\"prick_out\":\"Пикиране\",\"careActivity\":\"грижа\",\"fertilize\":\"Торете\",\"prune\":\"Подрязване\",\"outdoors\":\"На открито\",\"greenhouse\":\"Оранжерия\",\"cold_frame\":\"Студена рамка\",\"air\":\"Температура на въздуха\",\"soilTemperature\":\"Температура на почвата\",\"substrate\":\"Температура на субстрата за покълване\",\"sown\":\"Засято\",\"germinated\":\"Покълнали\",\"pricked_out\":\"Избоден\",\"planted_out\":\"Засадени\",\"growing\":\"Отглеждане\",\"harvesting\":\"Жътвата започна\",\"completedStatus\":\"Завършено\",\"failed\":\"Неуспешно\",\"unknown\":\"Все още не е оценен\",\"partial\":\"Частично успешно\",\"search\":\"Търсене на растения\",\"allCategories\":\"Всички категории\",\"allActivities\":\"Всички дейности\",\"allMethods\":\"Всички методи\",\"sort\":\"Ред на сортиране\",\"alphabetical\":\"По име\",\"nextSowing\":\"Следващ период на дейност\",\"showArchived\":\"Покажи архивиран\",\"month\":\"месец\",\"year\":\"година\",\"week\":\"седмица\",\"previous\":\"Предишен\",\"next\":\"Следваща\",\"today\":\"Днес\",\"selectedMonth\":\"Изберете месец\",\"selectedYear\":\"Изберете година\",\"selectedWeek\":\"Изберете седмица\",\"edit\":\"Редактиране\",\"save\":\"Запазване\",\"cancel\":\"Отказ\",\"close\":\"затвори\",\"duplicate\":\"Дубликат\",\"archive\":\"Архив\",\"unarchive\":\"Разархивиране\",\"delete\":\"Изтриване\",\"deleteTitle\":\"Изтриване за постоянно на този запис?\",\"deleteBody\":\"Това не може да бъде отменено. Свързаните задачи или записи може да попречат на изтриването. Изтриването на изрязване също премахва времевата линия на събитията.\",\"confirmDelete\":\"Да, изтриване за постоянно\",\"plantDetail\":\"Подробности за растенията\",\"cultivationDetail\":\"График на изрязване\",\"varieties\":\"Разновидности\",\"windows\":\"Периоди на активност\",\"observations\":\"Наблюдения през годините\",\"timeline\":\"Събития и бележки\",\"snapshot\":\"Подробности по време на сеитба\",\"snapshotHint\":\"Тази моментна снимка остава непроменена, когато редактирате растението по-късно.\",\"recorded\":\"Записано\",\"plannedDate\":\"Създаден/планиран на\",\"sowingDate\":\"Всъщност засято\",\"details\":\"Вижте подробности\",\"noEvents\":\"Все още няма други събития.\",\"noVarieties\":\"Все още няма регистрирани сортове.\",\"noAllWindows\":\"Все още няма записани периоди на активност.\",\"noNotes\":\"Няма записани бележки.\",\"loading\":\"Вашата градина се зарежда...\",\"refresh\":\"Опресняване\",\"saved\":\"Запазено.\",\"deleted\":\"Записът е изтрит.\",\"copied\":\"Заводът е дублиран.\",\"readOnly\":\"Можете да разгледате общата градина. Редактирането на споделени данни изисква разрешение. Можете да изпълнявате свои лични задачи.\",\"disconnected\":\"Garden Planner не може да бъде достигнат в момента. Вашият отворен формуляр се запазва.\",\"invalid_data\":\"Подробностите не можаха да бъдат запазени. Проверете задължителните полета, дати, температурни диапазони и връзки.\",\"not_found\":\"Този запис вече не съществува. Обновете изгледа.\",\"conflict\":\"Данните са променени или все още имат свързани записи. Опреснете и прегледайте, преди да опитате отново.\",\"storage_error\":\"Данните не можаха да бъдат обработени. Проверете хранилището и резервните копия.\",\"auth_required\":\"Удостоверяването в Home Assistant е неуспешно. Заявките са спрени. Запазете въведеното, презаредете страницата и влезте отново.\",\"unauthorized\":\"Нямате разрешение за това действие.\",\"not_loaded\":\"Garden Planner все още не е зареден.\",\"unexpected\":\"Това действие не можа да бъде завършено. Моля, опитайте отново.\",\"language\":\"Език на интерфейса\",\"languageHint\":\"Само този браузър. Без избор се използва езикът Home Assistant.\",\"automatic\":\"Автоматичен\",\"dataSafety\":\"Вашите данни принадлежат на вас\",\"dataSafetyBody\":\"Експортирайте историята на вашата градина или създайте локално архивиране. Импортирането на замяна винаги изисква прегледан преглед.\",\"exportJson\":\"Експортирайте JSON\",\"exportCsv\":\"Експортиране на таблици CSV\",\"importData\":\"Импортиране на файл\",\"importMode\":\"Режим на импортиране\",\"merge\":\"Обединяване без презаписване\",\"replace\":\"Заменете целия набор от данни\",\"preview\":\"Визуализация на прегледа\",\"applyImport\":\"Прилагане на прегледано импортиране\",\"importPreview\":\"Визуализация на импортиране\",\"inserted\":\"Нов\",\"updated\":\"Променен\",\"skipped\":\"Непроменена\",\"removed\":\"Премахнато\",\"conflicts\":\"Конфликти\",\"replaceWarning\":\"Целият набор от данни ще бъде заменен от прегледания файл. Първо се създава резервно копие.\",\"confirmReplace\":\"Искам да заменя набора от данни.\",\"backup\":\"Създайте резервно копие\",\"backups\":\"Налични резервни копия\",\"restorePreview\":\"Преглед на възстановяване\",\"restore\":\"Възстановете прегледаното архивиране\",\"backupSaved\":\"Резервно копие е създадено.\",\"restored\":\"Резервното копие е възстановено.\",\"importDone\":\"Импортирането завърши.\",\"invalidFile\":\"Файлът е невалиден, непълен или твърде голям (максимум 20 MiB).\",\"download\":\"Изтегляне\",\"adminOnly\":\"Импортирането и архивирането изискват администратор.\",\"timezone\":\"Часова зона\",\"notifications\":\"Напомняния\",\"notificationsHint\":\"Напомнянията все още не са налични. Не се изпращат известия.\",\"observationHint\":\"Резултатите са вашите документирани наблюдения, а не автоматично изведени причини.\",\"temperatureHint\":\"Границите на покълване се отнасят за субстрата. Измерванията на въздуха не са автоматично сравними.\",\"optional\":\"Без избор\",\"general\":\"Общи подробности\",\"growingDetails\":\"Покълване и разстояние\",\"additional\":\"Допълнителни подробности\",\"taskDone\":\"Маркирайте като завършено\",\"undoTask\":\"Отвори отново\",\"initialEventHint\":\"Редактирайте първоначалната дата и статус на събитието чрез неговия запис на сеитба.\",\"limitedTransport\":\"Прехвърлянето на файлове също е предмет на вашето ограничение за размер на връзката Home Assistant.\",\"retry\":\"Опитайте отново\",\"yearlyHint\":\"Всеки ред показва дейност. Докоснете лента за подробности за периода и профила на растението.\",\"actualWork\":\"Планирани задачи и записани събития\",\"untitled\":\"Неозаглавен запис\",\"variety\":\"Разнообразие\",\"numberRange\":\"Проверете числови диапазони и валидни календарни дати.\",\"busy\":\"Запазва се...\",\"new\":\"Нов\",\"historicalName\":\"Име при сеитба\",\"days\":\"дни\",\"rangeTo\":\"към\",\"growRemember\":\"РАСТЕТЕ И ЗАПОМНЕТЕ\",\"pruningImages\":\"Примерни снимки за резитба\",\"pruningImagesLimit\":\"Примерни снимки за резитба (0–3)\",\"plant_exists\":\"Вече има растение с името „{name}“.\",\"monthlyFilter\":\"Показване\",\"monthlyAll\":\"Всички\",\"monthlyVisible\":\"Нескрити\",\"monthlyHidden\":\"Скрити\",\"hideMonthlyActivity\":\"Скрий\",\"showMonthlyActivity\":\"Покажи\",\"monthlyVisibilityHint\":\"Запазва се само за вас. Напомнянията и задачите остават непроменени.\",\"plantCategories\":\"Категории растения\",\"newCategory\":\"Добавяне на категория\",\"categoryManagementHint\":\"Категориите са общи. Преименуването запазва връзките с растенията.\",\"categoryUsedHint\":\"Първо преместете тези растения, включително архивираните, в друга категория.\",\"category_in_use\":\"Категорията „{name}“ се използва от: {plants}. Първо ги преместете в друга категория.\"}"),
 		host: /* @__PURE__ */ JSON.parse("{\"postponeTask\":\"Отложи\",\"postponeHint\":\"Изберете нов краен срок. Задачата остава отворена и съществуващите дестинации за напомняне използват новата й дата. Преминаването отвъд края на серията спира повторението.\",\"newDueDate\":\"Нов краен срок\",\"repeat_every_days\":\"Повтаряне на всеки (дни от крайната дата)\",\"repeat_until\":\"Повтаряйте, докато (по избор)\",\"repeatHint\":\"Оставете интервала празен за еднократна задача. Завършването създава точно едно проследяване във фиксиран дневен ритъм от предишната крайна дата. Просрочените дати не се пропускат автоматично. Личните напомняния за растенията поддържат годишния си план.\",\"frost_sensitive\":\"Чувствителен към замръзване\",\"cultureOutdoors\":\"Всъщност стои на открито\",\"cultureWeatherHint\":\"Съветите за времето се отнасят само за активни, изрично открити и чувствителни към замръзване култивации.\",\"plantCountShort\":\"Броят на растенията\",\"weatherHints\":\"Подсказки за времето\",\"weatherUnavailable\":\"Няма използваема текуща прогноза. Това не означава условия без замръзване.\",\"forecastMinimum\":\"Прогнозен минимум\",\"hoursAhead\":\"часа напред\",\"weatherForecastHint\":\"Прогноза от избраната HA метеорологична интеграция, а не измерване на зеленчукова площ. Само дисплей; няма автоматични известия.\",\"frostAffected\":\"Под предупредителния праг: проверете и защитете тези чувствителни култури на открито, както е подходящо.\",\"noFrostHint\":\"Няма текущо указание за маркираните култивации. Винаги проверявайте условията на място.\",\"weatherSettingsHint\":\"По желание изберете съществуващ метеорологичен обект HA. Подсказките се появяват в прегледен и градински режим. Маркирайте отглеждането като чувствително към замръзване и действително на открито; планирани, завършени и неуспешни култивации са изключени.\",\"weatherEntity\":\"Метеорологичен субект\",\"weatherDisabled\":\"Съветите за времето са деактивирани\",\"weatherHours\":\"Прогнозен хоризонт (часове)\",\"weatherThreshold\":\"Предупредителен праг (°C)\",\"harvestUnitsHint\":\"Тежестите и парчетата са отделни. — означава, че броят на растенията е неизвестен.\",\"calculationHelp\":\"Как се изчисляват резултатите?\",\"moreHarvestFilters\":\"Филтриране по растение, сорт и зеленчукова площ\",\"photoLoading\":\"Снимката се зарежда...\",\"photoLoadError\":\"Снимката не можа да се зареди.\",\"stockQuantity\":\"Складово количество\",\"newSeedLot\":\"Добавете партида семена\",\"seedLots\":\"Запас от семена\",\"manageStock\":\"Отворен запас\",\"stockTotal\":\"Общо запаси по единици\",\"lot_label\":\"Пакет/лот\",\"unit\":\"единица\",\"unit_seeds\":\"семена\",\"unit_packets\":\"Пакети\",\"unit_g\":\"ж\",\"unit_kg\":\"кг\",\"unit_pieces\":\"Парчета\",\"purchase_year\":\"Година на закупуване\",\"best_before\":\"Най-добър до/жизнеспособен до\",\"opened_on\":\"Отворен на\",\"germination_percent\":\"Тествана кълняемост (%)\",\"germination_tested_on\":\"Кълняемостта е тествана на\",\"storage_location\":\"Място за съхранение\",\"seedLotHint\":\"Партида може да представлява един пакет. Единиците се сумират отделно. Кълняемостта се записва от вашите данни, никога не се оценява. Състоянието на пазаруване остава независимо.\",\"useOlderStock\":\"Сортирани по посочената дата за най-добър преди, след това по година на закупуване. Първо използвайте отворени и по-стари партиди.\",\"seedPastDate\":\"Посочената дата е минала. Помислете за тест за покълване; датата сама по себе си не означава, че няма да покълнат семена.\",\"noSeedLots\":\"Няма регистрирани партиди семена за това растение.\",\"plant_count\":\"Преброяване на растенията за изчисляване на добива\",\"plantCountHint\":\"Въведете действителния брой растения, използвани за добива при отглеждането. Посевното количество не се използва автоматично. Неизвестните преброявания оставят празен добив на растение.\",\"newJournal\":\"Запис в дневник\",\"cultureJournal\":\"Градински дневник\",\"entry_kind\":\"Входен вид\",\"kind_observation\":\"Наблюдение\",\"kind_germination\":\"Покълване\",\"kind_growth\":\"Растеж\",\"kind_pest\":\"Вредители / болести\",\"kind_harvest\":\"Реколта\",\"amount\":\"Количество реколта\",\"pieces\":\"Парчета\",\"journalHint\":\"Този запис принадлежи към избраното отглеждане и не променя автоматично състоянието на жизнения си цикъл. Индивидуалните реколти допринасят за общата сума. Една снимка на запис; добавете допълнителни снимки като отделни записи.\",\"takePhoto\":\"Направете снимка\",\"addObservation\":\"Запишете наблюдение\",\"recordHarvest\":\"Рекордна реколта\",\"finishWork\":\"Изпълнете задачата\",\"emptyJournal\":\"Все още няма записи в дневника.\",\"totalHarvest\":\"Обща реколта\",\"singleHarvests\":\"Индивидуални реколти\",\"perPlant\":\"Добив от растение\",\"noHarvests\":\"Няма реколти за тази селекция.\",\"cultureTools\":\"Изгледи за култивиране\",\"cultureView_list\":\"Култивации и задачи\",\"cultureView_garden\":\"Градински режим\",\"cultureView_harvest\":\"Реколта и анализ\",\"chooseCulture\":\"Изберете култивиране\",\"harvestAnalysisHint\":\"Грамовете и килограмите се комбинират като килограми; бройките остават отделни. Растението, сортът и местоположението се записват при записване на реколтата. Резултатите за растение използват текущия брой растения за всяко допринасящо отглеждане веднъж за единица и група. Всеки неизвестен брой оставя тази средна стойност празна. Годините се отнасят за датата на прибиране на реколтата.\",\"groupHarvest\":\"Сравнете по\",\"harvestYear\":\"Година на реколтата\",\"harvestPlant\":\"Реколта растение\",\"harvestVariety\":\"Реколта сорт\",\"harvestLocation\":\"Парцел / място за прибиране на реколта\",\"allValues\":\"Всички\",\"group_plant\":\"Растение\",\"group_variety\":\"Растение и сорт\",\"group_location\":\"зеленчуков парцел / местоположение\",\"group_year\":\"Година на реколтата\",\"group_culture\":\"Култивиране\",\"totalWeight\":\"Общо тегло\",\"totalPieces\":\"Общо бройки\",\"weightPerPlant\":\"kg на растение\",\"piecesPerPlant\":\"Броя на растение\",\"backOverview\":\"Назад към прегледа\",\"uploadImage\":\"Качване на изображение\",\"imagePreview\":\"Визуализация на изображението\",\"imageHint\":\"JPEG, PNG или WebP до 12 MiB. Запазен локално като малък преглед на PNG; оригиналният файл и метаданните не се запазват.\",\"imageProcessing\":\"Изображението се подготвя...\",\"removeImage\":\"Премахване на изображението\",\"imageInvalid\":\"Изображението не можа да бъде обработено. Изберете валидно изображение JPEG, PNG или WebP до 12 MiB.\",\"plantNeighbors\":\"Растителни съседи\",\"neighborMatrix\":\"Матрица на съседите\",\"matrixFilter\":\"Филтрирайте растенията в редове и колони\",\"matrixHint\":\"Щракнете върху клетка: неназначена → добра → неблагоприятна → неназначена. Промените се прилагат реципрочно. Добавете външни имена с помощта на „Редактиране на съседи“.\",\"neighbor_self\":\"Същото растение\",\"neighbor_good\":\"добре\",\"neighbor_bad\":\"Неблагоприятно\",\"neighbor_neutral\":\"Неприсвоен / неизвестен\",\"noPlantsMatch\":\"Няма растения, отговарящи на тази селекция.\",\"growingAtGlance\":\"Расте с един поглед\",\"germinationHint\":\"Зависи от температурата и семената\",\"germinationTemperature\":\"Температура на покълване\",\"optimalShort\":\"оптимален\",\"substrateHint\":\"Зеленото показва оптималната температура на субстрата за покълване.\",\"plantYear\":\"Годишен преглед\",\"compact_managedPlants\":\"растения\",\"compact_planned\":\"Планирано\",\"compact_active\":\"Активен\",\"compact_successful\":\"Успешно\",\"compact_openTasks\":\"Задачи\",\"cultureScope\":\"Покажете култури\",\"currentCultures\":\"Всички съвременни култури\",\"noCulturesMatch\":\"Няма култури, които отговарят на този избор.\",\"historySuccessOnly\":\"Само успешни записи\",\"quickActivities\":\"Бърз филтър за активност\",\"showOnly\":\"Покажи само:\",\"seedSaving\":\"Запазване на избора на семена...\",\"seedSaveFailed\":\"Вашите избори не са потвърдени като запазени. Опитайте отново или изхвърлете и презаредете.\",\"retrySeed\":\"Повторен опит за запазване\",\"neighbors\":\"Съседи\",\"seeds\":\"Семена и пазаруване\",\"goodNeighbors\":\"Добри съседи\",\"badNeighbors\":\"Лоши съседи\",\"editNeighbors\":\"Редактиране на съседи\",\"neighborIntro\":\"Запишете собствените си наблюдения върху засаждането на компаньони. Каталожните връзки се прилагат автоматично и за двата завода.\",\"chooseNeighborPlant\":\"Изберете растение\",\"neighborSearch\":\"Търсете съседи\",\"extraGoodNeighbors\":\"Други добри съседи (едно име на ред)\",\"extraBadNeighbors\":\"Други лоши съседи (едно име на ред)\",\"freeNeighbor\":\"Вход свободен\",\"noNeighbors\":\"Все още няма назначени съседи.\",\"neighborConflict\":\"Присвоете всеки съсед само на една група и не избирайте самото растение. За дублирани имена на растения използвайте каталожна селекция.\",\"seedIntro\":\"Споделено планиране на семена за вашия растителен каталог. Изберете едно състояние на растение. Изборът се запазва автоматично; изчакайте запазването да приключи, преди да затворите.\",\"seed_available\":\"Наличен\",\"seed_buy\":\"Купете\",\"seed_unneeded\":\"Не е необходимо\",\"seed_unplanned\":\"Нерешителен\",\"seedPending\":\"Незапазени промени\",\"saveSeed\":\"Запазете промените\",\"discardSeed\":\"Отхвърлете изборите\",\"seedFilter\":\"Филтриране по състояние\",\"seedAll\":\"Всички държави\",\"seedHint\":\"Използвайте „Не е необходимо“ за дървета, храсти или сезонна почивка. „Не съм решил“ означава, че все още няма избор. Ако друга редакция е в конфликт, отхвърлете изборите и изберете отново.\",\"completeTaskTitle\":\"Изпълнете градинската задача?\",\"completeTaskBody\":\"Да се ​​маркира ли тази задача като завършена? Ще бъде премахнато от Предстоящи градински работи.\",\"confirmTask\":\"Да, маркирай като завършен\",\"savingReminders\":\"Промените се запазват...\",\"matrixScrollHint\":\"Плъзнете настрани за повече дейности.\",\"reminders\":\"Напомняния\",\"personalTask\":\"Моята планирана задача в градината\",\"personalSubtitle\":\"Изберете за какво искате да ви бъде напомнено.\",\"personalUnavailable\":\"Личните напомняния са налични в интеграцията Home Assistant.\",\"personalIntro\":\"Вашият личен план за задачи. Избраните периоди на активност създават задачи под Предстояща работа в градината. Вашите избори се запазват автоматично.\",\"personalGlobalOn\":\"Доставката на напомняния е активирана глобално.\",\"personalGlobalOff\":\"Доставката на напомняне е глобално деактивирана. Задачите все още се генерират; администраторът трябва да разреши доставката на известия.\",\"personalChannelOn\":\"Дестинациите за лична доставка са конфигурирани.\",\"personalChannelOff\":\"За вас не е активирана лична дестинация за доставка. Помолете администратор да конфигурира push или имейл.\",\"personalNoWindow\":\"За тази дейност не съществува период на активност.\",\"personalHint\":\"Наличните дейности стартират активирани. Липсващи прозорци деактивирайте квадратчето за отметка. Новите налични дейности са активирани. Отказът премахва свързани отворени задачи; завършената история се запазва. Задачите обхващат следващите дванадесет месеца и могат да бъдат изпълнени. Push/имейл използва съществуващите настройки. Запазването не изпраща тестово съобщение.\",\"personalSharedHint\":\"Споделен канал също е активиран. Той продължава да уведомява споделени ръчни задачи. Лично генерираните задачи отиват само до вашите лични дестинации за доставка.\",\"multiFilterHint\":\"Изберете няколко стойности. Празна селекция показва всички.\",\"windowDetail\":\"Период на дейност\",\"recurringWindow\":\"Ежегодно повтарящ се прозорец\",\"plantProfile\":\"Профил на растението\",\"openPlant\":\"Всички подробности за растенията\",\"editWindow\":\"Редактиране на периода на дейност\",\"windowExtra\":\"Регионални бележки и източник\",\"fullWindowNote\":\"Показване на пълната бележка\",\"jumpWindows\":\"Windows\",\"jumpObservations\":\"Наблюдения\",\"haMenu\":\"Отворете менюто Home Assistant\",\"plantSections\":\"Растителни секции\",\"allPlantInformation\":\"Показване на цялата информация за растенията\",\"optimalGermination\":\"Температура на покълване (оптимална)\",\"germinationLimits\":\"Температура на покълване (граници)\",\"germinationDuration\":\"Дни за покълване\",\"cultivationDuration\":\"Дни на култивиране\",\"plantRowSpacing\":\"Разстояние между растенията/редовете\",\"sharedChannelEnabled\":\"Изпращане до съществуващ споделен канал (може да включва допълнителни получатели)\",\"userRoles\":\"Потребители и известия\",\"haUser\":\"Home Assistant потребител\",\"canView\":\"Вижте Garden Planner\",\"canEdit\":\"Редактирайте Garden Planner\",\"administrator\":\"Администратор · пълен достъп\",\"push\":\"Получаване на тласък\",\"email\":\"Получаване на имейл\",\"routeDestination\":\"Устройство/дестинация\",\"missingDestination\":\"недостъпен\",\"emailRecipient\":\"Имейл адрес на получател\",\"sidebarHint\":\"Отмяната на прегледа скрива родната връзка към страничната лента HA и запазва другите записи непроменени. Администраторите запазват достъпа. Вече отворените изгледи губят достъп до данни; по-старите клиенти може да се нуждаят от презареждане.\",\"rolesHint\":\"Администраторите винаги имат пълен достъп. Редактирането включва гледане. Тези разрешения защитават панела Garden Planner и неговия API за данни; собствените HA обекти също следват Home Assistant разрешения.\",\"routeHint\":\"Активирайте push и имейл независимо за всеки потребител. Изберете действителното устройство или имейл обект; Home Assistant не присвоява автоматично дестинации на потребителите. Не се изпращат тестови съобщения. Идентични дестинации получават най-много един опит на дата.\",\"integrationSettings\":\"Настройки на Home Assistant\",\"writers\":\"Разрешете редактиране\",\"settingsSaved\":\"Настройките са запазени.\",\"reminders_enabled\":\"Изрично активирайте напомнянията\",\"lead_days\":\"Време за изпълнение (дни)\",\"reminder_hour\":\"Изпращане от час (HA часова зона)\",\"notify_service\":\"Съществуващ споделен канал (по избор)\",\"notify_entity\":\"Субект за уведомяване\",\"reminderLanguage\":\"Език за напомняне\",\"reminderInfo\":\"Вземат се предвид само съхранени прозорци и задачи. Не се предполагат дати за грижа. Прави се най-много един опит за доставка на дата; несигурен неуспешен опит не се повтаря автоматично.\",\"reminderCatchup\":\"След прекъсване се вземат предвид дати до седем дни в миналото. Активирането на напомняния може да включва такива дати, които все още не са били опитвани.\",\"noChannel\":\"Няма избран канал\",\"noSensor\":\"Сензорът не е наличен\",\"badTemperatureUnit\":\"Няма сравнима температурна единица\",\"liveTemperature\":\"Текущо измерване\",\"outsideRange\":\"Температурата на субстрата за покълване е извън регистрирания диапазон на оптимално покълване.\",\"notComparable\":\"Това измерване не е директно отчитане на субстрата за покълване. Не се прави автоматично сравнение на кълняемостта.\",\"deliveryLog\":\"Дневник за доставка\",\"sent\":\"Изпратено\",\"reserved\":\"Запазено / чакащ резултат\",\"uncertain\":\"Резултатът е несигурен, няма автоматичен повторен опит\",\"noDeliveries\":\"Все още няма опити за доставка.\",\"grantedEditor\":\"Имате разрешение да редактирате тази споделена градина.\",\"notifyEntityHint\":\"Субект за уведомяване е съществуващ идентификатор HA като notify.mail_martin, а не имейл адрес. Изберете го за notify.send_message; конфигурирайте SMTP обекти получатели в Home Assistant. Оставете това поле празно за наследени услуги като notify.email. Използвайте потребителската таблица с изричен адрес на получател за отделни наследени получатели на имейл. Активирането на потребителска дестинация изключва съществуващия споделен канал. Той изпраща допълнително към конфигурираните си настройки по подразбиране само ако изрично бъде включен отново.\"}"),
@@ -4044,22 +4095,22 @@ var Re = {
 		}
 	}
 };
-function Ve(e, t, n) {
-	return Be[e]?.[t][n];
+function We(e, t, n) {
+	return Ue[e]?.[t][n];
 }
 // src/host-i18n.ts
-var He = Re.host, Ue = ze.host;
-function We(e, t) {
-	return Ve(e, "host", t) ?? (e === "de" ? He : Ue)[t];
+var Ge = Ve.host, Ke = He.host;
+function qe(e, t) {
+	return We(e, "host", t) ?? (e === "de" ? Ge : Ke)[t];
 }
 // src/i18n.ts
-var Ge = Re.ui, Ke = ze.ui;
-function U(e, t) {
-	let n = e === "de" ? Ge : Ke;
-	return Ve(e, "ui", t) ?? n[t] ?? We(e, t) ?? t;
+var Je = Ve.ui, Ye = He.ui;
+function H(e, t) {
+	let n = e === "de" ? Je : Ye;
+	return We(e, "ui", t) ?? n[t] ?? qe(e, t) ?? t;
 }
-function qe(e, t) {
-	return U(e, {
+function U(e, t) {
+	return H(e, {
 		soil: "soilTemperature",
 		care: "careActivity",
 		completed: "completedStatus",
@@ -4070,13 +4121,13 @@ function W(e, t) {
 	let n = t && typeof t == "object" && "code" in t ? String(t.code) : "";
 	if (n === "category_in_use") {
 		let n = t.translation_placeholders;
-		return U(e, "category_in_use").replace("{name}", () => qe(e, n?.name || "")).replace("{plants}", () => n?.plants || "");
+		return H(e, "category_in_use").replace("{name}", () => U(e, n?.name || "")).replace("{plants}", () => n?.plants || "");
 	}
 	if (n === "plant_exists") {
 		let n = "translation_placeholders" in t ? t.translation_placeholders : void 0, r = typeof n?.name == "string" ? n.name : "";
-		return r ? U(e, "plant_exists").replace("{name}", () => r) : U(e, "conflict");
+		return r ? H(e, "plant_exists").replace("{name}", () => r) : H(e, "conflict");
 	}
-	return U(e, [
+	return H(e, [
 		"invalid_data",
 		"not_found",
 		"conflict",
@@ -4087,7 +4138,7 @@ function W(e, t) {
 	].includes(n) ? n : "unexpected");
 }
 // src/types.ts
-var Je = [
+var Xe = [
 	"plant_categories",
 	"plants",
 	"varieties",
@@ -4103,10 +4154,10 @@ var Je = [
 ], G = (e, t) => {
 	let n = e?.data[t];
 	return typeof n == "string" || typeof n == "number" ? String(n) : "";
-}, Ye = (e, t) => {
+}, Ze = (e, t) => {
 	let n = e?.data[t];
 	return typeof n == "number" ? n : void 0;
-}, Xe = () => ({
+}, Qe = () => ({
 	plant_categories: [],
 	plants: [],
 	varieties: [],
@@ -4119,26 +4170,26 @@ var Je = [
 	cultivation_journal: [],
 	bed_layouts: [],
 	bed_plantings: []
-}), Ze = [
+}), $e = [
 	"vegetables",
 	"herbs",
 	"flowers",
 	"fruit",
 	"other"
 ];
-function Qe(e, t, n) {
-	if (!e) return U(n, "optional");
+function et(e, t, n) {
+	if (!e) return H(n, "optional");
 	let r = G(t.find((t) => G(t, "category_value") === e), "name");
-	return r && !(r === e && Ze.includes(e)) ? r : qe(n, e);
+	return r && !(r === e && $e.includes(e)) ? r : U(n, e);
 }
-function $e(e, t) {
+function tt(e, t) {
 	return e.map((n) => ({
 		value: G(n, "category_value"),
-		label: Qe(G(n, "category_value"), e, t)
+		label: et(G(n, "category_value"), e, t)
 	})).sort((e, n) => e.label.localeCompare(n.label, t));
 }
 // src/languages.ts
-var et = {
+var nt = {
 	de: "Deutsch",
 	en: "English",
 	bg: "Български",
@@ -4163,16 +4214,16 @@ var et = {
 	es: "Español",
 	cs: "Čeština",
 	hu: "Magyar"
-}, tt = Object.keys(et);
-function nt(e) {
+}, rt = Object.keys(nt);
+function it(e) {
 	let t = e.trim().toLowerCase().replaceAll("_", "-").split("-")[0];
-	return Object.hasOwn(et, t) ? t : "en";
+	return Object.hasOwn(nt, t) ? t : "en";
 }
-function rt(e) {
+function at(e) {
 	return e === "de" ? "de-DE" : e === "en" ? "en-GB" : e === "pt" ? "pt-PT" : e;
 }
 // src/dates.ts
-function it(e, t = /* @__PURE__ */ new Date()) {
+function ot(e, t = /* @__PURE__ */ new Date()) {
 	let n = new Intl.DateTimeFormat("en-CA", {
 		timeZone: e,
 		year: "numeric",
@@ -4185,30 +4236,30 @@ function it(e, t = /* @__PURE__ */ new Date()) {
 		"day"
 	].map((e) => n.find((t) => t.type === e)?.value).join("-");
 }
-function at(e) {
+function st(e) {
 	return /* @__PURE__ */ new Date(`${e}T12:00:00Z`);
 }
-function ot(e) {
+function ct(e) {
 	return e.toISOString().slice(0, 10);
 }
-function st(e, t) {
-	let n = at(e);
-	return n.setUTCDate(n.getUTCDate() + t), ot(n);
-}
-function ct(e, t) {
-	return new Date(Date.UTC(e, t, 0)).getUTCDate();
-}
-function lt(e, t, n) {
-	return t >= 1 && t <= 12 && n >= 1 && n <= ct(e, t);
+function lt(e, t) {
+	let n = st(e);
+	return n.setUTCDate(n.getUTCDate() + t), ct(n);
 }
 function ut(e, t) {
-	let n = Number(t.slice(5, 7)) * 100 + Number(t.slice(8, 10)), r = (Ye(e, "start_month") ?? 0) * 100 + (Ye(e, "start_day") ?? 0), i = (Ye(e, "end_month") ?? 0) * 100 + (Ye(e, "end_day") ?? 0);
-	return r <= i ? n >= r && n <= i : n >= r || n <= i;
+	return new Date(Date.UTC(e, t, 0)).getUTCDate();
 }
 function dt(e, t, n) {
-	let r = ct(t, n), i = [], a;
+	return t >= 1 && t <= 12 && n >= 1 && n <= ut(e, t);
+}
+function ft(e, t) {
+	let n = Number(t.slice(5, 7)) * 100 + Number(t.slice(8, 10)), r = (Ze(e, "start_month") ?? 0) * 100 + (Ze(e, "start_day") ?? 0), i = (Ze(e, "end_month") ?? 0) * 100 + (Ze(e, "end_day") ?? 0);
+	return r <= i ? n >= r && n <= i : n >= r || n <= i;
+}
+function pt(e, t, n) {
+	let r = ut(t, n), i = [], a;
 	for (let o = 0; o <= r; o++) {
-		let s = o < r && ut(e, `${t}-${String(n).padStart(2, "0")}-${String(o + 1).padStart(2, "0")}`);
+		let s = o < r && ft(e, `${t}-${String(n).padStart(2, "0")}-${String(o + 1).padStart(2, "0")}`);
 		s && a === void 0 && (a = o), !s && a !== void 0 && (i.push({
 			offset: a / r * 100,
 			width: (o - a) / r * 100
@@ -4216,58 +4267,58 @@ function dt(e, t, n) {
 	}
 	return i;
 }
-function ft(e, t, n) {
-	return Array.from({ length: ct(t, n) }, (e, r) => `${t}-${String(n).padStart(2, "0")}-${String(r + 1).padStart(2, "0")}`).some((t) => ut(e, t));
-}
-function pt(e, t) {
-	for (let n = 0; n < 2928; n++) {
-		let r = st(t, n);
-		if (e.some((e) => ut(e, r))) return r;
-	}
-}
-function mt(e) {
-	let t = st(e, -((at(e).getUTCDay() + 6) % 7));
-	return Array.from({ length: 7 }, (e, n) => st(t, n));
-}
-function K(e, t) {
-	return e ? new Intl.DateTimeFormat(rt(t), {
-		timeZone: "UTC",
-		dateStyle: "medium"
-	}).format(at(e)) : "—";
+function mt(e, t, n) {
+	return Array.from({ length: ut(t, n) }, (e, r) => `${t}-${String(n).padStart(2, "0")}-${String(r + 1).padStart(2, "0")}`).some((t) => ft(e, t));
 }
 function ht(e, t) {
-	let n = G(e, "date"), r = G(e, "end_date"), i = K(n, t);
-	return e.data.personal_generated && r && r > n ? `${i} ${U(t, "rangeTo")} ${K(r, t)}` : i;
+	for (let n = 0; n < 2928; n++) {
+		let r = lt(t, n);
+		if (e.some((e) => ft(e, r))) return r;
+	}
 }
-function gt(e, t, n, r = !1) {
-	return new Intl.DateTimeFormat(rt(n), {
+function gt(e) {
+	let t = lt(e, -((st(e).getUTCDay() + 6) % 7));
+	return Array.from({ length: 7 }, (e, n) => lt(t, n));
+}
+function K(e, t) {
+	return e ? new Intl.DateTimeFormat(at(t), {
+		timeZone: "UTC",
+		dateStyle: "medium"
+	}).format(st(e)) : "—";
+}
+function _t(e, t) {
+	let n = G(e, "date"), r = G(e, "end_date"), i = K(n, t);
+	return e.data.personal_generated && r && r > n ? `${i} ${H(t, "rangeTo")} ${K(r, t)}` : i;
+}
+function vt(e, t, n, r = !1) {
+	return new Intl.DateTimeFormat(at(n), {
 		timeZone: "UTC",
 		month: r ? "short" : "long",
 		...r ? {} : { year: "numeric" }
 	}).format(new Date(Date.UTC(e, t - 1, 15)));
 }
-function _t(e, t) {
+function yt(e, t) {
 	let n = (n) => {
-		let r = Ye(e, `${n}_month`) ?? 1;
-		return `${Ye(e, `${n}_day`) ?? 1}. ${gt(2e3, r, t, !0)}`;
+		let r = Ze(e, `${n}_month`) ?? 1;
+		return `${Ze(e, `${n}_day`) ?? 1}. ${vt(2e3, r, t, !0)}`;
 	};
 	return `${n("start")} – ${n("end")}`;
 }
-function vt(e, t) {
+function bt(e, t) {
 	return t.filter((t) => G(t, "cultivation_id") === e.id).sort((e, t) => G(e, "date").localeCompare(G(t, "date")) || e.created_at.localeCompare(t.created_at) || e.id.localeCompare(t.id));
 }
-function yt(e, t) {
-	return G(vt(e, t).at(-1), "status") || G(e, "initial_status") || "sown";
-}
-function bt(e, t) {
-	return G(vt(e, t).find((e) => G(e, "status") === "sown"), "date");
-}
 function xt(e, t) {
+	return G(bt(e, t).at(-1), "status") || G(e, "initial_status") || "sown";
+}
+function St(e, t) {
+	return G(bt(e, t).find((e) => G(e, "status") === "sown"), "date");
+}
+function Ct(e, t) {
 	let n = [];
-	for (let r of mt(t)) {
-		if (!ut(e, r)) continue;
+	for (let r of gt(t)) {
+		if (!ft(e, r)) continue;
 		let t = n.at(-1);
-		t && st(t.end, 1) === r ? t.end = r : n.push({
+		t && lt(t.end, 1) === r ? t.end = r : n.push({
 			start: r,
 			end: r
 		});
@@ -4275,24 +4326,24 @@ function xt(e, t) {
 	return n;
 }
 // src/temperature.ts
-function St(e) {
+function wt(e) {
 	return e && typeof e == "object" && !Array.isArray(e) ? e : void 0;
 }
-function Ct(e) {
-	let t = St(e.data.snapshot);
+function Tt(e) {
+	let t = wt(e.data.snapshot);
 	if (!t) return;
 	let n = {
-		...St(t.plant),
-		...St(t.variety)
+		...wt(t.plant),
+		...wt(t.variety)
 	}, r = Array.isArray(t.windows) ? t.windows.filter((t) => {
-		let n = St(t);
-		return !n || n.activity !== G(e, "method") && n.method !== G(e, "method") ? !1 : ut({
+		let n = wt(t);
+		return !n || n.activity !== G(e, "method") && n.method !== G(e, "method") ? !1 : ft({
 			...e,
 			data: n
 		}, G(e, "date"));
 	}) : [];
 	if (r.length > 1 && r.some((e) => {
-		let t = St(e);
+		let t = wt(e);
 		return t && [
 			"germination_min_c",
 			"germination_optimal_min_c",
@@ -4302,7 +4353,7 @@ function Ct(e) {
 	})) return;
 	r.length === 1 && (n = {
 		...n,
-		...St(r[0])
+		...wt(r[0])
 	});
 	let i = n.germination_optimal_min_c, a = n.germination_optimal_max_c;
 	return typeof i == "number" && typeof a == "number" ? {
@@ -4310,7 +4361,7 @@ function Ct(e) {
 		max: a
 	} : void 0;
 }
-function wt(e, t, n) {
+function Et(e, t, n) {
 	let r = e?.states?.[G(t, "sensor_entity_id")];
 	if (!r || !r.state.trim() || ["unknown", "unavailable"].includes(r.state)) return { state: "missing" };
 	let i = Number(r.state);
@@ -4327,7 +4378,7 @@ function wt(e, t, n) {
 		state: i < n.min || i > n.max ? "outside" : "within"
 	};
 }
-function Tt(e, t) {
+function Dt(e, t) {
 	let n = t.trim().toLocaleLowerCase();
 	return Object.entries(e?.states ?? {}).filter(([e, t]) => e.startsWith("sensor.") && (t.attributes.device_class === "temperature" || [
 		"°C",
@@ -4339,17 +4390,17 @@ function Tt(e, t) {
 	})).filter(({ id: e, name: t }) => `${e} ${t}`.toLocaleLowerCase().includes(n)).sort((e, t) => e.name.localeCompare(t.name) || e.id.localeCompare(t.id));
 }
 // node_modules/lit-html/directive.js
-var Et = {
+var Ot = {
 	ATTRIBUTE: 1,
 	CHILD: 2,
 	PROPERTY: 3,
 	BOOLEAN_ATTRIBUTE: 4,
 	EVENT: 5,
 	ELEMENT: 6
-}, Dt = (e) => (...t) => ({
+}, kt = (e) => (...t) => ({
 	_$litDirective$: e,
 	values: t
-}), Ot = class {
+}), At = class {
 	constructor(e) {}
 	get _$AU() {
 		return this._$AM._$AU;
@@ -4363,9 +4414,9 @@ var Et = {
 	update(e, t) {
 		return this.render(...t);
 	}
-}, { I: kt } = xe, At = (e) => e, jt = (e) => e.strings === void 0, Mt = () => document.createComment(""), Nt = (e, t, n) => {
+}, { I: jt } = Ce, Mt = (e) => e, Nt = (e) => e.strings === void 0, Pt = () => document.createComment(""), Ft = (e, t, n) => {
 	let r = e._$AA.parentNode, i = t === void 0 ? e._$AB : t._$AA;
-	if (n === void 0) n = new kt(r.insertBefore(Mt(), i), r.insertBefore(Mt(), i), e, e.options);
+	if (n === void 0) n = new jt(r.insertBefore(Pt(), i), r.insertBefore(Pt(), i), e, e.options);
 	else {
 		let t = n._$AB.nextSibling, a = n._$AM, o = a !== e;
 		if (o) {
@@ -4375,21 +4426,21 @@ var Et = {
 		if (t !== i || o) {
 			let e = n._$AA;
 			for (; e !== t;) {
-				let t = At(e).nextSibling;
-				At(r).insertBefore(e, i), e = t;
+				let t = Mt(e).nextSibling;
+				Mt(r).insertBefore(e, i), e = t;
 			}
 		}
 	}
 	return n;
-}, Pt = (e, t, n = e) => (e._$AI(t, n), e), Ft = {}, It = (e, t = Ft) => e._$AH = t, Lt = (e) => e._$AH, Rt = (e) => {
+}, It = (e, t, n = e) => (e._$AI(t, n), e), Lt = {}, Rt = (e, t = Lt) => e._$AH = t, zt = (e) => e._$AH, Bt = (e) => {
 	e._$AR(), e._$AA.remove();
-}, zt = (e, t, n) => {
+}, Vt = (e, t, n) => {
 	let r = /* @__PURE__ */ new Map();
 	for (let i = t; i <= n; i++) r.set(e[i], i);
 	return r;
-}, Bt = Dt(class extends Ot {
+}, Ht = kt(class extends At {
 	constructor(e) {
-		if (super(e), e.type !== Et.CHILD) throw Error("repeat() can only be used in text expressions");
+		if (super(e), e.type !== Ot.CHILD) throw Error("repeat() can only be used in text expressions");
 	}
 	dt(e, t, n) {
 		let r;
@@ -4405,67 +4456,67 @@ var Et = {
 		return this.dt(e, t, n).values;
 	}
 	update(e, [t, n, r]) {
-		let i = Lt(e), { values: a, keys: o } = this.dt(t, n, r);
+		let i = zt(e), { values: a, keys: o } = this.dt(t, n, r);
 		if (!Array.isArray(i)) return this.ut = o, a;
 		let s = this.ut ??= [], c = [], l, u, d = 0, f = i.length - 1, p = 0, m = a.length - 1;
 		for (; d <= f && p <= m;) if (i[d] === null) d++;
 		else if (i[f] === null) f--;
-		else if (s[d] === o[p]) c[p] = Pt(i[d], a[p]), d++, p++;
-		else if (s[f] === o[m]) c[m] = Pt(i[f], a[m]), f--, m--;
-		else if (s[d] === o[m]) c[m] = Pt(i[d], a[m]), Nt(e, c[m + 1], i[d]), d++, m--;
-		else if (s[f] === o[p]) c[p] = Pt(i[f], a[p]), Nt(e, i[d], i[f]), f--, p++;
-		else if (l === void 0 && (l = zt(o, p, m), u = zt(s, d, f)), l.has(s[d])) {
+		else if (s[d] === o[p]) c[p] = It(i[d], a[p]), d++, p++;
+		else if (s[f] === o[m]) c[m] = It(i[f], a[m]), f--, m--;
+		else if (s[d] === o[m]) c[m] = It(i[d], a[m]), Ft(e, c[m + 1], i[d]), d++, m--;
+		else if (s[f] === o[p]) c[p] = It(i[f], a[p]), Ft(e, i[d], i[f]), f--, p++;
+		else if (l === void 0 && (l = Vt(o, p, m), u = Vt(s, d, f)), l.has(s[d])) {
 			if (l.has(s[f])) {
 				let t = u.get(o[p]), n = t === void 0 ? null : i[t];
 				if (n === null) {
-					let t = Nt(e, i[d]);
-					Pt(t, a[p]), c[p] = t;
-				} else c[p] = Pt(n, a[p]), Nt(e, i[d], n), i[t] = null;
+					let t = Ft(e, i[d]);
+					It(t, a[p]), c[p] = t;
+				} else c[p] = It(n, a[p]), Ft(e, i[d], n), i[t] = null;
 				p++;
-			} else Rt(i[f]), f--;
-		} else Rt(i[d]), d++;
+			} else Bt(i[f]), f--;
+		} else Bt(i[d]), d++;
 		for (; p <= m;) {
-			let t = Nt(e, c[m + 1]);
-			Pt(t, a[p]), c[p++] = t;
+			let t = Ft(e, c[m + 1]);
+			It(t, a[p]), c[p++] = t;
 		}
 		for (; d <= f;) {
 			let e = i[d++];
-			e !== null && Rt(e);
+			e !== null && Bt(e);
 		}
-		return this.ut = o, It(e, c), B;
+		return this.ut = o, Rt(e, c), R;
 	}
-}), Vt = Dt(class extends Ot {
+}), Ut = kt(class extends At {
 	constructor(e) {
-		if (super(e), e.type !== Et.PROPERTY && e.type !== Et.ATTRIBUTE && e.type !== Et.BOOLEAN_ATTRIBUTE) throw Error("The `live` directive is not allowed on child or event bindings");
-		if (!jt(e)) throw Error("`live` bindings can only contain a single expression");
+		if (super(e), e.type !== Ot.PROPERTY && e.type !== Ot.ATTRIBUTE && e.type !== Ot.BOOLEAN_ATTRIBUTE) throw Error("The `live` directive is not allowed on child or event bindings");
+		if (!Nt(e)) throw Error("`live` bindings can only contain a single expression");
 	}
 	render(e) {
 		return e;
 	}
 	update(e, [t]) {
-		if (t === B || t === V) return t;
+		if (t === R || t === z) return t;
 		let n = e.element, r = e.name;
-		if (e.type === Et.PROPERTY) {
-			if (t === n[r]) return B;
-		} else if (e.type === Et.BOOLEAN_ATTRIBUTE) {
-			if (!!t === n.hasAttribute(r)) return B;
-		} else if (e.type === Et.ATTRIBUTE && n.getAttribute(r) === t + "") return B;
-		return It(e), t;
+		if (e.type === Ot.PROPERTY) {
+			if (t === n[r]) return R;
+		} else if (e.type === Ot.BOOLEAN_ATTRIBUTE) {
+			if (!!t === n.hasAttribute(r)) return R;
+		} else if (e.type === Ot.ATTRIBUTE && n.getAttribute(r) === t + "") return R;
+		return Rt(e), t;
 	}
-}), Ht = {}, Ut = Dt(class extends Ot {
+}), Wt = {}, Gt = kt(class extends At {
 	constructor() {
-		super(...arguments), this.ot = Ht;
+		super(...arguments), this.ot = Wt;
 	}
 	render(e, t) {
 		return t();
 	}
 	update(e, [t, n]) {
 		if (Array.isArray(t)) {
-			if (Array.isArray(this.ot) && this.ot.length === t.length && t.every((e, t) => e === this.ot[t])) return B;
-		} else if (this.ot === t) return B;
+			if (Array.isArray(this.ot) && this.ot.length === t.length && t.every((e, t) => e === this.ot[t])) return R;
+		} else if (this.ot === t) return R;
 		return this.ot = Array.isArray(t) ? Array.from(t) : t, this.render(t, n);
 	}
-}), Wt = class extends Te {
+}), Kt = class extends B {
 	static {
 		this.properties = {
 			table: { attribute: !1 },
@@ -4556,19 +4607,19 @@ var Et = {
 		return a;
 	}
 	render() {
-		return this.image ? z`<img
+		return this.image ? L`<img
           role="button"
           tabindex="0"
           src=${this.image}
-          alt=${G(this.record, "name") || G(this.record, "title") || U(this.language, "imagePreview")}
-        />` : z`<div role="status">
-          ${U(this.language, this.failed ? "photoLoadError" : "photoLoading")}${this.failed ? z`<button @click=${() => this.load()}>${U(this.language, "retry")}</button>` : z``}
+          alt=${G(this.record, "name") || G(this.record, "title") || H(this.language, "imagePreview")}
+        />` : L`<div role="status">
+          ${H(this.language, this.failed ? "photoLoadError" : "photoLoading")}${this.failed ? L`<button @click=${() => this.load()}>${H(this.language, "retry")}</button>` : L``}
         </div>`;
 	}
 };
-customElements.define("garden-journal-photo", Wt);
+customElements.get("garden-journal-photo") || customElements.define("garden-journal-photo", Kt);
 // src/image-viewer.ts
-var Gt = class extends Te {
+var qt = class extends B {
 	constructor(...e) {
 		super(...e), this.language = "de", this.loading = !1, this.failed = !1, this.generation = 0, this.image = "", this.description = "", this.positions = [], this.activate = (e) => {
 			let t = e.composedPath();
@@ -4700,7 +4751,7 @@ var Gt = class extends Te {
 	}
 	render() {
 		let e = this.language === "de";
-		return z`<dialog
+		return L`<dialog
       aria-label=${e ? "Bild in Bildschirmgröße" : "Full-screen image"}
       @cancel=${(e) => {
 			e.preventDefault(), this.close();
@@ -4708,7 +4759,7 @@ var Gt = class extends Te {
       @click=${() => this.close()}
       @wheel=${(e) => e.preventDefault()}
     >
-      ${this.image ? z`<img src=${this.image} alt=${this.description} />` : z``}
+      ${this.image ? L`<img src=${this.image} alt=${this.description} />` : L``}
       <button
         type="button"
         aria-label=${e ? "Bildansicht schließen" : "Close image viewer"}
@@ -4717,10 +4768,10 @@ var Gt = class extends Te {
         ×
       </button>
       <p>
-        ${this.loading ? z`<span role="status"
-                >${U(this.language, "photoLoading")}</span
-              >` : this.failed ? z`<span role="alert"
-                    >${U(this.language, "photoLoadError")}</span
+        ${this.loading ? L`<span role="status"
+                >${H(this.language, "photoLoading")}</span
+              >` : this.failed ? L`<span role="alert"
+                    >${H(this.language, "photoLoadError")}</span
                   ><button
                     type="button"
                     class="retry"
@@ -4728,15 +4779,15 @@ var Gt = class extends Te {
 			e.stopPropagation(), this.loadOriginal();
 		}}
                   >
-                    ${U(this.language, "retry")}
+                    ${H(this.language, "retry")}
                   </button>` : e ? "Zum Zurückkehren erneut auf das Bild tippen oder Escape drücken." : "Tap the image again or press Escape to return."}
       </p>
     </dialog>`;
 	}
 };
-customElements.define("garden-image-viewer", Gt);
+customElements.get("garden-image-viewer") || customElements.define("garden-image-viewer", qt);
 // src/styles.ts
-var Kt = o`
+var Jt = o`
   :host {
     display: block;
     color: var(--primary-text-color, #263b30);
@@ -4756,6 +4807,21 @@ var Kt = o`
     --gp-bg: var(--primary-background-color, #f5f7f3);
     --gp-soft: color-mix(in srgb, var(--gp-green) 9%, var(--gp-card));
     min-height: 100vh;
+  }
+  :host([embedded]) {
+    min-height: 0;
+  }
+  :host([embedded]) .app {
+    min-height: 0;
+  }
+  :host([embedded]) aside {
+    height: calc(100dvh - var(--header-height, 56px));
+    overflow-y: auto;
+  }
+  @media (max-width: 760px) {
+    :host([embedded]) aside {
+      height: auto;
+    }
   }
   * {
     box-sizing: border-box;
@@ -7350,11 +7416,11 @@ var Kt = o`
     min-width: 0;
     overflow-wrap: anywhere;
   }
-`, qt = /* @__PURE__ */ new WeakMap(), Jt = () => ({ code: "auth_required" }), Yt = class {
+`, Yt = /* @__PURE__ */ new WeakMap(), Xt = () => ({ code: "auth_required" }), Zt = class {
 	constructor(e) {
 		this.hass = e, this.closed = !1, this.previews = /* @__PURE__ */ new Map(), this.records = /* @__PURE__ */ new Map(), this.recordBytes = 0, this.hass = { ...e }, this.connection = e.connection, this.user = e.user?.id ?? "";
-		let t = qt.get(this.connection);
-		t || qt.set(this.connection, t = /* @__PURE__ */ new Map());
+		let t = Yt.get(this.connection);
+		t || Yt.set(this.connection, t = /* @__PURE__ */ new Map());
 		let n = t.get(this.user);
 		n || (n = {
 			tail: Promise.resolve(),
@@ -7368,7 +7434,7 @@ var Kt = o`
 		this.closed = !0, this.clearRecords();
 	}
 	assertSession(e = this.hass) {
-		if (this.closed || this.session.blocked || !this.user || e.user?.id !== this.user || e.connection !== this.connection) throw Jt();
+		if (this.closed || this.session.blocked || !this.user || e.user?.id !== this.user || e.connection !== this.connection) throw Xt();
 		if (e.connected === !1 || this.connection.connected === !1) throw { code: "not_loaded" };
 	}
 	http(e, t) {
@@ -7379,14 +7445,14 @@ var Kt = o`
 			if (r && (r.expired || r.data?.expires !== void 0 && r.data.expires <= Date.now() + 6e4)) try {
 				await r.refreshAccessToken();
 			} catch {
-				throw this.session.blocked = !0, Jt();
+				throw this.session.blocked = !0, Xt();
 			}
 			return this.assertSession(n), e(n);
 		});
 		return this.session.tail = n.then(() => void 0, () => void 0), n;
 	}
 	checkResponse(e) {
-		if (e.status === 401 || e.status === 403) throw this.session.blocked = !0, Jt();
+		if (e.status === 401 || e.status === 403) throw this.session.blocked = !0, Xt();
 	}
 	fetchImage(e, t) {
 		return /^\/(?:api|media|ai_task)\//.test(e) ? this.http(async (t) => {
@@ -7480,7 +7546,7 @@ var Kt = o`
 	}
 };
 // src/image.ts
-async function Xt(e, t = "preview") {
+async function Qt(e, t = "preview") {
 	if (![
 		"image/jpeg",
 		"image/png",
@@ -7507,7 +7573,7 @@ async function Xt(e, t = "preview") {
 	}
 }
 // src/ai-feedback.ts
-var Zt = {
+var $t = {
 	outdoors: "Freiland",
 	greenhouse: "Gewächshaus",
 	cold_frame: "Frühbeet",
@@ -7520,10 +7586,10 @@ var Zt = {
 	traditional: "traditionelle Empfehlung",
 	uncertain: "unsicher"
 };
-function Qt(e, t) {
-	return t === "de" ? e.replace(/^(outdoors|greenhouse|cold_frame|indoors):/gm, (e, t) => `${Zt[t]}:`).replace(/— (good|bad|neutral) \/ (established|practical|traditional|uncertain):/g, (e, t, n) => `— ${Zt[t]} / ${Zt[n]}:`) : e;
+function en(e, t) {
+	return t === "de" ? e.replace(/^(outdoors|greenhouse|cold_frame|indoors):/gm, (e, t) => `${$t[t]}:`).replace(/— (good|bad|neutral) \/ (established|practical|traditional|uncertain):/g, (e, t, n) => `— ${$t[t]} / ${$t[n]}:`) : e;
 }
-function $t(e, t) {
+function tn(e, t) {
 	if (e && typeof e == "object" && "code" in e && (e.code === "auth_required" || e.code === "plant_exists")) return W(t, e);
 	let n = e && typeof e == "object" && "code" in e ? String(e.code) : "", r = {
 		ai_busy: ["Eine KI-Anfrage läuft bereits. Bitte warte auf ihren Abschluss.", "An AI request is already running. Wait for it to finish."],
@@ -7542,7 +7608,7 @@ function $t(e, t) {
 	return /Plant details are incomplete/i.test(i) ? a ? "Für ein eindeutiges Pflanzenbild fehlen noch Angaben. Bitte ergänze Pflanzenname und einen eindeutigen botanischen Namen (Gattung und Art) und versuche es danach erneut." : "More details are needed for an unambiguous plant image. Add a plant name and precise botanical name (genus and species), then try again." : /Pruning guidance is incomplete/i.test(i) ? a ? "Für die Schnittskizze fehlen konkrete Schnittanweisungen. Bitte beschreibe in den Notizen, welche Triebe wo gekürzt oder entfernt werden sollen, und versuche es danach erneut." : "Specific pruning instructions are missing. Describe in the notes which shoots to cut or remove and where, then try again." : /already running|bereits.*(Anfrage|läuft)/i.test(i) ? a ? "Eine KI-Anfrage läuft bereits. Bitte warte, bis sie abgeschlossen ist, und versuche es danach erneut." : "An AI request is already running. Wait for it to finish, then try again." : /expired|settings changed/i.test(i) ? a ? "Diese Vorschau ist abgelaufen oder die Einstellungen wurden geändert. Bitte bereite die Pflanze erneut vor." : "This preview expired or settings changed. Prepare the plant again." : /available AI task|AI task first|image-capable|Einrichtung/i.test(i) ? a ? "Bitte prüfe die eingerichtete KI-Aufgabe in den Garden-Planner-Einstellungen und ihre Verfügbarkeit in Home Assistant." : "Check the configured AI task in Garden Planner settings and its availability in Home Assistant." : /image|Bild/i.test(i) ? a ? "Das Bild konnte nicht fertiggestellt werden. Die Vorschau bleibt erhalten. Bitte versuche die Bilderzeugung erneut oder verwirf den Bildwunsch ausdrücklich." : "The image could not be completed. The preview remains available. Retry image generation or explicitly discard the image request." : /germination|temperature|numeric|range/i.test(i) ? a ? "Der KI-Vorschlag enthält unplausible Temperatur- oder Zahlenbereiche. Bitte prüfe die Angaben oder bereite die Pflanze erneut vor." : "The AI suggestion contains implausible temperature or numeric ranges. Review the values or prepare the plant again." : a ? "Die KI-Anfrage konnte nicht abgeschlossen werden. Es wurde keine Pflanze angelegt. Prüfe Einrichtung und Angaben und versuche es erneut." : "The AI request could not be completed. No plant was created. Check setup and inputs, then try again.";
 }
 // src/ai-plants.ts
-var en = class extends Te {
+var nn = class extends B {
 	constructor(...e) {
 		super(...e), this.language = "de", this.environments = [
 			"outdoors",
@@ -7576,7 +7642,7 @@ var en = class extends Te {
 		};
 	}
 	static {
-		this.styles = [Kt, o`
+		this.styles = [Jt, o`
       :host {
         min-height: 0;
       }
@@ -7594,7 +7660,7 @@ var en = class extends Te {
 			try {
 				await e();
 			} catch (e) {
-				let n = $t(e, this.language);
+				let n = tn(e, this.language);
 				t ? this.imageErrors = {
 					...this.imageErrors,
 					[t]: n
@@ -7645,7 +7711,7 @@ var en = class extends Te {
 			periods: this.tr("Tätigkeitszeiträume vorbereiten", "Preparing activity periods"),
 			neighbors: this.tr("Gute und schlechte Nachbarn prüfen", "Reviewing good and bad neighbors"),
 			validate: this.tr("Vorschlag abschließend prüfen", "Validating the completed proposal")
-		}, n = e.environment ? ` – ${qe(this.language, e.environment)}` : "", r = e.correction ? this.tr(" – Angaben werden geprüft und korrigiert", " – Reviewing and correcting details") : "";
+		}, n = e.environment ? ` – ${U(this.language, e.environment)}` : "", r = e.correction ? this.tr(" – Angaben werden geprüft und korrigiert", " – Reviewing and correcting details") : "";
 		return `${this.tr("Schritt", "Step")} ${e.step} ${this.tr("von", "of")} ${e.total}: ${t[e.phase] || ""}${n}${r}`;
 	}
 	async generateImage(e, t) {
@@ -7696,7 +7762,7 @@ var en = class extends Te {
 		].some((e) => r.url.startsWith(e))) throw Error("Invalid image URL");
 		let i = await this.api.fetchImage(r.url, this.hass);
 		if (!i.ok) throw Error("Image download failed");
-		let a = await i.blob(), o = await Xt(new File([a], "ai-image.png", { type: a.type }), e === "plant" ? "photo" : "pruning");
+		let a = await i.blob(), o = await Qt(new File([a], "ai-image.png", { type: a.type }), e === "plant" ? "photo" : "pruning");
 		this.images = e === "plant" ? {
 			...this.images,
 			plant: o
@@ -7741,7 +7807,7 @@ var en = class extends Te {
 			plant: e.plant,
 			windows: e.windows,
 			neighbors: e.neighbors,
-			warnings: Qt(e.warnings, this.language)
+			warnings: en(e.warnings, this.language)
 		};
 	}
 	updateField(e, t, n) {
@@ -7755,7 +7821,7 @@ var en = class extends Te {
 		}
 	}
 	values(e, t) {
-		return z`${(t === void 0 ? [
+		return L`${(t === void 0 ? [
 			[this.tr("Pflanze", "Plant"), [
 				"name",
 				"botanical_name",
@@ -7802,11 +7868,11 @@ var en = class extends Te {
 				"source",
 				"source_url"
 			]]
-		]).map(([n, r]) => z`<section>
-          ${n ? z`<h4>${n}</h4>` : V}
+		]).map(([n, r]) => L`<section>
+          ${n ? L`<h4>${n}</h4>` : z}
           <div class="form-grid">
             ${r.filter((t) => e[t] !== null && e[t] !== void 0).map((n) => {
-			let r = e[n], i = qe(this.language, n), a = `${t ?? "plant"}:${n}`, o = [
+			let r = e[n], i = U(this.language, n), a = `${t ?? "plant"}:${n}`, o = [
 				"botanical_name",
 				"activity",
 				"environment",
@@ -7815,13 +7881,13 @@ var en = class extends Te {
 				let e = new Set(this.fieldEdits);
 				e.has(a) ? e.delete(a) : e.add(a), this.fieldEdits = e;
 			}, l;
-			return l = typeof r == "boolean" ? z`<input
+			return l = typeof r == "boolean" ? L`<input
                     aria-label=${i}
                     type="checkbox"
                     .checked=${r}
                     ?disabled=${this.busy}
                     @change=${(e) => this.updateField(n, e.target.checked, t)}
-                  />` : typeof r == "number" ? z`<input
+                  />` : typeof r == "number" ? L`<input
                     aria-label=${i}
                     type="number"
                     step=${n.includes("day") || n.includes("month") ? "1" : "any"}
@@ -7831,47 +7897,47 @@ var en = class extends Te {
 				let r = e.target.value;
 				this.updateField(n, r === "" ? void 0 : Number(r), t);
 			}}
-                  />` : n === "category" ? z`<select
+                  />` : n === "category" ? L`<select
                     aria-label=${i}
                     .value=${String(r)}
                     ?disabled=${this.busy}
                     @change=${(e) => this.updateField(n, e.target.value, t)}
                   >
-                    ${H(z`
+                    ${V(L`
                         <option value=""></option>
-                        ${$e(this.categoryRecords, this.language).map((e) => z`<option value=${e.value} ?selected=${r === e.value}>${e.label}</option>`)}
+                        ${tt(this.categoryRecords, this.language).map((e) => L`<option value=${e.value} ?selected=${r === e.value}>${e.label}</option>`)}
                       `, this.language)}
                   </select>` : [
 				"name",
 				"family",
 				"source",
 				"source_url"
-			].includes(n) ? z`<input
+			].includes(n) ? L`<input
                     type="text"
                     aria-label=${i}
                     .value=${String(r)}
                     ?disabled=${this.busy}
                     @change=${(e) => this.updateField(n, e.target.value, t)}
-                  />` : z`<textarea
+                  />` : L`<textarea
                     aria-label=${i}
                     rows="3"
                     .value=${String(r)}
                     ?disabled=${this.busy}
                     @change=${(e) => this.updateField(n, e.target.value, t)}
-                  ></textarea>`, z`<div
+                  ></textarea>`, L`<div
                   style="min-width:0;padding:10px;border-bottom:1px solid var(--divider-color)"
                 >
                   <div
                     style="display:flex;align-items:center;justify-content:space-between;gap:8px"
                   >
                     <strong>${i}</strong
-                    >${o ? V : z`<button type="button" aria-label=${`${this.tr("Bearbeiten", "Edit")}: ${i}`} ?disabled=${this.busy} @click=${c}>${this.fieldEdits.has(a) ? "✓" : "✎"}</button>`}
+                    >${o ? z : L`<button type="button" aria-label=${`${this.tr("Bearbeiten", "Edit")}: ${i}`} ?disabled=${this.busy} @click=${c}>${this.fieldEdits.has(a) ? "✓" : "✎"}</button>`}
                   </div>
-                  ${s ? l : z`<p style="margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere">${typeof r == "boolean" ? r ? this.tr("Ja", "Yes") : this.tr("Nein", "No") : n === "category" ? Qe(String(r), this.categoryRecords, this.language) : [
+                  ${s ? l : L`<p style="margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere">${typeof r == "boolean" ? r ? this.tr("Ja", "Yes") : this.tr("Nein", "No") : n === "category" ? et(String(r), this.categoryRecords, this.language) : [
 				"activity",
 				"environment",
 				"method"
-			].includes(n) ? qe(this.language, String(r)) : String(r)}</p>`}
+			].includes(n) ? U(this.language, String(r)) : String(r)}</p>`}
                 </div>`;
 		})}
           </div>
@@ -7879,7 +7945,7 @@ var en = class extends Te {
 	}
 	render() {
 		let e = this.profile;
-		return z`<button
+		return L`<button
         aria-label=${this.tr("Pflanze mit KI vorbereiten", "Prepare plant with AI")}
         style="margin-bottom:16px"
         @click=${this.open}
@@ -7910,13 +7976,13 @@ var en = class extends Te {
           <p class="notice">
             ${this.tr("Die KI liefert einen Vorschlag. Prüfe Pflanzenart, regionale Zeiträume, Nachbarn und Schnittanleitungen vor dem Speichern. Unpassende Angaben bleiben leer. API-Aufrufe können Kosten verursachen.", "AI creates a suggestion. Review species, regional periods, neighbors and pruning guidance before saving. Irrelevant fields remain empty. API calls may incur costs.")}
           </p>
-          ${this.config ? z`<p>
+          ${this.config ? L`<p>
                     ${this.config.region_country} ·
                     ${this.config.region_postal_code}
                     ${this.config.region_locality} ·
                     ${this.config.region_subdivision}
                   </p>
-                  ${!this.config.ai_entity || !this.config.region_country || !this.config.region_locality ? z`<p class="notice">${this.tr("Bitte zuerst unter Einstellungen → KI-Pflanzenanlage & Gartenregion eine KI-Aufgabe, Land und Ort speichern. Dort findest du über ⓘ auch die Einrichtungsanleitung. Ein Administrator muss diese Einstellungen vornehmen.", "First save an AI task, country and locality in Settings → AI plant creation & garden region. The ⓘ help explains setup. An administrator must configure these settings.")}</p>` : V}` : V}
+                  ${!this.config.ai_entity || !this.config.region_country || !this.config.region_locality ? L`<p class="notice">${this.tr("Bitte zuerst unter Einstellungen → KI-Pflanzenanlage & Gartenregion eine KI-Aufgabe, Land und Ort speichern. Dort findest du über ⓘ auch die Einrichtungsanleitung. Ein Administrator muss diese Einstellungen vornehmen.", "First save an AI task, country and locality in Settings → AI plant creation & garden region. The ⓘ help explains setup. An administrator must configure these settings.")}</p>` : z}` : z}
           <fieldset
             ?disabled=${this.busy || !!this.profile}
             style="border:0;padding:0;margin:16px 0"
@@ -7930,7 +7996,7 @@ var en = class extends Te {
 			["greenhouse", this.tr("Gewächshaus", "Greenhouse")],
 			["cold_frame", this.tr("Frühbeet", "Cold frame")],
 			["indoors", this.tr("Vorziehen", "Starting indoors")]
-		].map(([e, t]) => z`<label class="check"
+		].map(([e, t]) => L`<label class="check"
                     ><input
                       type="checkbox"
                       .checked=${this.environments.includes(e)}
@@ -7965,26 +8031,26 @@ var en = class extends Te {
             </button>
           </form>
 
-          ${this.error ? z`<p role="alert" class="notice error">${this.error}</p>` : V}
-          ${this.identification && (!e || this.preparing) ? z`<p>${this.identification.message}</p>
+          ${this.error ? L`<p role="alert" class="notice error">${this.error}</p>` : z}
+          ${this.identification && (!e || this.preparing) ? L`<p>${this.identification.message}</p>
                   <p class="notice">
                     <strong
                       >${this.tr("Bitte die gewünschte Pflanze anklicken – auch bei nur einem Treffer. Erst danach werden die Pflanzendaten vorbereitet (API-Kosten). Bilder werden nur auf deinen gesonderten Klick erzeugt.", "Click the plant you want, even for a single match. Only then will plant data be prepared (API costs). Images are generated only on a separate click.")}</strong
                     >
                   </p>
-                  ${this.identification.candidates.map((e, t) => z`<button style="display:block;width:100%;margin:8px 0;text-align:left;white-space:normal" ?disabled=${this.busy} @click=${() => this.run(() => this.prepare(t))}><strong>→ ${e.name}</strong> (${e.botanical_name}) — ${e.description}</button>`)}` : V}
-          ${this.busy ? z`<p data-ai-progress role="status" aria-live="polite" class="notice">${this.imageWork ? this.tr("Bilder werden erzeugt und für die Speicherung vorbereitet. Bitte warten.", "Generating and preparing images for storage. Please wait.") : this.saving ? this.tr("Der geprüfte Vorschlag wird als Pflanze gespeichert. Bitte warten.", "Saving the reviewed suggestion as a plant. Please wait.") : this.preparing ? this.preparationText() : this.tr("Daten werden geladen …", "Loading data …")}</p>` : V}
-          ${this.imageProblems.length && !this.busy ? z`<p class="notice" role="status">
+                  ${this.identification.candidates.map((e, t) => L`<button style="display:block;width:100%;margin:8px 0;text-align:left;white-space:normal" ?disabled=${this.busy} @click=${() => this.run(() => this.prepare(t))}><strong>→ ${e.name}</strong> (${e.botanical_name}) — ${e.description}</button>`)}` : z}
+          ${this.busy ? L`<p data-ai-progress role="status" aria-live="polite" class="notice">${this.imageWork ? this.tr("Bilder werden erzeugt und für die Speicherung vorbereitet. Bitte warten.", "Generating and preparing images for storage. Please wait.") : this.saving ? this.tr("Der geprüfte Vorschlag wird als Pflanze gespeichert. Bitte warten.", "Saving the reviewed suggestion as a plant. Please wait.") : this.preparing ? this.preparationText() : this.tr("Daten werden geladen …", "Loading data …")}</p>` : z}
+          ${this.imageProblems.length && !this.busy ? L`<p class="notice" role="status">
                     ${this.busy ? this.tr("Bild wird erzeugt und für die Speicherung vorbereitet. Bitte warten.", "Generating and preparing image for storage. Please wait.") : this.tr("Ein angefordertes Bild fehlt. Erneut erzeugen oder den Bildwunsch ausdrücklich verwerfen, bevor du speicherst.", "A requested image is missing. Retry or explicitly discard the image request before saving.")}
                   </p>
-                  ${this.imageProblems.map((e) => z`<button
+                  ${this.imageProblems.map((e) => L`<button
                         ?disabled=${this.busy}
                         @click=${() => this.discardImage(e)}
                       >
                         ${this.tr("Bildwunsch verwerfen", "Discard image request")}:
                         ${e === "plant" ? this.tr("Pflanzenbild", "Plant image") : this.tr("Schnittskizze", "Pruning diagram")}
-                      </button>`)}` : V}
-          ${e ? z`<h2>${e.plant.name}</h2>
+                      </button>`)}` : z}
+          ${e ? L`<h2>${e.plant.name}</h2>
                   <button
                     ?disabled=${this.busy}
                     @click=${() => {
@@ -7996,8 +8062,8 @@ var en = class extends Te {
                   <p><em>${e.plant.botanical_name}</em></p>
                   ${this.values(e.plant)}
                   <h3>${this.tr("Bilder (optional)", "Images (optional)")}</h3>
-                  ${this.imageWork?.kind === "prune" ? z`<p class="notice" role="status">${this.tr("Bitte noch etwas Geduld: Die Rückschnitt-Skizzen werden gerade erstellt. Sobald alle Bilder fertig sind, kannst du das Pflanzenbild erzeugen.", "Please wait: pruning diagrams are still being generated. You can generate the plant image once all diagrams are ready.")}</p>` : V}
-                  ${this.images.plant ? z`<img
+                  ${this.imageWork?.kind === "prune" ? L`<p class="notice" role="status">${this.tr("Bitte noch etwas Geduld: Die Rückschnitt-Skizzen werden gerade erstellt. Sobald alle Bilder fertig sind, kannst du das Pflanzenbild erzeugen.", "Please wait: pruning diagrams are still being generated. You can generate the plant image once all diagrams are ready.")}</p>` : z}
+                  ${this.images.plant ? L`<img
                             role="button"
                             tabindex="0"
                             style="width:180px;max-width:100%;border-radius:16px"
@@ -8010,7 +8076,7 @@ var en = class extends Te {
 		}}
                           >
                             ${this.tr("Bild verwerfen", "Discard image")}
-                          </button>` : V}
+                          </button>` : z}
                   <div
                     class="ai-image-actions"
                     style="display:grid;gap:8px;justify-items:start;max-width:100%"
@@ -8022,7 +8088,7 @@ var en = class extends Te {
                       @click=${() => this.generateImage("plant")}
                     >
                       ${this.tr("Pflanzenbild erzeugen (API-Kosten)", "Generate plant image (API costs)")}</button
-                    >${this.imageWork?.kind === "plant" ? z`<p class="notice" role="status" aria-live="polite" data-image-status="plant" style="margin:0">${this.tr("Bild wird gerade erstellt …", "Image is being created …")}</p>` : V}${this.imageErrors.plant ? z`<p class="notice error" role="alert" data-image-error="plant" style="margin:0">${this.imageErrors.plant}</p>` : V}
+                    >${this.imageWork?.kind === "plant" ? L`<p class="notice" role="status" aria-live="polite" data-image-status="plant" style="margin:0">${this.tr("Bild wird gerade erstellt …", "Image is being created …")}</p>` : z}${this.imageErrors.plant ? L`<p class="notice error" role="alert" data-image-error="plant" style="margin:0">${this.imageErrors.plant}</p>` : z}
                     <button
                       type="button"
                       style="max-width:100%;white-space:normal"
@@ -8030,17 +8096,17 @@ var en = class extends Te {
                       @click=${() => this.generatePruningImages()}
                     >
                       ${this.tr("Rückschnittbild/-er erzeugen (API-Kosten)", "Generate pruning image(s) (API costs)")}</button
-                    >${this.imageWork?.kind === "prune" ? z`<p class="notice" role="status" aria-live="polite" data-image-status="prune" style="margin:0">${this.tr("Bild wird gerade erstellt …", "Image is being created …")} ${this.imageWork.total > 1 ? this.tr(`Bild ${this.imageWork.current} von ${this.imageWork.total}`, `Image ${this.imageWork.current} of ${this.imageWork.total}`) : ""}</p>` : V}${this.imageErrors.prune ? z`<p class="notice error" role="alert" data-image-error="prune" style="margin:0">${this.imageErrors.prune}</p>` : V}
+                    >${this.imageWork?.kind === "prune" ? L`<p class="notice" role="status" aria-live="polite" data-image-status="prune" style="margin:0">${this.tr("Bild wird gerade erstellt …", "Image is being created …")} ${this.imageWork.total > 1 ? this.tr(`Bild ${this.imageWork.current} von ${this.imageWork.total}`, `Image ${this.imageWork.current} of ${this.imageWork.total}`) : ""}</p>` : z}${this.imageErrors.prune ? L`<p class="notice error" role="alert" data-image-error="prune" style="margin:0">${this.imageErrors.prune}</p>` : z}
                     <small class="muted"
                       >${this.tr("Beide Bildfunktionen sind optional. Rückschnittbilder werden nur auf Klick für die noch fehlenden Bilder der Rückschnitt-Tätigkeiten erstellt. Pro Bild können API-Kosten entstehen.", "Both image features are optional. Clicking generates missing images for pruning activities only. API costs may apply per image.")}</small
                     >
-                    ${e.windows.some((e) => e.activity === "prune") ? V : z`<small>${this.tr("Es sind keine Rückschnitt-Tätigkeiten vorhanden.", "There are no pruning activities.")}</small>`}
+                    ${e.windows.some((e) => e.activity === "prune") ? z : L`<small>${this.tr("Es sind keine Rückschnitt-Tätigkeiten vorhanden.", "There are no pruning activities.")}</small>`}
                   </div>
                   <h3>${this.tr("Tätigkeitszeiträume", "Activity periods")}</h3>
-                  ${e.windows.some((e) => e.activity === "prune") && !this.config?.ai_image_entity ? z`<p class="notice">${this.tr("Für Rückschnittbilder bitte zuerst eine bildfähige AI Task in den Einstellungen auswählen.", "Select an image-capable AI Task in settings for pruning diagrams.")}</p>` : V}
-                  ${e.windows.map((e, t) => z`<section class="panel" style="margin-bottom:12px">
+                  ${e.windows.some((e) => e.activity === "prune") && !this.config?.ai_image_entity ? L`<p class="notice">${this.tr("Für Rückschnittbilder bitte zuerst eine bildfähige AI Task in den Einstellungen auswählen.", "Select an image-capable AI Task in settings for pruning diagrams.")}</p>` : z}
+                  ${e.windows.map((e, t) => L`<section class="panel" style="margin-bottom:12px">
                         <h4>
-                          ${qe(this.language, String(e.activity))} ·
+                          ${U(this.language, String(e.activity))} ·
                           ${e.start_day}.${e.start_month}. –
                           ${e.end_day}.${e.end_month}.
                         </h4>
@@ -8051,10 +8117,10 @@ var en = class extends Te {
                           </summary>
                           ${this.values(e, t)}
                         </details>
-                        ${e.activity === "prune" ? z`<p class="muted">
+                        ${e.activity === "prune" ? L`<p class="muted">
                                   ${this.tr("Schnittskizzen sind KI-Illustrationen. Schnittpositionen fachlich prüfen.", "Pruning diagrams are AI illustrations. Verify cut positions.")}
                                 </p>
-                                ${this.images.pruning[String(t)] ? z`<img
+                                ${this.images.pruning[String(t)] ? L`<img
                                           role="button"
                                           tabindex="0"
                                           style="width:240px;max-width:100%"
@@ -8071,17 +8137,17 @@ var en = class extends Te {
 		}}
                                         >
                                           ${this.tr("Bild verwerfen", "Discard image")}
-                                        </button>` : V}<button
+                                        </button>` : z}<button
                                   ?disabled=${this.busy || !this.config?.ai_image_entity}
                                   @click=${() => this.generateImage("prune", t)}
                                 >
                                   ${this.tr("Schnittskizze erzeugen (API-Kosten)", "Generate pruning diagram (API costs)")}
-                                </button>` : V}
+                                </button>` : z}
                       </section>`)}
                   <h3>${this.tr("Pflanzennachbarn", "Plant neighbors")}</h3>
                   ${["good", "bad"].map((t) => {
 			let n = t === "good" ? this.tr("Gute Nachbarn", "Good neighbors") : this.tr("Schlechte Nachbarn", "Bad neighbors"), r = `neighbors:${t}`;
-			return z`<section>
+			return L`<section>
                       <div style="display:flex;align-items:center;gap:12px">
                         <strong>${n}</strong
                         ><button
@@ -8096,13 +8162,13 @@ var en = class extends Te {
                           ✎
                         </button>
                       </div>
-                      ${this.editing || this.fieldEdits.has(r) ? z`<label>${n} (${this.tr("ein Name pro Zeile", "one name per line")})<textarea .value=${e.neighbors[t].join("\n")} @change=${(e) => this.updateNeighbors(t, e.target.value)}></textarea></label>` : z`<p>${e.neighbors[t].join(", ") || "—"}</p>`}
+                      ${this.editing || this.fieldEdits.has(r) ? L`<label>${n} (${this.tr("ein Name pro Zeile", "one name per line")})<textarea .value=${e.neighbors[t].join("\n")} @change=${(e) => this.updateNeighbors(t, e.target.value)}></textarea></label>` : L`<p>${e.neighbors[t].join(", ") || "—"}</p>`}
                     </section>`;
 		})}
                   <p class="muted">
                     ${this.tr("Eindeutig passende Katalogeinträge werden gegenseitig verknüpft; weitere Namen werden als freie Nachbarn ergänzt.", "Unambiguous catalog matches are linked reciprocally; additional names are saved as external neighbors.")}
                   </p>
-                  ${e.warnings ? z`<details class="notice">
+                  ${e.warnings ? L`<details class="notice">
                           <summary>
                             ${this.tr("KI-Prüfhinweise & Begründungen anzeigen", "Show AI review notes & reasoning")}
                           </summary>
@@ -8110,9 +8176,9 @@ var en = class extends Te {
                             ${this.tr("Hier stehen zusätzliche Hinweise zu Anbauumgebungen, Unsicherheiten und die Begründungen der Nachbar-Empfehlungen. Dies sind KI-Einschätzungen, keine unabhängig geprüften Nachweise. Beim Speichern werden diese Hinweise in den Pflanzennotizen aufbewahrt.", "These notes explain growing environments, uncertainties and neighbor recommendations. They are AI assessments, not independently verified evidence. They are retained in the plant notes when saved.")}
                           </p>
                           <p style="white-space:pre-wrap">
-                            ${Qt(e.warnings, this.language)}
+                            ${en(e.warnings, this.language)}
                           </p>
-                        </details>` : V}` : V}
+                        </details>` : z}` : z}
         </div>
         <div class="dialog-foot">
           <button
@@ -8120,7 +8186,7 @@ var en = class extends Te {
             @click=${() => this.renderRoot.querySelector("dialog")?.close()}
           >
             ${this.tr("Abbrechen", "Cancel")}</button
-          >${e ? z`<button
+          >${e ? L`<button
                   class="primary"
                   ?disabled=${this.busy || this.imageProblems.length > 0}
                   @click=${() => this.run(async () => {
@@ -8140,17 +8206,17 @@ var en = class extends Te {
 		}, void 0, !0)}
                 >
                   ${this.tr("Geprüften Vorschlag als Pflanze anlegen", "Create plant from reviewed suggestion")}
-                </button>` : V}
+                </button>` : z}
         </div>
       </dialog>
       <garden-image-viewer .language=${this.language}></garden-image-viewer>`;
 	}
 };
-customElements.define("garden-ai-plants", en);
+customElements.get("garden-ai-plants") || customElements.define("garden-ai-plants", nn);
 // src/countries.json
-var tn = /* @__PURE__ */ "AD.AE.AF.AG.AI.AL.AM.AO.AQ.AR.AS.AT.AU.AW.AX.AZ.BA.BB.BD.BE.BF.BG.BH.BI.BJ.BL.BM.BN.BO.BQ.BR.BS.BT.BV.BW.BY.BZ.CA.CC.CD.CF.CG.CH.CI.CK.CL.CM.CN.CO.CR.CU.CV.CW.CX.CY.CZ.DE.DJ.DK.DM.DO.DZ.EC.EE.EG.EH.ER.ES.ET.FI.FJ.FK.FM.FO.FR.GA.GB.GD.GE.GF.GG.GH.GI.GL.GM.GN.GP.GQ.GR.GS.GT.GU.GW.GY.HK.HM.HN.HR.HT.HU.ID.IE.IL.IM.IN.IO.IQ.IR.IS.IT.JE.JM.JO.JP.KE.KG.KH.KI.KM.KN.KP.KR.KW.KY.KZ.LA.LB.LC.LI.LK.LR.LS.LT.LU.LV.LY.MA.MC.MD.ME.MF.MG.MH.MK.ML.MM.MN.MO.MP.MQ.MR.MS.MT.MU.MV.MW.MX.MY.MZ.NA.NC.NE.NF.NG.NI.NL.NO.NP.NR.NU.NZ.OM.PA.PE.PF.PG.PH.PK.PL.PM.PN.PR.PS.PT.PW.PY.QA.RE.RO.RS.RU.RW.SA.SB.SC.SD.SE.SG.SH.SI.SJ.SK.SL.SM.SN.SO.SR.SS.ST.SV.SX.SY.SZ.TC.TD.TF.TG.TH.TJ.TK.TL.TM.TN.TO.TR.TT.TV.TW.TZ.UA.UG.UM.US.UY.UZ.VA.VC.VE.VG.VI.VN.VU.WF.WS.YE.YT.ZA.ZM.ZW".split(".");
+var rn = /* @__PURE__ */ "AD.AE.AF.AG.AI.AL.AM.AO.AQ.AR.AS.AT.AU.AW.AX.AZ.BA.BB.BD.BE.BF.BG.BH.BI.BJ.BL.BM.BN.BO.BQ.BR.BS.BT.BV.BW.BY.BZ.CA.CC.CD.CF.CG.CH.CI.CK.CL.CM.CN.CO.CR.CU.CV.CW.CX.CY.CZ.DE.DJ.DK.DM.DO.DZ.EC.EE.EG.EH.ER.ES.ET.FI.FJ.FK.FM.FO.FR.GA.GB.GD.GE.GF.GG.GH.GI.GL.GM.GN.GP.GQ.GR.GS.GT.GU.GW.GY.HK.HM.HN.HR.HT.HU.ID.IE.IL.IM.IN.IO.IQ.IR.IS.IT.JE.JM.JO.JP.KE.KG.KH.KI.KM.KN.KP.KR.KW.KY.KZ.LA.LB.LC.LI.LK.LR.LS.LT.LU.LV.LY.MA.MC.MD.ME.MF.MG.MH.MK.ML.MM.MN.MO.MP.MQ.MR.MS.MT.MU.MV.MW.MX.MY.MZ.NA.NC.NE.NF.NG.NI.NL.NO.NP.NR.NU.NZ.OM.PA.PE.PF.PG.PH.PK.PL.PM.PN.PR.PS.PT.PW.PY.QA.RE.RO.RS.RU.RW.SA.SB.SC.SD.SE.SG.SH.SI.SJ.SK.SL.SM.SN.SO.SR.SS.ST.SV.SX.SY.SZ.TC.TD.TF.TG.TH.TJ.TK.TL.TM.TN.TO.TR.TT.TV.TW.TZ.UA.UG.UM.US.UY.UZ.VA.VC.VE.VG.VI.VN.VU.WF.WS.YE.YT.ZA.ZM.ZW".split(".");
 // src/ai-settings.ts
-function nn(e, t) {
+function an(e, t) {
 	return {
 		postal: ![
 			"AE",
@@ -8173,7 +8239,7 @@ function nn(e, t) {
 		].includes(e) ? t ? "Provinz / Region" : "Province / region" : "Region (optional)"
 	};
 }
-var rn = class extends Te {
+var on = class extends B {
 	constructor(...e) {
 		super(...e), this.language = "de";
 	}
@@ -8185,7 +8251,7 @@ var rn = class extends Te {
 		};
 	}
 	static {
-		this.styles = [Kt, o`
+		this.styles = [Jt, o`
       :host {
         min-height: 0;
       }
@@ -8200,27 +8266,27 @@ var rn = class extends Te {
 	}
 	render() {
 		let e = this.language === "de", t = (t, n) => e ? t : n, n = this.draft;
-		if (!n) return V;
-		let r = new Intl.DisplayNames([this.language], { type: "region" }), i = nn(n.region_country ?? "", e), a = Object.entries(this.hass?.states ?? {}).filter(([e]) => e.startsWith("ai_task.")), o = (e, t) => z`<label
+		if (!n) return z;
+		let r = new Intl.DisplayNames([this.language], { type: "region" }), i = an(n.region_country ?? "", e), a = Object.entries(this.hass?.states ?? {}).filter(([e]) => e.startsWith("ai_task.")), o = (e, t) => L`<label
         >${t}<input
           aria-label=${t}
           maxlength="120"
           .value=${String(n[e] ?? "")}
           @input=${(t) => this.change(e, t.target.value)}
-      /></label>`, s = (e, r) => z`<label
+      /></label>`, s = (e, r) => L`<label
         >${r}<select
           .value=${n[e] ?? ""}
           @change=${(t) => this.change(e, t.target.value)}
         >
-          ${H(z`
+          ${V(L`
               <option value="">
                 ${t("Nicht eingerichtet", "Not configured")}
               </option>
-              ${a.filter(([, t]) => !!(Number(t.attributes.supported_features) & (e === "ai_entity" ? 1 : 4))).map(([t, r]) => z`<option value=${t} .selected=${n[e] === t}>${String(r.attributes.friendly_name ?? t)} (${t})</option>`)}
+              ${a.filter(([, t]) => !!(Number(t.attributes.supported_features) & (e === "ai_entity" ? 1 : 4))).map(([t, r]) => L`<option value=${t} .selected=${n[e] === t}>${String(r.attributes.friendly_name ?? t)} (${t})</option>`)}
             `, this.language)}
         </select></label
       >`;
-		return z`<section style="margin-bottom:24px">
+		return L`<section style="margin-bottom:24px">
       <h3>
         ${t("KI-Pflanzenanlage & Gartenregion", "AI plant creation & garden region")}
       </h3>
@@ -8231,10 +8297,10 @@ var rn = class extends Te {
         </summary>
         <ol>
           <li>
-            ${t("Home Assistant → Einstellungen → Geräte & Dienste → Integration hinzufügen → OpenAI. API-Schlüssel eines OpenAI-API-Kontos mit aktiviertem Guthaben hinterlegen.", "Home Assistant → Settings → Devices & services → Add integration → OpenAI. Enter an API key from an OpenAI API account with billing enabled.")}
+            ${t("In Home Assistant unter Einstellungen → Geräte & Dienste eine KI-Integration wie OpenAI, Google Gemini oder Anthropic hinzufügen.", "In Home Assistant, go to Settings → Devices & services and add an AI integration such as OpenAI, Google Gemini, or Anthropic.")}
           </li>
           <li>
-            ${t("In der OpenAI-Integration eine KI-Aufgabe (AI Task) hinzufügen und ein Modell für Text / strukturierte Daten auswählen. Ein Conversation Agent allein reicht nicht aus.", "Add an AI Task in the OpenAI integration and choose a model for text / structured data. A conversation agent alone is insufficient.")}
+            ${t("In der gewählten Integration eine KI-Aufgabe (AI Task) hinzufügen und ein Modell für Text / strukturierte Daten auswählen. Ein Conversation Agent allein reicht nicht aus.", "Add an AI Task in the selected integration and choose a model for text / structured data. A conversation agent alone is insufficient.")}
           </li>
           <li>
             ${t("Für Bilder optional eine bildfähige AI Task konfigurieren. Die verfügbaren Funktionen hängen von Home-Assistant-Version, Anbieter und Modell ab.", "For images, optionally configure an image-capable AI Task. Available features depend on Home Assistant version, provider and model.")}
@@ -8244,7 +8310,11 @@ var rn = class extends Te {
           </li>
         </ol>
         <p>
-          ${t("API-Aufrufe und Bilder können Kosten verursachen; ein ChatGPT-Abonnement enthält kein API-Guthaben. Es werden Pflanzenname, Gartenregion und Namen vorhandener Pflanzen an den gewählten Anbieter übertragen, keine Adresse, Benutzer oder Sensorwerte. Vorschläge und Schnittskizzen fachlich prüfen. Ohne KI bleibt die manuelle Anlage verfügbar.", "API calls and images may incur costs; a ChatGPT subscription does not include API credits. The plant name, garden region and existing plant names are sent to the selected provider, without street addresses, users or sensor values. Review suggestions and pruning diagrams. Manual creation remains available without AI.")}
+          <strong>OpenAI Free</strong>
+          ${t("Ein kostenloses ChatGPT-Konto allein stellt keinen API-Zugang für Home Assistant bereit. Dafür brauchst du einen API-Schlüssel und ein API-Projekt mit verfügbarem Guthaben oder aktiver Abrechnung.", "A free ChatGPT account alone does not provide API access for Home Assistant. You need an API key and an API project with available credits or active billing.")}
+        </p>
+        <p>
+          ${t("API-Aufrufe und Bilder können Kosten verursachen. Es werden Pflanzenname, Gartenregion und Namen vorhandener Pflanzen an den gewählten Anbieter übertragen, keine Adresse, Benutzer oder Sensorwerte. Vorschläge und Schnittskizzen fachlich prüfen. Ohne KI bleibt die manuelle Anlage verfügbar.", "API calls and images may incur costs. The plant name, garden region and existing plant names are sent to the selected provider, without street addresses, users or sensor values. Review suggestions and pruning diagrams. Manual creation remains available without AI.")}
         </p>
         <a
           href="https://www.home-assistant.io/integrations/openai_conversation/"
@@ -8273,15 +8343,15 @@ var rn = class extends Te {
 			}));
 		}}
           >
-            ${H(z`
+            ${V(L`
                 <option value="">
                   ${t("Land auswählen", "Choose country")}
                 </option>
-                ${[...tn].sort((e, t) => (r.of(e) ?? e).localeCompare(r.of(t) ?? t, this.language)).map((e) => z`<option value=${e} .selected=${n.region_country === e}>${r.of(e)}</option>`)}
+                ${[...rn].sort((e, t) => (r.of(e) ?? e).localeCompare(r.of(t) ?? t, this.language)).map((e) => L`<option value=${e} .selected=${n.region_country === e}>${r.of(e)}</option>`)}
               `, this.language)}
           </select></label
         >
-        ${n.region_country ? z`${i.postal ? o("region_postal_code", i.postalLabel) : V}${o("region_locality", t("Ort / Stadt", "Town / city"))}${o("region_subdivision", i.regionLabel)}` : V}
+        ${n.region_country ? L`${i.postal ? o("region_postal_code", i.postalLabel) : z}${o("region_locality", t("Ort / Stadt", "Town / city"))}${o("region_subdivision", i.regionLabel)}` : z}
       </div>
       <p class="muted">
         ${t("Land und Ort sind für die KI erforderlich. Postleitzahl und Region ergänzen die örtlichen Bedingungen; es erfolgt keine automatische Adresssuche. Speichern über die Schaltfläche für die Home-Assistant-Einstellungen unten.", "Country and locality are required for AI. Postal code and region refine local conditions; no automatic address lookup takes place. Save using the Home Assistant settings button below.")}
@@ -8289,30 +8359,30 @@ var rn = class extends Te {
     </section>`;
 	}
 };
-customElements.define("garden-ai-settings", rn);
+customElements.get("garden-ai-settings") || customElements.define("garden-ai-settings", on);
 // src/bed-periods.ts
-function an(e, t, n) {
+function sn(e, t, n) {
 	if (!Number.isInteger(e) || e < 1900 || e > 9998) return;
 	let r = new Date(Date.UTC(e, t - 1, n));
 	return r.getUTCFullYear() === e && r.getUTCMonth() === t - 1 && r.getUTCDate() === n ? r.toISOString().slice(0, 10) : void 0;
 }
-function on(e, t) {
-	let n = Number(e.data.start_month), r = Number(e.data.start_day), i = Number(e.data.end_month), a = Number(e.data.end_day), o = an(t, n, r), s = an(t + +(i < n || i === n && a < r), i, a);
+function cn(e, t) {
+	let n = Number(e.data.start_month), r = Number(e.data.start_day), i = Number(e.data.end_month), a = Number(e.data.end_day), o = sn(t, n, r), s = sn(t + +(i < n || i === n && a < r), i, a);
 	return o && s ? {
 		start: o,
 		end: s
 	} : void 0;
 }
-function sn(e, t, n) {
+function ln(e, t, n) {
 	let r = n.filter((t) => t.data.plant_id === e), i = r.filter((e) => e.data.activity === "direct" || e.data.activity === "transplant"), a = r.filter((e) => e.data.activity === "harvest"), o = /* @__PURE__ */ new Map();
 	for (let e of i) {
-		let n = on(e, t);
+		let n = cn(e, t);
 		if (n) for (let r of a) for (let i of [
 			t - 1,
 			t,
 			t + 1
 		]) {
-			let t = on(r, i);
+			let t = cn(r, i);
 			if (!t || t.end < n.end) continue;
 			let a = (Date.parse(t.end + "T12:00:00Z") - Date.parse(n.start + "T12:00:00Z")) / 864e5;
 			if (a < 0 || a > 366) continue;
@@ -8332,8 +8402,8 @@ function sn(e, t, n) {
 	return [...o.values()].sort((e, t) => e.start.localeCompare(t.start) || e.end.localeCompare(t.end));
 }
 // src/bed-geometry.ts
-var cn = (e) => e.data, ln = (e) => e.data, un = (e) => structuredClone(e);
-function dn(e, t, n) {
+var un = (e) => e.data, dn = (e) => e.data, fn = (e) => structuredClone(e);
+function pn(e, t, n) {
 	let r = t === "width_cm" ? 0 : 1, i = (i) => {
 		let a = [...i];
 		return a[r] = Math.min(n, Math.max(0, i[r] / e[t] * n)), a;
@@ -8345,7 +8415,7 @@ function dn(e, t, n) {
 		holes: e.holes.map((e) => e.map(i))
 	};
 }
-function fn([e, t], n) {
+function mn([e, t], n) {
 	let r = !1;
 	for (let i = 0, a = n.length - 1; i < n.length; a = i++) {
 		let o = n[i], s = n[a], c = (s[0] - o[0]) * (t - o[1]) - (s[1] - o[1]) * (e - o[0]);
@@ -8354,19 +8424,19 @@ function fn([e, t], n) {
 	}
 	return r;
 }
-var pn = (e, t) => fn(e, t.outline) && !t.holes.some((t) => fn(e, t)), mn = (e) => Array.from({ length: e.plant_count }, (t, n) => [e.x_cm + n % e.columns * e.spacing_cm + (e.offsets_cm?.[n]?.[0] ?? 0), e.y_cm + Math.floor(n / e.columns) * e.row_spacing_cm + (e.offsets_cm?.[n]?.[1] ?? 0)]);
-function hn(e, t, n) {
-	return _n(e, t) ? mn(e).flatMap((e) => mn(t).filter((t) => Math.hypot(e[0] - t[0], e[1] - t[1]) <= n).map((t) => [e, t])) : [];
+var hn = (e, t) => mn(e, t.outline) && !t.holes.some((t) => mn(e, t)), gn = (e) => Array.from({ length: e.plant_count }, (t, n) => [e.x_cm + n % e.columns * e.spacing_cm + (e.offsets_cm?.[n]?.[0] ?? 0), e.y_cm + Math.floor(n / e.columns) * e.row_spacing_cm + (e.offsets_cm?.[n]?.[1] ?? 0)]);
+function _n(e, t, n) {
+	return yn(e, t) ? gn(e).flatMap((e) => gn(t).filter((t) => Math.hypot(e[0] - t[0], e[1] - t[1]) <= n).map((t) => [e, t])) : [];
 }
-function gn(e, t, n) {
+function vn(e, t, n) {
 	let r = Array.from({ length: e.plant_count }, (t, n) => [...e.offsets_cm?.[n] ?? [0, 0]]);
 	return r[t] = [n[0] - e.x_cm - t % e.columns * e.spacing_cm, n[1] - e.y_cm - Math.floor(t / e.columns) * e.row_spacing_cm], {
 		...e,
 		offsets_cm: r
 	};
 }
-var _n = (e, t) => e.start_date <= t.end_date && t.start_date <= e.end_date;
-function vn(e, t, n) {
+var yn = (e, t) => e.start_date <= t.end_date && t.start_date <= e.end_date;
+function bn(e, t, n) {
 	return e === "circle" ? Array.from({ length: 48 }, (e, r) => [Math.round((t / 2 + t / 2 * Math.cos(r * Math.PI / 24)) * 10) / 10, Math.round((n / 2 + n / 2 * Math.sin(r * Math.PI / 24)) * 10) / 10]) : e === "triangle" ? [
 		[t / 2, 0],
 		[t, n],
@@ -8387,38 +8457,38 @@ function vn(e, t, n) {
 		[0, n]
 	];
 }
-function yn(e) {
+function xn(e) {
 	return Math.abs(e.reduce((t, n, r) => {
 		let i = e[(r + 1) % e.length];
 		return t + n[0] * i[1] - i[0] * n[1];
 	}, 0)) / 2;
 }
-var bn = (e) => [e.outline, ...e.holes].filter((e) => e.length).map((e) => "M" + e.map((e) => e.join(",")).join(" L") + " Z").join(" ");
-function xn(e, t) {
+var Sn = (e) => [e.outline, ...e.holes].filter((e) => e.length).map((e) => "M" + e.map((e) => e.join(",")).join(" L") + " Z").join(" ");
+function Cn(e, t) {
 	return String(e.plants.find((e) => e.id === t)?.data.name ?? t);
 }
-function Sn(e, t) {
+function wn(e, t) {
 	let n = t.plants.find((t) => t.id === e.plant_id)?.data.family;
 	return String(e.state === "planned" ? n ?? "" : e.family_snapshot ?? "").trim().toLowerCase();
 }
-function Cn(e, t, n) {
+function Tn(e, t, n) {
 	let r = [], i = t.map((e) => ({
 		id: e.id,
-		p: ln(e)
+		p: dn(e)
 	}));
-	for (let { id: t, p: a } of i) mn(a).some((t) => !pn(t, e)) && r.push({
+	for (let { id: t, p: a } of i) gn(a).some((t) => !hn(t, e)) && r.push({
 		kind: "outside",
 		ids: [t],
-		detail: xn(n, a.plant_id)
-	}), Sn(a, n) || r.push({
+		detail: Cn(n, a.plant_id)
+	}), wn(a, n) || r.push({
 		kind: "unknownFamily",
 		ids: [t],
-		detail: xn(n, a.plant_id)
+		detail: Cn(n, a.plant_id)
 	});
 	for (let t = 0; t < i.length; t++) for (let a = t + 1; a < i.length; a++) {
-		let o = i[t], s = i[a], c = `${xn(n, o.p.plant_id)} / ${xn(n, s.p.plant_id)}`;
-		if (_n(o.p, s.p)) {
-			let t = mn(o.p), i = mn(s.p), a = Infinity;
+		let o = i[t], s = i[a], c = `${Cn(n, o.p.plant_id)} / ${Cn(n, s.p.plant_id)}`;
+		if (yn(o.p, s.p)) {
+			let t = gn(o.p), i = gn(s.p), a = Infinity;
 			for (let e of t) for (let t of i) a = Math.min(a, Math.hypot(e[0] - t[0], e[1] - t[1]));
 			if (a < Math.max(o.p.spacing_cm, s.p.spacing_cm) && r.push({
 				kind: "spacing",
@@ -8438,21 +8508,21 @@ function Cn(e, t, n) {
 			}
 		}
 		let l = o.p.end_date < s.p.start_date ? o : s.p.end_date < o.p.start_date ? s : null, u = l === o ? s : o;
-		if (l && l.p.state !== "planned" && Sn(l.p, n) && Sn(l.p, n) === Sn(u.p, n)) {
+		if (l && l.p.state !== "planned" && wn(l.p, n) && wn(l.p, n) === wn(u.p, n)) {
 			let t = /* @__PURE__ */ new Date(l.p.end_date + "T12:00:00Z");
 			t.setUTCFullYear(t.getUTCFullYear() + e.rotation_years), u.p.start_date < t.toISOString().slice(0, 10) && r.push({
 				kind: "rotation",
 				ids: [o.id, s.id],
-				detail: c + ` · ${Sn(o.p, n)} · ${l.p.end_date}`
+				detail: c + ` · ${wn(o.p, n)} · ${l.p.end_date}`
 			});
 		}
 	}
 	return r;
 }
-function wn(e, t) {
+function En(e, t) {
 	let n = /* @__PURE__ */ new Map();
 	for (let t of e) {
-		let e = ln(t);
+		let e = dn(t);
 		if (e.state !== "planned") continue;
 		let r = e.plant_id + ":" + (e.variety_id ?? ""), i = n.get(r) ?? {
 			plant_id: e.plant_id,
@@ -8472,7 +8542,7 @@ function wn(e, t) {
 	return [...n.values()];
 }
 // src/bed-plan.ts
-var Tn = Re.bed, En = ze.bed, Dn = class extends Te {
+var Dn = Ve.bed, On = He.bed, kn = class extends B {
 	static {
 		this.properties = {
 			api: { attribute: !1 },
@@ -8506,7 +8576,7 @@ var Tn = Re.bed, En = ze.bed, Dn = class extends Te {
 		return !!this.draft && !this.dialogOpen;
 	}
 	get suggestions() {
-		return this.draft ? sn(this.draft.plant_id, this.year, this.tables.growing_windows) : [];
+		return this.draft ? ln(this.draft.plant_id, this.year, this.tables.growing_windows) : [];
 	}
 	openEditor() {
 		this.dialogReturn = this.draft ? structuredClone(this.draft) : void 0, this.dialogOpen = !0;
@@ -8546,9 +8616,9 @@ var Tn = Re.bed, En = ze.bed, Dn = class extends Te {
 			revision: 1,
 			created_at: "",
 			updated_at: "",
-			data: un(this.draft)
+			data: fn(this.draft)
 		}]);
-		let r = Cn(e, n, this.tables);
+		let r = Tn(e, n, this.tables);
 		return this.warningMemo = {
 			tables: this.tables,
 			layout: e,
@@ -8563,10 +8633,10 @@ var Tn = Re.bed, En = ze.bed, Dn = class extends Te {
 			this.hasUnsavedChanges && (e.preventDefault(), e.returnValue = "");
 		}, this.escapeDrawing = (e) => {
 			e.key === "Escape" && this.isDrawing && !e.defaultPrevented && (e.preventDefault(), e.stopPropagation(), this.cancelDrawing());
-		}, this.tables = Xe(), this.editable = !1, this.language = "de", this.today = "";
+		}, this.tables = Qe(), this.editable = !1, this.language = "de", this.today = "";
 	}
 	t(e) {
-		return Ve(this.language, "bed", e) ?? (this.language === "de" ? Tn : En)[e];
+		return We(this.language, "bed", e) ?? (this.language === "de" ? Dn : On)[e];
 	}
 	get hasUnsavedChanges() {
 		return this.layoutDirty || this.draftDirty || this.drawing.length > 0 || this.busy;
@@ -8575,11 +8645,11 @@ var Tn = Re.bed, En = ze.bed, Dn = class extends Te {
 		return this.tables.bed_layouts.find((e) => e.data.location_id === this.bed);
 	}
 	get layout() {
-		return this.layoutDraft ?? (this.record ? cn(this.record) : {
+		return this.layoutDraft ?? (this.record ? un(this.record) : {
 			location_id: this.bed,
 			width_cm: 300,
 			height_cm: 150,
-			outline: vn("rectangle", 300, 150),
+			outline: bn("rectangle", 300, 150),
 			holes: [],
 			rotation_years: 3,
 			neighbor_distance_cm: 100
@@ -8589,14 +8659,14 @@ var Tn = Re.bed, En = ze.bed, Dn = class extends Te {
 		return this.tables.bed_plantings.filter((e) => e.data.layout_id === this.record?.id);
 	}
 	inYear(e) {
-		let t = ln(e);
+		let t = dn(e);
 		return t.start_date <= `${this.year}-12-31` && t.end_date >= `${this.year}-01-01`;
 	}
 	get season() {
 		return this.entries.filter((e) => this.inYear(e)).sort((e, t) => String(e.data.start_date).localeCompare(String(t.data.start_date)) || e.id.localeCompare(t.id));
 	}
 	get displayed() {
-		return this.placementActive && this.draft ? this.entries.filter((e) => _n(ln(e), this.draft)) : this.season.filter((e) => !this.month || this.inMonth(ln(e), this.month));
+		return this.placementActive && this.draft ? this.entries.filter((e) => yn(dn(e), this.draft)) : this.season.filter((e) => !this.month || this.inMonth(dn(e), this.month));
 	}
 	inMonth(e, t) {
 		let n = `${this.year}-${String(t).padStart(2, "0")}-01`, r = new Date(Date.UTC(this.year, t, 0)).toISOString().slice(0, 10);
@@ -8625,12 +8695,12 @@ var Tn = Re.bed, En = ze.bed, Dn = class extends Te {
 	}
 	shapeChange(e, t) {
 		let n = structuredClone(this.layout);
-		e === "width_cm" || e === "height_cm" ? this.markLayout(dn(n, e, t)) : ((e === "rotation_years" || e === "neighbor_distance_cm") && (n[e] = t), this.markLayout(n));
+		e === "width_cm" || e === "height_cm" ? this.markLayout(pn(n, e, t)) : ((e === "rotation_years" || e === "neighbor_distance_cm") && (n[e] = t), this.markLayout(n));
 	}
 	usePreset(e) {
 		this.markLayout({
 			...structuredClone(this.layout),
-			outline: vn(e, this.layout.width_cm, this.layout.height_cm),
+			outline: bn(e, this.layout.width_cm, this.layout.height_cm),
 			holes: []
 		}), this.corner = -1;
 	}
@@ -8645,9 +8715,9 @@ var Tn = Re.bed, En = ze.bed, Dn = class extends Te {
 		this.drawing = [], this.drag = void 0, this.tool = "select", this.corner = -1, this.message = "";
 	}
 	drawingGuidance() {
-		if (!this.editable || !this.isDrawing) return V;
+		if (!this.editable || !this.isDrawing) return z;
 		let e = this.tool === "freehand" ? "freehand" : this.tool === "hole" ? "hole" : "draw", t = this.tool === "freehand" ? "freehandStep" : this.tool === "hole" ? "holeStep" : "outlineStep";
-		return z`<section
+		return L`<section
       class="drawing-guidance"
       role="region"
       tabindex="-1"
@@ -8703,7 +8773,7 @@ var Tn = Re.bed, En = ze.bed, Dn = class extends Te {
 		return [Math.round(Math.max(0, Math.min(this.layout.width_cm, r.x))), Math.round(Math.max(0, Math.min(this.layout.height_cm, r.y)))];
 	}
 	select(e, t = !0) {
-		this.busy || (this.draftDirty && e.id === this.selected ? t && this.openEditor() : (!this.draftDirty || e.id === this.selected || window.confirm(this.t("dirty"))) && (this.selected = e.id, this.editingRecord = structuredClone(e), this.draft = structuredClone(ln(e)), this.draftDirty = !1, this.periodTouched = !0, this.periodChoice = 0, this.dialogReturn = void 0, this.dialogOpen = t, this.tool = t ? "select" : "place"));
+		this.busy || (this.draftDirty && e.id === this.selected ? t && this.openEditor() : (!this.draftDirty || e.id === this.selected || window.confirm(this.t("dirty"))) && (this.selected = e.id, this.editingRecord = structuredClone(e), this.draft = structuredClone(dn(e)), this.draftDirty = !1, this.periodTouched = !0, this.periodChoice = 0, this.dialogReturn = void 0, this.dialogOpen = t, this.tool = t ? "select" : "place"));
 	}
 	pointerDown(e) {
 		if (this.busy) return;
@@ -8790,7 +8860,7 @@ var Tn = Re.bed, En = ze.bed, Dn = class extends Te {
 				...this.draft,
 				x_cm: Math.max(0, this.drag.origin[0] + t[0] - this.drag.start[0]),
 				y_cm: Math.max(0, this.drag.origin[1] + t[1] - this.drag.start[1])
-			} : gn(this.draft, this.drag.single, t), this.draftDirty = !0;
+			} : vn(this.draft, this.drag.single, t), this.draftDirty = !0;
 		} else if (this.drag.kind === "corner") {
 			let e = structuredClone(this.layout);
 			e.outline[this.drag.index] = t, this.markLayout(e);
@@ -8859,7 +8929,7 @@ var Tn = Re.bed, En = ze.bed, Dn = class extends Te {
 		let r = this.api, i = this.generation;
 		this.busy = !0, this.error = this.message = "";
 		try {
-			let a = un(t);
+			let a = fn(t);
 			delete a.family_snapshot;
 			let o = await r.command(n ? "update" : "create", n ? {
 				table: e,
@@ -8885,7 +8955,7 @@ var Tn = Re.bed, En = ze.bed, Dn = class extends Te {
 		}
 	}
 	savePlanting() {
-		this.draft && (mn(this.draft).every((e) => pn(e, this.layout)) ? this.save("bed_plantings", this.draft, this.editingRecord) : this.error = this.t("outside"));
+		this.draft && (gn(this.draft).every((e) => hn(e, this.layout)) ? this.save("bed_plantings", this.draft, this.editingRecord) : this.error = this.t("outside"));
 	}
 	async removePlanting() {
 		let e = this.editingRecord;
@@ -8942,12 +9012,12 @@ var Tn = Re.bed, En = ze.bed, Dn = class extends Te {
 			revision: 1,
 			created_at: "",
 			updated_at: "",
-			data: un(this.draft)
+			data: fn(this.draft)
 		}), e;
 	}
 	map() {
 		let e = this.layout, t = this.drawEntries(), n = new Set(t.map((e) => e.id)), r = this.planningWarnings().filter((e) => (e.kind === "good" || e.kind === "bad") && e.ids.every((e) => n.has(e)) && (!this.placementActive || e.ids.includes(this.selected || "draft"))), i = Math.max(e.width_cm, e.height_cm) * .055, a = Math.max(e.width_cm, e.height_cm) / 65, o = Math.max(a * .65, (e.width_cm + 2 * i) / Math.max(1, this.viewportWidth) / this.zoom * 8), s = Array.from({ length: 7 }, (e, t) => t / 6);
-		return z`<div
+		return L`<div
         class="viewport"
         style=${`--bed-ratio:${(e.width_cm + 2 * i) / (e.height_cm + 2 * i)}`}
       >
@@ -8985,7 +9055,7 @@ var Tn = Re.bed, En = ze.bed, Dn = class extends Te {
             fill="url(#bed-grid)"
           />
           <path
-            d=${bn(e)}
+            d=${Sn(e)}
             fill="var(--gp-accent,#3e8254)"
             fill-opacity=".14"
             fill-rule="evenodd"
@@ -8993,26 +9063,26 @@ var Tn = Re.bed, En = ze.bed, Dn = class extends Te {
             stroke-width="2"
             vector-effect="non-scaling-stroke"
           />
-          ${s.map((t) => se`<text x=${t * e.width_cm} y=${-i / 3} text-anchor="middle" font-size=${i * .3}>${Math.round(t * e.width_cm)}</text><text x=${-i / 3} y=${t * e.height_cm} text-anchor="end" font-size=${i * .3}>${Math.round(t * e.height_cm)}</text>`)}
-          ${r.map((n) => hn(ln(t.find((e) => e.id === n.ids[0])), ln(t.find((e) => e.id === n.ids[1])), e.neighbor_distance_cm).map(([e, t]) => se`<line x1=${e[0]} y1=${e[1]} x2=${t[0]} y2=${t[1]} stroke=${n.kind === "good" ? "#32834b" : "#c04437"} stroke-width="2" stroke-dasharray="5 3" vector-effect="non-scaling-stroke" pointer-events="none"><title>${this.t(n.kind === "good" ? "good" : "bad")}: ${n.detail}</title></line>`))}
+          ${s.map((t) => le`<text x=${t * e.width_cm} y=${-i / 3} text-anchor="middle" font-size=${i * .3}>${Math.round(t * e.width_cm)}</text><text x=${-i / 3} y=${t * e.height_cm} text-anchor="end" font-size=${i * .3}>${Math.round(t * e.height_cm)}</text>`)}
+          ${r.map((n) => _n(dn(t.find((e) => e.id === n.ids[0])), dn(t.find((e) => e.id === n.ids[1])), e.neighbor_distance_cm).map(([e, t]) => le`<line x1=${e[0]} y1=${e[1]} x2=${t[0]} y2=${t[1]} stroke=${n.kind === "good" ? "#32834b" : "#c04437"} stroke-width="2" stroke-dasharray="5 3" vector-effect="non-scaling-stroke" pointer-events="none"><title>${this.t(n.kind === "good" ? "good" : "bad")}: ${n.detail}</title></line>`))}
           ${t.map((e) => {
-			let t = ln(e), n = this.plantColor(t.plant_id), i = r.filter((t) => t.ids.includes(e.id)), a = i.some((e) => e.kind === "bad") ? "bad" : i.some((e) => e.kind === "good") ? "good" : "unknown", s = a === "bad" ? "#c04437" : a === "good" ? "#32834b" : n;
-			return se`<g data-neighbor-status=${a} data-entry=${e.id} tabindex="0" role="button" aria-label=${`${this.name(t.plant_id)} · ${t.plant_count} · ${this.date(t.start_date)} – ${this.date(t.end_date)}`} @keydown=${(t) => {
+			let t = dn(e), n = this.plantColor(t.plant_id), i = r.filter((t) => t.ids.includes(e.id)), a = i.some((e) => e.kind === "bad") ? "bad" : i.some((e) => e.kind === "good") ? "good" : "unknown", s = a === "bad" ? "#c04437" : a === "good" ? "#32834b" : n;
+			return le`<g data-neighbor-status=${a} data-entry=${e.id} tabindex="0" role="button" aria-label=${`${this.name(t.plant_id)} · ${t.plant_count} · ${this.date(t.start_date)} – ${this.date(t.end_date)}`} @keydown=${(t) => {
 				if (t.key === "Enter" || t.key === " ") {
 					t.preventDefault();
 					let n = this.entries.find((t) => t.id === e.id);
 					n && this.select(n);
 				}
-			}} style="cursor:grab"><title>${this.name(t.plant_id)} · ${this.date(t.start_date)} – ${this.date(t.end_date)} · ${t.notes ?? ""}</title>${mn(t).map(([r, i], c) => se`<g data-plant-index=${c}>${this.showSpacing ? se`<ellipse cx=${r} cy=${i} rx=${t.spacing_cm / 2} ry=${t.row_spacing_cm / 2} pointer-events="none" fill=${n} fill-opacity=".12" stroke=${s} stroke-opacity=${a === "unknown" ? ".45" : "1"} stroke-dasharray=${t.state === "planned" ? "3 3" : "none"} stroke-width="1" vector-effect="non-scaling-stroke"/>` : V}<circle cx=${r} cy=${i} r=${o} fill=${n} stroke=${s} stroke-width="2" vector-effect="non-scaling-stroke"/><text x=${r} y=${i + o * .35} font-size=${o * 1.25} text-anchor="middle" fill="white">${this.entryNumber(e.id)}</text></g>`)}</g>`;
+			}} style="cursor:grab"><title>${this.name(t.plant_id)} · ${this.date(t.start_date)} – ${this.date(t.end_date)} · ${t.notes ?? ""}</title>${gn(t).map(([r, i], c) => le`<g data-plant-index=${c}>${this.showSpacing ? le`<ellipse cx=${r} cy=${i} rx=${t.spacing_cm / 2} ry=${t.row_spacing_cm / 2} pointer-events="none" fill=${n} fill-opacity=".12" stroke=${s} stroke-opacity=${a === "unknown" ? ".45" : "1"} stroke-dasharray=${t.state === "planned" ? "3 3" : "none"} stroke-width="1" vector-effect="non-scaling-stroke"/>` : z}<circle cx=${r} cy=${i} r=${o} fill=${n} stroke=${s} stroke-width="2" vector-effect="non-scaling-stroke"/><text x=${r} y=${i + o * .35} font-size=${o * 1.25} text-anchor="middle" fill="white">${this.entryNumber(e.id)}</text></g>`)}</g>`;
 		})}
-          ${this.editable && this.tool === "select" && !this.placementActive ? e.outline.map(([e, t], n) => se`<circle data-vertex=${n} cx=${e} cy=${t} r=${a * .65} fill=${n === this.corner ? "#efaa30" : "white"} stroke="#3e8254" stroke-width="2" vector-effect="non-scaling-stroke"><title>${this.t("selectedCorner")} ${n + 1}</title></circle>`) : V}
-          ${this.drawing.length ? se`<polyline points=${this.drawing.map((e) => e.join(",")).join(" ")} fill="none" stroke="#cf792b" stroke-width="3" vector-effect="non-scaling-stroke"/>${this.drawing.map(([e, t]) => se`<circle cx=${e} cy=${t} r=${a / 2} fill="#cf792b"/>`)}` : V}
+          ${this.editable && this.tool === "select" && !this.placementActive ? e.outline.map(([e, t], n) => le`<circle data-vertex=${n} cx=${e} cy=${t} r=${a * .65} fill=${n === this.corner ? "#efaa30" : "white"} stroke="#3e8254" stroke-width="2" vector-effect="non-scaling-stroke"><title>${this.t("selectedCorner")} ${n + 1}</title></circle>`) : z}
+          ${this.drawing.length ? le`<polyline points=${this.drawing.map((e) => e.join(",")).join(" ")} fill="none" stroke="#cf792b" stroke-width="3" vector-effect="non-scaling-stroke"/>${this.drawing.map(([e, t]) => le`<circle cx=${e} cy=${t} r=${a / 2} fill="#cf792b"/>`)}` : z}
         </svg>
       </div>
       <ol class="map-key">
         ${[...t].sort((e, t) => this.entryNumber(e.id) - this.entryNumber(t.id)).map((e) => {
-			let t = ln(e);
-			return z`<li>
+			let t = dn(e);
+			return L`<li>
               <button
                 @click=${() => {
 				let t = this.entries.find((t) => t.id === e.id);
@@ -9047,7 +9117,7 @@ var Tn = Re.bed, En = ze.bed, Dn = class extends Te {
 		return `hsl(${Math.abs(t) % 360} 45% 38%)`;
 	}
 	number(e, t, n, r = 0, i = 1e4) {
-		return z`<label
+		return L`<label
       >${this.t(e)}<input
         type="number"
         min=${r}
@@ -9063,16 +9133,16 @@ var Tn = Re.bed, En = ze.bed, Dn = class extends Te {
 	}
 	plantReference() {
 		let e = this.draft;
-		if (!e) return V;
+		if (!e) return z;
 		let t = this.tables.plants.find((t) => t.id === e.plant_id);
-		if (!t) return V;
+		if (!t) return z;
 		let n = this.tables.growing_windows.filter((t) => t.data.plant_id === e.plant_id), r = Array.from({ length: 12 }, (e, t) => new Intl.DateTimeFormat(this.language, {
 			month: "short",
 			timeZone: "UTC"
 		}).format(new Date(Date.UTC(this.year, t, 1))));
-		return z`<details class="plant-reference">
+		return L`<details class="plant-reference">
       <summary>${this.t("plantReference")}</summary>
-      ${G(t, "image_data") ? z`<img src=${G(t, "image_data")} alt=${G(t, "name")} />` : V}
+      ${G(t, "image_data") ? L`<img src=${G(t, "image_data")} alt=${G(t, "name")} />` : z}
       <h4>${G(t, "name")}</h4>
       <p class="muted">
         ${G(t, "botanical_name")} ·
@@ -9082,7 +9152,7 @@ var Tn = Re.bed, En = ze.bed, Dn = class extends Te {
         ${this.t("spacing")}: ${t.data.spacing_cm ?? "—"} ·
         ${this.t("rows")}: ${t.data.row_spacing_cm ?? "—"}
       </p>
-      ${G(t, "description") ? z`<p>${G(t, "description")}</p>` : V}
+      ${G(t, "description") ? L`<p>${G(t, "description")}</p>` : z}
       <dl class="plant-facts">
         ${[
 			"germination_optimal_min_c",
@@ -9096,30 +9166,30 @@ var Tn = Re.bed, En = ze.bed, Dn = class extends Te {
 			"water",
 			"frost",
 			"care"
-		].filter((e) => G(t, e)).map((e) => z`<div>
-                <dt>${qe(this.language, e)}</dt>
+		].filter((e) => G(t, e)).map((e) => L`<div>
+                <dt>${U(this.language, e)}</dt>
                 <dd>${G(t, e)}</dd>
               </div>`)}
       </dl>
-      <div class="mini-year">${r.map((e) => z`<span>${e}</span>`)}</div>
-      ${n.length ? n.map((e) => z`<div class="plant-period">
-                  <strong>${qe(this.language, G(e, "activity"))}</strong>
-                  · ${_t(e, this.language)}
+      <div class="mini-year">${r.map((e) => L`<span>${e}</span>`)}</div>
+      ${n.length ? n.map((e) => L`<div class="plant-period">
+                  <strong>${U(this.language, G(e, "activity"))}</strong>
+                  · ${yt(e, this.language)}
                   <div class="mini-year">
-                    ${r.map((t, n) => z`<span class=${ft(e, this.year, n + 1) ? "active" : ""} title=${`${t} · ${_t(e, this.language)}`}></span>`)}
+                    ${r.map((t, n) => L`<span class=${mt(e, this.year, n + 1) ? "active" : ""} title=${`${t} · ${yt(e, this.language)}`}></span>`)}
                   </div>
-                  ${G(e, "notes") ? z`<small>${G(e, "notes")}</small>` : V}
-                </div>`) : z`<p>${this.t("noPlantPeriods")}</p>`}
+                  ${G(e, "notes") ? L`<small>${G(e, "notes")}</small>` : z}
+                </div>`) : L`<p>${this.t("noPlantPeriods")}</p>`}
     </details>`;
 	}
 	periodSuggestions() {
 		let e = this.suggestions;
-		return z`<section class="period-suggestions">
+		return L`<section class="period-suggestions">
       <strong>${this.t("periodProposal")}</strong>
       <p>
         ${this.t(e.length === 0 ? "periodMissing" : e.length > 1 ? "periodAmbiguous" : "periodHint")}
       </p>
-      ${e.length ? z`<label
+      ${e.length ? L`<label
                 >${this.t("periodChoice")}<select
                   aria-label=${this.t("periodChoice")}
                   .value=${String(this.periodChoice)}
@@ -9128,8 +9198,8 @@ var Tn = Re.bed, En = ze.bed, Dn = class extends Te {
 			this.periodChoice = Number(e.target.value);
 		}}
                 >
-                  ${H(z`
-                      ${e.map((e, t) => z`<option value=${t} .selected=${t === this.periodChoice}>${e.activities.map((e) => qe(this.language, e)).join(" / ")} · ${this.date(e.start)} – ${this.date(e.end)}</option>`)}
+                  ${V(L`
+                      ${e.map((e, t) => L`<option value=${t} .selected=${t === this.periodChoice}>${e.activities.map((e) => U(this.language, e)).join(" / ")} · ${this.date(e.start)} – ${this.date(e.end)}</option>`)}
                     `, this.language)}
                 </select></label
               ><button
@@ -9138,19 +9208,19 @@ var Tn = Re.bed, En = ze.bed, Dn = class extends Te {
                 ?disabled=${!this.editable || this.busy}
               >
                 ${this.t("usePeriod")}
-              </button>` : V}
+              </button>` : z}
     </section>`;
 	}
 	editor() {
 		let e = this.draft;
-		return z`<dialog
+		return L`<dialog
       id="bed-planting-dialog"
       aria-labelledby="bed-planting-title"
       @cancel=${(e) => {
 			e.preventDefault(), this.cancelEditor();
 		}}
     >
-      ${this.dialogOpen && e ? z`<section class="editor">
+      ${this.dialogOpen && e ? L`<section class="editor">
               <header class="editor-header">
                 <h3 id="bed-planting-title">${this.t("configure")}</h3>
                 <button
@@ -9162,32 +9232,32 @@ var Tn = Re.bed, En = ze.bed, Dn = class extends Te {
                 </button>
               </header>
               <div class="editor-body">
-                ${this.error ? z`<p class="error" role="alert">${this.error}</p>` : V}
+                ${this.error ? L`<p class="error" role="alert">${this.error}</p>` : z}
                 <div class="fields">
                   <label
                     >${this.t("plant")}<select
                       aria-label=${this.t("plant")}
-                      .value=${Vt(e.plant_id)}
+                      .value=${Ut(e.plant_id)}
                       ?disabled=${!this.editable || this.busy}
                       @change=${(e) => this.field("plant_id", e.target.value)}
                     >
-                      ${H(z`
-                          ${this.tables.plants.filter((t) => !t.data.archived || t.id === e.plant_id).map((t) => z`<option value=${t.id} .selected=${t.id === e.plant_id}>${G(t, "name")}</option>`)}
+                      ${V(L`
+                          ${this.tables.plants.filter((t) => !t.data.archived || t.id === e.plant_id).map((t) => L`<option value=${t.id} .selected=${t.id === e.plant_id}>${G(t, "name")}</option>`)}
                         `, this.language)}
                     </select></label
                   >
                   <label
                     >${this.t("variety")}<select
                       aria-label=${this.t("variety")}
-                      .value=${Vt(e.variety_id ?? "")}
+                      .value=${Ut(e.variety_id ?? "")}
                       ?disabled=${!this.editable || this.busy}
                       @change=${(e) => this.field("variety_id", e.target.value)}
                     >
-                      ${H(z`
+                      ${V(L`
                           <option value="" .selected=${!e.variety_id}>
                             ${this.t("none")}
                           </option>
-                          ${this.tables.varieties.filter((t) => t.data.plant_id === e.plant_id).map((t) => z`<option value=${t.id} .selected=${t.id === e.variety_id}>${G(t, "name")}</option>`)}
+                          ${this.tables.varieties.filter((t) => t.data.plant_id === e.plant_id).map((t) => L`<option value=${t.id} .selected=${t.id === e.variety_id}>${G(t, "name")}</option>`)}
                         `, this.language)}
                     </select></label
                   >
@@ -9195,11 +9265,11 @@ var Tn = Re.bed, En = ze.bed, Dn = class extends Te {
                 </div>
                 ${this.periodSuggestions()}
                 <div class="fields">
-                  ${[["start", "start_date"], ["end", "end_date"]].map(([t, n]) => z`<label
+                  ${[["start", "start_date"], ["end", "end_date"]].map(([t, n]) => L`<label
                         >${this.t(t)}<input
                           type="date"
                           required
-                          .value=${Vt(e[n])}
+                          .value=${Ut(e[n])}
                           ?disabled=${!this.editable || this.busy}
                           @change=${(e) => this.field(n, e.target.value)}
                       /></label>`)}
@@ -9212,31 +9282,31 @@ var Tn = Re.bed, En = ze.bed, Dn = class extends Te {
                     <label
                       >${this.t("state")}<select
                         aria-label=${this.t("state")}
-                        .value=${Vt(e.state)}
+                        .value=${Ut(e.state)}
                         ?disabled=${!this.editable || this.busy}
                         @change=${(e) => this.field("state", e.target.value)}
                       >
-                        ${H(z`
+                        ${V(L`
                             ${[
 			"planned",
 			"planted",
 			"completed"
-		].map((t) => z`<option value=${t} .selected=${t === e.state}>${this.t(t)}</option>`)}
+		].map((t) => L`<option value=${t} .selected=${t === e.state}>${this.t(t)}</option>`)}
                           `, this.language)}
                       </select></label
                     >
                     <label
                       >${this.t("cultivation")}<select
                         aria-label=${this.t("cultivation")}
-                        .value=${Vt(e.cultivation_id ?? "")}
+                        .value=${Ut(e.cultivation_id ?? "")}
                         ?disabled=${!this.editable || this.busy}
                         @change=${(e) => this.field("cultivation_id", e.target.value)}
                       >
-                        ${H(z`
+                        ${V(L`
                             <option value="" .selected=${!e.cultivation_id}>
                               ${this.t("none")}
                             </option>
-                            ${this.tables.cultivations.filter((t) => t.data.plant_id === e.plant_id && (t.data.variety_id ?? "") === (e.variety_id ?? "") && t.data.location_id === this.bed).map((t) => z`<option value=${t.id} .selected=${t.id === e.cultivation_id}>${G(t, "date")} · ${this.name(e.plant_id)}</option>`)}
+                            ${this.tables.cultivations.filter((t) => t.data.plant_id === e.plant_id && (t.data.variety_id ?? "") === (e.variety_id ?? "") && t.data.location_id === this.bed).map((t) => L`<option value=${t.id} .selected=${t.id === e.cultivation_id}>${G(t, "date")} · ${this.name(e.plant_id)}</option>`)}
                           `, this.language)}
                       </select></label
                     >
@@ -9252,31 +9322,31 @@ var Tn = Re.bed, En = ze.bed, Dn = class extends Te {
                 </label>
               </div>
               <footer class="editor-footer">
-                ${this.selected && this.editable ? z`<button class="danger" @click=${this.removePlanting} ?disabled=${this.busy}>${this.t("remove")}</button>` : V}<button
+                ${this.selected && this.editable ? L`<button class="danger" @click=${this.removePlanting} ?disabled=${this.busy}>${this.t("remove")}</button>` : z}<button
                   @click=${this.cancelEditor}
                   ?disabled=${this.busy}
                 >
                   ${this.t("cancel")}</button
-                >${this.editable ? z`<button class="primary" @click=${this.beginPlacement} ?disabled=${this.busy}>${this.t("placeContinue")} →</button>` : V}
+                >${this.editable ? L`<button class="primary" @click=${this.beginPlacement} ?disabled=${this.busy}>${this.t("placeContinue")} →</button>` : z}
               </footer>
-            </section>` : V}
+            </section>` : z}
     </dialog>`;
 	}
 	neighborFeedback() {
 		let e = new Set(this.drawEntries().map((e) => e.id)), t = this.selected || "draft", n = this.planningWarnings().filter((n) => (n.kind === "good" || n.kind === "bad") && n.ids.every((t) => e.has(t)) && (!this.placementActive || n.ids.includes(t))), r = n.filter((e) => e.kind === "good"), i = n.filter((e) => e.kind === "bad");
-		return z`<div
+		return L`<div
       class=${`neighbor-feedback ${i.length ? "has-bad" : r.length ? "has-good" : ""}`}
       role="status"
       aria-label=${this.t("neighborsNow")}
     >
-      ${i.length ? z`<p class="warning"><strong>✕ ${this.t("knownBad")}:</strong> ${i.map((e) => e.detail).join("; ")}</p>` : V}
-      ${r.length ? z`<p class="good"><strong>✓ ${this.t("knownGood")}:</strong> ${r.map((e) => e.detail).join("; ")}</p>` : V}
-      ${!i.length && !r.length ? z`<p class="muted">${this.t("unknownNeighbors")}</p>` : V}
+      ${i.length ? L`<p class="warning"><strong>✕ ${this.t("knownBad")}:</strong> ${i.map((e) => e.detail).join("; ")}</p>` : z}
+      ${r.length ? L`<p class="good"><strong>✓ ${this.t("knownGood")}:</strong> ${r.map((e) => e.detail).join("; ")}</p>` : z}
+      ${!i.length && !r.length ? L`<p class="muted">${this.t("unknownNeighbors")}</p>` : z}
     </div>`;
 	}
 	placementControls() {
 		let e = this.draft;
-		return !this.placementActive || !e ? V : z`<section
+		return !this.placementActive || !e ? z : L`<section
       class="placement-controls"
       aria-label=${this.t("placeStep")}
     >
@@ -9284,7 +9354,7 @@ var Tn = Re.bed, En = ze.bed, Dn = class extends Te {
         >${this.name(e.plant_id)} · ${e.plant_count} ·
         ${this.date(e.start_date)} – ${this.date(e.end_date)}</strong
       ><small>${this.t("placeHelp")}</small
-      >${this.neighborFeedback()}${mn(e).every((e) => pn(e, this.layout)) ? V : z`<p class="warning">${this.t("outside")}</p>`}
+      >${this.neighborFeedback()}${gn(e).every((e) => hn(e, this.layout)) ? z : L`<p class="warning">${this.t("outside")}</p>`}
       <div class="buttons">
         <button
           aria-label=${this.t("changeDetails")}
@@ -9317,7 +9387,7 @@ var Tn = Re.bed, En = ze.bed, Dn = class extends Te {
 			revision: 1,
 			created_at: "",
 			updated_at: "",
-			data: un(this.draft)
+			data: fn(this.draft)
 		}]);
 		let t = this.drag ? [] : this.planningWarnings().filter((t) => t.ids.some((t) => e.some((e) => e.id === t && this.inYear(e)))), n = {
 			outside: "outside",
@@ -9328,12 +9398,12 @@ var Tn = Re.bed, En = ze.bed, Dn = class extends Te {
 			rotation: "rotation",
 			unknownFamily: "unknownFamily"
 		};
-		return z`<section class="box">
+		return L`<section class="box">
       <h3>${this.t("hints")}</h3>
       <p class="muted">${this.t("hintHelp")}</p>
-      ${t.length ? z`<ul class="warnings">
-              ${t.slice(0, 100).map((e) => z`<li class=${e.kind === "good" ? "good" : e.kind === "unknownFamily" ? "muted" : "warning"}><strong>${this.t(n[e.kind])}</strong>: ${e.detail.replace(/\d{4}-\d{2}-\d{2}/g, (e) => this.date(e))}</li>`)}
-            </ul>` : z`<p>${this.t("noWarnings")}</p>`}${this.historyWarnings()}
+      ${t.length ? L`<ul class="warnings">
+              ${t.slice(0, 100).map((e) => L`<li class=${e.kind === "good" ? "good" : e.kind === "unknownFamily" ? "muted" : "warning"}><strong>${this.t(n[e.kind])}</strong>: ${e.detail.replace(/\d{4}-\d{2}-\d{2}/g, (e) => this.date(e))}</li>`)}
+            </ul>` : L`<p>${this.t("noWarnings")}</p>`}${this.historyWarnings()}
     </section>`;
 	}
 	historyWarnings() {
@@ -9347,34 +9417,34 @@ var Tn = Re.bed, En = ze.bed, Dn = class extends Te {
 			let a = this.tables.cultivation_events.filter((t) => t.data.cultivation_id === e.id).sort((e, t) => G(e, "date").localeCompare(G(t, "date"))).filter((e) => ["completed", "failed"].includes(G(e, "status"))).at(-1), o = a ? G(a, "date") : this.today, s = /* @__PURE__ */ new Date(o + "T12:00:00Z");
 			s.setUTCFullYear(s.getUTCFullYear() + this.layout.rotation_years);
 			for (let t of this.season) {
-				let r = ln(t);
+				let r = dn(t);
 				String(r.state === "planned" ? this.tables.plants.find((e) => e.id === r.plant_id)?.data.family ?? "" : r.family_snapshot ?? "").trim().toLowerCase() === i && r.start_date >= o && r.start_date < s.toISOString().slice(0, 10) && n.push(`${this.name(r.plant_id)} · ${i} · ${G(e, "date")} – ${o}`);
 			}
 		}
-		return z`${n.length ? z`<h4>${this.t("rotationHistory")}</h4>
+		return L`${n.length ? L`<h4>${this.t("rotationHistory")}</h4>
             <ul>
-              ${n.slice(0, 40).map((e) => z`<li class="warning">${this.t("rotation")}: ${e}</li>`)}
-            </ul>` : V}${r ? z`<p class="muted">${this.t("historyUnknown")}</p>` : V}`;
+              ${n.slice(0, 40).map((e) => L`<li class="warning">${this.t("rotation")}: ${e}</li>`)}
+            </ul>` : z}${r ? L`<p class="muted">${this.t("historyUnknown")}</p>` : z}`;
 	}
 	render() {
-		if (!this.tables.locations.length) return z`<p class="box">${this.t("newBed")}</p>`;
+		if (!this.tables.locations.length) return L`<p class="box">${this.t("newBed")}</p>`;
 		let e = this.layout, t = Array.from({ length: 12 }, (e, t) => new Intl.DateTimeFormat(this.language, {
 			month: "short",
 			timeZone: "UTC"
-		}).format(new Date(Date.UTC(this.year, t, 1)))), n = wn(this.tables.bed_plantings.filter((e) => this.inYear(e)), this.tables);
-		return z`<div class="controls">
+		}).format(new Date(Date.UTC(this.year, t, 1)))), n = En(this.tables.bed_plantings.filter((e) => this.inYear(e)), this.tables);
+		return L`<div class="controls">
         <label
           >${this.t("bed")}<select
             aria-label=${this.t("bed")}
-            .value=${Vt(this.bed)}
+            .value=${Ut(this.bed)}
             ?disabled=${this.busy}
             @change=${(e) => {
 			let t = e.target.value;
 			this.reset() ? this.bed = t : this.requestUpdate();
 		}}
           >
-            ${H(z`
-                ${this.tables.locations.filter((e) => !e.data.archived || e.id === this.bed).map((e) => z`<option value=${e.id} .selected=${e.id === this.bed}>${G(e, "name")}</option>`)}
+            ${V(L`
+                ${this.tables.locations.filter((e) => !e.data.archived || e.id === this.bed).map((e) => L`<option value=${e.id} .selected=${e.id === this.bed}>${G(e, "name")}</option>`)}
               `, this.language)}
           </select></label
         ><label
@@ -9382,7 +9452,7 @@ var Tn = Re.bed, En = ze.bed, Dn = class extends Te {
             type="number"
             min="1900"
             max="9998"
-            .value=${Vt(String(this.year))}
+            .value=${Ut(String(this.year))}
             ?disabled=${this.busy}
             @change=${(e) => {
 			let t = Number(e.target.value);
@@ -9396,25 +9466,25 @@ var Tn = Re.bed, En = ze.bed, Dn = class extends Te {
 			this.month = Number(e.target.value);
 		}}
           >
-            ${H(z`
+            ${V(L`
                 <option value="0" .selected=${this.month === 0}>
                   ${this.t("allYear")}
                 </option>
-                ${t.map((e, t) => z`<option value=${t + 1} .selected=${this.month === t + 1}>${e}</option>`)}
+                ${t.map((e, t) => L`<option value=${t + 1} .selected=${this.month === t + 1}>${e}</option>`)}
               `, this.language)}
           </select></label
         >
       </div>
       <p class="muted">${this.t("shortHelp")}</p>
-      ${this.editable ? V : z`<p class="box">${this.t("readOnly")}</p>`}${this.error && !this.dialogOpen ? z`<p class="error" role="alert">${this.error}</p>` : V}${this.message || this.busy ? z`<p role="status">${this.busy ? this.t("saving") : this.message}</p>` : V}
+      ${this.editable ? z : L`<p class="box">${this.t("readOnly")}</p>`}${this.error && !this.dialogOpen ? L`<p class="error" role="alert">${this.error}</p>` : z}${this.message || this.busy ? L`<p role="status">${this.busy ? this.t("saving") : this.message}</p>` : z}
       <div class="workspace">
         <section class="box canvas">
           <div class="toolbar">
-            ${this.editable && !this.placementActive ? z`<button class="primary" @click=${this.newPlanting} ?disabled=${!this.record || this.busy || this.layoutDirty || this.isDrawing}>＋ ${this.t("add")}</button>` : V}
+            ${this.editable && !this.placementActive ? L`<button class="primary" @click=${this.newPlanting} ?disabled=${!this.record || this.busy || this.layoutDirty || this.isDrawing}>＋ ${this.t("add")}</button>` : z}
             <strong>${this.name(this.bed, "locations")}</strong
             ><span
               >${this.t("area")}:
-              ${((yn(e.outline) - e.holes.reduce((e, t) => e + yn(t), 0)) / 1e4).toLocaleString(this.language, { maximumFractionDigits: 2 })}
+              ${((xn(e.outline) - e.holes.reduce((e, t) => e + xn(t), 0)) / 1e4).toLocaleString(this.language, { maximumFractionDigits: 2 })}
               m²</span
             ><label
               >${this.t("zoom")} ${Math.round(this.zoom * 100)}%<input
@@ -9429,7 +9499,7 @@ var Tn = Re.bed, En = ze.bed, Dn = class extends Te {
 		}}
             /></label>
           </div>
-          ${this.editable ? z`<button
+          ${this.editable ? L`<button
                   @click=${() => {
 			this.tool = this.tool === "pan" ? "select" : "pan";
 		}}
@@ -9437,8 +9507,8 @@ var Tn = Re.bed, En = ze.bed, Dn = class extends Te {
                   ?disabled=${this.isDrawing || this.busy}
                 >
                   ${this.t("pan")}
-                </button>` : V}${this.drawingGuidance()}
-          ${this.editable && !this.isDrawing ? z`<div class="shape-save"><button class="primary" @click=${() => this.save("bed_layouts", e, this.layoutDraft ? this.layoutBase : this.record)} ?disabled=${this.busy || this.draftDirty || !this.layoutDirty && !!this.record}>${this.t("saveShape")}</button>${this.layoutDirty ? z`<span role="status">${this.t("unsavedShape")}</span>` : V}</div>` : V}
+                </button>` : z}${this.drawingGuidance()}
+          ${this.editable && !this.isDrawing ? L`<div class="shape-save"><button class="primary" @click=${() => this.save("bed_layouts", e, this.layoutDraft ? this.layoutBase : this.record)} ?disabled=${this.busy || this.draftDirty || !this.layoutDirty && !!this.record}>${this.t("saveShape")}</button>${this.layoutDirty ? L`<span role="status">${this.t("unsavedShape")}</span>` : z}</div>` : z}
           <div class="buttons">
             <button
               @click=${() => {
@@ -9460,7 +9530,7 @@ var Tn = Re.bed, En = ze.bed, Dn = class extends Te {
           </div>
           ${this.placementControls()} ${this.map()}
           <p class="neighbor-legend">${this.t("colorLegend")}</p>
-          ${this.placementActive ? V : this.neighborFeedback()}
+          ${this.placementActive ? z : this.neighborFeedback()}
           <p class="muted">
             ${this.t(this.tool === "select" ? "moveHint" : "drawHint")}
           </p>
@@ -9473,7 +9543,7 @@ var Tn = Re.bed, En = ze.bed, Dn = class extends Te {
 		}}
             />${this.t("showSpacing")}</label
           >
-          ${this.editable ? z`<details>
+          ${this.editable ? L`<details>
                   <summary>${this.t("shape")}</summary>
                   <div class="fields">
                     ${this.number("width", e.width_cm, (e) => this.shapeChange("width_cm", e), 20)}${this.number("height", e.height_cm, (e) => this.shapeChange("height_cm", e), 20)}${this.number("years", e.rotation_years, (e) => this.shapeChange("rotation_years", e), 1, 10)}${this.number("distance", e.neighbor_distance_cm, (e) => this.shapeChange("neighbor_distance_cm", e), 10, 1e3)}
@@ -9484,7 +9554,7 @@ var Tn = Re.bed, En = ze.bed, Dn = class extends Te {
 			"circle",
 			"triangle",
 			"u"
-		].map((e) => z`<button @click=${() => this.usePreset(e)} ?disabled=${this.busy || this.isDrawing}>${this.t(e)}</button>`)}<button
+		].map((e) => L`<button @click=${() => this.usePreset(e)} ?disabled=${this.busy || this.isDrawing}>${this.t(e)}</button>`)}<button
                       @click=${() => this.startDraw("outline")}
                       aria-pressed=${this.tool === "outline"}
                       ?disabled=${this.busy}
@@ -9514,7 +9584,7 @@ var Tn = Re.bed, En = ze.bed, Dn = class extends Te {
                       ${this.t("clearHoles")}
                     </button>
                   </div>
-                  ${this.corner >= 0 && e.outline[this.corner] ? z`<div class="fields">
+                  ${this.corner >= 0 && e.outline[this.corner] ? L`<div class="fields">
                             ${this.number("cornerX", e.outline[this.corner][0], (t) => {
 			let n = structuredClone(e);
 			n.outline[this.corner][0] = t, this.markLayout(n);
@@ -9531,19 +9601,19 @@ var Tn = Re.bed, En = ze.bed, Dn = class extends Te {
 		}}
                           >
                             ${this.t("deleteCorner")}
-                          </button>` : V}
-                  ${this.record && !this.entries.length ? z`<button class="danger" @click=${this.deleteLayout} ?disabled=${this.busy}>${this.t("deleteLayout")}</button>` : V}
-                </details> ` : V}${this.record ? V : z`<p class="muted">${this.t("newPlan")}</p>`}
+                          </button>` : z}
+                  ${this.record && !this.entries.length ? L`<button class="danger" @click=${this.deleteLayout} ?disabled=${this.busy}>${this.t("deleteLayout")}</button>` : z}
+                </details> ` : z}${this.record ? z : L`<p class="muted">${this.t("newPlan")}</p>`}
         </section>
       </div>
       <section class="box">
         <h3>${this.t("timeline")} · ${this.year}</h3>
-        ${this.season.length ? z`<div class="timeline-scroll">
+        ${this.season.length ? L`<div class="timeline-scroll">
                 <table>
                   <thead>
                     <tr>
                       <th>${this.t("plant")}</th>
-                      ${t.map((e, t) => z`<th>
+                      ${t.map((e, t) => L`<th>
                             <button
                               @click=${() => {
 			this.month = this.month === t + 1 ? 0 : t + 1;
@@ -9557,8 +9627,8 @@ var Tn = Re.bed, En = ze.bed, Dn = class extends Te {
                   </thead>
                   <tbody>
                     ${this.season.map((e) => {
-			let n = ln(e);
-			return z`<tr>
+			let n = dn(e);
+			return L`<tr>
                         <th>
                           <button @click=${() => this.select(e)}>
                             ${this.name(n.plant_id)} (${n.plant_count})</button
@@ -9567,12 +9637,12 @@ var Tn = Re.bed, En = ze.bed, Dn = class extends Te {
                             ${this.date(n.end_date)}<br />${this.t(n.state)}</small
                           >
                         </th>
-                        ${t.map((r, i) => z`<td><button aria-label=${`${this.name(n.plant_id)} · ${t[i]}`} class=${this.inMonth(n, i + 1) ? "bar" : "blank"} @click=${() => this.select(e)} title=${n.notes ?? ""}>${this.inMonth(n, i + 1) ? "●" : "·"}</button></td>`)}
+                        ${t.map((r, i) => L`<td><button aria-label=${`${this.name(n.plant_id)} · ${t[i]}`} class=${this.inMonth(n, i + 1) ? "bar" : "blank"} @click=${() => this.select(e)} title=${n.notes ?? ""}>${this.inMonth(n, i + 1) ? "●" : "·"}</button></td>`)}
                       </tr>`;
 		})}
                   </tbody>
                 </table>
-              </div>` : z`<p>${this.t("empty")}</p>`}
+              </div>` : L`<p>${this.t("empty")}</p>`}
       </section>
       ${this.warningList()}
       <section class="box">
@@ -9590,7 +9660,7 @@ var Tn = Re.bed, En = ze.bed, Dn = class extends Te {
               </tr>
             </thead>
             <tbody>
-              ${n.map((e) => z`<tr>
+              ${n.map((e) => L`<tr>
                     <th>${this.name(e.plant_id)}</th>
                     <td>${this.name(e.variety_id, "varieties") || "—"}</td>
                     <td>${e.count}</td>
@@ -10083,9 +10153,9 @@ var Tn = Re.bed, En = ze.bed, Dn = class extends Te {
   `;
 	}
 };
-customElements.define("garden-bed-planner", Dn);
+customElements.get("garden-bed-planner") || customElements.define("garden-bed-planner", kn);
 // src/harvest.ts
-function On(e, t, n, r = {}) {
+function An(e, t, n, r = {}) {
 	let i = new Map(t.map((e) => [e.id, e])), a = /* @__PURE__ */ new Map();
 	for (let t of e) {
 		if (t.data.entry_kind !== "harvest") continue;
@@ -10134,7 +10204,7 @@ function On(e, t, n, r = {}) {
 	}).sort((e, t) => e.label.localeCompare(t.label));
 }
 // src/fields.ts
-var kn = [
+var jn = [
 	"name",
 	"botanical_name",
 	"category",
@@ -10147,7 +10217,7 @@ var kn = [
 	"care",
 	"source",
 	"source_url"
-], An = [
+], Mn = [
 	"germination_min_c",
 	"germination_optimal_min_c",
 	"germination_optimal_max_c",
@@ -10159,15 +10229,15 @@ var kn = [
 	"row_spacing_cm",
 	"duration_days_min",
 	"duration_days_max"
-], jn = (e, t) => e.map((e) => ({
+], Nn = (e, t) => e.map((e) => ({
 	value: e,
-	label: qe(t, e)
-})), Mn = (e, t) => e.map((e) => ({
+	label: U(t, e)
+})), Pn = (e, t) => e.map((e) => ({
 	value: e.id,
-	label: G(e, "name") || G(e, "title") || U(t, "untitled")
+	label: G(e, "name") || G(e, "title") || H(t, "untitled")
 }));
 function q(e) {
-	return An.includes(e) || [
+	return Mn.includes(e) || [
 		"quantity",
 		"temperature_c",
 		"start_day",
@@ -10192,7 +10262,7 @@ function q(e) {
 		required: e === "name" || e === "title"
 	};
 }
-function Nn(e, t, n, r, i) {
+function Fn(e, t, n, r, i) {
 	if (e === "plant_categories") return [{
 		key: "name",
 		required: !0,
@@ -10203,13 +10273,13 @@ function Nn(e, t, n, r, i) {
 		type: "select",
 		options: e === "unit" || e === "entry_kind" ? t.map((t) => ({
 			value: t,
-			label: U(r, (e === "unit" ? "unit_" : "kind_") + t)
-		})) : jn(t, r),
+			label: H(r, (e === "unit" ? "unit_" : "kind_") + t)
+		})) : Nn(t, r),
 		required: n
 	}), o = (e, t, n = !1, i = !1) => ({
 		key: e,
 		type: "select",
-		options: Mn(t, r),
+		options: Pn(t, r),
 		required: n,
 		disabled: i
 	}), s = (e, t) => e.filter((e) => !e.data.archived || e.id === t), c = String(t.plant_id ?? ""), l = o("plant_id", s(n.plants, c), !0, i && [
@@ -10308,10 +10378,10 @@ function Nn(e, t, n, r, i) {
 		}
 	] : e === "plants" || e === "varieties" ? [
 		...e === "varieties" ? [l] : [],
-		...kn.map((e) => e === "category" ? {
+		...jn.map((e) => e === "category" ? {
 			key: e,
 			type: "select",
-			options: $e(n.plant_categories, r)
+			options: tt(n.plant_categories, r)
 		} : [
 			"site",
 			"light",
@@ -10324,7 +10394,7 @@ function Nn(e, t, n, r, i) {
 			...q(e),
 			wide: ["source", "source_url"].includes(e)
 		}),
-		...e === "plants" ? An.map((e) => ({
+		...e === "plants" ? Mn.map((e) => ({
 			...q(e),
 			rowStart: ["depth_cm", "spacing_cm"].includes(e)
 		})) : [],
@@ -10371,7 +10441,7 @@ function Nn(e, t, n, r, i) {
 			required: !0,
 			options: Array.from({ length: 12 }, (e, t) => ({
 				value: String(t + 1),
-				label: gt(2e3, t + 1, r).replace(/\s*2000/, "")
+				label: vt(2e3, t + 1, r).replace(/\s*2000/, "")
 			}))
 		}, {
 			key: `${e}_day`,
@@ -10499,7 +10569,7 @@ function Nn(e, t, n, r, i) {
 		q("notes")
 	];
 }
-function Pn(e, t, n = {}) {
+function In(e, t, n = {}) {
 	return {
 		...{
 			plants: { category: "vegetables" },
@@ -10512,17 +10582,17 @@ function Pn(e, t, n = {}) {
 				end_day: 31
 			},
 			cultivations: {
-				date: it(t),
+				date: ot(t),
 				method: "direct",
 				initial_status: "sown",
 				result: "unknown"
 			},
 			cultivation_events: {
-				date: it(t),
+				date: ot(t),
 				status: "germinated"
 			},
 			tasks: {
-				date: it(t),
+				date: ot(t),
 				activity: "care"
 			},
 			seed_lots: {
@@ -10530,7 +10600,7 @@ function Pn(e, t, n = {}) {
 				unit: "seeds"
 			},
 			cultivation_journal: {
-				date: it(t),
+				date: ot(t),
 				entry_kind: "observation",
 				unit: "kg"
 			}
@@ -10538,7 +10608,7 @@ function Pn(e, t, n = {}) {
 		...n
 	};
 }
-function Fn(e, t, n, r) {
+function Ln(e, t, n, r) {
 	let i = {};
 	for (let e of n) {
 		if (e.disabled) continue;
@@ -10567,13 +10637,13 @@ function Fn(e, t, n, r) {
 	if (o.some((e, t) => !Number.isFinite(e) || t > 0 && e < o[t - 1])) throw Error("invalid_data");
 	for (let [e, t] of [["germination_days_min", "germination_days_max"], ["duration_days_min", "duration_days_max"]]) if (typeof a[e] == "number" && typeof a[t] == "number" && Number(a[e]) > Number(a[t])) throw Error("invalid_data");
 	if (e === "growing_windows") {
-		for (let e of ["start", "end"]) if (!lt(2e3, Number(a[`${e}_month`]), Number(a[`${e}_day`]))) throw Error("invalid_data");
+		for (let e of ["start", "end"]) if (!dt(2e3, Number(a[`${e}_month`]), Number(a[`${e}_day`]))) throw Error("invalid_data");
 	}
 	if (a.temperature_c !== void 0 && a.temperature_c !== null && !a.measurement_kind || a.sensor_entity_id && !a.measurement_kind) throw Error("invalid_data");
 	return i;
 }
 // node_modules/fflate/esm/browser.js
-var J = Uint8Array, Y = Uint16Array, In = Int32Array, Ln = new J([
+var J = Uint8Array, Y = Uint16Array, Rn = Int32Array, zn = new J([
 	0,
 	0,
 	0,
@@ -10606,7 +10676,7 @@ var J = Uint8Array, Y = Uint16Array, In = Int32Array, Ln = new J([
 	0,
 	0,
 	0
-]), Rn = new J([
+]), Bn = new J([
 	0,
 	0,
 	0,
@@ -10639,7 +10709,7 @@ var J = Uint8Array, Y = Uint16Array, In = Int32Array, Ln = new J([
 	13,
 	0,
 	0
-]), zn = new J([
+]), Vn = new J([
 	16,
 	17,
 	18,
@@ -10659,20 +10729,20 @@ var J = Uint8Array, Y = Uint16Array, In = Int32Array, Ln = new J([
 	14,
 	1,
 	15
-]), Bn = function(e, t) {
+]), Hn = function(e, t) {
 	for (var n = new Y(31), r = 0; r < 31; ++r) n[r] = t += 1 << e[r - 1];
-	for (var i = new In(n[30]), r = 1; r < 30; ++r) for (var a = n[r]; a < n[r + 1]; ++a) i[a] = a - n[r] << 5 | r;
+	for (var i = new Rn(n[30]), r = 1; r < 30; ++r) for (var a = n[r]; a < n[r + 1]; ++a) i[a] = a - n[r] << 5 | r;
 	return {
 		b: n,
 		r: i
 	};
-}, Vn = Bn(Ln, 2), Hn = Vn.b, Un = Vn.r;
-Hn[28] = 258, Un[258] = 28;
-for (var Wn = Bn(Rn, 0), Gn = Wn.b, Kn = Wn.r, qn = new Y(32768), X = 0; X < 32768; ++X) {
-	var Jn = (X & 43690) >> 1 | (X & 21845) << 1;
-	Jn = (Jn & 52428) >> 2 | (Jn & 13107) << 2, Jn = (Jn & 61680) >> 4 | (Jn & 3855) << 4, qn[X] = ((Jn & 65280) >> 8 | (Jn & 255) << 8) >> 1;
+}, Un = Hn(zn, 2), Wn = Un.b, Gn = Un.r;
+Wn[28] = 258, Gn[258] = 28;
+for (var Kn = Hn(Bn, 0), qn = Kn.b, Jn = Kn.r, Yn = new Y(32768), X = 0; X < 32768; ++X) {
+	var Xn = (X & 43690) >> 1 | (X & 21845) << 1;
+	Xn = (Xn & 52428) >> 2 | (Xn & 13107) << 2, Xn = (Xn & 61680) >> 4 | (Xn & 3855) << 4, Yn[X] = ((Xn & 65280) >> 8 | (Xn & 255) << 8) >> 1;
 }
-for (var Yn = (function(e, t, n) {
+for (var Zn = (function(e, t, n) {
 	for (var r = e.length, i = 0, a = new Y(t); i < r; ++i) e[i] && ++a[e[i] - 1];
 	var o = new Y(t);
 	for (i = 1; i < t; ++i) o[i] = o[i - 1] + a[i - 1] << 1;
@@ -10680,28 +10750,28 @@ for (var Yn = (function(e, t, n) {
 	if (n) {
 		s = new Y(1 << t);
 		var c = 15 - t;
-		for (i = 0; i < r; ++i) if (e[i]) for (var l = i << 4 | e[i], u = t - e[i], d = o[e[i] - 1]++ << u, f = d | (1 << u) - 1; d <= f; ++d) s[qn[d] >> c] = l;
-	} else for (s = new Y(r), i = 0; i < r; ++i) e[i] && (s[i] = qn[o[e[i] - 1]++] >> 15 - e[i]);
+		for (i = 0; i < r; ++i) if (e[i]) for (var l = i << 4 | e[i], u = t - e[i], d = o[e[i] - 1]++ << u, f = d | (1 << u) - 1; d <= f; ++d) s[Yn[d] >> c] = l;
+	} else for (s = new Y(r), i = 0; i < r; ++i) e[i] && (s[i] = Yn[o[e[i] - 1]++] >> 15 - e[i]);
 	return s;
-}), Xn = new J(288), X = 0; X < 144; ++X) Xn[X] = 8;
-for (var X = 144; X < 256; ++X) Xn[X] = 9;
-for (var X = 256; X < 280; ++X) Xn[X] = 7;
-for (var X = 280; X < 288; ++X) Xn[X] = 8;
-for (var Zn = new J(32), X = 0; X < 32; ++X) Zn[X] = 5;
-var Qn = /*#__PURE__*/ Yn(Xn, 9, 0), $n = /*#__PURE__*/ Yn(Xn, 9, 1), er = /*#__PURE__*/ Yn(Zn, 5, 0), tr = /*#__PURE__*/ Yn(Zn, 5, 1), nr = function(e) {
+}), Qn = new J(288), X = 0; X < 144; ++X) Qn[X] = 8;
+for (var X = 144; X < 256; ++X) Qn[X] = 9;
+for (var X = 256; X < 280; ++X) Qn[X] = 7;
+for (var X = 280; X < 288; ++X) Qn[X] = 8;
+for (var $n = new J(32), X = 0; X < 32; ++X) $n[X] = 5;
+var er = /*#__PURE__*/ Zn(Qn, 9, 0), tr = /*#__PURE__*/ Zn(Qn, 9, 1), nr = /*#__PURE__*/ Zn($n, 5, 0), rr = /*#__PURE__*/ Zn($n, 5, 1), ir = function(e) {
 	for (var t = e[0], n = 1; n < e.length; ++n) e[n] > t && (t = e[n]);
 	return t;
-}, rr = function(e, t, n) {
+}, ar = function(e, t, n) {
 	var r = t / 8 | 0;
 	return (e[r] | e[r + 1] << 8) >> (t & 7) & n;
-}, ir = function(e, t) {
+}, or = function(e, t) {
 	var n = t / 8 | 0;
 	return (e[n] | e[n + 1] << 8 | e[n + 2] << 16) >> (t & 7);
-}, ar = function(e) {
+}, sr = function(e) {
 	return (e + 7) / 8 | 0;
-}, or = function(e, t, n) {
+}, cr = function(e, t, n) {
 	return (t == null || t < 0) && (t = 0), (n == null || n > e.length) && (n = e.length), new J(e.subarray(t, n));
-}, sr = [
+}, lr = [
 	"unexpected EOF",
 	"invalid block type",
 	"invalid length/literal",
@@ -10717,10 +10787,10 @@ var Qn = /*#__PURE__*/ Yn(Xn, 9, 0), $n = /*#__PURE__*/ Yn(Xn, 9, 1), er = /*#__
 	"stream finishing",
 	"invalid zip data"
 ], Z = function(e, t, n) {
-	var r = Error(t || sr[e]);
+	var r = Error(t || lr[e]);
 	if (r.code = e, Error.captureStackTrace && Error.captureStackTrace(r, Z), !n) throw r;
 	return r;
-}, cr = function(e, t, n, r) {
+}, ur = function(e, t, n, r) {
 	var i = e.length, a = r ? r.length : 0;
 	if (!i || t.f && !t.l) return n || new J(0);
 	var o = !n, s = o || t.i != 2, c = t.i;
@@ -10734,10 +10804,10 @@ var Qn = /*#__PURE__*/ Yn(Xn, 9, 0), $n = /*#__PURE__*/ Yn(Xn, 9, 1), er = /*#__
 	}, u = t.f || 0, d = t.p || 0, f = t.b || 0, p = t.l, m = t.d, h = t.m, g = t.n, ee = i * 8;
 	do {
 		if (!p) {
-			u = rr(e, d, 1);
-			var _ = rr(e, d + 1, 3);
+			u = ar(e, d, 1);
+			var _ = ar(e, d + 1, 3);
 			if (d += 3, !_) {
-				var v = ar(d) + 4, y = e[v - 4] | e[v - 3] << 8, b = v + y;
+				var v = sr(d) + 4, y = e[v - 4] | e[v - 3] << 8, b = v + y;
 				if (b > i) {
 					c && Z(0);
 					break;
@@ -10745,24 +10815,24 @@ var Qn = /*#__PURE__*/ Yn(Xn, 9, 0), $n = /*#__PURE__*/ Yn(Xn, 9, 1), er = /*#__
 				s && l(f + y), n.set(e.subarray(v, b), f), t.b = f += y, t.p = d = b * 8, t.f = u;
 				continue;
 			}
-			if (_ == 1) p = $n, m = tr, h = 9, g = 5;
+			if (_ == 1) p = tr, m = rr, h = 9, g = 5;
 			else if (_ == 2) {
-				var x = rr(e, d, 31) + 257, S = rr(e, d + 10, 15) + 4, C = x + rr(e, d + 5, 31) + 1;
+				var te = ar(e, d, 31) + 257, x = ar(e, d + 10, 15) + 4, S = te + ar(e, d + 5, 31) + 1;
 				d += 14;
-				for (var w = new J(C), T = new J(19), E = 0; E < S; ++E) T[zn[E]] = rr(e, d + E * 3, 7);
-				d += S * 3;
-				for (var D = nr(T), O = (1 << D) - 1, k = Yn(T, D, 1), E = 0; E < C;) {
-					var A = k[rr(e, d, O)];
-					d += A & 15;
-					var v = A >> 4;
-					if (v < 16) w[E++] = v;
+				for (var C = new J(S), w = new J(19), T = 0; T < x; ++T) w[Vn[T]] = ar(e, d + T * 3, 7);
+				d += x * 3;
+				for (var E = ir(w), D = (1 << E) - 1, O = Zn(w, E, 1), T = 0; T < S;) {
+					var k = O[ar(e, d, D)];
+					d += k & 15;
+					var v = k >> 4;
+					if (v < 16) C[T++] = v;
 					else {
-						var j = 0, M = 0;
-						for (v == 16 ? (M = 3 + rr(e, d, 3), d += 2, j = w[E - 1]) : v == 17 ? (M = 3 + rr(e, d, 7), d += 3) : v == 18 && (M = 11 + rr(e, d, 127), d += 7); M--;) w[E++] = j;
+						var A = 0, j = 0;
+						for (v == 16 ? (j = 3 + ar(e, d, 3), d += 2, A = C[T - 1]) : v == 17 ? (j = 3 + ar(e, d, 7), d += 3) : v == 18 && (j = 11 + ar(e, d, 127), d += 7); j--;) C[T++] = A;
 					}
 				}
-				var N = w.subarray(0, x), P = w.subarray(x);
-				h = nr(N), g = nr(P), p = Yn(N, h, 1), m = Yn(P, g, 1);
+				var M = C.subarray(0, te), N = C.subarray(te);
+				h = ir(M), g = ir(N), p = Zn(M, h, 1), m = Zn(N, g, 1);
 			} else Z(1);
 			if (d > ee) {
 				c && Z(0);
@@ -10770,61 +10840,61 @@ var Qn = /*#__PURE__*/ Yn(Xn, 9, 0), $n = /*#__PURE__*/ Yn(Xn, 9, 1), er = /*#__
 			}
 		}
 		s && l(f + 131072);
-		for (var te = (1 << h) - 1, F = (1 << g) - 1, ne = d;; ne = d) {
-			var j = p[ir(e, d) & te], I = j >> 4;
-			if (d += j & 15, d > ee) {
+		for (var ne = (1 << h) - 1, P = (1 << g) - 1, re = d;; re = d) {
+			var A = p[or(e, d) & ne], F = A >> 4;
+			if (d += A & 15, d > ee) {
 				c && Z(0);
 				break;
 			}
-			if (j || Z(2), I < 256) n[f++] = I;
-			else if (I == 256) {
-				ne = d, p = null;
+			if (A || Z(2), F < 256) n[f++] = F;
+			else if (F == 256) {
+				re = d, p = null;
 				break;
 			} else {
-				var L = I - 254;
-				if (I > 264) {
-					var E = I - 257, R = Ln[E];
-					L = rr(e, d, (1 << R) - 1) + Hn[E], d += R;
+				var ie = F - 254;
+				if (F > 264) {
+					var T = F - 257, I = zn[T];
+					ie = ar(e, d, (1 << I) - 1) + Wn[T], d += I;
 				}
-				var re = m[ir(e, d) & F], ie = re >> 4;
-				re || Z(3), d += re & 15;
-				var P = Gn[ie];
-				if (ie > 3) {
-					var R = Rn[ie];
-					P += ir(e, d) & (1 << R) - 1, d += R;
+				var ae = m[or(e, d) & P], oe = ae >> 4;
+				ae || Z(3), d += ae & 15;
+				var N = qn[oe];
+				if (oe > 3) {
+					var I = Bn[oe];
+					N += or(e, d) & (1 << I) - 1, d += I;
 				}
 				if (d > ee) {
 					c && Z(0);
 					break;
 				}
 				s && l(f + 131072);
-				var ae = f + L;
-				if (f < P) {
-					var oe = a - P, z = Math.min(P, ae);
-					for (oe + f < 0 && Z(3); f < z; ++f) n[f] = r[oe + f];
+				var se = f + ie;
+				if (f < N) {
+					var ce = a - N, L = Math.min(N, se);
+					for (ce + f < 0 && Z(3); f < L; ++f) n[f] = r[ce + f];
 				}
-				for (; f < ae; ++f) n[f] = n[f - P];
+				for (; f < se; ++f) n[f] = n[f - N];
 			}
 		}
-		t.l = p, t.p = ne, t.b = f, t.f = u, p && (u = 1, t.m = h, t.d = m, t.n = g);
+		t.l = p, t.p = re, t.b = f, t.f = u, p && (u = 1, t.m = h, t.d = m, t.n = g);
 	} while (!u);
-	return f != n.length && o ? or(n, 0, f) : n.subarray(0, f);
-}, lr = function(e, t, n) {
+	return f != n.length && o ? cr(n, 0, f) : n.subarray(0, f);
+}, dr = function(e, t, n) {
 	n <<= t & 7;
 	var r = t / 8 | 0;
 	e[r] |= n, e[r + 1] |= n >> 8;
-}, ur = function(e, t, n) {
+}, fr = function(e, t, n) {
 	n <<= t & 7;
 	var r = t / 8 | 0;
 	e[r] |= n, e[r + 1] |= n >> 8, e[r + 2] |= n >> 16;
-}, dr = function(e, t) {
+}, pr = function(e, t) {
 	for (var n = [], r = 0; r < e.length; ++r) e[r] && n.push({
 		s: r,
 		f: e[r]
 	});
 	var i = n.length, a = n.slice();
 	if (!i) return {
-		t: vr,
+		t: br,
 		l: 0
 	};
 	if (i == 1) {
@@ -10853,7 +10923,7 @@ var Qn = /*#__PURE__*/ Yn(Xn, 9, 0), $n = /*#__PURE__*/ Yn(Xn, 9, 1), er = /*#__
 		r: c
 	};
 	for (var f = a[0].s, r = 1; r < i; ++r) a[r].s > f && (f = a[r].s);
-	var p = new Y(f + 1), m = fr(n[u - 1], p, 0);
+	var p = new Y(f + 1), m = mr(n[u - 1], p, 0);
 	if (m > t) {
 		var r = 0, h = 0, g = m - t, ee = 1 << g;
 		for (a.sort(function(e, t) {
@@ -10877,9 +10947,9 @@ var Qn = /*#__PURE__*/ Yn(Xn, 9, 0), $n = /*#__PURE__*/ Yn(Xn, 9, 1), er = /*#__
 		t: new J(p),
 		l: m
 	};
-}, fr = function(e, t, n) {
-	return e.s == -1 ? Math.max(fr(e.l, t, n + 1), fr(e.r, t, n + 1)) : t[e.s] = n;
-}, pr = function(e) {
+}, mr = function(e, t, n) {
+	return e.s == -1 ? Math.max(mr(e.l, t, n + 1), mr(e.r, t, n + 1)) : t[e.s] = n;
+}, hr = function(e) {
 	for (var t = e.length; t && !e[--t];);
 	for (var n = new Y(++t), r = 0, i = e[0], a = 1, o = function(e) {
 		n[r++] = e;
@@ -10899,44 +10969,44 @@ var Qn = /*#__PURE__*/ Yn(Xn, 9, 0), $n = /*#__PURE__*/ Yn(Xn, 9, 1), er = /*#__
 		c: n.subarray(0, r),
 		n: t
 	};
-}, mr = function(e, t) {
+}, gr = function(e, t) {
 	for (var n = 0, r = 0; r < t.length; ++r) n += e[r] * t[r];
 	return n;
-}, hr = function(e, t, n) {
-	var r = n.length, i = ar(t + 2);
+}, _r = function(e, t, n) {
+	var r = n.length, i = sr(t + 2);
 	e[i] = r & 255, e[i + 1] = r >> 8, e[i + 2] = e[i] ^ 255, e[i + 3] = e[i + 1] ^ 255;
 	for (var a = 0; a < r; ++a) e[i + a + 4] = n[a];
 	return (i + 4 + r) * 8;
-}, gr = function(e, t, n, r, i, a, o, s, c, l, u) {
-	lr(t, u++, n), ++i[256];
-	for (var d = dr(i, 15), f = d.t, p = d.l, m = dr(a, 15), h = m.t, g = m.l, ee = pr(f), _ = ee.c, v = ee.n, y = pr(h), b = y.c, x = y.n, S = new Y(19), C = 0; C < _.length; ++C) ++S[_[C] & 31];
-	for (var C = 0; C < b.length; ++C) ++S[b[C] & 31];
-	for (var w = dr(S, 7), T = w.t, E = w.l, D = 19; D > 4 && !T[zn[D - 1]]; --D);
-	var O = l + 5 << 3, k = mr(i, Xn) + mr(a, Zn) + o, A = mr(i, f) + mr(a, h) + o + 14 + 3 * D + mr(S, T) + 2 * S[16] + 3 * S[17] + 7 * S[18];
-	if (c >= 0 && O <= k && O <= A) return hr(t, u, e.subarray(c, c + l));
-	var j, M, N, P;
-	if (lr(t, u, 1 + (A < k)), u += 2, A < k) {
-		j = Yn(f, p, 0), M = f, N = Yn(h, g, 0), P = h;
-		var te = Yn(T, E, 0);
-		lr(t, u, v - 257), lr(t, u + 5, x - 1), lr(t, u + 10, D - 4), u += 14;
-		for (var C = 0; C < D; ++C) lr(t, u + 3 * C, T[zn[C]]);
-		u += 3 * D;
-		for (var F = [_, b], ne = 0; ne < 2; ++ne) for (var I = F[ne], C = 0; C < I.length; ++C) {
-			var L = I[C] & 31;
-			lr(t, u, te[L]), u += T[L], L > 15 && (lr(t, u, I[C] >> 5 & 127), u += I[C] >> 12);
+}, vr = function(e, t, n, r, i, a, o, s, c, l, u) {
+	dr(t, u++, n), ++i[256];
+	for (var d = pr(i, 15), f = d.t, p = d.l, m = pr(a, 15), h = m.t, g = m.l, ee = hr(f), _ = ee.c, v = ee.n, y = hr(h), b = y.c, te = y.n, x = new Y(19), S = 0; S < _.length; ++S) ++x[_[S] & 31];
+	for (var S = 0; S < b.length; ++S) ++x[b[S] & 31];
+	for (var C = pr(x, 7), w = C.t, T = C.l, E = 19; E > 4 && !w[Vn[E - 1]]; --E);
+	var D = l + 5 << 3, O = gr(i, Qn) + gr(a, $n) + o, k = gr(i, f) + gr(a, h) + o + 14 + 3 * E + gr(x, w) + 2 * x[16] + 3 * x[17] + 7 * x[18];
+	if (c >= 0 && D <= O && D <= k) return _r(t, u, e.subarray(c, c + l));
+	var A, j, M, N;
+	if (dr(t, u, 1 + (k < O)), u += 2, k < O) {
+		A = Zn(f, p, 0), j = f, M = Zn(h, g, 0), N = h;
+		var ne = Zn(w, T, 0);
+		dr(t, u, v - 257), dr(t, u + 5, te - 1), dr(t, u + 10, E - 4), u += 14;
+		for (var S = 0; S < E; ++S) dr(t, u + 3 * S, w[Vn[S]]);
+		u += 3 * E;
+		for (var P = [_, b], re = 0; re < 2; ++re) for (var F = P[re], S = 0; S < F.length; ++S) {
+			var ie = F[S] & 31;
+			dr(t, u, ne[ie]), u += w[ie], ie > 15 && (dr(t, u, F[S] >> 5 & 127), u += F[S] >> 12);
 		}
-	} else j = Qn, M = Xn, N = er, P = Zn;
-	for (var C = 0; C < s; ++C) {
-		var R = r[C];
-		if (R > 255) {
-			var L = R >> 18 & 31;
-			ur(t, u, j[L + 257]), u += M[L + 257], L > 7 && (lr(t, u, R >> 23 & 31), u += Ln[L]);
-			var re = R & 31;
-			ur(t, u, N[re]), u += P[re], re > 3 && (ur(t, u, R >> 5 & 8191), u += Rn[re]);
-		} else ur(t, u, j[R]), u += M[R];
+	} else A = er, j = Qn, M = nr, N = $n;
+	for (var S = 0; S < s; ++S) {
+		var I = r[S];
+		if (I > 255) {
+			var ie = I >> 18 & 31;
+			fr(t, u, A[ie + 257]), u += j[ie + 257], ie > 7 && (dr(t, u, I >> 23 & 31), u += zn[ie]);
+			var ae = I & 31;
+			fr(t, u, M[ae]), u += N[ae], ae > 3 && (fr(t, u, I >> 5 & 8191), u += Bn[ae]);
+		} else fr(t, u, A[I]), u += j[I];
 	}
-	return ur(t, u, j[256]), u + M[256];
-}, _r = /*#__PURE__*/ new In([
+	return fr(t, u, A[256]), u + j[256];
+}, yr = /*#__PURE__*/ new Rn([
 	65540,
 	131080,
 	131088,
@@ -10946,93 +11016,93 @@ var Qn = /*#__PURE__*/ Yn(Xn, 9, 0), $n = /*#__PURE__*/ Yn(Xn, 9, 1), er = /*#__
 	1048832,
 	2114560,
 	2117632
-]), vr = /*#__PURE__*/ new J(0), yr = function(e, t, n, r, i, a) {
+]), br = /*#__PURE__*/ new J(0), xr = function(e, t, n, r, i, a) {
 	var o = a.z || e.length, s = new J(r + o + 5 * (1 + Math.ceil(o / 7e3)) + i), c = s.subarray(r, s.length - i), l = a.l, u = (a.r || 0) & 7;
 	if (t) {
 		u && (c[0] = a.r >> 3);
-		for (var d = _r[t - 1], f = d >> 13, p = d & 8191, m = (1 << n) - 1, h = a.p || new Y(32768), g = a.h || new Y(m + 1), ee = Math.ceil(n / 3), _ = 2 * ee, v = function(t) {
+		for (var d = yr[t - 1], f = d >> 13, p = d & 8191, m = (1 << n) - 1, h = a.p || new Y(32768), g = a.h || new Y(m + 1), ee = Math.ceil(n / 3), _ = 2 * ee, v = function(t) {
 			return (e[t] ^ e[t + 1] << ee ^ e[t + 2] << _) & m;
-		}, y = new In(25e3), b = new Y(288), x = new Y(32), S = 0, C = 0, w = a.i || 0, T = 0, E = a.w || 0, D = 0; w + 2 < o; ++w) {
-			var O = v(w), k = w & 32767, A = g[O];
-			if (h[k] = A, g[O] = k, E <= w) {
-				var j = o - w;
-				if ((S > 7e3 || T > 24576) && (j > 423 || !l)) {
-					u = gr(e, c, 0, y, b, x, C, T, D, w - D, u), T = S = C = 0, D = w;
-					for (var M = 0; M < 286; ++M) b[M] = 0;
-					for (var M = 0; M < 30; ++M) x[M] = 0;
+		}, y = new Rn(25e3), b = new Y(288), te = new Y(32), x = 0, S = 0, C = a.i || 0, w = 0, T = a.w || 0, E = 0; C + 2 < o; ++C) {
+			var D = v(C), O = C & 32767, k = g[D];
+			if (h[O] = k, g[D] = O, T <= C) {
+				var A = o - C;
+				if ((x > 7e3 || w > 24576) && (A > 423 || !l)) {
+					u = vr(e, c, 0, y, b, te, S, w, E, C - E, u), w = x = S = 0, E = C;
+					for (var j = 0; j < 286; ++j) b[j] = 0;
+					for (var j = 0; j < 30; ++j) te[j] = 0;
 				}
-				var N = 2, P = 0, te = p, F = k - A & 32767;
-				if (j > 2 && O == v(w - F)) for (var ne = Math.min(f, j) - 1, I = Math.min(32767, w), L = Math.min(258, j); F <= I && --te && k != A;) {
-					if (e[w + N] == e[w + N - F]) {
-						for (var R = 0; R < L && e[w + R] == e[w + R - F]; ++R);
-						if (R > N) {
-							if (N = R, P = F, R > ne) break;
-							for (var re = Math.min(F, R - 2), ie = 0, M = 0; M < re; ++M) {
-								var ae = w - F + M & 32767, oe = ae - h[ae] & 32767;
-								oe > ie && (ie = oe, A = ae);
+				var M = 2, N = 0, ne = p, P = O - k & 32767;
+				if (A > 2 && D == v(C - P)) for (var re = Math.min(f, A) - 1, F = Math.min(32767, C), ie = Math.min(258, A); P <= F && --ne && O != k;) {
+					if (e[C + M] == e[C + M - P]) {
+						for (var I = 0; I < ie && e[C + I] == e[C + I - P]; ++I);
+						if (I > M) {
+							if (M = I, N = P, I > re) break;
+							for (var ae = Math.min(P, I - 2), oe = 0, j = 0; j < ae; ++j) {
+								var se = C - P + j & 32767, ce = se - h[se] & 32767;
+								ce > oe && (oe = ce, k = se);
 							}
 						}
 					}
-					k = A, A = h[k], F += k - A & 32767;
+					O = k, k = h[O], P += O - k & 32767;
 				}
-				if (P) {
-					y[T++] = 268435456 | Un[N] << 18 | Kn[P];
-					var z = Un[N] & 31, se = Kn[P] & 31;
-					C += Ln[z] + Rn[se], ++b[257 + z], ++x[se], E = w + N, ++S;
-				} else y[T++] = e[w], ++b[e[w]];
+				if (N) {
+					y[w++] = 268435456 | Gn[M] << 18 | Jn[N];
+					var L = Gn[M] & 31, le = Jn[N] & 31;
+					S += zn[L] + Bn[le], ++b[257 + L], ++te[le], T = C + M, ++x;
+				} else y[w++] = e[C], ++b[e[C]];
 			}
 		}
-		for (w = Math.max(w, E); w < o; ++w) y[T++] = e[w], ++b[e[w]];
-		u = gr(e, c, l, y, b, x, C, T, D, w - D, u), l || (a.r = u & 7 | c[u / 8 | 0] << 3, u -= 7, a.h = g, a.p = h, a.i = w, a.w = E);
+		for (C = Math.max(C, T); C < o; ++C) y[w++] = e[C], ++b[e[C]];
+		u = vr(e, c, l, y, b, te, S, w, E, C - E, u), l || (a.r = u & 7 | c[u / 8 | 0] << 3, u -= 7, a.h = g, a.p = h, a.i = C, a.w = T);
 	} else {
-		for (var w = a.w || 0; w < o + l; w += 65535) {
-			var B = w + 65535;
-			B >= o && (c[u / 8 | 0] = l, B = o), u = hr(c, u + 1, e.subarray(w, B));
+		for (var C = a.w || 0; C < o + l; C += 65535) {
+			var R = C + 65535;
+			R >= o && (c[u / 8 | 0] = l, R = o), u = _r(c, u + 1, e.subarray(C, R));
 		}
 		a.i = o;
 	}
-	return or(s, 0, r + ar(u) + i);
-}, br = /*#__PURE__*/ (function() {
+	return cr(s, 0, r + sr(u) + i);
+}, Sr = /*#__PURE__*/ (function() {
 	for (var e = /* @__PURE__ */ new Int32Array(256), t = 0; t < 256; ++t) {
 		for (var n = t, r = 9; --r;) n = (n & 1 && -306674912) ^ n >>> 1;
 		e[t] = n;
 	}
 	return e;
-})(), xr = function() {
+})(), Cr = function() {
 	var e = -1;
 	return {
 		p: function(t) {
-			for (var n = e, r = 0; r < t.length; ++r) n = br[n & 255 ^ t[r]] ^ n >>> 8;
+			for (var n = e, r = 0; r < t.length; ++r) n = Sr[n & 255 ^ t[r]] ^ n >>> 8;
 			e = n;
 		},
 		d: function() {
 			return ~e;
 		}
 	};
-}, Sr = function(e, t, n, r, i) {
+}, wr = function(e, t, n, r, i) {
 	if (!i && (i = { l: 1 }, t.dictionary)) {
 		var a = t.dictionary.subarray(-32768), o = new J(a.length + e.length);
 		o.set(a), o.set(e, a.length), e = o, i.w = a.length;
 	}
-	return yr(e, t.level == null ? 6 : t.level, t.mem == null ? i.l ? Math.ceil(Math.max(8, Math.min(13, Math.log(e.length))) * 1.5) : 20 : 12 + t.mem, n, r, i);
-}, Cr = function(e, t) {
+	return xr(e, t.level == null ? 6 : t.level, t.mem == null ? i.l ? Math.ceil(Math.max(8, Math.min(13, Math.log(e.length))) * 1.5) : 20 : 12 + t.mem, n, r, i);
+}, Tr = function(e, t) {
 	var n = {};
 	for (var r in e) n[r] = e[r];
 	for (var r in t) n[r] = t[r];
 	return n;
-}, wr = function(e, t) {
-	return e[t] | e[t + 1] << 8;
-}, Tr = function(e, t) {
-	return (e[t] | e[t + 1] << 8 | e[t + 2] << 16 | e[t + 3] << 24) >>> 0;
 }, Er = function(e, t) {
-	return Tr(e, t) + Tr(e, t + 4) * 4294967296;
+	return e[t] | e[t + 1] << 8;
+}, Dr = function(e, t) {
+	return (e[t] | e[t + 1] << 8 | e[t + 2] << 16 | e[t + 3] << 24) >>> 0;
+}, Or = function(e, t) {
+	return Dr(e, t) + Dr(e, t + 4) * 4294967296;
 }, Q = function(e, t, n) {
 	for (; n; ++t) e[t] = n, n >>>= 8;
 };
-function Dr(e, t) {
-	return Sr(e, t || {}, 0, 0);
+function kr(e, t) {
+	return wr(e, t || {}, 0, 0);
 }
-var Or = /* @__PURE__ */ function() {
+var Ar = /* @__PURE__ */ function() {
 	function e(e, t) {
 		typeof e == "function" && (t = e, e = {}), this.ondata = t;
 		var n = e && e.dictionary && e.dictionary.subarray(-32768);
@@ -11049,36 +11119,36 @@ var Or = /* @__PURE__ */ function() {
 		}
 	}, e.prototype.c = function(e) {
 		this.s.i = +(this.d = e || !1);
-		var t = this.s.b, n = cr(this.p, this.s, this.o);
-		this.ondata(or(n, t, this.s.b), this.d), this.o = or(n, this.s.b - 32768), this.s.b = this.o.length, this.p = or(this.p, this.s.p / 8 | 0), this.s.p &= 7;
+		var t = this.s.b, n = ur(this.p, this.s, this.o);
+		this.ondata(cr(n, t, this.s.b), this.d), this.o = cr(n, this.s.b - 32768), this.s.b = this.o.length, this.p = cr(this.p, this.s.p / 8 | 0), this.s.p &= 7;
 	}, e.prototype.push = function(e, t) {
 		this.e(e), this.c(t);
 	}, e;
-}(), kr = function(e, t, n, r) {
+}(), jr = function(e, t, n, r) {
 	for (var i in e) {
 		var a = e[i], o = t + i, s = r;
-		Array.isArray(a) && (s = Cr(r, a[1]), a = a[0]), ArrayBuffer.isView(a) ? n[o] = [a, s] : (n[o += "/"] = [new J(0), s], kr(a, o, n, r));
+		Array.isArray(a) && (s = Tr(r, a[1]), a = a[0]), ArrayBuffer.isView(a) ? n[o] = [a, s] : (n[o += "/"] = [new J(0), s], jr(a, o, n, r));
 	}
-}, Ar = typeof TextEncoder < "u" && /*#__PURE__*/ new TextEncoder(), jr = typeof TextDecoder < "u" && /*#__PURE__*/ new TextDecoder();
+}, Mr = typeof TextEncoder < "u" && /*#__PURE__*/ new TextEncoder(), Nr = typeof TextDecoder < "u" && /*#__PURE__*/ new TextDecoder();
 try {
-	jr.decode(vr, { stream: !0 });
+	Nr.decode(br, { stream: !0 });
 } catch {}
-var Mr = function(e) {
+var Pr = function(e) {
 	for (var t = "", n = 0;;) {
 		var r = e[n++], i = (r > 127) + (r > 223) + (r > 239);
 		if (n + i > e.length) return {
 			s: t,
-			r: or(e, n - 1)
+			r: cr(e, n - 1)
 		};
 		i ? i == 3 ? (r = ((r & 15) << 18 | (e[n++] & 63) << 12 | (e[n++] & 63) << 6 | e[n++] & 63) - 65536, t += String.fromCharCode(55296 | r >> 10, 56320 | r & 1023)) : i & 1 ? t += String.fromCharCode((r & 31) << 6 | e[n++] & 63) : t += String.fromCharCode((r & 15) << 12 | (e[n++] & 63) << 6 | e[n++] & 63) : t += String.fromCharCode(r);
 	}
 };
-function Nr(e, t) {
+function Fr(e, t) {
 	if (t) {
 		for (var n = new J(e.length), r = 0; r < e.length; ++r) n[r] = e.charCodeAt(r);
 		return n;
 	}
-	if (Ar) return Ar.encode(e);
+	if (Mr) return Mr.encode(e);
 	for (var i = e.length, a = new J(e.length + (e.length >> 1)), o = 0, s = function(e) {
 		a[o++] = e;
 	}, r = 0; r < i; ++r) {
@@ -11089,24 +11159,24 @@ function Nr(e, t) {
 		var l = e.charCodeAt(r);
 		l < 128 || t ? s(l) : l < 2048 ? (s(192 | l >> 6), s(128 | l & 63)) : l > 55295 && l < 57344 ? (l = 65536 + (l & 1047552) | e.charCodeAt(++r) & 1023, s(240 | l >> 18), s(128 | l >> 12 & 63), s(128 | l >> 6 & 63), s(128 | l & 63)) : (s(224 | l >> 12), s(128 | l >> 6 & 63), s(128 | l & 63));
 	}
-	return or(a, 0, o);
+	return cr(a, 0, o);
 }
-function Pr(e, t) {
+function Ir(e, t) {
 	if (t) {
 		for (var n = "", r = 0; r < e.length; r += 16384) n += String.fromCharCode.apply(null, e.subarray(r, r + 16384));
 		return n;
 	}
-	if (jr) return jr.decode(e);
-	var i = Mr(e), a = i.s, n = i.r;
+	if (Nr) return Nr.decode(e);
+	var i = Pr(e), a = i.s, n = i.r;
 	return n.length && Z(8), a;
 }
-var Fr = function(e, t, n, r, i, a, o) {
+var Lr = function(e, t, n, r, i, a, o) {
 	var s = i == 4294967295, c = a == 4294967295, l = o == 4294967295, u = t + n, d = s + c + l;
 	if (r && d) {
-		for (; t + 4 < u; t += 4 + wr(e, t + 2)) if (wr(e, t) == 1) return [
-			s ? Er(e, t + 4 + 8 * c) : i,
-			c ? Er(e, t + 4) : a,
-			l ? Er(e, t + 4 + 8 * (c + s)) : o,
+		for (; t + 4 < u; t += 4 + Er(e, t + 2)) if (Er(e, t) == 1) return [
+			s ? Or(e, t + 4 + 8 * c) : i,
+			c ? Or(e, t + 4) : a,
+			l ? Or(e, t + 4 + 8 * (c + s)) : o,
 			1
 		];
 		r < 2 && Z(13);
@@ -11117,15 +11187,15 @@ var Fr = function(e, t, n, r, i, a, o) {
 		o,
 		0
 	];
-}, Ir = function(e) {
+}, Rr = function(e) {
 	var t = 0;
 	if (e) for (var n in e) {
 		var r = e[n].length;
 		r > 65535 && Z(9), t += r + 4;
 	}
 	return t;
-}, Lr = function(e, t, n, r, i, a, o, s) {
-	var c = r.length, l = n.extra, u = s && s.length, d = Ir(l);
+}, zr = function(e, t, n, r, i, a, o, s) {
+	var c = r.length, l = n.extra, u = s && s.length, d = Rr(l);
 	Q(e, t, o == null ? 67324752 : 33639248), t += 4, o != null && (e[t++] = 20, e[t++] = n.os), e[t] = 20, t += 2, e[t++] = n.flag << 1 | (a < 0 && 8), e[t++] = i && 8, e[t++] = n.compression & 255, e[t++] = n.compression >> 8;
 	var f = new Date(n.mtime == null ? Date.now() : n.mtime), p = f.getFullYear() - 1980;
 	if ((p < 0 || p > 119) && Z(10), Q(e, t, p << 25 | f.getMonth() + 1 << 21 | f.getDate() << 16 | f.getHours() << 11 | f.getMinutes() << 5 | f.getSeconds() >> 1), t += 4, a != -1 && (Q(e, t, n.crc), Q(e, t + 4, a < 0 ? -a - 2 : a), Q(e, t + 8, n.size)), Q(e, t + 12, c), Q(e, t + 14, d), t += 16, o != null && (Q(e, t, u), Q(e, t + 6, n.attrs), Q(e, t + 10, o), t += 14), e.set(r, t), t += c, d) for (var m in l) {
@@ -11133,19 +11203,19 @@ var Fr = function(e, t, n, r, i, a, o) {
 		Q(e, t, +m), Q(e, t + 2, g), e.set(h, t + 4), t += 4 + g;
 	}
 	return u && (e.set(s, t), t += u), t;
-}, Rr = function(e, t, n, r, i) {
+}, Br = function(e, t, n, r, i) {
 	Q(e, t, 101010256), Q(e, t + 8, n), Q(e, t + 10, n), Q(e, t + 12, r), Q(e, t + 16, i);
 };
-function zr(e, t) {
+function Vr(e, t) {
 	t ||= {};
 	var n = {}, r = [];
-	kr(e, "", n, t);
+	jr(e, "", n, t);
 	var i = 0, a = 0;
 	for (var o in n) {
-		var s = n[o], c = s[0], l = s[1], u = l.level == 0 ? 0 : 8, d = Nr(o), f = d.length, p = l.comment, m = p && Nr(p), h = m && m.length, g = Ir(l.extra);
+		var s = n[o], c = s[0], l = s[1], u = l.level == 0 ? 0 : 8, d = Fr(o), f = d.length, p = l.comment, m = p && Fr(p), h = m && m.length, g = Rr(l.extra);
 		f > 65535 && Z(11);
-		var ee = u ? Dr(c, l) : c, _ = ee.length, v = xr();
-		v.p(c), r.push(Cr(l, {
+		var ee = u ? kr(c, l) : c, _ = ee.length, v = Cr();
+		v.p(c), r.push(Tr(l, {
 			size: c.length,
 			crc: v.d(),
 			c: ee,
@@ -11156,23 +11226,23 @@ function zr(e, t) {
 			compression: u
 		})), i += 30 + f + g + _, a += 76 + 2 * (f + g) + (h || 0) + _;
 	}
-	for (var y = new J(a + 22), b = i, x = a - i, S = 0; S < r.length; ++S) {
-		var d = r[S];
-		Lr(y, d.o, d, d.f, d.u, d.c.length);
-		var C = 30 + d.f.length + Ir(d.extra);
-		y.set(d.c, d.o + C), Lr(y, i, d, d.f, d.u, d.c.length, d.o, d.m), i += 16 + C + (d.m ? d.m.length : 0);
+	for (var y = new J(a + 22), b = i, te = a - i, x = 0; x < r.length; ++x) {
+		var d = r[x];
+		zr(y, d.o, d, d.f, d.u, d.c.length);
+		var S = 30 + d.f.length + Rr(d.extra);
+		y.set(d.c, d.o + S), zr(y, i, d, d.f, d.u, d.c.length, d.o, d.m), i += 16 + S + (d.m ? d.m.length : 0);
 	}
-	return Rr(y, i, r.length, x, b), y;
+	return Br(y, i, r.length, te, b), y;
 }
-var Br = /* @__PURE__ */ function() {
+var Hr = /* @__PURE__ */ function() {
 	function e() {}
 	return e.prototype.push = function(e, t) {
 		this.ondata(null, e, t);
 	}, e.compression = 0, e;
-}(), Vr = /* @__PURE__ */ function() {
+}(), Ur = /* @__PURE__ */ function() {
 	function e() {
 		var e = this;
-		this.i = new Or(function(t, n) {
+		this.i = new Ar(function(t, n) {
 			e.ondata(null, t, n);
 		});
 	}
@@ -11183,9 +11253,9 @@ var Br = /* @__PURE__ */ function() {
 			this.ondata(e, null, t);
 		}
 	}, e.compression = 8, e;
-}(), Hr = /* @__PURE__ */ function() {
+}(), Wr = /* @__PURE__ */ function() {
 	function e(e) {
-		this.onfile = e, this.k = [], this.o = { 0: Br }, this.p = vr;
+		this.onfile = e, this.k = [], this.o = { 0: Hr }, this.p = br;
 	}
 	return e.prototype.push = function(e, t) {
 		var n = this;
@@ -11196,37 +11266,37 @@ var Br = /* @__PURE__ */ function() {
 			var a = 0, o = 0, s = void 0, c = void 0;
 			this.p.length ? e.length ? (c = new J(this.p.length + e.length), c.set(this.p), c.set(e, this.p.length)) : c = this.p : c = e;
 			for (var l = c.length, u = this.c, d = u && this.d, f = function() {
-				var e = Tr(c, o);
+				var e = Dr(c, o);
 				if (e == 67324752) {
 					a = 1, s = o, p.d = null, p.c = 0;
-					var t = wr(c, o + 6), r = wr(c, o + 8), i = t & 2048, d = t & 8, f = wr(c, o + 26), m = wr(c, o + 28);
+					var t = Er(c, o + 6), r = Er(c, o + 8), i = t & 2048, d = t & 8, f = Er(c, o + 26), m = Er(c, o + 28);
 					if (l > o + 30 + f + m) {
 						var h = [];
 						p.k.unshift(h), a = 2;
-						var g = Tr(c, o + 18), ee = Tr(c, o + 22), _ = Pr(c.subarray(o + 30, o += 30 + f), !i), v = Fr(c, o, m, 2, g, ee, 0), y = v[0], b = v[1], x = v[3];
-						d && (y = -1 - x), o += m, p.c = y;
-						var S, C = {
+						var g = Dr(c, o + 18), ee = Dr(c, o + 22), _ = Ir(c.subarray(o + 30, o += 30 + f), !i), v = Lr(c, o, m, 2, g, ee, 0), y = v[0], b = v[1], te = v[3];
+						d && (y = -1 - te), o += m, p.c = y;
+						var x, S = {
 							name: _,
 							compression: r,
 							start: function() {
-								if (C.ondata || Z(5), !y) C.ondata(null, vr, !0);
+								if (S.ondata || Z(5), !y) S.ondata(null, br, !0);
 								else {
 									var e = n.o[r];
-									e || C.ondata(Z(14, "unknown compression type " + r, 1), null, !1), S = y < 0 ? new e(_) : new e(_, y, b), S.ondata = function(e, t, n) {
-										C.ondata(e, t, n);
+									e || S.ondata(Z(14, "unknown compression type " + r, 1), null, !1), x = y < 0 ? new e(_) : new e(_, y, b), x.ondata = function(e, t, n) {
+										S.ondata(e, t, n);
 									};
 									for (var t = 0, i = h; t < i.length; t++) {
 										var a = i[t];
-										S.push(a, !1);
+										x.push(a, !1);
 									}
-									n.k[0] == h && n.c ? n.d = S : S.push(vr, !0);
+									n.k[0] == h && n.c ? n.d = x : x.push(br, !0);
 								}
 							},
 							terminate: function() {
-								S && S.terminate && S.terminate();
+								x && x.terminate && x.terminate();
 							}
 						};
-						y >= 0 && (C.size = y, C.originalSize = b), p.onfile(C);
+						y >= 0 && (S.size = y, S.originalSize = b), p.onfile(S);
 					}
 					return "break";
 				}
@@ -11235,8 +11305,8 @@ var Br = /* @__PURE__ */ function() {
 					if (e == 33639248) return s = o -= 4, a = 3, p.c = 0, "break";
 				}
 			}, p = this; o < l - 4 && f() !== "break"; ++o);
-			if (this.p = vr, u < 0) {
-				var m = a ? c.subarray(0, s - 12 - (u == -2 && 8) - (Tr(c, s - 16) == 134695760 && 4)) : c.subarray(0, o);
+			if (this.p = br, u < 0) {
+				var m = a ? c.subarray(0, s - 12 - (u == -2 && 8) - (Dr(c, s - 16) == 134695760 && 4)) : c.subarray(0, o);
 				d ? d.push(m, !!a) : this.k[+(a == 2)].push(m);
 			}
 			if (a & 2) return this.push(c.subarray(o), t);
@@ -11247,16 +11317,16 @@ var Br = /* @__PURE__ */ function() {
 		this.o[e.compression] = e;
 	}, e;
 }();
-function Ur(e, t, n) {
+function Gr(e, t, n) {
 	let r = URL.createObjectURL(new Blob([e], { type: n })), i = document.createElement("a");
 	i.href = r, i.download = t, i.click(), setTimeout(() => URL.revokeObjectURL(r), 1e3);
 }
-function Wr(e) {
-	return zr(Object.fromEntries(Object.entries(e).map(([e, t]) => [e, [Nr(t), { mtime: /* @__PURE__ */ new Date("2000-01-01T00:00:00Z") }]])), { level: 6 });
+function Kr(e) {
+	return Vr(Object.fromEntries(Object.entries(e).map(([e, t]) => [e, [Fr(t), { mtime: /* @__PURE__ */ new Date("2000-01-01T00:00:00Z") }]])), { level: 6 });
 }
-function Gr(e) {
+function qr(e) {
 	if (e.byteLength > 20971520) throw Error("invalid_file");
-	let t = /* @__PURE__ */ new Set(["metadata.json", ...Je.map((e) => `${e}.csv`)]), n = {}, r = 0, i, a = new Hr((e) => {
+	let t = /* @__PURE__ */ new Set(["metadata.json", ...Xe.map((e) => `${e}.csv`)]), n = {}, r = 0, i, a = new Wr((e) => {
 		if (!t.has(e.name) || e.name in n || (e.originalSize ?? 0) > 20971520) {
 			i = /* @__PURE__ */ Error("invalid_file"), e.terminate();
 			return;
@@ -11269,11 +11339,11 @@ function Gr(e) {
 			else if (a.push(o), s) {
 				let t = new Uint8Array(a.reduce((e, t) => e + t.byteLength, 0)), r = 0;
 				for (let e of a) t.set(e, r), r += e.byteLength;
-				n[e.name] = Pr(t);
+				n[e.name] = Ir(t);
 			}
 		}, e.start();
 	});
-	if (a.register(Vr), a.push(e, !0), i) throw Error("invalid_file");
+	if (a.register(Ur), a.push(e, !0), i) throw Error("invalid_file");
 	if (Object.keys(n).length === t.size) return n;
 	let o = JSON.parse(n["metadata.json"] ?? "null"), s = {
 		"seed_lots.csv": 4,
@@ -11285,7 +11355,7 @@ function Gr(e) {
 	return n;
 }
 // src/panel.ts
-var Kr = [
+var Jr = [
 	"overview",
 	"calendar",
 	"bedplan",
@@ -11297,7 +11367,7 @@ var Kr = [
 	"neighbors",
 	"seeds",
 	"settings"
-], qr = [
+], Yr = [
 	"indoors",
 	"direct",
 	"prick_out",
@@ -11307,7 +11377,7 @@ var Kr = [
 	"prune",
 	"harvest",
 	"other"
-], Jr = {
+], Xr = {
 	temperature: "M9 14V5a3 3 0 0 1 6 0v9a5 5 0 1 1-6 0M12 8v10",
 	clock: "M12 8v4l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0",
 	ruler: "M3 7l4-4 14 14-4 4zM7 7l2-2M10 10l2-2M13 13l2-2",
@@ -11333,18 +11403,18 @@ var Kr = [
 	check: "M4 12l5 5L20 6"
 };
 function $(e) {
-	return se`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d=${Jr[e] ?? Jr.plants}></path></svg>`;
+	return le`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d=${Xr[e] ?? Xr.plants}></path></svg>`;
 }
-function Yr() {
+function Zr() {
 	try {
 		return localStorage.getItem("garden-planner-language") ?? "";
 	} catch {
 		return "";
 	}
 }
-var Xr = class extends Te {
+var Qr = class extends B {
 	constructor(...e) {
-		super(...e), this.monthlyHidden = null, this.monthlyFilter = "visible", this.monthlySaving = /* @__PURE__ */ new Set(), this.monthlyGeneration = 0, this.personalReminders = null, this.reminderConfirmed = null, this.reminderPending = /* @__PURE__ */ new Map(), this.reminderSaving = !1, this.reminderTasksDirty = !1, this.reminderTaskVersion = 0, this.navigationGeneration = 0, this.reminderQuery = "", this.preferencesGeneration = 0, this.capabilities = null, this.hostSettings = null, this.hostDraftRevision = 0, this.hostDraft = null, this.deliveries = [], this.page = "overview", this.tables = Xe(), this.loaded = !1, this.busy = !1, this.error = "", this.toast = "", this.languagePreference = Yr(), this.query = "", this.category = "", this.method = "", this.sort = "name", this.showArchived = !1, this.calendarMode = "month", this.anchor = "", this.calendarCategories = [], this.calendarActivities = [], this.selected = null, this.editor = null, this.sensorOpen = !1, this.sensorIndex = -1, this.sensorAbove = !1, this.sensorMaxHeight = 240, this.completing = null, this.neighborPlant = "", this.neighborQuery = "", this.neighborEditor = null, this.postponedTask = null, this.postponeDate = "", this.weatherLoading = !1, this.stockPlant = "", this.cultureView = "list", this.gardenCulture = "", this.harvestBy = "plant", this.harvestYear = "", this.harvestPlant = "", this.harvestVariety = "", this.harvestLocation = "", this.imageLoading = !1, this.editorAiLoading = !1, this.imageGeneration = 0, this.matrixQuery = "", this.cultureScope = "current", this.historySuccessOnly = !1, this.layoutNodes = /* @__PURE__ */ new Set(), this.seedSaving = !1, this.seedFailed = !1, this.seedFlight = /* @__PURE__ */ new Map(), this.seedDraft = /* @__PURE__ */ new Map(), this.seedRevisions = /* @__PURE__ */ new Map(), this.seedQuery = "", this.seedFilter = "", this.deleting = null, this.reviewed = null, this.importMode = "merge", this.replaceConfirmed = !1, this.backups = [], this.historyYear = "", this.historyPlant = "", this.boundUser = "", this.connectionGeneration = 0, this.loadGeneration = 0, this.reconnect = () => {
+		super(...e), this.embedded = !1, this.monthlyHidden = null, this.monthlyFilter = "visible", this.monthlySaving = /* @__PURE__ */ new Set(), this.monthlyGeneration = 0, this.personalReminders = null, this.reminderConfirmed = null, this.reminderPending = /* @__PURE__ */ new Map(), this.reminderSaving = !1, this.reminderTasksDirty = !1, this.reminderTaskVersion = 0, this.navigationGeneration = 0, this.reminderQuery = "", this.preferencesGeneration = 0, this.capabilities = null, this.hostSettings = null, this.hostDraftRevision = 0, this.hostDraft = null, this.deliveries = [], this.page = "overview", this.tables = Qe(), this.loaded = !1, this.busy = !1, this.error = "", this.toast = "", this.languagePreference = Zr(), this.query = "", this.category = "", this.method = "", this.sort = "name", this.showArchived = !1, this.calendarMode = "month", this.anchor = "", this.calendarCategories = [], this.calendarActivities = [], this.selected = null, this.editor = null, this.sensorOpen = !1, this.sensorIndex = -1, this.sensorAbove = !1, this.sensorMaxHeight = 240, this.completing = null, this.neighborPlant = "", this.neighborQuery = "", this.neighborEditor = null, this.postponedTask = null, this.postponeDate = "", this.weatherLoading = !1, this.stockPlant = "", this.cultureView = "list", this.gardenCulture = "", this.harvestBy = "plant", this.harvestYear = "", this.harvestPlant = "", this.harvestVariety = "", this.harvestLocation = "", this.imageLoading = !1, this.editorAiLoading = !1, this.imageGeneration = 0, this.matrixQuery = "", this.cultureScope = "current", this.historySuccessOnly = !1, this.layoutNodes = /* @__PURE__ */ new Set(), this.seedSaving = !1, this.seedFailed = !1, this.seedFlight = /* @__PURE__ */ new Map(), this.seedDraft = /* @__PURE__ */ new Map(), this.seedRevisions = /* @__PURE__ */ new Map(), this.seedQuery = "", this.seedFilter = "", this.deleting = null, this.reviewed = null, this.importMode = "merge", this.replaceConfirmed = !1, this.backups = [], this.historyYear = "", this.historyPlant = "", this.boundUser = "", this.connectionGeneration = 0, this.loadGeneration = 0, this.reconnect = () => {
 			this.refresh();
 		}, this.dialogTriggers = /* @__PURE__ */ new Map(), this.rememberTrigger = (e) => {
 			let t = e.composedPath().find((e) => e instanceof HTMLElement && e.matches("button, input, select, a[href]"));
@@ -11383,7 +11453,7 @@ var Xr = class extends Te {
 			let o = Math.max(0, t.top - i - 4), s = Math.max(0, a - t.bottom - 4);
 			this.sensorAbove = s < 240 && o > s, this.sensorMaxHeight = Math.floor(Math.min(240, this.sensorAbove ? o : s));
 		}, this.measureOverviewLayout = () => {
-			let e = this.renderRoot.querySelector(".ha-navigation"), t = this.renderRoot.querySelector("aside"), n = this.renderRoot.querySelector(".stats"), r = e?.getBoundingClientRect().height ?? 56, i = r + (window.matchMedia("(max-width: 760px)").matches ? t?.getBoundingClientRect().height ?? 0 : 0), a = {
+			let e = this.renderRoot.querySelector(".ha-navigation"), t = this.renderRoot.querySelector("aside"), n = this.renderRoot.querySelector(".stats"), r = e?.getBoundingClientRect().height ?? (this.embedded ? 0 : 56), i = r + (window.matchMedia("(max-width: 760px)").matches ? t?.getBoundingClientRect().height ?? 0 : 0), a = {
 				"--gp-header-height": `${r}px`,
 				"--gp-sticky-top": `${i}px`,
 				"--gp-summary-height": `${n?.getBoundingClientRect().height ?? 0}px`
@@ -11392,12 +11462,17 @@ var Xr = class extends Te {
 		};
 	}
 	static {
-		this.styles = Kt;
+		this.styles = Jt;
 	}
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
 			narrow: { type: Boolean },
+			embedded: {
+				type: Boolean,
+				reflect: !0
+			},
+			initialPage: { attribute: !1 },
 			monthlyHidden: { state: !0 },
 			monthlyFilter: { state: !0 },
 			monthlySaving: { state: !0 },
@@ -11467,19 +11542,19 @@ var Xr = class extends Te {
 		};
 	}
 	get language() {
-		return nt(this.languagePreference || this.hass?.locale?.language || this.hass?.language || "de");
+		return it(this.languagePreference || this.hass?.locale?.language || this.hass?.language || "de");
 	}
 	tr(e) {
-		return U(this.language, e);
+		return H(this.language, e);
 	}
 	lab(e) {
-		return qe(this.language, e);
+		return U(this.language, e);
 	}
 	get timeZone() {
 		return this.hass?.config.time_zone || Intl.DateTimeFormat().resolvedOptions().timeZone;
 	}
 	get today() {
-		return it(this.timeZone);
+		return ot(this.timeZone);
 	}
 	get editable() {
 		return this.capabilities?.can_edit ?? this.hass?.user?.is_admin === !0;
@@ -11497,10 +11572,10 @@ var Xr = class extends Te {
 		return Number((this.anchor || this.today).slice(5, 7));
 	}
 	get categories() {
-		return $e(this.tables.plant_categories, this.language).map((e) => e.value);
+		return tt(this.tables.plant_categories, this.language).map((e) => e.value);
 	}
 	categoryLabel(e) {
-		return Qe(e, this.tables.plant_categories, this.language);
+		return et(e, this.tables.plant_categories, this.language);
 	}
 	get categoryPlants() {
 		return this.deleting?.table === "plant_categories" ? this.tables.plants.filter((e) => G(e, "category") === G(this.deleting.record, "category_value")) : [];
@@ -11514,7 +11589,7 @@ var Xr = class extends Te {
 		this.weatherTimer && clearInterval(this.weatherTimer), this.flushReminderChanges(), this.saveSeedInventory(), this.layoutObserver?.disconnect(), this.layoutObserver = void 0, this.layoutNodes.clear(), super.disconnectedCallback(), document.removeEventListener("pointerdown", this.dismissCalendarFilters, !0), document.removeEventListener("keydown", this.closeCalendarFilters, !0), document.removeEventListener("visibilitychange", this.flushHiddenReminders), window.removeEventListener("beforeunload", this.confirmPendingReminders), this.removeEventListener("click", this.rememberTrigger, !0), this.renderRoot.removeEventListener("scroll", this.positionSensorOptions, !0), window.removeEventListener("resize", this.positionSensorOptions), window.visualViewport?.removeEventListener("resize", this.positionSensorOptions), window.visualViewport?.removeEventListener("scroll", this.positionSensorOptions), this.renderRoot.removeEventListener("close", this.restoreDialogFocus, !0), this.api?.close(), this.connectionGeneration++, this.loadGeneration++, this.boundConnection?.removeEventListener?.("ready", this.reconnect), this.unsubscribe?.().catch(() => void 0), this.unsubscribe = void 0, this.boundConnection = void 0, this.toastTimer && clearTimeout(this.toastTimer);
 	}
 	willUpdate(e) {
-		e.has("hass") && this.isConnected && (this.hass?.connection !== this.boundConnection || this.hass?.user?.id !== this.boundUser) ? this.bind() : e.has("hass") && this.hass && this.api?.updateHass(this.hass);
+		e.has("initialPage") && this.embedded && this.initialPage && this.initialPage !== this.page && this.navigate(this.initialPage), e.has("hass") && this.isConnected && (this.hass?.connection !== this.boundConnection || this.hass?.user?.id !== this.boundUser) ? this.bind() : e.has("hass") && this.hass && this.api?.updateHass(this.hass);
 	}
 	updated() {
 		this.observeOverviewLayout(), this.setAttribute("lang", this.language), this.hass?.themes && this.toggleAttribute("dark", this.hass.themes.darkMode), this.syncDialog("detail-dialog", this.selected !== null), this.syncDialog("editor-dialog", this.editor !== null), this.syncDialog("delete-dialog", this.deleting !== null), this.syncDialog("complete-task-dialog", this.completing !== null), this.syncDialog("postpone-dialog", this.postponedTask !== null), this.syncDialog("neighbors-dialog", this.neighborEditor !== null), this.syncDialog("review-dialog", this.reviewed !== null);
@@ -11530,7 +11605,7 @@ var Xr = class extends Te {
 	async bind() {
 		this.flushReminderChanges(), this.saveSeedInventory();
 		let e = ++this.connectionGeneration;
-		if (this.loadGeneration++, this.boundConnection?.removeEventListener?.("ready", this.reconnect), this.unsubscribe?.().catch(() => void 0), this.unsubscribe = void 0, this.api?.close(), this.boundConnection = this.hass?.connection, this.boundUser = this.hass?.user?.id ?? "", this.api = this.hass?.user ? new Yt(this.hass) : void 0, this.renderRoot.querySelector("garden-image-viewer")?.close(), this.tables = Xe(), this.monthlyHidden = null, this.monthlyFilter = "visible", this.monthlySaving = /* @__PURE__ */ new Set(), this.monthlyGeneration++, this.personalReminders = null, this.reminderConfirmed = null, this.reminderPending = /* @__PURE__ */ new Map(), this.reminderFlush = void 0, this.reminderSaving = !1, this.reminderTasksDirty = !1, this.reminderTaskVersion = 0, this.navigationGeneration++, this.preferencesGeneration++, this.capabilities = null, this.hostSettings = null, this.hostDraft = null, this.deliveries = [], this.loaded = !1, this.selected = null, this.editor = null, this.deleting = null, this.completing = null, this.neighborEditor = null, this.neighborPlant = "", this.neighborQuery = "", this.resetSeeds(), this.weather = void 0, this.weatherLoading = !1, this.postponedTask = null, this.stockPlant = "", this.gardenCulture = "", this.cultureView = "list", this.harvestYear = this.harvestPlant = this.harvestVariety = this.harvestLocation = "", this.seedQuery = "", this.seedFilter = "", this.cultureScope = "current", this.historySuccessOnly = !1, this.reviewed = null, this.backups = [], this.lastTrigger = void 0, this.dialogTriggers.clear(), this.error = "", this.toast = "", this.busy = !1, this.toastTimer && clearTimeout(this.toastTimer), this.api && this.boundConnection) {
+		if (this.loadGeneration++, this.boundConnection?.removeEventListener?.("ready", this.reconnect), this.unsubscribe?.().catch(() => void 0), this.unsubscribe = void 0, this.api?.close(), this.boundConnection = this.hass?.connection, this.boundUser = this.hass?.user?.id ?? "", this.api = this.hass?.user ? new Zt(this.hass) : void 0, this.renderRoot.querySelector("garden-image-viewer")?.close(), this.tables = Qe(), this.monthlyHidden = null, this.monthlyFilter = "visible", this.monthlySaving = /* @__PURE__ */ new Set(), this.monthlyGeneration++, this.personalReminders = null, this.reminderConfirmed = null, this.reminderPending = /* @__PURE__ */ new Map(), this.reminderFlush = void 0, this.reminderSaving = !1, this.reminderTasksDirty = !1, this.reminderTaskVersion = 0, this.navigationGeneration++, this.preferencesGeneration++, this.capabilities = null, this.hostSettings = null, this.hostDraft = null, this.deliveries = [], this.loaded = !1, this.selected = null, this.editor = null, this.deleting = null, this.completing = null, this.neighborEditor = null, this.neighborPlant = "", this.neighborQuery = "", this.resetSeeds(), this.weather = void 0, this.weatherLoading = !1, this.postponedTask = null, this.stockPlant = "", this.gardenCulture = "", this.cultureView = "list", this.harvestYear = this.harvestPlant = this.harvestVariety = this.harvestLocation = "", this.seedQuery = "", this.seedFilter = "", this.cultureScope = "current", this.historySuccessOnly = !1, this.reviewed = null, this.backups = [], this.lastTrigger = void 0, this.dialogTriggers.clear(), this.error = "", this.toast = "", this.busy = !1, this.toastTimer && clearTimeout(this.toastTimer), this.api && this.boundConnection) {
 			this.anchor ||= this.today, this.boundConnection.addEventListener?.("ready", this.reconnect);
 			try {
 				let t = await this.api.subscribe(() => {
@@ -11564,7 +11639,7 @@ var Xr = class extends Te {
 			if (e !== this.loadGeneration || !this.isConnected) return;
 			this.tables = t, this.capabilities = n, n.can_edit || (this.neighborEditor = null, this.postponedTask && !this.postponedTask.data.personal_generated && (this.postponedTask = null), this.resetSeeds(), this.completing && !this.completing.data.personal_generated && (this.completing = null)), this.loaded = !0, this.capabilities?.weather && this.loadWeather(), this.error = "", this.page === "overview" && this.loadMonthlyVisibility(), this.page === "reminders" && await this.loadPersonalReminders();
 		} catch (t) {
-			e === this.loadGeneration && (this.error = W(this.language, t), t && typeof t == "object" && "code" in t && t.code === "unauthorized" && (this.renderRoot.querySelector("garden-image-viewer")?.close(), this.api?.clearRecords(), this.tables = Xe(), this.monthlyHidden = null, this.monthlyGeneration++, this.personalReminders = null, this.completing = null, this.neighborEditor = null, this.resetSeeds(), this.preferencesGeneration++, this.capabilities = null, this.selected = null, this.postponedTask = null, this.weather = void 0, this.editor = null, this.loaded = !0));
+			e === this.loadGeneration && (this.error = W(this.language, t), t && typeof t == "object" && "code" in t && t.code === "unauthorized" && (this.renderRoot.querySelector("garden-image-viewer")?.close(), this.api?.clearRecords(), this.tables = Qe(), this.monthlyHidden = null, this.monthlyGeneration++, this.personalReminders = null, this.completing = null, this.neighborEditor = null, this.resetSeeds(), this.preferencesGeneration++, this.capabilities = null, this.selected = null, this.postponedTask = null, this.weather = void 0, this.editor = null, this.loaded = !0));
 		}
 	}
 	announce(e) {
@@ -11612,10 +11687,10 @@ var Xr = class extends Te {
 		return this.tables.growing_windows.filter((t) => G(t, "plant_id") === e).sort((e, t) => this.compareWindows(e, t));
 	}
 	compareWindows(e, t) {
-		return qr.indexOf(G(e, "activity")) - qr.indexOf(G(t, "activity")) || Number(e.data.start_month) - Number(t.data.start_month) || Number(e.data.start_day) - Number(t.data.start_day) || this.nameFor(G(e, "plant_id"), "plants").localeCompare(this.nameFor(G(t, "plant_id"), "plants"), this.language) || e.id.localeCompare(t.id);
+		return Yr.indexOf(G(e, "activity")) - Yr.indexOf(G(t, "activity")) || Number(e.data.start_month) - Number(t.data.start_month) || Number(e.data.start_day) - Number(t.data.start_day) || this.nameFor(G(e, "plant_id"), "plants").localeCompare(this.nameFor(G(t, "plant_id"), "plants"), this.language) || e.id.localeCompare(t.id);
 	}
 	status(e) {
-		return yt(e, this.tables.cultivation_events);
+		return xt(e, this.tables.cultivation_events);
 	}
 	startEditor(e, t, n = {}) {
 		if ([
@@ -11627,14 +11702,14 @@ var Xr = class extends Te {
 		else if (this.imageGeneration++, this.imageLoading = !1, this.editorAiLoading = !1, this.sensorOpen = !1, this.sensorIndex = -1, this.error = "", this.editor = {
 			table: e,
 			record: t,
-			draft: t ? structuredClone(t.data) : Pn(e, this.timeZone, n)
+			draft: t ? structuredClone(t.data) : In(e, this.timeZone, n)
 		}, e === "plant_categories" && t && this.editor && (this.editor.draft.name = this.categoryLabel(G(t, "category_value"))), e === "plants" && !t && this.editor && !n.category && !this.categories.includes(String(this.editor.draft.category)) && (this.editor.draft.category = this.categories[0] || ""), e === "cultivations" && this.editor) {
 			let e = t?.data.snapshot, n = this.tables.plants.find((e) => e.id === this.editor.draft.plant_id);
 			this.editor.draft.frost_sensitive = t?.data.frost_sensitive ?? e?.plant?.frost_sensitive ?? n?.data.frost_sensitive ?? !1;
 		}
 	}
 	fieldList(e) {
-		return Nn(e.table, e.draft, this.tables, this.language, !!e.record);
+		return Fn(e.table, e.draft, this.tables, this.language, !!e.record);
 	}
 	changeField(e, t) {
 		if (!this.editor) return;
@@ -11665,7 +11740,7 @@ var Xr = class extends Te {
 		if (e.preventDefault(), !this.editor || this.busy || this.imageLoading || !e.currentTarget.reportValidity()) return;
 		let t = this.editor, n;
 		try {
-			n = Fn(t.table, t.draft, this.fieldList(t), t.record);
+			n = Ln(t.table, t.draft, this.fieldList(t), t.record);
 		} catch {
 			this.error = this.tr("numberRange");
 			return;
@@ -11714,8 +11789,8 @@ var Xr = class extends Te {
 		this.changeField("sensor_entity_id", e), this.renderRoot.querySelector("#field-sensor_entity_id")?.focus(), this.sensorOpen = !1, this.sensorIndex = -1;
 	}
 	renderSensorField(e) {
-		let t = String(this.editor?.draft.sensor_entity_id ?? ""), n = Tt(this.hass, t), r = this.sensorOpen && this.sensorIndex >= 0 && this.sensorIndex < n.length;
-		return z`<div class="sensor-field">
+		let t = String(this.editor?.draft.sensor_entity_id ?? ""), n = Dt(this.hass, t), r = this.sensorOpen && this.sensorIndex >= 0 && this.sensorIndex < n.length;
+		return L`<div class="sensor-field">
       <label id="field-sensor_entity_id-label" for="field-sensor_entity_id"
         >${this.tr(e.key)}</label
       >
@@ -11735,7 +11810,7 @@ var Xr = class extends Te {
           aria-labelledby="field-sensor_entity_id-label"
           aria-controls="temperature-sensor-options"
           aria-expanded=${String(this.sensorOpen)}
-          aria-activedescendant=${r ? `temperature-sensor-option-${this.sensorIndex}` : V}
+          aria-activedescendant=${r ? `temperature-sensor-option-${this.sensorIndex}` : z}
           autocomplete="off"
           .value=${t}
           ?disabled=${this.busy || e.disabled}
@@ -11756,7 +11831,7 @@ var Xr = class extends Te {
           style=${`--sensor-max-height:${this.sensorMaxHeight}px`}
           ?hidden=${!this.sensorOpen}
         >
-          ${n.map((e, t) => z`<button
+          ${n.map((e, t) => L`<button
                 type="button"
                 role="option"
                 tabindex="-1"
@@ -11767,14 +11842,14 @@ var Xr = class extends Te {
               >
                 <strong>${e.name}</strong><small>${e.id}</small>
               </button>`)}
-          ${n.length ? V : z`<div class="sensor-empty" role="option" aria-disabled="true">${this.tr("noSensors")}</div>`}
+          ${n.length ? z : L`<div class="sensor-empty" role="option" aria-disabled="true">${this.tr("noSensors")}</div>`}
         </div>
       </div>
     </div>`;
 	}
 	renderField(e) {
 		if (e.key === "sensor_entity_id") return this.renderSensorField(e);
-		if (e.type === "checkbox") return z`<label class="check"
+		if (e.type === "checkbox") return L`<label class="check"
         ><input
           type="checkbox"
           .checked=${this.editor?.draft[e.key] === !0}
@@ -11783,14 +11858,14 @@ var Xr = class extends Te {
         />${this.tr(e.label ?? e.key)}</label
       >`;
 		let t = this.editor.draft[e.key], n = (t) => this.changeField(e.key, t.target.value), r = `field-${e.key}`;
-		return z`<label
+		return L`<label
       class=${[e.type === "textarea" || e.wide ? "wide" : "", e.rowStart ? "row-start" : ""].filter(Boolean).join(" ")}
       for=${r}
     >
       <span id=${`${r}-label`}
         >${this.tr(e.label ?? e.key)}${e.required ? " *" : ""}</span
       >
-      ${e.type === "select" ? z`<select
+      ${e.type === "select" ? L`<select
               id=${r}
               aria-labelledby=${`${r}-label`}
               name=${e.key}
@@ -11798,7 +11873,7 @@ var Xr = class extends Te {
               ?disabled=${e.disabled || this.busy}
               @change=${n}
             >
-              ${H(z`
+              ${V(L`
                   <option
                     value=""
                     ?disabled=${e.required}
@@ -11806,9 +11881,9 @@ var Xr = class extends Te {
                   >
                     ${this.tr("optional")}
                   </option>
-                  ${e.options?.map((e) => z`<option value=${e.value} .selected=${String(t ?? "") === e.value}>${e.label}</option>`)}
+                  ${e.options?.map((e) => L`<option value=${e.value} .selected=${String(t ?? "") === e.value}>${e.label}</option>`)}
                 `, this.language)}
-            </select>` : e.type === "textarea" ? z`<textarea
+            </select>` : e.type === "textarea" ? L`<textarea
                 id=${r}
                 aria-labelledby=${`${r}-label`}
                 name=${e.key}
@@ -11816,7 +11891,7 @@ var Xr = class extends Te {
                 ?disabled=${this.busy}
                 maxlength="20000"
                 @input=${n}
-              ></textarea>` : z`<input
+              ></textarea>` : L`<input
                 id=${r}
                 aria-labelledby=${`${r}-label`}
                 name=${e.key}
@@ -11824,8 +11899,8 @@ var Xr = class extends Te {
                 .value=${String(t ?? "")}
                 ?required=${e.required}
                 ?disabled=${e.disabled || this.busy}
-                min=${e.min ?? V}
-                max=${e.max ?? V}
+                min=${e.min ?? z}
+                max=${e.max ?? z}
                 step=${e.step ?? "any"}
                 maxlength="20000"
                 @input=${n}
@@ -11838,7 +11913,7 @@ var Xr = class extends Te {
 		let r = ++this.imageGeneration, i = this.connectionGeneration;
 		this.imageLoading = !0, this.error = "";
 		try {
-			let e = await Xt(n, ["plants", "varieties"].includes(this.editor.table) ? "photo" : "preview");
+			let e = await Qt(n, ["plants", "varieties"].includes(this.editor.table) ? "photo" : "preview");
 			r === this.imageGeneration && i === this.connectionGeneration && this.editor && this.editable && this.changeField("image_data", e);
 		} catch {
 			r === this.imageGeneration && i === this.connectionGeneration && this.editor && (this.error = this.tr("imageInvalid"));
@@ -11878,7 +11953,7 @@ var Xr = class extends Te {
 			let n = this.cultureImageSource(e);
 			if (n && n.table !== "cultivations") return this.plantImage(n.record, t, n.table);
 		}
-		if (e.image_present) return z`<garden-journal-photo
+		if (e.image_present) return L`<garden-journal-photo
         class=${t}
         .api=${this.api}
         .record=${e}
@@ -11886,14 +11961,14 @@ var Xr = class extends Te {
         .language=${this.language}
       ></garden-journal-photo>`;
 		let r = G(e, "image_data");
-		return r.startsWith("data:image/png;base64,") ? z`<img
+		return r.startsWith("data:image/png;base64,") ? L`<img
           role="button"
           tabindex="0"
           class=${t}
           src=${r}
           alt=${G(e, "name") || G(e, "title") || this.tr("imagePreview")}
           loading="lazy"
-        />` : z`<span class=${`${t} photo-placeholder`} aria-hidden="true"
+        />` : L`<span class=${`${t} photo-placeholder`} aria-hidden="true"
           >${$("plants")}</span
         >`;
 	}
@@ -11909,7 +11984,7 @@ var Xr = class extends Te {
 		this.imageLoading = !0, this.error = "";
 		try {
 			let e = [];
-			for (let t of n) e.push(await Xt(t, "pruning"));
+			for (let t of n) e.push(await Qt(t, "pruning"));
 			a === this.imageGeneration && o === this.connectionGeneration && this.editor?.draft.activity === "prune" && this.editable && this.changeField("pruning_images", [...i, ...e]);
 		} catch {
 			a === this.imageGeneration && (this.error = this.tr("imageInvalid"));
@@ -11918,14 +11993,14 @@ var Xr = class extends Te {
 		}
 	}
 	pruningGallery(e) {
-		if (G(e, "activity") !== "prune") return V;
+		if (G(e, "activity") !== "prune") return z;
 		let t = e.data.pruning_images, n = Math.min(3, e.pruning_image_count ?? (Array.isArray(t) ? t.length : 0));
-		return n ? z`<section aria-label=${this.tr("pruningImages")}>
+		return n ? L`<section aria-label=${this.tr("pruningImages")}>
           <h4>${this.tr("pruningImages")}</h4>
           <div class="pruning-gallery">
-            ${Array.from({ length: n }, (t, n) => z`<garden-journal-photo .api=${this.api} .record=${e} .table=${"growing_windows"} .imageIndex=${n} .language=${this.language}></garden-journal-photo>`)}
+            ${Array.from({ length: n }, (t, n) => L`<garden-journal-photo .api=${this.api} .record=${e} .table=${"growing_windows"} .imageIndex=${n} .language=${this.language}></garden-journal-photo>`)}
           </div>
-        </section>` : V;
+        </section>` : z;
 	}
 	async generateEditorImage(e) {
 		let t = this.editor;
@@ -11955,20 +12030,20 @@ var Xr = class extends Te {
 			].some((e) => o.url.startsWith(e))) throw Error("Invalid image URL");
 			let s = await this.api.fetchImage(o.url, this.hass);
 			if (!s.ok) throw Error("Image download failed");
-			let c = await s.blob(), l = await Xt(new File([c], "ai-image.png", { type: c.type }), e === "plant" ? "photo" : "pruning");
+			let c = await s.blob(), l = await Qt(new File([c], "ai-image.png", { type: c.type }), e === "plant" ? "photo" : "pruning");
 			if (r === this.imageGeneration && i === this.connectionGeneration && this.editor === t && this.editable) {
 				this.changeField(e === "plant" ? "image_data" : "pruning_images", e === "plant" ? l : [...n, l]);
 				let t = this.language === "de" ? e === "plant" ? "KI-generiertes Pflanzenbild" : "KI-Rückschnittskizze; Schnittpositionen prüfen" : e === "plant" ? "AI-generated plant image" : "AI pruning diagram; verify cut positions", r = String(a.source || "");
 				r.includes(t) || this.changeField("source", [r, t].filter(Boolean).join(" · "));
 			}
 		} catch (e) {
-			r === this.imageGeneration && this.editor === t && (this.error = $t(e, this.language));
+			r === this.imageGeneration && this.editor === t && (this.error = tn(e, this.language));
 		} finally {
 			r === this.imageGeneration && (this.imageLoading = !1, this.editorAiLoading = !1);
 		}
 	}
 	editorAiButton(e) {
-		return z`<button
+		return L`<button
         type="button"
         ?disabled=${this.busy || this.imageLoading}
         @click=${() => this.generateEditorImage(e)}
@@ -11977,17 +12052,17 @@ var Xr = class extends Te {
         ${this.language === "de" ? e === "plant" ? "Pflanzenbild mit KI erzeugen (API-Kosten)" : "Rückschnittskizze mit KI ergänzen (API-Kosten)" : e === "plant" ? "Generate plant image with AI (API costs)" : "Add AI pruning diagram (API costs)"}</button
       ><small class="muted"
         >${this.language === "de" ? e === "plant" ? "Das neue Bild wird als Vorschau angezeigt und ersetzt das bisherige Bild erst beim Speichern." : "Die neue Skizze wird erst mit Speichern übernommen. Vorhandene Schnittskizzen bleiben erhalten; zum Ersetzen zuerst das gewünschte Bild entfernen." : e === "plant" ? "The new image is previewed and replaces the existing image only when saved." : "The new diagram is applied only when saved. Existing diagrams are retained; remove an image first to replace it."}</small
-      >${this.editorAiLoading ? z`<p role="status">${this.language === "de" ? "Das KI-Bild wird erzeugt. Bitte warten und das Formular geöffnet lassen." : "Generating the AI image. Please wait and keep the form open."}</p>` : V}`;
+      >${this.editorAiLoading ? L`<p role="status">${this.language === "de" ? "Das KI-Bild wird erzeugt. Bitte warten und das Formular geöffnet lassen." : "Generating the AI image. Please wait and keep the form open."}</p>` : z}`;
 	}
 	renderPruningImageEditor() {
 		let e = this.editor;
-		if (e?.table !== "growing_windows" || e.draft.activity !== "prune") return V;
+		if (e?.table !== "growing_windows" || e.draft.activity !== "prune") return z;
 		let t = e.draft.pruning_images, n = Array.isArray(t) ? t : [];
-		return z`<section class="pruning-editor">
+		return L`<section class="pruning-editor">
       <h3>${this.tr("pruningImages")} (${n.length}/3)</h3>
-      ${n.length < 3 ? this.editorAiButton("prune") : V}
+      ${n.length < 3 ? this.editorAiButton("prune") : z}
       <div class="pruning-gallery">
-        ${n.map((e, t) => z`<figure>
+        ${n.map((e, t) => L`<figure>
               <img
                 role="button"
                 tabindex="0"
@@ -12010,7 +12085,7 @@ var Xr = class extends Te {
           ?disabled=${this.busy || this.imageLoading || n.length >= 3}
           @change=${this.uploadPruningImages} /></label
       ><small>${this.tr("pruningImagesLimit")} · ${this.tr("imageHint")}</small
-      >${this.imageLoading ? z`<p role="status">${this.tr("imageProcessing")}</p>` : V}
+      >${this.imageLoading ? L`<p role="status">${this.tr("imageProcessing")}</p>` : z}
     </section>`;
 	}
 	renderImageEditor() {
@@ -12021,8 +12096,8 @@ var Xr = class extends Te {
 			"cultivation_journal",
 			"cultivations",
 			"cultivation_events"
-		].includes(e.table) ? V : z`<section class="image-editor">
-      ${typeof e.draft.image_data == "string" && e.draft.image_data ? z`<img role="button" tabindex="0" class="plant-photo" src=${e.draft.image_data} alt=${this.tr("imagePreview")} />` : V}
+		].includes(e.table) ? z : L`<section class="image-editor">
+      ${typeof e.draft.image_data == "string" && e.draft.image_data ? L`<img role="button" tabindex="0" class="plant-photo" src=${e.draft.image_data} alt=${this.tr("imagePreview")} />` : z}
       <div class="image-editor-controls">
         <div class="image-upload-action">
           <button
@@ -12041,17 +12116,17 @@ var Xr = class extends Te {
             @change=${this.uploadImage}
           />
         </div>
-        ${["cultivation_journal", "cultivation_events"].includes(e.table) ? z`<label class="camera-input">${this.tr("takePhoto")}<input class="camera-file" type="file" accept="image/jpeg,image/png,image/webp" capture="environment" ?disabled=${this.busy || this.imageLoading} @change=${this.uploadImage} /></label>` : V}
+        ${["cultivation_journal", "cultivation_events"].includes(e.table) ? L`<label class="camera-input">${this.tr("takePhoto")}<input class="camera-file" type="file" accept="image/jpeg,image/png,image/webp" capture="environment" ?disabled=${this.busy || this.imageLoading} @change=${this.uploadImage} /></label>` : z}
         <small class="muted">${this.tr("imageHint")}</small>
-        ${e.table === "plants" ? z`<div class="image-ai-action">${this.editorAiButton("plant")}</div>` : V}
-        ${this.imageLoading ? z`<p role="status">${this.tr("imageProcessing")}</p>` : V}
-        ${e.draft.image_data ? z`<button type="button" ?disabled=${this.busy || this.imageLoading} @click=${() => this.changeField("image_data", null)}>${this.tr("removeImage")}</button>` : V}
+        ${e.table === "plants" ? L`<div class="image-ai-action">${this.editorAiButton("plant")}</div>` : z}
+        ${this.imageLoading ? L`<p role="status">${this.tr("imageProcessing")}</p>` : z}
+        ${e.draft.image_data ? L`<button type="button" ?disabled=${this.busy || this.imageLoading} @click=${() => this.changeField("image_data", null)}>${this.tr("removeImage")}</button>` : z}
       </div>
     </section>`;
 	}
 	renderEditor() {
 		let e = this.editor;
-		return z`<dialog
+		return L`<dialog
       id="editor-dialog"
       aria-labelledby="editor-title"
       @cancel=${(e) => {
@@ -12061,7 +12136,7 @@ var Xr = class extends Te {
 			this.editor = null;
 		}}
     >
-      ${e ? z`<form @submit=${this.saveEditor}>
+      ${e ? L`<form @submit=${this.saveEditor}>
               <div class="dialog-head">
                 <h2 id="editor-title">
                   ${this.tr(e.record ? "edit" : {
@@ -12090,20 +12165,20 @@ var Xr = class extends Te {
                 </button>
               </div>
               <div class="dialog-body">
-                ${e.record ? V : z`<garden-tour .topic=${e.table === "plants" ? "plantCreate" : e.table === "cultivations" ? "sowing" : e.table} .language=${this.language}></garden-tour>`}
-                ${this.error ? z`<p class="notice error" role="alert">${this.error}</p>` : V}
+                ${e.record ? z : L`<garden-tour .topic=${e.table === "plants" ? "plantCreate" : e.table === "cultivations" ? "sowing" : e.table} .language=${this.language}></garden-tour>`}
+                ${this.error ? L`<p class="notice error" role="alert">${this.error}</p>` : z}
                 ${[
 			"plants",
 			"varieties",
 			"growing_windows",
 			"cultivations",
 			"locations"
-		].includes(e.table) ? z`<p class="notice">${this.tr("temperatureHint")}</p>` : V}
-                ${e.draft.origin === "initial" ? z`<p class="notice">${this.tr("initialEventHint")}</p>` : V}
-                ${e.table === "cultivations" ? z`<p class="notice">${this.tr("plantCountHint")} ${this.tr("cultureWeatherHint")}</p>` : V}
-                ${e.table === "tasks" ? z`<p class="notice">${this.tr("repeatHint")}</p>` : V}
-                ${e.table === "seed_lots" ? z`<p class="notice">${this.tr("seedLotHint")}</p>` : V}
-                ${e.table === "cultivation_journal" ? z`<p class="notice">${this.tr("journalHint")}</p>` : V}
+		].includes(e.table) ? L`<p class="notice">${this.tr("temperatureHint")}</p>` : z}
+                ${e.draft.origin === "initial" ? L`<p class="notice">${this.tr("initialEventHint")}</p>` : z}
+                ${e.table === "cultivations" ? L`<p class="notice">${this.tr("plantCountHint")} ${this.tr("cultureWeatherHint")}</p>` : z}
+                ${e.table === "tasks" ? L`<p class="notice">${this.tr("repeatHint")}</p>` : z}
+                ${e.table === "seed_lots" ? L`<p class="notice">${this.tr("seedLotHint")}</p>` : z}
+                ${e.table === "cultivation_journal" ? L`<p class="notice">${this.tr("journalHint")}</p>` : z}
                 ${this.renderImageEditor()} ${this.renderPruningImageEditor()}
                 <fieldset
                   ?disabled=${this.editorAiLoading}
@@ -12131,12 +12206,12 @@ var Xr = class extends Te {
                   ${this.tr(this.busy ? "busy" : "save")}
                 </button>
               </div>
-            </form>` : V}
+            </form>` : z}
     </dialog>`;
 	}
 	renderMultiFilter(e, t, n) {
 		let r = this.tr(e === "category" ? "allCategories" : "allActivities");
-		return z`<div
+		return L`<div
       class="multi-filter"
       role="group"
       aria-label=${this.tr(e)}
@@ -12150,7 +12225,7 @@ var Xr = class extends Te {
         </summary>
         <div class="multi-filter-options">
           <p class="muted">${this.tr("multiFilterHint")}</p>
-          ${[...t].sort((t, n) => (e === "category" ? this.categoryLabel(t) : this.lab(t)).localeCompare(e === "category" ? this.categoryLabel(n) : this.lab(n), this.language)).map((t) => z`<label class="check"
+          ${[...t].sort((t, n) => (e === "category" ? this.categoryLabel(t) : this.lab(t)).localeCompare(e === "category" ? this.categoryLabel(n) : this.lab(n), this.language)).map((t) => L`<label class="check"
                   ><input
                     type="checkbox"
                     .checked=${n.includes(t)}
@@ -12176,7 +12251,7 @@ var Xr = class extends Te {
 		return !this.calendarActivities.length || this.calendarActivities.includes(e);
 	}
 	renderFilters(e = !1) {
-		return z`<div class=${e ? "filters calendar-filters" : "filters"}>
+		return L`<div class=${e ? "filters calendar-filters" : "filters"}>
       <label
         >${this.tr("search")}<input
           type="search"
@@ -12185,7 +12260,7 @@ var Xr = class extends Te {
 			this.query = e.target.value;
 		}}
       /></label>
-      ${e ? z`${this.renderMultiFilter("category", this.categories, this.calendarCategories)}${this.renderMultiFilter("activity", qr, this.calendarActivities)}` : z`
+      ${e ? L`${this.renderMultiFilter("category", this.categories, this.calendarCategories)}${this.renderMultiFilter("activity", Yr, this.calendarActivities)}` : L`
               <label
                 >${this.tr("category")}<select
                   aria-label=${this.tr("category")}
@@ -12193,9 +12268,9 @@ var Xr = class extends Te {
 			this.category = e.target.value;
 		}}
                 >
-                  ${H(z`
+                  ${V(L`
                       <option value="">${this.tr("allCategories")}</option>
-                      ${this.categories.map((e) => z`<option value=${e} .selected=${this.category === e}>${this.categoryLabel(e)}</option>`)}
+                      ${this.categories.map((e) => L`<option value=${e} .selected=${this.category === e}>${this.categoryLabel(e)}</option>`)}
                     `, this.language)}
                 </select></label
               >
@@ -12206,24 +12281,24 @@ var Xr = class extends Te {
 			this.method = e.target.value;
 		}}
                 >
-                  ${H(z`
+                  ${V(L`
                       <option value="">${this.tr("allMethods")}</option>
                       ${[
 			"direct",
 			"indoors",
 			"transplant"
-		].map((e) => z`<option value=${e} .selected=${this.method === e}>${this.lab(e)}</option>`)}
+		].map((e) => L`<option value=${e} .selected=${this.method === e}>${this.lab(e)}</option>`)}
                     `, this.language)}
                 </select></label
               >
             `}
-      ${e ? V : z`<label
+      ${e ? z : L`<label
                 >${this.tr("sort")}<select
                   @change=${(e) => {
 			this.sort = e.target.value;
 		}}
                 >
-                  ${H(z`
+                  ${V(L`
                       <option value="name" .selected=${this.sort === "name"}>
                         ${this.tr("alphabetical")}
                       </option>
@@ -12245,14 +12320,14 @@ var Xr = class extends Te {
 	}
 	filteredPlants(e = !1) {
 		let t = /* @__PURE__ */ new Map();
-		if (this.sort === "next" && !e) for (let e of this.tables.plants) t.set(e.id, pt(this.plantWindows(e.id).filter((e) => !this.method || G(e, "method") === this.method || G(e, "activity") === this.method), this.today) ?? "9999");
+		if (this.sort === "next" && !e) for (let e of this.tables.plants) t.set(e.id, ht(this.plantWindows(e.id).filter((e) => !this.method || G(e, "method") === this.method || G(e, "activity") === this.method), this.today) ?? "9999");
 		return this.tables.plants.filter((t) => (this.showArchived && !e || !t.data.archived) && (e ? !this.calendarCategories.length || this.calendarCategories.includes(G(t, "category")) : !this.category || G(t, "category") === this.category) && (!this.query || `${G(t, "name")} ${G(t, "botanical_name")}`.toLocaleLowerCase(this.language).includes(this.query.toLocaleLowerCase(this.language))) && (e || !this.method || this.plantWindows(t.id).some((e) => G(e, "method") === this.method || G(e, "activity") === this.method))).sort((n, r) => this.sort === "next" && !e && (t.get(n.id) ?? "").localeCompare(t.get(r.id) ?? "") || G(n, "name").localeCompare(G(r, "name"), this.language));
 	}
 	empty(e, t = "", n, r) {
-		return z`<div class="empty">
+		return L`<div class="empty">
       ${$("plants")}
       <h2>${this.tr(e)}</h2>
-      ${t ? z`<p>${this.tr(t)}</p>` : V}${n && this.editable ? z`<button class="primary" @click=${r}>${$("plus")}${this.tr(n)}</button>` : V}
+      ${t ? L`<p>${this.tr(t)}</p>` : z}${n && this.editable ? L`<button class="primary" @click=${r}>${$("plus")}${this.tr(n)}</button>` : z}
     </div>`;
 	}
 	plantRange(e, t, n, r) {
@@ -12282,7 +12357,7 @@ var Xr = class extends Te {
 				this.plantRange(e, "duration_days_min", "duration_days_max", t)
 			]
 		];
-		return z`<article class="plant catalog-card">
+		return L`<article class="plant catalog-card">
       <div class="catalog-card-heading">
         ${this.plantImage(e)}
         <div>
@@ -12303,12 +12378,12 @@ var Xr = class extends Te {
           <div>
             <span class="badge"
               >${this.categoryLabel(G(e, "category")) || this.tr("other")}</span
-            >${e.data.archived ? z`<span class="badge unknown">${this.tr("archived")}</span>` : V}
+            >${e.data.archived ? L`<span class="badge unknown">${this.tr("archived")}</span>` : z}
           </div>
         </div>
       </div>
       <dl class="catalog-facts">
-        ${n.map(([e, t, n]) => z`<div title=${this.tr(t)}>
+        ${n.map(([e, t, n]) => L`<div title=${this.tr(t)}>
               <dt class="visually-hidden">${this.tr(t)}</dt>
               <dd>${$(e)}<span>${n}</span></dd>
             </div>`)}
@@ -12334,7 +12409,7 @@ var Xr = class extends Te {
 		}}
         >
           ${this.tr("details")}${$("arrow")}</button
-        >${this.editable && !e.data.archived ? z`<button class="primary icon" aria-label=${`${this.tr("newSowing")}: ${G(e, "name")}`} @click=${() => this.startEditor("cultivations", void 0, { plant_id: e.id })}>${$("plus")}</button>` : V}
+        >${this.editable && !e.data.archived ? L`<button class="primary icon" aria-label=${`${this.tr("newSowing")}: ${G(e, "name")}`} @click=${() => this.startEditor("cultivations", void 0, { plant_id: e.id })}>${$("plus")}</button>` : z}
       </div>
     </article>`;
 	}
@@ -12374,12 +12449,12 @@ var Xr = class extends Te {
 	}
 	renderWeather() {
 		let e = this.weather;
-		return !e || e.status === "disabled" ? V : z`<section
+		return !e || e.status === "disabled" ? z : L`<section
       class=${`panel weather-hints ${e.alerts.length ? "weather-warning" : ""}`}
       role="status"
     >
       <h2>${this.tr("weatherHints")}</h2>
-      ${e.status === "unavailable" ? z`<p>${this.tr("weatherUnavailable")}</p>` : z`<p>
+      ${e.status === "unavailable" ? L`<p>${this.tr("weatherUnavailable")}</p>` : L`<p>
                 <strong
                   >${this.tr("forecastMinimum")}:
                   ${e.minimum_c?.toLocaleString(this.language, { maximumFractionDigits: 2 })}
@@ -12390,9 +12465,9 @@ var Xr = class extends Te {
               <small class="muted"
                 >${e.name || e.entity} ·
                 ${this.tr("weatherForecastHint")}</small
-              >${e.alerts.length ? z`<p>${this.tr("frostAffected")}</p>
+              >${e.alerts.length ? L`<p>${this.tr("frostAffected")}</p>
                       <div class="actions">
-                        ${e.alerts.map((e) => z`<button
+                        ${e.alerts.map((e) => L`<button
                               @click=${() => {
 			this.selected = {
 				kind: "culture",
@@ -12402,7 +12477,7 @@ var Xr = class extends Te {
                             >
                               ${e.name}
                             </button>`)}
-                      </div>` : z`<p class="muted">${this.tr("noFrostHint")}</p>`}`}
+                      </div>` : L`<p class="muted">${this.tr("noFrostHint")}</p>`}`}
     </section>`;
 	}
 	async loadMonthlyVisibility() {
@@ -12439,7 +12514,7 @@ var Xr = class extends Te {
 		}
 	}
 	renderOverview() {
-		let e = this.tables.growing_windows.filter((e) => this.plantList.some((t) => t.id === G(e, "plant_id")) && ft(e, Number(this.today.slice(0, 4)), Number(this.today.slice(5, 7)))).sort((e, t) => this.compareWindows(e, t)), t = new Set(this.monthlyHidden ?? []), n = e.filter((e) => this.monthlyFilter === "all" || t.has(e.id) === (this.monthlyFilter === "hidden")), r = this.tables.cultivations, i = [
+		let e = this.tables.growing_windows.filter((e) => this.plantList.some((t) => t.id === G(e, "plant_id")) && mt(e, Number(this.today.slice(0, 4)), Number(this.today.slice(5, 7)))).sort((e, t) => this.compareWindows(e, t)), t = new Set(this.monthlyHidden ?? []), n = e.filter((e) => this.monthlyFilter === "all" || t.has(e.id) === (this.monthlyFilter === "hidden")), r = this.tables.cultivations, i = [
 			["managedPlants", this.plantList.length],
 			["planned", r.filter((e) => this.status(e) === "planned").length],
 			["active", r.filter((e) => ![
@@ -12450,23 +12525,23 @@ var Xr = class extends Te {
 			["successful", r.filter((e) => G(e, "result") === "successful").length],
 			["openTasks", this.tables.tasks.filter((e) => !e.data.completed).length]
 		];
-		return z`<section class="hero">
+		return L`<section class="hero">
         <div>
           <div class="eyebrow">${this.tr("garden")}</div>
           <h2>${this.tr("welcome")}</h2>
           <p>${this.tr("tagline")}</p>
           <p>
-            ${gt(Number(this.today.slice(0, 4)), Number(this.today.slice(5, 7)), this.language)}
+            ${vt(Number(this.today.slice(0, 4)), Number(this.today.slice(5, 7)), this.language)}
           </p>
         </div>
         <div class="art">
-          ${se`<svg viewBox="0 0 100 120" width="100" height="120" fill="none" aria-hidden="true"><path d="M49 115V35M49 79C10 81 10 41 10 41s40 1 39 38ZM49 53C48 16 89 10 89 10s4 42-40 43Z" stroke="currentColor" stroke-width="2"/><path d="M49 103c25 0 34-21 34-21s-29-2-34 21Z" fill="currentColor" opacity=".25"/></svg>`}
+          ${le`<svg viewBox="0 0 100 120" width="100" height="120" fill="none" aria-hidden="true"><path d="M49 115V35M49 79C10 81 10 41 10 41s40 1 39 38ZM49 53C48 16 89 10 89 10s4 42-40 43Z" stroke="currentColor" stroke-width="2"/><path d="M49 103c25 0 34-21 34-21s-29-2-34 21Z" fill="currentColor" opacity=".25"/></svg>`}
         </div>
       </section>
       <div class="stats">
-        ${i.map(([e, t]) => z`<button type="button" class="stat" aria-label=${`${t} ${this.tr(e)}`} aria-controls=${e === "openTasks" ? "upcoming-work" : V} title=${this.tr(e)} @click=${() => this.activateOverviewStat(e)}><strong>${t}</strong><span class="stat-label-full">${this.tr(e)}</span><span class="stat-label-short" aria-hidden="true">${this.tr("compact_" + e)}</span></button>`)}
+        ${i.map(([e, t]) => L`<button type="button" class="stat" aria-label=${`${t} ${this.tr(e)}`} aria-controls=${e === "openTasks" ? "upcoming-work" : z} title=${this.tr(e)} @click=${() => this.activateOverviewStat(e)}><strong>${t}</strong><span class="stat-label-full">${this.tr(e)}</span><span class="stat-label-short" aria-hidden="true">${this.tr("compact_" + e)}</span></button>`)}
       </div>
-      ${this.tables.plants.length ? V : z`<section class="panel">${this.empty("emptyPlants", "emptyPlantsBody", "newPlant", () => this.startEditor("plants"))}</section>`}
+      ${this.tables.plants.length ? z : L`<section class="panel">${this.empty("emptyPlants", "emptyPlantsBody", "newPlant", () => this.startEditor("plants"))}</section>`}
       ${this.renderWeather()}
       <div class="columns">
         <section class="panel">
@@ -12477,7 +12552,7 @@ var Xr = class extends Te {
             </button>
           </div>
           <p class="muted">${this.tr("recommendation")}</p>
-          ${this.capabilities?.monthly_visibility ? z`<div class="monthly-controls">
+          ${this.capabilities?.monthly_visibility ? L`<div class="monthly-controls">
                   <label
                     >${this.tr("monthlyFilter")}<select
                       .value=${this.monthlyFilter}
@@ -12485,7 +12560,7 @@ var Xr = class extends Te {
 			this.monthlyFilter = e.target.value;
 		}}
                     >
-                      ${H(z`
+                      ${V(L`
                           <option
                             value="all"
                             .selected=${this.monthlyFilter === "all"}
@@ -12513,10 +12588,10 @@ var Xr = class extends Te {
                     >${this.tr("monthlyVisibilityHint")}</small
                   >
                   <p role="status" aria-live="polite">
-                    ${this.monthlySaving.size ? this.tr("saving") : V}
+                    ${this.monthlySaving.size ? this.tr("saving") : z}
                   </p>
-                </div>` : V}
-          ${this.capabilities?.monthly_visibility && this.monthlyHidden === null ? z`<p role="status">${this.tr("loading")}</p>` : n.length ? n.map((e) => z`<div
+                </div>` : z}
+          ${this.capabilities?.monthly_visibility && this.monthlyHidden === null ? L`<p role="status">${this.tr("loading")}</p>` : n.length ? n.map((e) => L`<div
                         class=${`item activity overview-window ${G(e, "activity")} ${t.has(e.id) ? "monthly-is-hidden" : ""}`}
                       >
                         <span class="plant-symbol">${$("plants")}</span>
@@ -12538,14 +12613,14 @@ var Xr = class extends Te {
                             >
                             · ${this.lab(G(e, "environment"))}
                           </p>
-                          <small>${_t(e, this.language)}</small>
+                          <small>${yt(e, this.language)}</small>
                         </div>
-                        ${this.capabilities?.monthly_visibility ? z`<div class="monthly-visibility-action"><button type="button" ?disabled=${this.monthlySaving.has(e.id)} @click=${() => this.setMonthlyHidden(e, !t.has(e.id))}>${this.tr(t.has(e.id) ? "showMonthlyActivity" : "hideMonthlyActivity")}</button></div>` : V}
-                        ${G(e, "notes").trim() ? z`<details class="window-notes">
+                        ${this.capabilities?.monthly_visibility ? L`<div class="monthly-visibility-action"><button type="button" ?disabled=${this.monthlySaving.has(e.id)} @click=${() => this.setMonthlyHidden(e, !t.has(e.id))}>${this.tr(t.has(e.id) ? "showMonthlyActivity" : "hideMonthlyActivity")}</button></div>` : z}
+                        ${G(e, "notes").trim() ? L`<details class="window-notes">
                                 <summary>${this.tr("notes")}</summary>
                                 <p>${G(e, "notes")}</p>
-                              </details>` : V}
-                      </div>`) : z`<p class="empty">
+                              </details>` : z}
+                      </div>`) : L`<p class="empty">
                     ${this.tr(e.length ? "noResults" : "noWindows")}
                   </p>`}
         </section>
@@ -12557,7 +12632,7 @@ var Xr = class extends Te {
         >
           <div class="section-head">
             <h2 id="upcoming-title">${this.tr("upcoming")}</h2>
-            ${this.editable ? z`<button class="icon" aria-label=${this.tr("newTask")} @click=${() => this.startEditor("tasks")}>${$("plus")}</button>` : V}
+            ${this.editable ? L`<button class="icon" aria-label=${this.tr("newTask")} @click=${() => this.startEditor("tasks")}>${$("plus")}</button>` : z}
           </div>
           ${this.renderTasks(!1)}
         </section>
@@ -12583,7 +12658,7 @@ var Xr = class extends Te {
 		})) !== void 0 && (this.postponedTask = null);
 	}
 	renderPostpone() {
-		return z`<dialog
+		return L`<dialog
       id="postpone-dialog"
       aria-labelledby="postpone-title"
       @close=${() => {
@@ -12593,7 +12668,7 @@ var Xr = class extends Te {
 			this.busy && e.preventDefault();
 		}}
     >
-      ${this.postponedTask ? z`<form @submit=${this.savePostpone}>
+      ${this.postponedTask ? L`<form @submit=${this.savePostpone}>
               <div class="dialog-head">
                 <h2 id="postpone-title">${this.tr("postponeTask")}</h2>
               </div>
@@ -12608,7 +12683,7 @@ var Xr = class extends Te {
                     @input=${(e) => {
 			this.postponeDate = e.target.value;
 		}} /></label
-                >${this.error ? z`<p class="notice error" role="alert">${this.error}</p>` : V}
+                >${this.error ? L`<p class="notice error" role="alert">${this.error}</p>` : z}
               </div>
               <div class="dialog-foot">
                 <button
@@ -12623,7 +12698,7 @@ var Xr = class extends Te {
                   ${this.tr("save")}
                 </button>
               </div>
-            </form>` : V}
+            </form>` : z}
     </dialog>`;
 	}
 	toggleTask(e) {
@@ -12643,7 +12718,7 @@ var Xr = class extends Te {
 	}
 	renderTaskConfirmation() {
 		let e = this.completing;
-		return z`<dialog
+		return L`<dialog
       id="complete-task-dialog"
       aria-labelledby="complete-task-title"
       @cancel=${(e) => {
@@ -12658,9 +12733,9 @@ var Xr = class extends Te {
       </div>
       <div class="dialog-body">
         <p>${this.tr("completeTaskBody")}</p>
-        ${e ? z`<h3>${G(e, "title")}</h3>
-                <p>${ht(e, this.language)}</p>` : V}
-        ${this.error ? z`<p role="alert" class="notice error">${this.error}</p>` : V}
+        ${e ? L`<h3>${G(e, "title")}</h3>
+                <p>${_t(e, this.language)}</p>` : z}
+        ${this.error ? L`<p role="alert" class="notice error">${this.error}</p>` : z}
       </div>
       <div class="dialog-foot">
         <button
@@ -12755,7 +12830,7 @@ var Xr = class extends Te {
 	}
 	renderNeighborMatrix(e) {
 		let t = this.matrixQuery.trim().toLocaleLowerCase(this.language), n = e.filter((e) => !t || G(e, "name").toLocaleLowerCase(this.language).includes(t));
-		return z`<label class="matrix-search"
+		return L`<label class="matrix-search"
         >${this.tr("matrixFilter")}<input
           type="search"
           .value=${this.matrixQuery}
@@ -12774,22 +12849,22 @@ var Xr = class extends Te {
           <thead>
             <tr>
               <th scope="col">${this.tr("plants")}</th>
-              ${n.map((e) => z`<th scope="col" class=${e.id === this.neighborPlant ? "matrix-highlight" : ""}>${G(e, "name")}</th>`)}
+              ${n.map((e) => L`<th scope="col" class=${e.id === this.neighborPlant ? "matrix-highlight" : ""}>${G(e, "name")}</th>`)}
             </tr>
           </thead>
           <tbody>
             ${n.map((e) => {
 			let t = new Set(this.neighborIds(e, "good")), r = new Set(this.neighborIds(e, "bad"));
-			return z`<tr
+			return L`<tr
                 class=${e.id === this.neighborPlant ? "matrix-highlight" : ""}
               >
                 <th scope="row">${G(e, "name")}</th>
                 ${n.map((n) => {
 				let i = e.id === n.id ? "self" : t.has(n.id) ? "good" : r.has(n.id) ? "bad" : "neutral", a = this.tr("neighbor_" + i);
-				return z`<td
+				return L`<td
                     class=${n.id === this.neighborPlant ? "matrix-highlight" : ""}
                   >
-                    ${i === "self" ? z`<span aria-label=${a}>·</span>` : z`<button class=${"matrix-cell neighbor-" + i} title=${`${G(e, "name")} / ${G(n, "name")}: ${a}`} aria-label=${`${G(e, "name")} / ${G(n, "name")}: ${a}`} ?disabled=${this.busy || !this.editable} @click=${() => this.cycleNeighbor(e, n)}>${i === "good" ? "✓" : i === "bad" ? "×" : "−"}</button>`}
+                    ${i === "self" ? L`<span aria-label=${a}>·</span>` : L`<button class=${"matrix-cell neighbor-" + i} title=${`${G(e, "name")} / ${G(n, "name")}: ${a}`} aria-label=${`${G(e, "name")} / ${G(n, "name")}: ${a}`} ?disabled=${this.busy || !this.editable} @click=${() => this.cycleNeighbor(e, n)}>${i === "good" ? "✓" : i === "bad" ? "×" : "−"}</button>`}
                   </td>`;
 			})}
               </tr>`;
@@ -12797,7 +12872,7 @@ var Xr = class extends Te {
           </tbody>
         </table>
       </div>
-      ${n.length ? V : z`<p class="muted">${this.tr("noPlantsMatch")}</p>`}
+      ${n.length ? z : L`<p class="muted">${this.tr("noPlantsMatch")}</p>`}
       <p class="matrix-legend">
         <span class="neighbor-good">✓ ${this.tr("goodNeighbors")}</span
         ><span class="neighbor-bad">× ${this.tr("badNeighbors")}</span
@@ -12805,14 +12880,14 @@ var Xr = class extends Te {
       </p>`;
 	}
 	renderNeighbors() {
-		let e = [...this.plantList].sort((e, t) => G(e, "name").localeCompare(G(t, "name"), this.language)), t = e.find((e) => e.id === this.neighborPlant) ?? e[0], n = (e) => z`<section class="panel neighbor-group">
+		let e = [...this.plantList].sort((e, t) => G(e, "name").localeCompare(G(t, "name"), this.language)), t = e.find((e) => e.id === this.neighborPlant) ?? e[0], n = (e) => L`<section class="panel neighbor-group">
         <h2>${this.tr(e === "good" ? "goodNeighbors" : "badNeighbors")}</h2>
-        ${t && (this.neighborIds(t, e).length || this.neighborNames(t, e).length) ? z`<ul>
-                ${this.neighborIds(t, e).map((e) => z`<li>${this.nameFor(e, "plants")}</li>`)}${this.neighborNames(t, e).map((e) => z`<li>${e} <small class="muted">${this.tr("freeNeighbor")}</small></li>`)}
-              </ul>` : z`<p class="muted">${this.tr("noNeighbors")}</p>`}
+        ${t && (this.neighborIds(t, e).length || this.neighborNames(t, e).length) ? L`<ul>
+                ${this.neighborIds(t, e).map((e) => L`<li>${this.nameFor(e, "plants")}</li>`)}${this.neighborNames(t, e).map((e) => L`<li>${e} <small class="muted">${this.tr("freeNeighbor")}</small></li>`)}
+              </ul>` : L`<p class="muted">${this.tr("noNeighbors")}</p>`}
       </section>`;
-		return z`<p>${this.tr("neighborIntro")}</p>
-      ${t ? z`<div class="toolbar neighbor-toolbar">
+		return L`<p>${this.tr("neighborIntro")}</p>
+      ${t ? L`<div class="toolbar neighbor-toolbar">
                 <label
                   >${this.tr("chooseNeighborPlant")}<select
                     aria-label=${this.tr("chooseNeighborPlant")}
@@ -12821,20 +12896,20 @@ var Xr = class extends Te {
 			this.neighborPlant = e.target.value;
 		}}
                   >
-                    ${H(z`
-                        ${e.map((e) => z`<option value=${e.id} .selected=${e.id === t.id}>${G(e, "name")}</option>`)}
+                    ${V(L`
+                        ${e.map((e) => L`<option value=${e.id} .selected=${e.id === t.id}>${G(e, "name")}</option>`)}
                       `, this.language)}
                   </select></label
-                >${this.editable ? z`<button class="primary" @click=${() => this.beginNeighbors(t)}>${this.tr("editNeighbors")}</button>` : V}
+                >${this.editable ? L`<button class="primary" @click=${() => this.beginNeighbors(t)}>${this.tr("editNeighbors")}</button>` : z}
               </div>
               ${this.renderNeighborMatrix(e)}
               <div class="neighbor-grid">${n("good")}${n("bad")}</div>` : this.empty("emptyPlants")}`;
 	}
 	renderNeighborEditor() {
-		let e = this.neighborEditor, t = e ? this.tables.plants.filter((t) => t.id !== e.plant.id && (!t.data.archived || e.good.has(t.id) || e.bad.has(t.id)) && G(t, "name").toLocaleLowerCase(this.language).includes(this.neighborQuery.toLocaleLowerCase(this.language))).sort((e, t) => G(e, "name").localeCompare(G(t, "name"), this.language)) : [], n = (n) => z`<section>
+		let e = this.neighborEditor, t = e ? this.tables.plants.filter((t) => t.id !== e.plant.id && (!t.data.archived || e.good.has(t.id) || e.bad.has(t.id)) && G(t, "name").toLocaleLowerCase(this.language).includes(this.neighborQuery.toLocaleLowerCase(this.language))).sort((e, t) => G(e, "name").localeCompare(G(t, "name"), this.language)) : [], n = (n) => L`<section>
         <h3>${this.tr(n === "good" ? "goodNeighbors" : "badNeighbors")}</h3>
         <div class="neighbor-options">
-          ${t.map((t) => z`<label class="check"><input type="checkbox" .checked=${e?.[n].has(t.id) ?? !1} ?disabled=${this.busy} aria-label=${`${G(t, "name")}: ${this.tr(n === "good" ? "goodNeighbors" : "badNeighbors")}`} @change=${(e) => this.changeNeighbor(n, t.id, e.target.checked)} />${G(t, "name")}${t.data.archived ? z` <small>${this.tr("archived")}</small>` : V}</label>`)}
+          ${t.map((t) => L`<label class="check"><input type="checkbox" .checked=${e?.[n].has(t.id) ?? !1} ?disabled=${this.busy} aria-label=${`${G(t, "name")}: ${this.tr(n === "good" ? "goodNeighbors" : "badNeighbors")}`} @change=${(e) => this.changeNeighbor(n, t.id, e.target.checked)} />${G(t, "name")}${t.data.archived ? L` <small>${this.tr("archived")}</small>` : z}</label>`)}
         </div>
         <label
           >${this.tr(n === "good" ? "extraGoodNeighbors" : "extraBadNeighbors")}<textarea
@@ -12849,7 +12924,7 @@ var Xr = class extends Te {
           ></textarea>
         </label>
       </section>`;
-		return z`<dialog
+		return L`<dialog
       id="neighbors-dialog"
       aria-labelledby="neighbors-title"
       @cancel=${(e) => {
@@ -12880,7 +12955,7 @@ var Xr = class extends Te {
 		}}
           /></label>
           <div class="neighbor-grid">${n("good")}${n("bad")}</div>
-          ${this.error ? z`<p role="alert" class="notice error">${this.error}</p>` : V}
+          ${this.error ? L`<p role="alert" class="notice error">${this.error}</p>` : z}
         </div>
         <div class="dialog-foot">
           <button
@@ -12960,22 +13035,22 @@ var Xr = class extends Te {
 	}
 	renderSeedLots() {
 		let e = this.plantList.find((e) => e.id === this.stockPlant);
-		if (!e) return z``;
+		if (!e) return L``;
 		let t = this.tables.seed_lots.filter((t) => G(t, "plant_id") === e.id).sort((e, t) => (G(e, "best_before") || "9999").localeCompare(G(t, "best_before") || "9999") || Number(e.data.purchase_year || 9999) - Number(t.data.purchase_year || 9999) || G(e, "lot_label").localeCompare(G(t, "lot_label"))), n = /* @__PURE__ */ new Map();
 		for (let e of t) n.set(G(e, "unit"), (n.get(G(e, "unit")) || 0) + Number(e.data.quantity));
-		return z`<section id="seed-lots" class="panel stock-panel">
+		return L`<section id="seed-lots" class="panel stock-panel">
       <div class="section-head">
         <div>
           <h2>${this.tr("seedLots")} · ${G(e, "name")}</h2>
           <p class="muted">${this.tr("useOlderStock")}</p>
         </div>
-        ${this.editable ? z`<button class="primary" @click=${() => this.startEditor("seed_lots", void 0, { plant_id: e.id })}>${$("plus")}${this.tr("newSeedLot")}</button>` : V}
+        ${this.editable ? L`<button class="primary" @click=${() => this.startEditor("seed_lots", void 0, { plant_id: e.id })}>${$("plus")}${this.tr("newSeedLot")}</button>` : z}
       </div>
       <p class="stock-total">
         ${this.tr("stockTotal")}:
         ${[...n].map(([e, t]) => `${t.toLocaleString(this.language, { maximumFractionDigits: 3 })} ${this.tr("unit_" + e)}`).join(" · ") || "—"}
       </p>
-      ${t.map((e) => z`<article class="stock-lot">
+      ${t.map((e) => L`<article class="stock-lot">
             <div class="section-head">
               <div>
                 <h3>
@@ -12986,7 +13061,7 @@ var Xr = class extends Te {
                   ${this.tr("unit_" + G(e, "unit"))}</strong
                 >
               </div>
-              ${this.editable ? z`<div class="actions">
+              ${this.editable ? L`<div class="actions">
                       <button
                         @click=${() => this.startEditor("seed_lots", e)}
                       >
@@ -13002,10 +13077,10 @@ var Xr = class extends Te {
                       >
                         ${this.tr("delete")}
                       </button>
-                    </div>` : V}
+                    </div>` : z}
             </div>
-            ${G(e, "opened_on") ? z`<span class="badge">${this.tr("opened_on")}: ${K(G(e, "opened_on"), this.language)}</span>` : V}
-            ${G(e, "best_before") && G(e, "best_before") < this.today ? z`<p class="notice">${this.tr("seedPastDate")}</p>` : V}
+            ${G(e, "opened_on") ? L`<span class="badge">${this.tr("opened_on")}: ${K(G(e, "opened_on"), this.language)}</span>` : z}
+            ${G(e, "best_before") && G(e, "best_before") < this.today ? L`<p class="notice">${this.tr("seedPastDate")}</p>` : z}
             ${this.renderData(e.data, [
 			"plant_id",
 			"variety_id",
@@ -13013,7 +13088,7 @@ var Xr = class extends Te {
 			"quantity",
 			"unit"
 		])}
-          </article>`)}${t.length ? V : z`<p class="muted">${this.tr("noSeedLots")}</p>`}
+          </article>`)}${t.length ? z : L`<p class="muted">${this.tr("noSeedLots")}</p>`}
     </section>`;
 	}
 	async editJournal(e, t = "cultivation_journal") {
@@ -13036,10 +13111,10 @@ var Xr = class extends Te {
 		}), n && (await this.updateComplete, this.renderRoot.querySelector("#editor-dialog .camera-file")?.click()));
 	}
 	renderHarvestSummary(e) {
-		let t = On(this.tables.cultivation_journal, this.tables.cultivations, "culture").find((t) => t.key === e.id);
-		return z`<section class="harvest-total">
+		let t = An(this.tables.cultivation_journal, this.tables.cultivations, "culture").find((t) => t.key === e.id);
+		return L`<section class="harvest-total">
       <h3>${this.tr("totalHarvest")}</h3>
-      ${t ? z`<div class="harvest-total-values">
+      ${t ? L`<div class="harvest-total-values">
                 <strong
                   >${t.kg.toLocaleString(this.language, { maximumFractionDigits: 6 })}
                   kg</strong
@@ -13053,17 +13128,17 @@ var Xr = class extends Te {
                 ${t.kgPerPlant === null ? "—" : `${t.kgPerPlant.toLocaleString(this.language, { maximumFractionDigits: 6 })} kg`}
                 ·
                 ${t.piecesPerPlant === null ? "—" : `${t.piecesPerPlant.toLocaleString(this.language, { maximumFractionDigits: 3 })} ${this.tr("pieces")}`}
-              </p>` : z`<p>${this.tr("noHarvests")}</p>`}<small class="muted">${this.tr("plantCountHint")}</small>
+              </p>` : L`<p>${this.tr("noHarvests")}</p>`}<small class="muted">${this.tr("plantCountHint")}</small>
     </section>`;
 	}
 	renderJournal(e) {
 		let t = this.tables.cultivation_journal.filter((t) => G(t, "cultivation_id") === e.id).sort((e, t) => G(t, "date").localeCompare(G(e, "date")) || t.created_at.localeCompare(e.created_at) || t.id.localeCompare(e.id));
-		return z`<section class="culture-journal">
+		return L`<section class="culture-journal">
       <div class="section-head">
         <h3>${this.tr("cultureJournal")}</h3>
-        ${this.editable ? z`<div class="actions"><button @click=${() => this.newJournal(e)}>${this.tr("addObservation")}</button><button class="primary" @click=${() => this.newJournal(e, "harvest")}>${this.tr("recordHarvest")}</button></div>` : V}
+        ${this.editable ? L`<div class="actions"><button @click=${() => this.newJournal(e)}>${this.tr("addObservation")}</button><button class="primary" @click=${() => this.newJournal(e, "harvest")}>${this.tr("recordHarvest")}</button></div>` : z}
       </div>
-      ${Bt(t, (e) => e.id, (e) => z`<article class="journal-entry">
+      ${Ht(t, (e) => e.id, (e) => L`<article class="journal-entry">
             <div class="section-head">
               <div>
                 <span class="badge"
@@ -13071,9 +13146,9 @@ var Xr = class extends Te {
                 ><time datetime=${G(e, "date")}
                   >${K(G(e, "date"), this.language)}</time
                 >
-                ${G(e, "title") ? z`<h4>${G(e, "title")}</h4>` : V}
+                ${G(e, "title") ? L`<h4>${G(e, "title")}</h4>` : z}
               </div>
-              ${this.editable ? z`<div class="actions">
+              ${this.editable ? L`<div class="actions">
                       <button @click=${() => this.editJournal(e)}>
                         ${this.tr("edit")}</button
                       ><button
@@ -13087,17 +13162,17 @@ var Xr = class extends Te {
                       >
                         ${this.tr("delete")}
                       </button>
-                    </div>` : V}
+                    </div>` : z}
             </div>
-            ${e.data.entry_kind === "harvest" ? z`<strong class="single-harvest">${Number(e.data.amount).toLocaleString(this.language, { maximumFractionDigits: 6 })} ${this.tr("unit_" + G(e, "unit"))}</strong>` : V}
-            ${e.image_present || G(e, "image_data") ? z`<garden-journal-photo class="journal-photo" .api=${this.api} .record=${e} .language=${this.language}></garden-journal-photo>` : V}
+            ${e.data.entry_kind === "harvest" ? L`<strong class="single-harvest">${Number(e.data.amount).toLocaleString(this.language, { maximumFractionDigits: 6 })} ${this.tr("unit_" + G(e, "unit"))}</strong>` : z}
+            ${e.image_present || G(e, "image_data") ? L`<garden-journal-photo class="journal-photo" .api=${this.api} .record=${e} .language=${this.language}></garden-journal-photo>` : z}
             <p class="profile-text">${G(e, "notes")}</p>
           </article>`)}
-      ${t.length ? V : z`<p class="muted">${this.tr("emptyJournal")}</p>`}
+      ${t.length ? z : L`<p class="muted">${this.tr("emptyJournal")}</p>`}
     </section>`;
 	}
 	cultureTools() {
-		return z`<div
+		return L`<div
       class="culture-tools"
       role="group"
       aria-label=${this.tr("cultureTools")}
@@ -13106,7 +13181,7 @@ var Xr = class extends Te {
 			"list",
 			"garden",
 			"harvest"
-		].map((e) => z`<button
+		].map((e) => L`<button
             class=${this.cultureView === e ? "primary" : ""}
             aria-pressed=${this.cultureView === e}
             @click=${() => {
@@ -13119,10 +13194,10 @@ var Xr = class extends Te {
 	}
 	renderGardenMode() {
 		let e = [...this.tables.cultivations].sort((e, t) => this.compareCultures(e, t)), t = e.find((e) => e.id === this.gardenCulture) || e.find((e) => !["completed", "failed"].includes(this.status(e))) || e[0];
-		return z`${this.renderWeather()}
+		return L`${this.renderWeather()}
       <section class="panel garden-mode">
         <h2>${this.tr("cultureView_garden")}</h2>
-        ${t ? z`<label
+        ${t ? L`<label
                   >${this.tr("chooseCulture")}<select
                     aria-label=${this.tr("chooseCulture")}
                     .value=${t.id}
@@ -13130,13 +13205,13 @@ var Xr = class extends Te {
 			this.gardenCulture = e.target.value;
 		}}
                   >
-                    ${H(z`
-                        ${e.map((e) => z`<option value=${e.id} .selected=${e.id === t.id}>${this.plantName(e)} · ${G(e, "date")} · ${this.nameFor(G(e, "location_id"), "locations")}</option>`)}
+                    ${V(L`
+                        ${e.map((e) => L`<option value=${e.id} .selected=${e.id === t.id}>${this.plantName(e)} · ${G(e, "date")} · ${this.nameFor(G(e, "location_id"), "locations")}</option>`)}
                       `, this.language)}
                   </select></label
                 >
                 <h3>${this.plantName(t)}</h3>
-                ${this.editable ? z`<div class="garden-actions">
+                ${this.editable ? L`<div class="garden-actions">
                         <button
                           @click=${() => this.newJournal(t, "observation", !0)}
                         >
@@ -13155,16 +13230,16 @@ var Xr = class extends Te {
                         >
                           ${$("check")}${this.tr("finishWork")}
                         </button>
-                      </div>` : V}${this.renderHarvestSummary(t)}${this.renderJournal(t)}` : this.empty("emptyCultures")}
+                      </div>` : z}${this.renderHarvestSummary(t)}${this.renderJournal(t)}` : this.empty("emptyCultures")}
       </section>`;
 	}
 	renderHarvestAnalysis() {
-		let e = this.tables.cultivation_journal.filter((e) => e.data.entry_kind === "harvest"), t = [...new Set(e.map((e) => G(e, "date").slice(0, 4)))].sort().reverse(), n = On(e, this.tables.cultivations, this.harvestBy, {
+		let e = this.tables.cultivation_journal.filter((e) => e.data.entry_kind === "harvest"), t = [...new Set(e.map((e) => G(e, "date").slice(0, 4)))].sort().reverse(), n = An(e, this.tables.cultivations, this.harvestBy, {
 			year: this.harvestYear,
 			plant: this.harvestPlant,
 			variety: this.harvestVariety,
 			location: this.harvestLocation
-		}), r = (e, t, n) => z`<label
+		}), r = (e, t, n) => L`<label
         >${this.tr(t)}<select
           aria-label=${this.tr(t)}
           .value=${this[e]}
@@ -13172,9 +13247,9 @@ var Xr = class extends Te {
 			this[e] = t.target.value;
 		}}
         >
-          ${H(z`
+          ${V(L`
               <option value="">${this.tr("allValues")}</option>
-              ${n.map((t) => z`<option value=${t.id} .selected=${t.id === this[e]}>${t.name}</option>`)}
+              ${n.map((t) => L`<option value=${t.id} .selected=${t.id === this[e]}>${t.name}</option>`)}
             `, this.language)}
         </select></label
       >`, i = (t, n) => {
@@ -13188,7 +13263,7 @@ var Xr = class extends Te {
 				name: t
 			})).sort((e, t) => e.name.localeCompare(t.name, this.language));
 		}, a = (e, t = 6) => e === null ? "—" : e.toLocaleString(this.language, { maximumFractionDigits: t });
-		return z`<section class="panel harvest-analysis">
+		return L`<section class="panel harvest-analysis">
       <h2>${this.tr("cultureView_harvest")}</h2>
       <p class="muted">${this.tr("harvestUnitsHint")}</p>
       <details class="harvest-help">
@@ -13204,14 +13279,14 @@ var Xr = class extends Te {
 			this.harvestBy = e.target.value;
 		}}
           >
-            ${H(z`
+            ${V(L`
                 ${[
 			"plant",
 			"variety",
 			"location",
 			"year",
 			"culture"
-		].map((e) => z`<option value=${e} .selected=${this.harvestBy === e}>${this.tr("group_" + e)}</option>`)}
+		].map((e) => L`<option value=${e} .selected=${this.harvestBy === e}>${this.tr("group_" + e)}</option>`)}
               `, this.language)}
           </select></label
         >
@@ -13242,11 +13317,11 @@ var Xr = class extends Te {
 			"totalPieces",
 			"weightPerPlant",
 			"piecesPerPlant"
-		].map((e) => z`<th scope="col">${this.tr(e)}</th>`)}
+		].map((e) => L`<th scope="col">${this.tr(e)}</th>`)}
             </tr>
           </thead>
           <tbody>
-            ${n.map((e) => z`<tr>
+            ${n.map((e) => L`<tr>
                   <th scope="row">${e.label}</th>
                   <td>${e.harvests}</td>
                   <td>${a(e.kg)} kg</td>
@@ -13259,7 +13334,7 @@ var Xr = class extends Te {
           </tbody>
         </table>
       </div>
-      ${n.length ? V : z`<p>${this.tr("noHarvests")}</p>`}
+      ${n.length ? z : L`<p>${this.tr("noHarvests")}</p>`}
     </section>`;
 	}
 	renderSeeds() {
@@ -13269,7 +13344,7 @@ var Xr = class extends Te {
 			"unneeded",
 			"unplanned"
 		], t = this.plantList.filter((e) => G(e, "name").toLocaleLowerCase(this.language).includes(this.seedQuery.toLocaleLowerCase(this.language)) && (!this.seedFilter || this.seedDraft.has(e.id) || this.seedFlight.has(e.id) || this.seedState(e) === this.seedFilter)).sort((e, t) => G(e, "name").localeCompare(G(t, "name"), this.language));
-		return z`<p>${this.tr("seedIntro")}</p>
+		return L`<p>${this.tr("seedIntro")}</p>
       <div class="filters">
         <label
           >${this.tr("search")}<input
@@ -13286,18 +13361,18 @@ var Xr = class extends Te {
 			this.seedFilter = e.target.value;
 		}}
           >
-            ${H(z`
+            ${V(L`
                 <option value="">${this.tr("seedAll")}</option>
-                ${e.map((e) => z`<option value=${e} .selected=${this.seedFilter === e}>${this.tr("seed_" + e)}</option>`)}
+                ${e.map((e) => L`<option value=${e} .selected=${this.seedFilter === e}>${this.tr("seed_" + e)}</option>`)}
               `, this.language)}
           </select></label
         >
       </div>
       <p class="muted">${this.tr("seedHint")}</p>
-      ${this.editable ? z`<div class="toolbar seed-save">
+      ${this.editable ? L`<div class="toolbar seed-save">
               <span role="status" class="seed-save-status"
                 >${this.seedSaving ? this.tr("seedSaving") : this.seedFailed ? this.tr("seedSaveFailed") : ""}</span
-              >${this.seedFailed ? z`<div class="actions">
+              >${this.seedFailed ? L`<div class="actions">
                       <button
                         ?disabled=${this.seedSaving}
                         @click=${() => {
@@ -13312,8 +13387,8 @@ var Xr = class extends Te {
                       >
                         ${this.tr("retrySeed")}
                       </button>
-                    </div>` : V}
-            </div>` : V}
+                    </div>` : z}
+            </div>` : z}
       <div
         class="seed-scroll"
         tabindex="0"
@@ -13324,12 +13399,12 @@ var Xr = class extends Te {
           <thead>
             <tr>
               <th scope="col">${this.tr("plants")}</th>
-              ${e.map((e) => z`<th scope="col">${this.tr("seed_" + e)}</th>`)}
+              ${e.map((e) => L`<th scope="col">${this.tr("seed_" + e)}</th>`)}
               <th scope="col">${this.tr("seedLots")}</th>
             </tr>
           </thead>
           <tbody>
-            ${t.map((t) => z`<tr>
+            ${t.map((t) => L`<tr>
                     <th scope="row">
                       <button
                         class="link stock-open"
@@ -13341,13 +13416,13 @@ var Xr = class extends Te {
                         ${G(t, "name")}
                       </button>
                     </th>
-                    ${e.map((e) => z`<td>
+                    ${e.map((e) => L`<td>
                           <label class="seed-choice"
                             ><input
                               type="radio"
                               name=${`seed-${t.id}`}
                               aria-label=${`${G(t, "name")}: ${this.tr("seed_" + e)}`}
-                              .checked=${Vt(this.seedState(t) === e)}
+                              .checked=${Ut(this.seedState(t) === e)}
                               ?disabled=${!this.editable || this.busy}
                               @change=${() => this.changeSeed(t, e)}
                           /></label>
@@ -13364,25 +13439,25 @@ var Xr = class extends Te {
                       </button>
                     </td>
                   </tr>
-                  ${this.stockPlant === t.id ? z`<tr class="stock-expanded">
+                  ${this.stockPlant === t.id ? L`<tr class="stock-expanded">
                           <td colspan="6">
                             <div class="stock-expanded-body">
                               ${this.renderSeedLots()}
                             </div>
                           </td>
-                        </tr>` : V}`)}
+                        </tr>` : z}`)}
           </tbody>
         </table>
       </div>
-      ${t.length ? V : this.empty("noResults")}`;
+      ${t.length ? z : this.empty("noResults")}`;
 	}
 	overviewTaskTitle(e) {
-		let t = G(e, "title"), n = G(e, "activity"), r = tt.map((e) => `: ${qe(e, n)}`).find((e) => t.endsWith(e) && t.slice(0, -e.length).trim());
+		let t = G(e, "title"), n = G(e, "activity"), r = rt.map((e) => `: ${U(e, n)}`).find((e) => t.endsWith(e) && t.slice(0, -e.length).trim());
 		return r ? t.slice(0, -r.length).trimEnd() : t;
 	}
 	renderTasks(e = !0) {
 		let t = this.tables.tasks.filter((t) => e || !t.data.completed).sort((e, t) => G(e, "date").localeCompare(G(t, "date")));
-		return z`${t.length ? (e ? t : t.slice(0, 6)).map((t) => z`<article
+		return L`${t.length ? (e ? t : t.slice(0, 6)).map((t) => L`<article
                 class=${`item task-card ${e ? "" : "overview-task"}`}
                 id=${`task-${t.id}`}
                 tabindex="-1"
@@ -13390,7 +13465,7 @@ var Xr = class extends Te {
                 <div class="date-tile">
                   <strong>${G(t, "date").slice(8)}</strong
                   ><small
-                    >${gt(Number(G(t, "date").slice(0, 4)), Number(G(t, "date").slice(5, 7)), this.language, !0)}</small
+                    >${vt(Number(G(t, "date").slice(0, 4)), Number(G(t, "date").slice(5, 7)), this.language, !0)}</small
                   >
                 </div>
                 <div class="item-content">
@@ -13399,26 +13474,26 @@ var Xr = class extends Te {
                   </h3>
                   <small
                     >${this.lab(G(t, "activity"))} ·
-                    ${ht(t, this.language)}</small
-                  >${e && G(t, "notes") ? z`<p>${G(t, "notes")}</p>` : V}${t.data.completed ? z`<span class="badge">${this.tr("completed")}</span>` : V}
+                    ${_t(t, this.language)}</small
+                  >${e && G(t, "notes") ? L`<p>${G(t, "notes")}</p>` : z}${t.data.completed ? L`<span class="badge">${this.tr("completed")}</span>` : z}
                 </div>
-                ${!e && G(t, "notes").trim() ? z`<details class="window-notes task-notes">
+                ${!e && G(t, "notes").trim() ? L`<details class="window-notes task-notes">
                         <summary>${this.tr("notes")}</summary>
                         <p>${G(t, "notes")}</p>
-                      </details>` : V}
-                ${e ? this.renderTaskActions(t) : z`<div class="task-actions">${this.renderTaskActions(t)}</div>`}
-              </article>`) : z`<p class="empty">${this.tr("noTasks")}</p>`}`;
+                      </details>` : z}
+                ${e ? this.renderTaskActions(t) : L`<div class="task-actions">${this.renderTaskActions(t)}</div>`}
+              </article>`) : L`<p class="empty">${this.tr("noTasks")}</p>`}`;
 	}
 	renderTaskActions(e) {
-		return z`${!e.data.completed && (e.data.personal_generated || this.editable) ? z`<button aria-label=${`${this.tr("postponeTask")}: ${G(e, "title")}`} ?disabled=${this.busy} @click=${() => this.openPostpone(e)}>${this.tr("postponeTask")}</button>` : V}
-    ${e.data.personal_generated ? z`<span class="badge">${this.tr("personalTask")}</span><button class="icon" aria-label=${this.tr(e.data.completed ? "undoTask" : "taskDone")} ?disabled=${this.busy} @click=${() => this.toggleTask(e)}>${$("check")}</button>` : this.editable ? z`<button class="icon" aria-label=${this.tr(e.data.completed ? "undoTask" : "taskDone")} ?disabled=${this.busy} @click=${() => this.toggleTask(e)}>${$("check")}</button><button @click=${() => this.startEditor("tasks", e)}>${this.tr("edit")}</button>` : V}`;
+		return L`${!e.data.completed && (e.data.personal_generated || this.editable) ? L`<button aria-label=${`${this.tr("postponeTask")}: ${G(e, "title")}`} ?disabled=${this.busy} @click=${() => this.openPostpone(e)}>${this.tr("postponeTask")}</button>` : z}
+    ${e.data.personal_generated ? L`<span class="badge">${this.tr("personalTask")}</span><button class="icon" aria-label=${this.tr(e.data.completed ? "undoTask" : "taskDone")} ?disabled=${this.busy} @click=${() => this.toggleTask(e)}>${$("check")}</button>` : this.editable ? L`<button class="icon" aria-label=${this.tr(e.data.completed ? "undoTask" : "taskDone")} ?disabled=${this.busy} @click=${() => this.toggleTask(e)}>${$("check")}</button><button @click=${() => this.startEditor("tasks", e)}>${this.tr("edit")}</button>` : z}`;
 	}
 	calendarWindows() {
 		let e = new Set(this.filteredPlants(!0).map((e) => e.id));
 		return this.tables.growing_windows.filter((t) => e.has(G(t, "plant_id")) && this.calendarActivityMatches(G(t, "activity"))).sort((e, t) => this.compareWindows(e, t));
 	}
 	shiftCalendar(e) {
-		if (this.calendarMode === "week") this.anchor = st(this.anchor || this.today, e * 7);
+		if (this.calendarMode === "week") this.anchor = lt(this.anchor || this.today, e * 7);
 		else if (this.calendarMode === "year") this.anchor = `${Math.min(9998, Math.max(1, this.year + e))}-01-01`;
 		else {
 			let t = new Date(Date.UTC(this.year, this.month - 1 + e, 1, 12));
@@ -13427,14 +13502,14 @@ var Xr = class extends Te {
 	}
 	renderCalendar() {
 		let e = this.calendarWindows(), t = Array.from({ length: 12 }, (e, t) => t + 1);
-		return z`${this.renderFilters(!0)}
+		return L`${this.renderFilters(!0)}
       <div class="toolbar calendar-toolbar">
         <div class="segmented" aria-label=${this.tr("calendar")}>
           ${[
 			"year",
 			"month",
 			"week"
-		].map((e) => z`<button
+		].map((e) => L`<button
                 aria-pressed=${this.calendarMode === e}
                 @click=${() => {
 			this.calendarMode = e;
@@ -13450,7 +13525,7 @@ var Xr = class extends Te {
             @click=${() => this.shiftCalendar(-1)}
           >
             ‹</button
-          >${this.calendarMode === "year" ? z`<label
+          >${this.calendarMode === "year" ? L`<label
                   >${this.tr("selectedYear")}<input
                     type="number"
                     min="1"
@@ -13460,7 +13535,7 @@ var Xr = class extends Te {
 			let t = Number(e.target.value);
 			t >= 1 && t <= 9998 && (this.anchor = `${String(t).padStart(4, "0")}-01-01`);
 		}}
-                /></label>` : z`<label
+                /></label>` : L`<label
                   >${this.tr(this.calendarMode === "month" ? "selectedMonth" : "selectedWeek")}<input
                     type=${this.calendarMode === "month" ? "month" : "date"}
                     .value=${this.calendarMode === "month" ? (this.anchor || this.today).slice(0, 7) : this.anchor || this.today}
@@ -13485,9 +13560,9 @@ var Xr = class extends Te {
         </div>
       </div>
       <div class="legend" role="group" aria-label=${this.tr("quickActivities")}>
-        ${qr.map((e) => {
+        ${Yr.map((e) => {
 			let t = this.calendarActivities.length === 1 && this.calendarActivities[0] === e;
-			return z`<button
+			return L`<button
             type="button"
             class=${e}
             aria-pressed=${t}
@@ -13500,7 +13575,7 @@ var Xr = class extends Te {
           </button>`;
 		})}
       </div>
-      ${this.calendarMode === "year" ? z`<p class="muted">${this.tr("yearlyHint")}</p>
+      ${this.calendarMode === "year" ? L`<p class="muted">${this.tr("yearlyHint")}</p>
               <div
                 class="year-scroll"
                 tabindex="0"
@@ -13510,8 +13585,8 @@ var Xr = class extends Te {
                   <div class="month-head">
                     ${this.tr("plants")} · ${this.year}
                   </div>
-                  ${t.map((e) => z`<div class="month-head">${gt(this.year, e, this.language, !0)}</div>`)}
-                  ${e.map((e) => z`<button
+                  ${t.map((e) => L`<div class="month-head">${vt(this.year, e, this.language, !0)}</div>`)}
+                  ${e.map((e) => L`<button
                           class="row-title"
                           @click=${() => {
 			this.selected = {
@@ -13524,9 +13599,9 @@ var Xr = class extends Te {
                             >${this.lab(G(e, "activity"))} ·
                             ${this.lab(G(e, "environment"))}</small
                           ></button
-                        >${t.map((t) => ft(e, this.year, t) ? z`<button
+                        >${t.map((t) => mt(e, this.year, t) ? L`<button
                                 class=${`year-cell ${G(e, "activity")}`}
-                                aria-label=${`${this.nameFor(G(e, "plant_id"), "plants")}, ${this.lab(G(e, "activity"))}, ${gt(this.year, t, this.language)}`}
+                                aria-label=${`${this.nameFor(G(e, "plant_id"), "plants")}, ${this.lab(G(e, "activity"))}, ${vt(this.year, t, this.language)}`}
                                 title=${this.windowTooltip(e)}
                                 @click=${() => {
 			this.selected = {
@@ -13536,21 +13611,21 @@ var Xr = class extends Te {
 		}}
                               >
                                 <span aria-hidden="true"
-                                  >${dt(e, this.year, t).map((e) => z`<span class="bar" style=${`left:${e.offset}%;width:${e.width}%`}></span>`)}</span
+                                  >${pt(e, this.year, t).map((e) => L`<span class="bar" style=${`left:${e.offset}%;width:${e.width}%`}></span>`)}</span
                                 >
-                              </button>` : z`<div class="year-cell"></div>`)}`)}
+                              </button>` : L`<div class="year-cell"></div>`)}`)}
                 </div>
               </div>
-              ${e.length ? V : this.empty("noAllWindows")}` : this.calendarMode === "month" ? z`<section class="panel">
+              ${e.length ? z : this.empty("noAllWindows")}` : this.calendarMode === "month" ? L`<section class="panel">
                 <div class="section-head">
-                  <h2>${gt(this.year, this.month, this.language)}</h2>
+                  <h2>${vt(this.year, this.month, this.language)}</h2>
                 </div>
                 <p class="muted">${this.tr("recommendation")}</p>
                 <div class="month-list">
-                  ${e.filter((e) => ft(e, this.year, this.month)).map((e) => z`<button
+                  ${e.filter((e) => mt(e, this.year, this.month)).map((e) => L`<button
                           type="button"
                           class=${`month-event plant activity ${G(e, "activity")}`}
-                          aria-label=${`${this.nameFor(G(e, "plant_id"), "plants")}, ${this.lab(G(e, "activity"))}, ${_t(e, this.language)}`}
+                          aria-label=${`${this.nameFor(G(e, "plant_id"), "plants")}, ${this.lab(G(e, "activity"))}, ${yt(e, this.language)}`}
                           title=${this.windowTooltip(e)}
                           @click=${() => {
 			this.selected = {
@@ -13564,17 +13639,17 @@ var Xr = class extends Te {
                           >
                           <span
                             class="badge"
-                            title=${G(e, "notes") || _t(e, this.language)}
+                            title=${G(e, "notes") || yt(e, this.language)}
                             >${this.lab(G(e, "activity"))}</span
                           >
                           <small
-                            >${_t(e, this.language)} ·
+                            >${yt(e, this.language)} ·
                             ${this.lab(G(e, "environment"))}</small
                           >
-                          ${G(e, "regional_notes") ? z`<span class="month-region-note">${G(e, "regional_notes")}</span>` : V}
+                          ${G(e, "regional_notes") ? L`<span class="month-region-note">${G(e, "regional_notes")}</span>` : z}
                         </button>`)}
                 </div>
-                ${e.some((e) => ft(e, this.year, this.month)) ? V : this.empty("noWindows")}
+                ${e.some((e) => mt(e, this.year, this.month)) ? z : this.empty("noWindows")}
               </section>` : this.renderWeek()}`;
 	}
 	eventActivity(e, t) {
@@ -13582,15 +13657,15 @@ var Xr = class extends Te {
 		return ["planned", "sown"].includes(n) ? G(t, "method") : n === "planted_out" ? "transplant" : ["harvesting", "completed"].includes(n) ? "harvest" : n === "pricked_out" ? "prick_out" : "care";
 	}
 	renderWeek() {
-		let e = mt(this.anchor || this.today), t = new Set(this.filteredPlants(!0).map((e) => e.id)), n = this.calendarWindows().map((e) => ({
+		let e = gt(this.anchor || this.today), t = new Set(this.filteredPlants(!0).map((e) => e.id)), n = this.calendarWindows().map((e) => ({
 			window: e,
-			segments: xt(e, this.anchor || this.today)
+			segments: Ct(e, this.anchor || this.today)
 		})).filter(({ segments: e }) => e.length);
-		return z`<section class="panel" aria-labelledby="week-windows-title">
+		return L`<section class="panel" aria-labelledby="week-windows-title">
         <h2 id="week-windows-title">${this.tr("possibleThisWeek")}</h2>
         <p class="muted">${this.tr("recommendation")}</p>
         <div class="week-windows">
-          ${n.map(({ window: e, segments: t }) => z`<button
+          ${n.map(({ window: e, segments: t }) => L`<button
                 class=${`week-window ${G(e, "activity")}`}
                 title=${this.windowTooltip(e)}
                 @click=${() => {
@@ -13614,14 +13689,14 @@ var Xr = class extends Te {
                 >
               </button>`)}
         </div>
-        ${n.length ? V : z`<p class="muted">${this.tr("noWeekWindows")}</p>`}
+        ${n.length ? z : L`<p class="muted">${this.tr("noWeekWindows")}</p>`}
       </section>
       <h2 class="week-heading">${this.tr("actualWork")}</h2>
       <div class="scroll" tabindex="0" aria-label=${this.tr("week")}>
         <div class="week-grid">
           ${e.map((e) => {
 			let n = this.tables.tasks.filter((n) => G(n, "date") === e && this.calendarActivityMatches(G(n, "activity")) && (!G(n, "plant_id") || t.has(G(n, "plant_id"))));
-			n.sort((e, t) => qr.indexOf(G(e, "activity")) - qr.indexOf(G(t, "activity")));
+			n.sort((e, t) => Yr.indexOf(G(e, "activity")) - Yr.indexOf(G(t, "activity")));
 			let r = this.tables.cultivation_events.filter((n) => G(n, "date") === e && this.tables.cultivations.some((e) => e.id === G(n, "cultivation_id") && t.has(G(e, "plant_id")) && this.calendarActivityMatches(this.eventActivity(n, e)))), i = [...n.map((e) => ({
 				kind: "task",
 				record: e,
@@ -13630,19 +13705,19 @@ var Xr = class extends Te {
 				kind: "event",
 				record: e,
 				activity: this.eventActivity(e, this.tables.cultivations.find((t) => t.id === G(e, "cultivation_id")))
-			}))].sort((e, t) => qr.indexOf(e.activity) - qr.indexOf(t.activity) || e.record.id.localeCompare(t.record.id));
-			return z`<section
+			}))].sort((e, t) => Yr.indexOf(e.activity) - Yr.indexOf(t.activity) || e.record.id.localeCompare(t.record.id));
+			return L`<section
               class=${`week-day ${e === this.today ? "today" : ""}`}
             >
               <h3>
-                ${new Intl.DateTimeFormat(rt(this.language), {
+                ${new Intl.DateTimeFormat(at(this.language), {
 				weekday: "short",
 				timeZone: "UTC"
 			}).format(/* @__PURE__ */ new Date(`${e}T12:00:00Z`))}<br />${K(e, this.language)}
               </h3>
-              ${!n.length && !r.length ? z`<p class="muted week-empty">${this.tr("noAppointments")}</p>` : V}
+              ${!n.length && !r.length ? L`<p class="muted week-empty">${this.tr("noAppointments")}</p>` : z}
               ${i.map((e) => {
-				if (e.kind === "task") return z`<button
+				if (e.kind === "task") return L`<button
                     class=${`week-event ${e.activity}`}
                     ?disabled=${!this.editable && !e.record.data.personal_generated}
                     @click=${async () => {
@@ -13656,7 +13731,7 @@ var Xr = class extends Te {
                     ${G(e.record, "title")}${e.record.data.completed ? " ✓" : ""}
                   </button>`;
 				let t = this.tables.cultivations.find((t) => t.id === G(e.record, "cultivation_id"));
-				return z`<button
+				return L`<button
                   class=${`week-event ${e.activity}`}
                   @click=${() => {
 					this.selected = {
@@ -13676,7 +13751,7 @@ var Xr = class extends Te {
 	}
 	renderCultureCard(e) {
 		let t = e.data.snapshot, n = this.cultureImageSource(e);
-		return z`<article class="plant catalog-card culture-card">
+		return L`<article class="plant catalog-card culture-card">
       <div class="catalog-card-heading">
         ${this.plantImage(e, "plant-photo", "cultivations")}
         <div>
@@ -13695,14 +13770,14 @@ var Xr = class extends Te {
           </h2>
           <i>${String(t?.plant?.botanical_name || "")}</i
           ><span class="badge">${this.lab(this.status(e))}</span>
-          ${n ? z`<small class="culture-image-source muted">${this.tr("imagePreview")}: ${n.table === "cultivation_journal" ? `${this.tr("cultureJournal")} · ${K(G(n.record, "date"), this.language)}` : this.lab(n.table === "varieties" ? "variety_id" : n.table === "plants" ? "plant_id" : "cultivation_id")}${["varieties", "plants"].includes(n.table) ? ` · ${G(n.record, "name")}` : ""}</small>` : V}
+          ${n ? L`<small class="culture-image-source muted">${this.tr("imagePreview")}: ${n.table === "cultivation_journal" ? `${this.tr("cultureJournal")} · ${K(G(n.record, "date"), this.language)}` : this.lab(n.table === "varieties" ? "variety_id" : n.table === "plants" ? "plant_id" : "cultivation_id")}${["varieties", "plants"].includes(n.table) ? ` · ${G(n.record, "name")}` : ""}</small>` : z}
         </div>
       </div>
       <dl class="catalog-facts">
         <div>
           <dt>${this.tr("sowingDate")}</dt>
           <dd>
-            ${K(bt(e, this.tables.cultivation_events) || G(e, "date"), this.language)}
+            ${K(St(e, this.tables.cultivation_events) || G(e, "date"), this.language)}
           </dd>
         </div>
         <div>
@@ -13729,7 +13804,7 @@ var Xr = class extends Te {
 		}}
         >
           ${this.tr("details")}${$("arrow")}</button
-        >${this.editable ? z`<button class="icon" aria-label=${`${this.tr("edit")}: ${this.plantName(e)}`} @click=${() => this.startEditor("cultivations", e)}>${$("edit")}</button><button class="icon" aria-label=${`${this.tr("newEvent")}: ${this.plantName(e)}`} @click=${() => this.startEditor("cultivation_events", void 0, { cultivation_id: e.id })}>${$("plus")}</button>` : V}
+        >${this.editable ? L`<button class="icon" aria-label=${`${this.tr("edit")}: ${this.plantName(e)}`} @click=${() => this.startEditor("cultivations", e)}>${$("edit")}</button><button class="icon" aria-label=${`${this.tr("newEvent")}: ${this.plantName(e)}`} @click=${() => this.startEditor("cultivation_events", void 0, { cultivation_id: e.id })}>${$("plus")}</button>` : z}
       </div>
     </article>`;
 	}
@@ -13739,7 +13814,7 @@ var Xr = class extends Te {
 			"completed",
 			"failed"
 		].includes(this.status(e)) : !["completed", "failed"].includes(this.status(e))).sort((e, t) => this.compareCultures(e, t));
-		return this.cultureView === "garden" ? z`${this.cultureTools()}${this.renderGardenMode()}` : this.cultureView === "harvest" ? z`${this.cultureTools()}${this.renderHarvestAnalysis()}` : z`${this.cultureTools()}
+		return this.cultureView === "garden" ? L`${this.cultureTools()}${this.renderGardenMode()}` : this.cultureView === "harvest" ? L`${this.cultureTools()}${this.renderHarvestAnalysis()}` : L`${this.cultureTools()}
       <div class="filters culture-scope">
         <label
           >${this.tr("cultureScope")}<select
@@ -13749,7 +13824,7 @@ var Xr = class extends Te {
 			this.cultureScope = e.target.value;
 		}}
           >
-            ${H(z`
+            ${V(L`
                 <option
                   value="current"
                   .selected=${this.cultureScope === "current"}
@@ -13772,20 +13847,20 @@ var Xr = class extends Te {
           </select></label
         >
       </div>
-      ${e.length ? z`<div class="grid">
+      ${e.length ? L`<div class="grid">
               ${e.map((e) => this.renderCultureCard(e))}
             </div>` : this.empty(this.cultureScope === "current" ? "emptyCultures" : "noCulturesMatch")}
       <section class="panel" style="margin-top:24px">
         <div class="section-head">
           <h2>${this.tr("allTasks")}</h2>
-          ${this.editable ? z`<button @click=${() => this.startEditor("tasks")}>${$("plus")}${this.tr("newTask")}</button>` : V}
+          ${this.editable ? L`<button @click=${() => this.startEditor("tasks")}>${$("plus")}${this.tr("newTask")}</button>` : z}
         </div>
         ${this.renderTasks()}
       </section>`;
 	}
 	renderHistory(e = this.tables.cultivations, t = !1) {
-		let n = [...new Set(e.map((e) => (bt(e, this.tables.cultivation_events) || G(e, "date")).slice(0, 4)))].sort().reverse(), r = e.filter((e) => (t || !this.historySuccessOnly || G(e, "result") === "successful") && (t || !this.historyPlant || G(e, "plant_id") === this.historyPlant) && (t || !this.historyYear || (bt(e, this.tables.cultivation_events) || G(e, "date")).startsWith(this.historyYear))).sort((e, t) => (bt(t, this.tables.cultivation_events) || G(t, "date")).localeCompare(bt(e, this.tables.cultivation_events) || G(e, "date")));
-		return z`${t ? V : z`<p class="notice">${this.tr("observationHint")}</p>
+		let n = [...new Set(e.map((e) => (St(e, this.tables.cultivation_events) || G(e, "date")).slice(0, 4)))].sort().reverse(), r = e.filter((e) => (t || !this.historySuccessOnly || G(e, "result") === "successful") && (t || !this.historyPlant || G(e, "plant_id") === this.historyPlant) && (t || !this.historyYear || (St(e, this.tables.cultivation_events) || G(e, "date")).startsWith(this.historyYear))).sort((e, t) => (St(t, this.tables.cultivation_events) || G(t, "date")).localeCompare(St(e, this.tables.cultivation_events) || G(e, "date")));
+		return L`${t ? z : L`<p class="notice">${this.tr("observationHint")}</p>
             <label class="check history-success-filter"
               ><input
                 type="checkbox"
@@ -13802,9 +13877,9 @@ var Xr = class extends Te {
 			this.historyPlant = e.target.value;
 		}}
                 >
-                  ${H(z`
+                  ${V(L`
                       <option value="">${this.tr("allPlants")}</option>
-                      ${this.tables.plants.map((e) => z`<option value=${e.id} .selected=${this.historyPlant === e.id}>${G(e, "name")}</option>`)}
+                      ${this.tables.plants.map((e) => L`<option value=${e.id} .selected=${this.historyPlant === e.id}>${G(e, "name")}</option>`)}
                     `, this.language)}
                 </select></label
               ><label
@@ -13813,14 +13888,14 @@ var Xr = class extends Te {
 			this.historyYear = e.target.value;
 		}}
                 >
-                  ${H(z`
+                  ${V(L`
                       <option value="">${this.tr("history")}</option>
-                      ${n.map((e) => z`<option value=${e} .selected=${this.historyYear === e}>${e}</option>`)}
+                      ${n.map((e) => L`<option value=${e} .selected=${this.historyYear === e}>${e}</option>`)}
                     `, this.language)}
                 </select></label
               >
             </div>`}
-    ${r.length ? z`<div class="table-wrap">
+    ${r.length ? L`<div class="table-wrap">
             <table>
               <thead>
                 <tr>
@@ -13833,10 +13908,10 @@ var Xr = class extends Te {
                 </tr>
               </thead>
               <tbody>
-                ${r.map((e) => z`<tr>
+                ${r.map((e) => L`<tr>
                       <td>${this.plantName(e)}</td>
                       <td>
-                        ${K(bt(e, this.tables.cultivation_events), this.language)}${bt(e, this.tables.cultivation_events) ? V : z`<small> ${this.tr("planned")}</small>`}
+                        ${K(St(e, this.tables.cultivation_events), this.language)}${St(e, this.tables.cultivation_events) ? z : L`<small> ${this.tr("planned")}</small>`}
                       </td>
                       <td>${this.lab(G(e, "method"))}</td>
                       <td>
@@ -13929,16 +14004,16 @@ var Xr = class extends Te {
 	}
 	renderPersonalReminders() {
 		let e = this.personalReminders;
-		if (!this.capabilities?.reminders) return z`<p class="notice">${this.tr("personalUnavailable")}</p>`;
-		if (!e) return z`<p role="status">${this.tr("loading")}</p>`;
+		if (!this.capabilities?.reminders) return L`<p class="notice">${this.tr("personalUnavailable")}</p>`;
+		if (!e) return L`<p role="status">${this.tr("loading")}</p>`;
 		let t = this.plantList.filter((e) => G(e, "name").toLocaleLowerCase(this.language).includes(this.reminderQuery.toLocaleLowerCase(this.language))).sort((e, t) => G(e, "name").localeCompare(G(t, "name"), this.language));
-		return z`<section class="panel">
+		return L`<section class="panel">
       <p>${this.tr("personalIntro")}</p>
       <p class="notice">
         ${this.tr(e.global_enabled ? "personalGlobalOn" : "personalGlobalOff")}
         ${this.tr(e.personal_destinations ? "personalChannelOn" : "personalChannelOff")}
       </p>
-      ${e.shared_channel_enabled ? z`<p class="notice">${this.tr("personalSharedHint")}</p>` : V}
+      ${e.shared_channel_enabled ? L`<p class="notice">${this.tr("personalSharedHint")}</p>` : z}
       <label
         >${this.tr("search")}<input
           type="search"
@@ -13961,29 +14036,29 @@ var Xr = class extends Te {
           <thead>
             <tr>
               <th scope="col">${this.tr("plants")}</th>
-              ${qr.map((e) => z`<th scope="col">${this.lab(e)}</th>`)}
+              ${Yr.map((e) => L`<th scope="col">${this.lab(e)}</th>`)}
             </tr>
           </thead>
           <tbody>
-            ${Bt(t, (e) => e.id, (t) => Ut([
+            ${Ht(t, (e) => e.id, (t) => Gt([
 			t,
 			e.cells[t.id],
 			this.busy,
 			this.language
-		], () => z`<tr>
+		], () => L`<tr>
                       <th scope="row" title=${G(t, "name")}>
                         ${G(t, "name")}
                       </th>
-                      ${qr.map((n) => {
+                      ${Yr.map((n) => {
 			let r = e.cells[t.id]?.[n] !== void 0, i = e.cells[t.id]?.[n] ?? !1;
-			return z`<td
+			return L`<td
                           class=${r ? "" : "reminder-unavailable"}
                           title=${r ? "" : this.tr("personalNoWindow")}
                         >
                           <input
                             type="checkbox"
                             aria-label=${`${G(t, "name")}: ${this.lab(n)}`}
-                            .checked=${Vt(i)}
+                            .checked=${Ut(i)}
                             ?disabled=${!r || this.busy}
                             @change=${(e) => void this.setPersonalReminder(t.id, n, e.target.checked)}
                           />
@@ -13993,13 +14068,13 @@ var Xr = class extends Te {
           </tbody>
         </table>
       </div>
-      ${t.length ? V : z`<p class="muted">${this.tr("noResults")}</p>`}
+      ${t.length ? z : L`<p class="muted">${this.tr("noResults")}</p>`}
       <p class="muted">${this.tr("personalHint")}</p>
     </section>`;
 	}
 	renderLocations() {
-		return z`${this.tables.locations.length ? z`<div class="grid">
-            ${this.tables.locations.map((e) => z`<article class="plant">
+		return L`${this.tables.locations.length ? L`<div class="grid">
+            ${this.tables.locations.map((e) => L`<article class="plant">
                   <div class="plant-title">
                     <span class="plant-symbol">${$("locations")}</span>
                     <h3>${G(e, "name")}</h3>
@@ -14011,12 +14086,12 @@ var Xr = class extends Te {
                   <p>
                     ${G(e, "description") || G(e, "soil") || this.tr("noNotes")}
                   </p>
-                  ${G(e, "sensor_entity_id") ? z`<p class="break">
+                  ${G(e, "sensor_entity_id") ? L`<p class="break">
                           <small
                             >${this.lab(G(e, "measurement_kind"))}<br />${G(e, "sensor_entity_id")}</small
                           >
-                        </p>` : V}${G(e, "sensor_entity_id") ? this.renderTemperature(e) : V}
-                  ${e.data.archived ? z`<span class="badge unknown">${this.tr("archived")}</span>` : V}${this.editable ? z`<div class="actions">
+                        </p>` : z}${G(e, "sensor_entity_id") ? this.renderTemperature(e) : z}
+                  ${e.data.archived ? L`<span class="badge unknown">${this.tr("archived")}</span>` : z}${this.editable ? L`<div class="actions">
                           <button
                             @click=${() => this.startEditor("locations", e)}
                           >
@@ -14036,13 +14111,13 @@ var Xr = class extends Te {
                           >
                             ${this.tr("delete")}
                           </button>
-                        </div>` : V}
+                        </div>` : z}
                 </article>`)}
           </div>` : this.empty("emptyLocations", "", "newLocation", () => this.startEditor("locations"))}`;
 	}
 	renderData(e, t = []) {
-		return z`<dl>
-      ${Object.entries(e).filter(([e, n]) => !t.includes(e) && e !== "seed_state" && e !== "image_data" && e !== "pruning_images" && n != null && n !== "" && !e.endsWith("_id") && typeof n != "object").map(([e, t]) => z`<dt>${this.tr(e)}</dt>
+		return L`<dl>
+      ${Object.entries(e).filter(([e, n]) => !t.includes(e) && e !== "seed_state" && e !== "image_data" && e !== "pruning_images" && n != null && n !== "" && !e.endsWith("_id") && typeof n != "object").map(([e, t]) => L`<dt>${this.tr(e)}</dt>
               <dd>
                 ${e === "category" ? this.categoryLabel(String(t)) : [
 			"method",
@@ -14062,7 +14137,7 @@ var Xr = class extends Te {
 	}
 	windowTooltip(e) {
 		let t = G(e, "notes");
-		return `${_t(e, this.language)}${t ? `\n\n${t}` : ""}`;
+		return `${yt(e, this.language)}${t ? `\n\n${t}` : ""}`;
 	}
 	renderWindowDetail(e) {
 		let t = this.tables.growing_windows.find((t) => t.id === e), n = t ? this.tables.plants.find((e) => e.id === G(t, "plant_id")) : void 0, r = G(t, "notes"), i = r.length > 360 ? `${r.slice(0, 360).trimEnd()}…` : r, a = t && [
@@ -14070,7 +14145,7 @@ var Xr = class extends Te {
 			"source",
 			"source_url"
 		].some((e) => G(t, e));
-		return z`<dialog
+		return L`<dialog
       id="detail-dialog"
       aria-labelledby="detail-title"
       @close=${() => {
@@ -14095,41 +14170,41 @@ var Xr = class extends Te {
         </button>
       </div>
       <div class="dialog-body calendar-detail-body">
-        ${this.error ? z`<p class="notice error" role="alert">${this.error}</p>` : V}
-        ${t && n ? z` <section
+        ${this.error ? L`<p class="notice error" role="alert">${this.error}</p>` : z}
+        ${t && n ? L` <section
                   class=${`calendar-window-card ${G(t, "activity")}`}
                   aria-label=${this.tr("windowDetail")}
                 >
                   <small>${this.tr("recurringWindow")}</small>
                   <h3 class="calendar-window-dates">
-                    ${_t(t, this.language)}
+                    ${yt(t, this.language)}
                   </h3>
                   <div class="calendar-window-badges">
                     <span class="badge"
                       >${this.lab(G(t, "environment"))}</span
                     >
-                    ${G(t, "method") && G(t, "method") !== G(t, "activity") ? z`<span class="badge">${this.lab(G(t, "method"))}</span>` : V}
+                    ${G(t, "method") && G(t, "method") !== G(t, "activity") ? L`<span class="badge">${this.lab(G(t, "method"))}</span>` : z}
                   </div>
-                  ${r ? z`<div class="calendar-window-note">
+                  ${r ? L`<div class="calendar-window-note">
                           <h3>${this.tr("notes")}</h3>
                           <p>${i}</p>
-                          ${r.length > 360 ? z`<details>
+                          ${r.length > 360 ? L`<details>
                                   <summary>
                                     ${this.tr("fullWindowNote")}
                                   </summary>
                                   <p>${r}</p>
-                                </details>` : V}
-                        </div>` : V}
-                  ${a ? z`<details>
+                                </details>` : z}
+                        </div>` : z}
+                  ${a ? L`<details>
                           <summary>${this.tr("windowExtra")}</summary>
                           ${this.renderData({
 			regional_notes: t.data.regional_notes,
 			source: t.data.source,
 			source_url: t.data.source_url
 		})}
-                        </details>` : V}
+                        </details>` : z}
                   ${this.pruningGallery(t)}
-                  ${this.editable ? z`<button type="button" @click=${() => this.startEditor("growing_windows", t)}>${$("edit")}${this.tr("editWindow")}</button>` : V}
+                  ${this.editable ? L`<button type="button" @click=${() => this.startEditor("growing_windows", t)}>${$("edit")}${this.tr("editWindow")}</button>` : z}
                 </section>
                 <section
                   class="calendar-plant-profile"
@@ -14160,7 +14235,7 @@ var Xr = class extends Te {
                     <summary>${this.tr("allPlantInformation")}</summary>
                     ${this.renderData(n.data, ["name", "botanical_name"])}
                   </details>
-                </section>` : z`<p role="alert">${this.tr("not_found")}</p>`}
+                </section>` : L`<p role="alert">${this.tr("not_found")}</p>`}
       </div>
     </dialog>`;
 	}
@@ -14168,14 +14243,14 @@ var Xr = class extends Te {
 		let e = this.selected;
 		if (e?.kind === "window") return this.renderWindowDetail(e.id);
 		let t = e ? this.tables[e.kind === "plant" ? "plants" : "cultivations"].find((t) => t.id === e.id) : void 0;
-		return z`<dialog
+		return L`<dialog
       id="detail-dialog"
       aria-labelledby="detail-title"
       @close=${() => {
 			this.selected = null;
 		}}
     >
-      ${e && t ? z`<div class="dialog-head">
+      ${e && t ? L`<div class="dialog-head">
                 <div>
                   <small
                     >${this.tr(e.kind === "plant" ? "plantDetail" : "cultivationDetail")}</small
@@ -14195,15 +14270,15 @@ var Xr = class extends Te {
                 </button>
               </div>
               <div class="dialog-body">
-                ${this.error ? z`<p class="notice error" role="alert">${this.error}</p>` : V}
-                ${this.editable ? z`<div
+                ${this.error ? L`<p class="notice error" role="alert">${this.error}</p>` : z}
+                ${this.editable ? L`<div
                         class=${e.kind === "plant" ? "actions plant-detail-actions" : "actions"}
                       >
                         <button
                           @click=${() => this.startEditor(e.kind === "plant" ? "plants" : "cultivations", t)}
                         >
                           ${this.tr("edit")}</button
-                        >${e.kind === "plant" ? z`<button @click=${() => this.duplicate(t)} ?disabled=${this.busy}>${this.tr("duplicate")}</button><button @click=${() => this.archive(t, "plants")} ?disabled=${this.busy}>${this.tr(t.data.archived ? "unarchive" : "archive")}</button>` : z`<button class="primary" @click=${() => this.startEditor("cultivation_events", void 0, { cultivation_id: t.id })}>${$("plus")}${this.tr("newEvent")}</button>`}<button
+                        >${e.kind === "plant" ? L`<button @click=${() => this.duplicate(t)} ?disabled=${this.busy}>${this.tr("duplicate")}</button><button @click=${() => this.archive(t, "plants")} ?disabled=${this.busy}>${this.tr(t.data.archived ? "unarchive" : "archive")}</button>` : L`<button class="primary" @click=${() => this.startEditor("cultivation_events", void 0, { cultivation_id: t.id })}>${$("plus")}${this.tr("newEvent")}</button>`}<button
                           class="danger"
                           @click=${() => {
 			this.deleting = {
@@ -14214,9 +14289,9 @@ var Xr = class extends Te {
                         >
                           ${this.tr("delete")}
                         </button>
-                      </div>` : V}
+                      </div>` : z}
                 ${e.kind === "plant" ? this.renderPlantDetail(t) : this.renderCultureDetail(t)}
-              </div>` : e ? z`<div class="dialog-body">
+              </div>` : e ? L`<div class="dialog-body">
                 <p role="alert">${this.tr("not_found")}</p>
                 <button
                   @click=${() => {
@@ -14225,7 +14300,7 @@ var Xr = class extends Te {
                 >
                   ${this.tr("close")}
                 </button>
-              </div>` : V}
+              </div>` : z}
     </dialog>`;
 	}
 	renderPlantSummary(e) {
@@ -14237,12 +14312,12 @@ var Xr = class extends Te {
 			["cultivationDuration", r("duration_days_min", "duration_days_max", i)],
 			["site", G(e, "site")]
 		];
-		return z`<div class="plant-summary-heading">
-        ${G(e, "botanical_name") ? z`<p><i>${G(e, "botanical_name")}</i></p>` : V}
-        ${G(e, "category") ? z`<span class="badge">${this.categoryLabel(G(e, "category"))}</span>` : V}
+		return L`<div class="plant-summary-heading">
+        ${G(e, "botanical_name") ? L`<p><i>${G(e, "botanical_name")}</i></p>` : z}
+        ${G(e, "category") ? L`<span class="badge">${this.categoryLabel(G(e, "category"))}</span>` : z}
       </div>
       <dl class="plant-quick-facts">
-        ${o.filter(([, e]) => e).map(([e, t]) => z`<div>
+        ${o.filter(([, e]) => e).map(([e, t]) => L`<div>
                 <dt>${this.tr(e)}</dt>
                 <dd>${t}</dd>
               </div>`)}
@@ -14280,7 +14355,7 @@ var Xr = class extends Te {
 			a,
 			o
 		].every((e) => typeof e == "number") && Number(o) > Number(r), c = s ? (Number(i) - Number(r)) / (Number(o) - Number(r)) * 100 : 0, l = s ? (Number(a) - Number(i)) / (Number(o) - Number(r)) * 100 : 0;
-		return z`<section class="plant-profile">
+		return L`<section class="plant-profile">
       <div class="profile-heading">
         ${this.plantImage(e, "profile-photo")}
         <div>
@@ -14294,18 +14369,18 @@ var Xr = class extends Te {
 			"light",
 			"water",
 			"frost"
-		].filter((t) => G(e, t)).map((t) => z`<p class="profile-condition"><strong>${this.tr(t)}</strong><span>${G(e, t)}</span></p>`)}
+		].filter((t) => G(e, t)).map((t) => L`<p class="profile-condition"><strong>${this.tr(t)}</strong><span>${G(e, t)}</span></p>`)}
         </div>
       </div>
-      ${G(e, "description") ? z`<p class="profile-description">${G(e, "description")}</p>` : V}
+      ${G(e, "description") ? L`<p class="profile-description">${G(e, "description")}</p>` : z}
       <h3>${this.tr("growingAtGlance")}</h3>
       <dl class="profile-facts">
-        ${n.map(([e, t, n, r]) => z`<div>
+        ${n.map(([e, t, n, r]) => L`<div>
               <dt>${$(r)}${this.tr(e)}</dt>
               <dd><strong>${t}</strong><small>${n}</small></dd>
             </div>`)}
       </dl>
-      ${s ? z`<section class="temperature-profile">
+      ${s ? L`<section class="temperature-profile">
               <h3>${this.tr("germinationTemperature")}</h3>
               <div
                 class="temperature-scale"
@@ -14320,29 +14395,29 @@ var Xr = class extends Te {
                 ><span>${o} °C</span>
               </div>
               <p class="muted">${this.tr("substrateHint")}</p>
-            </section>` : V}
+            </section>` : z}
       ${this.renderPlantYear(e)}
       <section class="profile-neighbors">
         <h3>${this.tr("plantNeighbors")}</h3>
-        ${["good", "bad"].map((t) => z`<h4 class=${"neighbor-" + t}>
+        ${["good", "bad"].map((t) => L`<h4 class=${"neighbor-" + t}>
                 ${this.tr(t === "good" ? "goodNeighbors" : "badNeighbors")}
               </h4>
               <div class="neighbor-chips">
-                ${[...this.neighborIds(e, t).map((e) => this.nameFor(e, "plants")), ...this.neighborNames(e, t)].map((e) => z`<span class=${"badge neighbor-" + t}>${e}</span>`)}${!this.neighborIds(e, t).length && !this.neighborNames(e, t).length ? z`<small class="muted">${this.tr("noNeighbors")}</small>` : V}
+                ${[...this.neighborIds(e, t).map((e) => this.nameFor(e, "plants")), ...this.neighborNames(e, t)].map((e) => L`<span class=${"badge neighbor-" + t}>${e}</span>`)}${!this.neighborIds(e, t).length && !this.neighborNames(e, t).length ? L`<small class="muted">${this.tr("noNeighbors")}</small>` : z}
               </div>`)}
       </section>
-      ${G(e, "care") ? z`<section>
+      ${G(e, "care") ? L`<section>
               <h3>${this.tr("care")}</h3>
               <p class="profile-text">${G(e, "care")}</p>
-            </section>` : V}
-      ${G(e, "source") || G(e, "source_url") ? z`<p class="muted profile-text">${this.tr("source")}: ${G(e, "source")} ${G(e, "source_url")}</p>` : V}
+            </section>` : z}
+      ${G(e, "source") || G(e, "source_url") ? L`<p class="muted profile-text">${this.tr("source")}: ${G(e, "source")} ${G(e, "source_url")}</p>` : z}
     </section>`;
 	}
 	renderPlantYear(e) {
 		let t = this.plantWindows(e.id), n = Number(this.today.slice(0, 4));
-		if (!t.length) return z``;
+		if (!t.length) return L``;
 		let r = Array.from({ length: 12 }, (e, t) => t + 1);
-		return z`<section class="profile-year">
+		return L`<section class="profile-year">
       <h3>${this.tr("plantYear")} · ${n}</h3>
       <div
         class="profile-year-scroll"
@@ -14352,8 +14427,8 @@ var Xr = class extends Te {
       >
         <div class="profile-year-grid">
           <div></div>
-          ${r.map((e) => z`<div class="mini-month">${gt(n, e, this.language, !0)}</div>`)}
-          ${t.map((e) => z`<button
+          ${r.map((e) => L`<div class="mini-month">${vt(n, e, this.language, !0)}</div>`)}
+          ${t.map((e) => L`<button
                   class="mini-title"
                   title=${this.windowTooltip(e)}
                   @click=${() => {
@@ -14364,14 +14439,14 @@ var Xr = class extends Te {
 		}}
                 >
                   ${this.lab(G(e, "activity"))}</button
-                >${r.map((t) => z`<div class=${`mini-cell ${G(e, "activity")}`} title=${`${this.lab(G(e, "activity"))}: ${this.windowTooltip(e)}`}><span>${dt(e, n, t).map((e) => z`<span class="bar" style=${`left:${e.offset}%;width:${e.width}%`}></span>`)}</span></div>`)}`)}
+                >${r.map((t) => L`<div class=${`mini-cell ${G(e, "activity")}`} title=${`${this.lab(G(e, "activity"))}: ${this.windowTooltip(e)}`}><span>${pt(e, n, t).map((e) => L`<span class="bar" style=${`left:${e.offset}%;width:${e.width}%`}></span>`)}</span></div>`)}`)}
         </div>
       </div>
     </section>`;
 	}
 	renderPlantDetail(e) {
 		let t = this.tables.varieties.filter((t) => G(t, "plant_id") === e.id);
-		return z`${this.renderPlantProfile(e)}
+		return L`${this.renderPlantProfile(e)}
       <div
         class="detail-jumps"
         role="group"
@@ -14381,7 +14456,7 @@ var Xr = class extends Te {
 			"varieties",
 			"windows",
 			"observations"
-		].map((e) => z`<button
+		].map((e) => L`<button
               type="button"
               @click=${() => {
 			let t = this.renderRoot.querySelector("#detail-dialog"), n = t?.querySelector(`#plant-${e}`);
@@ -14401,16 +14476,16 @@ var Xr = class extends Te {
       </details>
       <div class="section-head">
         <h3 id="plant-varieties" tabindex="-1">${this.tr("varieties")}</h3>
-        ${this.editable ? z`<button @click=${() => this.startEditor("varieties", void 0, { plant_id: e.id })}>${$("plus")}${this.tr("newVariety")}</button>` : V}
+        ${this.editable ? L`<button @click=${() => this.startEditor("varieties", void 0, { plant_id: e.id })}>${$("plus")}${this.tr("newVariety")}</button>` : z}
       </div>
-      ${t.length ? t.map((e) => z`<article class="item">
-                  ${e.image_present || G(e, "image_data") ? this.plantImage(e, "variety-photo", "varieties") : V}
+      ${t.length ? t.map((e) => L`<article class="item">
+                  ${e.image_present || G(e, "image_data") ? this.plantImage(e, "variety-photo", "varieties") : z}
                   <div class="item-content">
                     <h3>
-                      ${G(e, "name")}${G(e, "botanical_name") ? z` <span style="font-weight: normal">(${G(e, "botanical_name")})</span>` : V}
+                      ${G(e, "name")}${G(e, "botanical_name") ? L` <span style="font-weight: normal">(${G(e, "botanical_name")})</span>` : z}
                     </h3>
                   </div>
-                  ${this.editable ? z`<button
+                  ${this.editable ? L`<button
                             @click=${() => this.startEditor("varieties", e)}
                           >
                             ${this.tr("edit")}</button
@@ -14424,22 +14499,22 @@ var Xr = class extends Te {
 		}}
                           >
                             ${this.tr("delete")}
-                          </button>` : V}
-                </article>`) : z`<p class="muted">${this.tr("noVarieties")}</p>`}
+                          </button>` : z}
+                </article>`) : L`<p class="muted">${this.tr("noVarieties")}</p>`}
       <div class="section-head">
         <h3 id="plant-windows" tabindex="-1">${this.tr("windows")}</h3>
-        ${this.editable ? z`<button @click=${() => this.startEditor("growing_windows", void 0, { plant_id: e.id })}>${$("plus")}${this.tr("newWindow")}</button>` : V}
+        ${this.editable ? L`<button @click=${() => this.startEditor("growing_windows", void 0, { plant_id: e.id })}>${$("plus")}${this.tr("newWindow")}</button>` : z}
       </div>
-      ${this.plantWindows(e.id).length ? this.plantWindows(e.id).map((e) => z`<article class="item">
+      ${this.plantWindows(e.id).length ? this.plantWindows(e.id).map((e) => L`<article class="item">
                   <div class="item-content">
                     <h3>
                       ${this.lab(G(e, "activity"))}${G(e, "variety_id") ? ` (${this.nameFor(G(e, "variety_id"), "varieties")})` : ""}
-                      · ${_t(e, this.language)}
+                      · ${yt(e, this.language)}
                     </h3>
-                    ${G(e, "notes") ? z`<p style="white-space: pre-wrap">${G(e, "notes")}</p>` : V}
+                    ${G(e, "notes") ? L`<p style="white-space: pre-wrap">${G(e, "notes")}</p>` : z}
                     ${this.pruningGallery(e)}
                   </div>
-                  ${this.editable ? z`<button
+                  ${this.editable ? L`<button
                             @click=${() => this.startEditor("growing_windows", e)}
                           >
                             ${this.tr("edit")}</button
@@ -14453,19 +14528,19 @@ var Xr = class extends Te {
 		}}
                           >
                             ${this.tr("delete")}
-                          </button>` : V}
-                </article>`) : z`<p class="muted">${this.tr("noAllWindows")}</p>`}
+                          </button>` : z}
+                </article>`) : L`<p class="muted">${this.tr("noAllWindows")}</p>`}
       <div class="section-head">
         <h3 id="plant-observations" tabindex="-1">
           ${this.tr("observations")}
         </h3>
-        ${this.editable && !e.data.archived ? z`<button class="primary" @click=${() => this.startEditor("cultivations", void 0, { plant_id: e.id })}>${$("plus")}${this.tr("newSowing")}</button>` : V}
+        ${this.editable && !e.data.archived ? L`<button class="primary" @click=${() => this.startEditor("cultivations", void 0, { plant_id: e.id })}>${$("plus")}${this.tr("newSowing")}</button>` : z}
       </div>
       ${this.renderHistory(this.tables.cultivations.filter((t) => G(t, "plant_id") === e.id), !0)}`;
 	}
 	renderCultureDetail(e) {
 		let t = e.data.snapshot, n = t && typeof t == "object" && !Array.isArray(t) ? t : void 0;
-		return z`<div class="culture-profile-heading">
+		return L`<div class="culture-profile-heading">
         ${this.plantImage(e, "profile-photo", "cultivations")}
         <div>
           <h3>${this.plantName(e)}</h3>
@@ -14478,7 +14553,7 @@ var Xr = class extends Te {
       <dl>
         <dt>${this.tr("sowingDate")}</dt>
         <dd>
-          ${K(bt(e, this.tables.cultivation_events), this.language)}
+          ${K(St(e, this.tables.cultivation_events), this.language)}
         </dd>
         <dt>${this.tr("location_id")}</dt>
         <dd>${this.nameFor(G(e, "location_id"), "locations")}</dd>
@@ -14486,11 +14561,11 @@ var Xr = class extends Te {
         <dd>${this.nameFor(G(e, "variety_id"), "varieties")}</dd>
       </dl>
       ${this.renderData(e.data, ["snapshot", "date"])}
-      ${this.tables.locations.find((t) => t.id === G(e, "location_id")) ? this.renderTemperature(this.tables.locations.find((t) => t.id === G(e, "location_id")), e) : V}
+      ${this.tables.locations.find((t) => t.id === G(e, "location_id")) ? this.renderTemperature(this.tables.locations.find((t) => t.id === G(e, "location_id")), e) : z}
       ${this.renderHarvestSummary(e)}${this.renderJournal(e)}
       <h3>${this.tr("timeline")}</h3>
       <div class="timeline">
-        ${vt(e, this.tables.cultivation_events).map((e) => z`<article>
+        ${bt(e, this.tables.cultivation_events).map((e) => L`<article>
               <div class="row">
                 <div>
                   <strong>${this.lab(G(e, "status"))}</strong
@@ -14498,12 +14573,12 @@ var Xr = class extends Te {
                     >${K(G(e, "date"), this.language)}</small
                   >
                 </div>
-                ${this.editable ? z`<div class="actions">
+                ${this.editable ? L`<div class="actions">
                         <button
                           @click=${() => this.startEditor("cultivation_events", e)}
                         >
                           ${this.tr("edit")}</button
-                        >${e.data.origin === "initial" ? V : z`<button
+                        >${e.data.origin === "initial" ? z : L`<button
                                 class="danger"
                                 @click=${() => {
 			this.deleting = {
@@ -14514,10 +14589,10 @@ var Xr = class extends Te {
                               >
                                 ${this.tr("delete")}
                               </button>`}
-                      </div>` : V}
+                      </div>` : z}
               </div>
               <p>${G(e, "notes") || this.tr("noNotes")}</p>
-              ${e.image_present || G(e, "image_data") ? z`<garden-journal-photo class="journal-photo" .table=${"cultivation_events"} .api=${this.api} .record=${e} .language=${this.language}></garden-journal-photo>` : V}
+              ${e.image_present || G(e, "image_data") ? L`<garden-journal-photo class="journal-photo" .table=${"cultivation_events"} .api=${this.api} .record=${e} .language=${this.language}></garden-journal-photo>` : z}
             </article>`)}
       </div>
       <details>
@@ -14529,12 +14604,12 @@ var Xr = class extends Te {
 			"location"
 		].map((e) => {
 			let t = n?.[e];
-			return t && typeof t == "object" && !Array.isArray(t) ? z`<h3>
+			return t && typeof t == "object" && !Array.isArray(t) ? L`<h3>
                   ${this.tr(e === "plant" ? "plant_id" : e === "variety" ? "variety" : "location_id")}
                 </h3>
-                ${this.renderData(t)}` : V;
-		})}${Array.isArray(n?.windows) ? z`<h3>${this.tr("windows")}</h3>
-                ${n.windows.map((e) => e && typeof e == "object" && !Array.isArray(e) ? this.renderData(e) : V)}` : V}
+                ${this.renderData(t)}` : z;
+		})}${Array.isArray(n?.windows) ? L`<h3>${this.tr("windows")}</h3>
+                ${n.windows.map((e) => e && typeof e == "object" && !Array.isArray(e) ? this.renderData(e) : z)}` : z}
       </details>`;
 	}
 	async loadBackups() {
@@ -14554,11 +14629,11 @@ var Xr = class extends Te {
 			if (e === "json") {
 				let r = await t.command("export", { format: e });
 				if (n !== this.connectionGeneration) return;
-				Ur(JSON.stringify(r, null, 2), `garden-planner-${this.today}.json`, "application/json");
+				Gr(JSON.stringify(r, null, 2), `garden-planner-${this.today}.json`, "application/json");
 			} else {
 				let r = await t.command("export", { format: e });
 				if (n !== this.connectionGeneration) return;
-				Ur(Wr(r).slice().buffer, `garden-planner-csv-${this.today}.zip`, "application/zip");
+				Gr(Kr(r).slice().buffer, `garden-planner-csv-${this.today}.zip`, "application/zip");
 			}
 		} catch (e) {
 			n === this.connectionGeneration && (this.error = W(this.language, e));
@@ -14575,7 +14650,7 @@ var Xr = class extends Te {
 			if (n.size > 20971520) throw Error("invalid_file");
 			let e = new Uint8Array(await n.arrayBuffer());
 			if (i !== this.connectionGeneration) return;
-			let t = e[0] === 80 && e[1] === 75 ? "csv" : "json", a = t === "csv" ? Gr(e) : JSON.parse(new TextDecoder("utf-8", { fatal: !0 }).decode(e)), o = await r.command("preview_import", {
+			let t = e[0] === 80 && e[1] === 75 ? "csv" : "json", a = t === "csv" ? qr(e) : JSON.parse(new TextDecoder("utf-8", { fatal: !0 }).decode(e)), o = await r.command("preview_import", {
 				payload: a,
 				format: t,
 				mode: this.importMode
@@ -14626,7 +14701,7 @@ var Xr = class extends Te {
 	}
 	renderReview() {
 		let e = this.reviewed;
-		return z`<dialog
+		return L`<dialog
       id="review-dialog"
       aria-labelledby="review-title"
       @cancel=${(e) => {
@@ -14636,7 +14711,7 @@ var Xr = class extends Te {
 			this.reviewed = null;
 		}}
     >
-      ${e ? z`<div class="dialog-head">
+      ${e ? L`<div class="dialog-head">
                 <h2 id="review-title">${this.tr("importPreview")}</h2>
                 <button
                   class="icon"
@@ -14650,21 +14725,21 @@ var Xr = class extends Te {
                 </button>
               </div>
               <div class="dialog-body">
-                ${this.error ? z`<p class="notice error" role="alert">${this.error}</p>` : V}
+                ${this.error ? L`<p class="notice error" role="alert">${this.error}</p>` : z}
                 <dl>
                   ${[
 			"inserted",
 			"updated",
 			"skipped",
 			"deleted"
-		].map((t) => z`<dt>
+		].map((t) => L`<dt>
                           ${this.tr(t === "deleted" ? "removed" : t)}
                         </dt>
                         <dd>${e.plan[t]}</dd>`)}
                   <dt>${this.tr("conflicts")}</dt>
                   <dd>${e.plan.conflicts.length}</dd>
                 </dl>
-                ${e.plan.mode === "replace" ? z`<p class="notice error">
+                ${e.plan.mode === "replace" ? L`<p class="notice error">
                           ${this.tr("replaceWarning")}
                         </p>
                         <label class="check"
@@ -14675,7 +14750,7 @@ var Xr = class extends Te {
 			this.replaceConfirmed = e.target.checked;
 		}}
                           />${this.tr("confirmReplace")}</label
-                        >` : V}
+                        >` : z}
               </div>
               <div class="dialog-foot">
                 <button
@@ -14692,7 +14767,7 @@ var Xr = class extends Te {
                 >
                   ${this.tr(e.backup ? "restore" : "applyImport")}
                 </button>
-              </div>` : V}
+              </div>` : z}
     </dialog>`;
 	}
 	async loadHostSettings() {
@@ -14706,9 +14781,9 @@ var Xr = class extends Te {
 		}
 	}
 	renderTemperature(e, t) {
-		if (!G(e, "sensor_entity_id")) return V;
-		let n = wt(this.hass, e, t ? Ct(t) : void 0);
-		return z`<div
+		if (!G(e, "sensor_entity_id")) return z;
+		let n = Et(this.hass, e, t ? Tt(t) : void 0);
+		return L`<div
       class="notice ${n.state === "outside" ? "error" : ""}"
     >
       <strong
@@ -14718,7 +14793,7 @@ var Xr = class extends Te {
       <p>
         ${n.value === void 0 ? this.tr(n.state === "unit" ? "badTemperatureUnit" : "noSensor") : `${n.value.toLocaleString(this.language, { maximumFractionDigits: 1 })} °C`}
       </p>
-      ${n.state === "outside" ? z`<p>${this.tr("outsideRange")}</p>` : n.state === "information" && G(e, "measurement_kind") !== "substrate" ? z`<small>${this.tr("notComparable")}</small>` : V}
+      ${n.state === "outside" ? L`<p>${this.tr("outsideRange")}</p>` : n.state === "information" && G(e, "measurement_kind") !== "substrate" ? L`<small>${this.tr("notComparable")}</small>` : z}
     </div>`;
 	}
 	setUserPermission(e, t, n) {
@@ -14762,7 +14837,7 @@ var Xr = class extends Te {
 	}
 	renderRoute(e, t, n) {
 		let r = this.hostSettings, i = this.hostDraft.notification_routes.find((n) => n.user_id === e.id && n.kind === t), a = `${e.name}: ${this.tr(t)}`, o = i?.service === "notify.send_message" ? `entity:${i.entity}` : i?.service || "";
-		return z`<td>
+		return L`<td>
       <label class="check"
         ><input
           type="checkbox"
@@ -14772,7 +14847,7 @@ var Xr = class extends Te {
           @change=${(n) => this.updateRoute(e.id, t, { enabled: n.target.checked })}
         />${this.tr(t)}</label
       >
-      ${i?.enabled ? z`<label
+      ${i?.enabled ? L`<label
                 >${this.tr("routeDestination")}<select
                   aria-label=${`${a}: ${this.tr("routeDestination")}`}
                   required
@@ -14789,17 +14864,17 @@ var Xr = class extends Te {
 			});
 		}}
                 >
-                  ${H(z`
+                  ${V(L`
                       <option value="" .selected=${!o}>
                         ${this.tr("noChannel")}
                       </option>
-                      ${r.channels.filter((e) => e !== "notify.send_message").map((e) => z`<option value=${e} .selected=${o === e}>${e}</option>`)}
-                      ${(r.notify_entities ?? []).map((e) => z`<option value=${`entity:${e.id}`} .selected=${o === `entity:${e.id}`}>${e.name} (${e.id})</option>`)}
-                      ${o && !r.channels.includes(o) && !(r.notify_entities ?? []).some((e) => o === `entity:${e.id}`) ? z`<option value=${o} selected>${o} · ${this.tr("missingDestination")}</option>` : V}
+                      ${r.channels.filter((e) => e !== "notify.send_message").map((e) => L`<option value=${e} .selected=${o === e}>${e}</option>`)}
+                      ${(r.notify_entities ?? []).map((e) => L`<option value=${`entity:${e.id}`} .selected=${o === `entity:${e.id}`}>${e.name} (${e.id})</option>`)}
+                      ${o && !r.channels.includes(o) && !(r.notify_entities ?? []).some((e) => o === `entity:${e.id}`) ? L`<option value=${o} selected>${o} · ${this.tr("missingDestination")}</option>` : z}
                     `, this.language)}
                 </select></label
               >
-              ${t === "email" && i.service && i.service !== "notify.send_message" ? z`<label
+              ${t === "email" && i.service && i.service !== "notify.send_message" ? L`<label
                       >${this.tr("emailRecipient")}<input
                         type="email"
                         required
@@ -14807,11 +14882,11 @@ var Xr = class extends Te {
                         aria-label=${`${e.name}: ${this.tr("emailRecipient")}`}
                         .value=${i.target}
                         @input=${(n) => this.updateRoute(e.id, t, { target: n.target.value })}
-                    /></label>` : V}` : V}
+                    /></label>` : z}` : z}
     </td>`;
 	}
 	renderUserRoles(e, t) {
-		return z`<h3>${this.tr("userRoles")}</h3>
+		return L`<h3>${this.tr("userRoles")}</h3>
       <p class="muted">${this.tr("rolesHint")} ${this.tr("sidebarHint")}</p>
       <div class="roles-scroll" tabindex="0" aria-label=${this.tr("userRoles")}>
         <table class="roles-table">
@@ -14827,9 +14902,9 @@ var Xr = class extends Te {
           <tbody>
             ${e.users.map((e) => {
 			let n = !!e.is_admin || t.readers === null || t.readers.includes(e.id);
-			return z`<tr>
+			return L`<tr>
                 <th scope="row">
-                  ${e.name}${e.is_admin ? z`<small>${this.tr("administrator")}</small>` : V}
+                  ${e.name}${e.is_admin ? L`<small>${this.tr("administrator")}</small>` : z}
                 </th>
                 <td>
                   <input
@@ -14858,9 +14933,9 @@ var Xr = class extends Te {
       <p class="muted">${this.tr("routeHint")}</p>`;
 	}
 	renderHostSettings() {
-		if (!this.capabilities?.reminders || !this.admin) return V;
+		if (!this.capabilities?.reminders || !this.admin) return z;
 		let e = this.hostSettings, t = this.hostDraft;
-		if (!e || !t) return z`<section class="panel">
+		if (!e || !t) return L`<section class="panel">
         <button @click=${this.loadHostSettings}>
           ${this.tr("integrationSettings")}
         </button>
@@ -14871,7 +14946,7 @@ var Xr = class extends Te {
 				[e]: t
 			};
 		};
-		return z`<section class="panel">
+		return L`<section class="panel">
       <h2>${this.tr("integrationSettings")}</h2>
       <garden-ai-settings
         .hass=${this.hass}
@@ -14891,9 +14966,9 @@ var Xr = class extends Te {
               .value=${t.weather_entity ?? ""}
               @change=${(e) => n("weather_entity", e.target.value)}
             >
-              ${H(z`
+              ${V(L`
                   <option value="">${this.tr("weatherDisabled")}</option>
-                  ${Object.entries(this.hass?.states ?? {}).filter(([e]) => e.startsWith("weather.")).map(([e, n]) => z`<option
+                  ${Object.entries(this.hass?.states ?? {}).filter(([e]) => e.startsWith("weather.")).map(([e, n]) => L`<option
                           value=${e}
                           .selected=${e === t.weather_entity}
                         >
@@ -14982,11 +15057,11 @@ var Xr = class extends Te {
 			};
 		}}
             >
-              ${H(z`
+              ${V(L`
                   <option value="" .selected=${!t.notify_service}>
                     ${this.tr("noChannel")}
                   </option>
-                  ${[.../* @__PURE__ */ new Set([...e.channels, ...t.notify_service ? [t.notify_service] : []])].map((e) => z`<option value=${e} .selected=${t.notify_service === e}>${e}</option>`)}
+                  ${[.../* @__PURE__ */ new Set([...e.channels, ...t.notify_service ? [t.notify_service] : []])].map((e) => L`<option value=${e} .selected=${t.notify_service === e}>${e}</option>`)}
                 `, this.language)}
             </select></label
           >
@@ -15004,8 +15079,8 @@ var Xr = class extends Te {
               aria-label=${this.tr("reminderLanguage")}
               @change=${(e) => n("language", e.target.value)}
             >
-              ${H(z`
-                  ${tt.map((e) => z`<option value=${e} .selected=${t.language === e}>${et[e]}</option>`)}
+              ${V(L`
+                  ${rt.map((e) => L`<option value=${e} .selected=${t.language === e}>${nt[e]}</option>`)}
                 `, this.language)}
             </select></label
           >
@@ -15022,12 +15097,12 @@ var Xr = class extends Te {
       </form>
       <details>
         <summary>${this.tr("deliveryLog")}</summary>
-        ${this.deliveries.length ? this.deliveries.map((e) => z`<p><span class="badge">${this.tr(e.state)}</span> ${e.description}</p>`) : z`<p>${this.tr("noDeliveries")}</p>`}
+        ${this.deliveries.length ? this.deliveries.map((e) => L`<p><span class="badge">${this.tr(e.state)}</span> ${e.description}</p>`) : L`<p>${this.tr("noDeliveries")}</p>`}
       </details>
     </section>`;
 	}
 	renderSettings() {
-		return z`<garden-tour
+		return L`<garden-tour
         management
         .language=${this.language}
       ></garden-tour>
@@ -15035,17 +15110,17 @@ var Xr = class extends Te {
         <section class="panel" aria-labelledby="categories-title">
           <div class="section-head">
             <h2 id="categories-title">${this.tr("plantCategories")}</h2>
-            ${this.editable ? z`<button @click=${() => this.startEditor("plant_categories")}>${$("plus")}${this.tr("newCategory")}</button>` : V}
+            ${this.editable ? L`<button @click=${() => this.startEditor("plant_categories")}>${$("plus")}${this.tr("newCategory")}</button>` : z}
           </div>
           <p class="muted">${this.tr("categoryManagementHint")}</p>
-          ${$e(this.tables.plant_categories, this.language).map((e) => {
+          ${tt(this.tables.plant_categories, this.language).map((e) => {
 			let t = this.tables.plant_categories.find((t) => G(t, "category_value") === e.value), n = this.tables.plants.filter((t) => G(t, "category") === e.value).length;
-			return z`<div class="item row category-row">
+			return L`<div class="item row category-row">
                 <div>
                   <strong>${e.label}</strong>
                   <p class="muted">${this.tr("plants")}: ${n}</p>
                 </div>
-                ${this.editable ? z`<div class="actions">
+                ${this.editable ? L`<div class="actions">
                         <button
                           aria-label=${`${this.tr("edit")}: ${e.label}`}
                           @click=${() => this.startEditor("plant_categories", t)}
@@ -15063,7 +15138,7 @@ var Xr = class extends Te {
                         >
                           ${this.tr("delete")}
                         </button>
-                      </div>` : V}
+                      </div>` : z}
               </div>`;
 		})}
         </section>
@@ -15080,11 +15155,11 @@ var Xr = class extends Te {
 			} catch {}
 		}}
             >
-              ${H(z`
+              ${V(L`
                   <option value="" .selected=${this.languagePreference === ""}>
                     ${this.tr("automatic")}
                   </option>
-                  ${tt.map((e) => z`<option value=${e} .selected=${this.languagePreference === e}>${et[e]}</option>`)}
+                  ${rt.map((e) => L`<option value=${e} .selected=${this.languagePreference === e}>${nt[e]}</option>`)}
                 `, this.language)}
             </select></label
           >
@@ -15096,7 +15171,7 @@ var Xr = class extends Te {
         <section class="panel">
           <h2>${this.tr("dataSafety")}</h2>
           <p class="muted">${this.tr("dataSafetyBody")}</p>
-          ${this.admin ? z`<div class="actions" style="justify-content:flex-start">
+          ${this.admin ? L`<div class="actions" style="justify-content:flex-start">
                     <button
                       ?disabled=${this.busy}
                       @click=${() => this.exportFile("json")}
@@ -15123,7 +15198,7 @@ var Xr = class extends Te {
 			this.importMode = e.target.value;
 		}}
                       >
-                        ${H(z`
+                        ${V(L`
                             <option
                               value="merge"
                               .selected=${this.importMode === "merge"}
@@ -15149,7 +15224,7 @@ var Xr = class extends Te {
                   </div>
                   <p class="muted">${this.tr("limitedTransport")}</p>
                   <h3>${this.tr("backups")}</h3>
-                  ${this.backups.map((e) => z`<div class="item"><small class="item-content break">${e}</small><button ?disabled=${this.busy} @click=${() => this.previewRestore(e)}>${this.tr("restorePreview")}</button></div>`)}` : z`<p class="notice">${this.tr("adminOnly")}</p>`}
+                  ${this.backups.map((e) => L`<div class="item"><small class="item-content break">${e}</small><button ?disabled=${this.busy} @click=${() => this.previewRestore(e)}>${this.tr("restorePreview")}</button></div>`)}` : L`<p class="notice">${this.tr("adminOnly")}</p>`}
         </section>
         ${this.renderHostSettings()}
         <section class="panel" ?hidden=${this.capabilities?.reminders === !0}>
@@ -15160,21 +15235,21 @@ var Xr = class extends Te {
 	}
 	render() {
 		let e = this.page === "plants" ? ["newPlant", "plants"] : this.page === "locations" ? ["newLocation", "locations"] : ["newSowing", "cultivations"];
-		return z`<header class="ha-navigation">
-        <button
-          type="button"
-          class="icon"
-          aria-label=${this.tr("haMenu")}
-          title=${this.tr("haMenu")}
-          @click=${() => this.dispatchEvent(new CustomEvent("hass-toggle-menu", {
+		return L`${this.embedded ? z : L`<header class="ha-navigation">
+              <button
+                type="button"
+                class="icon"
+                aria-label=${this.tr("haMenu")}
+                title=${this.tr("haMenu")}
+                @click=${() => this.dispatchEvent(new CustomEvent("hass-toggle-menu", {
 			bubbles: !0,
 			composed: !0
 		}))}
-        >
-          ${$("menu")}
-        </button>
-        <span>Home Assistant</span>
-      </header>
+              >
+                ${$("menu")}
+              </button>
+              <span>Home Assistant</span>
+            </header>`}
       <div class="app">
         <aside>
           <div class="brand">
@@ -15185,14 +15260,14 @@ var Xr = class extends Te {
             </div>
           </div>
           <nav aria-label="Garden Planner">
-            ${Kr.map((e) => z`<button aria-current=${this.page === e ? "page" : V} @click=${() => this.navigate(e)}>${$(e)}<span class="nav-label">${this.tr(e)}</span></button>`)}
+            ${Jr.map((e) => L`<button aria-current=${this.page === e ? "page" : z} @click=${() => this.navigate(e)}>${$(e)}<span class="nav-label">${this.tr(e)}</span></button>`)}
           </nav>
           <div class="aside-footer">${this.tr("tagline")}</div>
         </aside>
         <main
           class=${this.page === "overview" ? "overview-page" : this.page === "cultures" && this.cultureView === "garden" ? "garden-page" : ""}
         >
-          ${this.page === "overview" ? V : z`<div class="back-overview-bar"><button class="back-overview" aria-label=${this.tr("backOverview")} @click=${() => this.navigate("overview")}>← ${this.tr("backOverview")}</button></div>`}
+          ${this.page === "overview" ? z : L`<div class="back-overview-bar"><button class="back-overview" aria-label=${this.tr("backOverview")} @click=${() => this.navigate("overview")}>← ${this.tr("backOverview")}</button></div>`}
           <header class="topbar">
             <div>
               <div class="eyebrow">Garden Planner</div>
@@ -15215,24 +15290,24 @@ var Xr = class extends Te {
 			"neighbors",
 			"seeds",
 			"bedplan"
-		].includes(this.page) ? z`<button class="primary" aria-label=${this.tr(e[0])} ?disabled=${this.busy || !this.loaded || e[1] === "cultivations" && !this.plantList.length} @click=${() => this.startEditor(e[1])}>${$("plus")}<span class="topbar-action-label">${this.tr(e[0])}</span></button>` : V}
+		].includes(this.page) ? L`<button class="primary" aria-label=${this.tr(e[0])} ?disabled=${this.busy || !this.loaded || e[1] === "cultivations" && !this.plantList.length} @click=${() => this.startEditor(e[1])}>${$("plus")}<span class="topbar-action-label">${this.tr(e[0])}</span></button>` : z}
             </div>
           </header>
-          ${this.error ? z`<p class="notice error" role="alert">${this.error}<button class="link" @click=${() => this.refresh()}>${this.tr("retry")}</button></p>` : V}
-          ${this.loaded ? z`<garden-tour .topic=${this.page} .language=${this.language}></garden-tour>` : V}
-          ${this.loaded && !this.editable && this.page !== "reminders" ? z`<p class="notice">${this.tr("readOnly")}</p>` : V}
-          ${this.loaded ? this.page === "overview" ? this.renderOverview() : this.page === "calendar" ? this.renderCalendar() : this.page === "bedplan" ? z`<garden-bed-planner
+          ${this.error ? L`<p class="notice error" role="alert">${this.error}<button class="link" @click=${() => this.refresh()}>${this.tr("retry")}</button></p>` : z}
+          ${this.loaded ? L`<garden-tour .topic=${this.page} .language=${this.language}></garden-tour>` : z}
+          ${this.loaded && !this.editable && this.page !== "reminders" ? L`<p class="notice">${this.tr("readOnly")}</p>` : z}
+          ${this.loaded ? this.page === "overview" ? this.renderOverview() : this.page === "calendar" ? this.renderCalendar() : this.page === "bedplan" ? L`<garden-bed-planner
                         .api=${this.api}
                         .tables=${this.tables}
                         .editable=${this.editable}
                         .language=${this.language}
-                        .today=${it(this.timeZone)}
+                        .today=${ot(this.timeZone)}
                         @planner-changed=${() => this.refresh()}
-                      ></garden-bed-planner>` : this.page === "plants" ? z`${this.editable && this.capabilities?.ai_plants ? z`<garden-ai-plants .api=${this.api} .hass=${this.hass} .categoryRecords=${this.tables.plant_categories} .language=${this.language} @planner-changed=${() => this.refresh()}></garden-ai-plants>` : V}${this.renderFilters()}${this.tables.plants.length ? this.filteredPlants().length ? z`<div class="grid">
-                                  ${Bt(this.filteredPlants(), (e) => e.id, (e) => this.renderPlantCard(e))}
-                                </div>` : this.empty("noResults") : this.empty("emptyPlants", "emptyPlantsBody", "newPlant", () => this.startEditor("plants"))}` : this.page === "cultures" ? this.renderCultures() : this.page === "history" ? z`<section class="panel">
+                      ></garden-bed-planner>` : this.page === "plants" ? L`${this.editable && this.capabilities?.ai_plants ? L`<garden-ai-plants .api=${this.api} .hass=${this.hass} .categoryRecords=${this.tables.plant_categories} .language=${this.language} @planner-changed=${() => this.refresh()}></garden-ai-plants>` : z}${this.renderFilters()}${this.tables.plants.length ? this.filteredPlants().length ? L`<div class="grid">
+                                  ${Ht(this.filteredPlants(), (e) => e.id, (e) => this.renderPlantCard(e))}
+                                </div>` : this.empty("noResults") : this.empty("emptyPlants", "emptyPlantsBody", "newPlant", () => this.startEditor("plants"))}` : this.page === "cultures" ? this.renderCultures() : this.page === "history" ? L`<section class="panel">
                               ${this.renderHistory()}
-                            </section>` : this.page === "locations" ? this.renderLocations() : this.page === "reminders" ? this.renderPersonalReminders() : this.page === "neighbors" ? this.renderNeighbors() : this.page === "seeds" ? this.renderSeeds() : this.renderSettings() : z`<p role="status">${this.tr("loading")}</p>`}
+                            </section>` : this.page === "locations" ? this.renderLocations() : this.page === "reminders" ? this.renderPersonalReminders() : this.page === "neighbors" ? this.renderNeighbors() : this.page === "seeds" ? this.renderSeeds() : this.renderSettings() : L`<p role="status">${this.tr("loading")}</p>`}
         </main>
       </div>
       ${this.renderPostpone()}${this.renderDetail()}${this.renderEditor()}${this.renderReview()}${this.renderTaskConfirmation()}${this.renderNeighborEditor()}
@@ -15253,14 +15328,14 @@ var Xr = class extends Te {
           <p>
             ${this.deleting?.table === "plant_categories" ? this.categoryLabel(G(this.deleting.record, "category_value")) : this.tr("deleteBody")}
           </p>
-          ${this.categoryPlants.length ? z`<div class="notice" role="alert">
+          ${this.categoryPlants.length ? L`<div class="notice" role="alert">
                   <p>${this.tr("categoryUsedHint")}</p>
                   <ul>
-                    ${this.categoryPlants.map((e) => z`<li>${G(e, "name")}</li>`)}
+                    ${this.categoryPlants.map((e) => L`<li>${G(e, "name")}</li>`)}
                   </ul>
-                </div>` : V}
-          ${this.deleting?.table === "plants" ? z`<p class="notice">${this.language === "de" ? "Eigene Tätigkeitszeiträume, Sorten und Nachbarschaftsverknüpfungen werden mit entfernt. Bei verknüpften Kulturen, Aufgaben, Beetbelegungen oder Saatgutbeständen bleibt das Löschen gesperrt; archiviere die Pflanze, um diese Daten zu erhalten." : "Owned activity periods, varieties and neighbor links are removed too. Linked cultures, tasks, bed placements or seed stock block deletion; archive the plant to preserve those records."}</p>` : V}
-          ${this.error ? z`<p class="notice error" role="alert">${this.error}</p>` : V}
+                </div>` : z}
+          ${this.deleting?.table === "plants" ? L`<p class="notice">${this.language === "de" ? "Eigene Tätigkeitszeiträume, Sorten und Nachbarschaftsverknüpfungen werden mit entfernt. Bei verknüpften Kulturen, Aufgaben, Beetbelegungen oder Saatgutbeständen bleibt das Löschen gesperrt; archiviere die Pflanze, um diese Daten zu erhalten." : "Owned activity periods, varieties and neighbor links are removed too. Linked cultures, tasks, bed placements or seed stock block deletion; archive the plant to preserve those records."}</p>` : z}
+          ${this.error ? L`<p class="notice error" role="alert">${this.error}</p>` : z}
         </div>
         <div class="dialog-foot">
           <button
@@ -15281,9 +15356,9 @@ var Xr = class extends Te {
       </dialog>
       <garden-image-viewer .language=${this.language}></garden-image-viewer>
       <div role="status" aria-live="polite">
-        ${this.toast ? z`<div class="toast">${this.toast}</div>` : V}
+        ${this.toast ? L`<div class="toast">${this.toast}</div>` : z}
       </div>`;
 	}
 };
-customElements.get("garden-planner-panel") || customElements.define("garden-planner-panel", Xr);
-export { Xr as GardenPlannerPanel };
+customElements.get("garden-planner-panel") || customElements.define("garden-planner-panel", Qr);
+export { Qr as GardenPlannerPanel };

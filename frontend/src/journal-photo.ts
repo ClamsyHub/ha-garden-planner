@@ -160,4 +160,5 @@ export class JournalPhoto extends LitElement {
         </div>`;
   }
 }
-customElements.define("garden-journal-photo", JournalPhoto);
+if (!customElements.get("garden-journal-photo"))
+  customElements.define("garden-journal-photo", JournalPhoto);

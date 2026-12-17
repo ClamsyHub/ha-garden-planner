@@ -20,6 +20,21 @@ export const styles = css`
     --gp-soft: color-mix(in srgb, var(--gp-green) 9%, var(--gp-card));
     min-height: 100vh;
   }
+  :host([embedded]) {
+    min-height: 0;
+  }
+  :host([embedded]) .app {
+    min-height: 0;
+  }
+  :host([embedded]) aside {
+    height: calc(100dvh - var(--header-height, 56px));
+    overflow-y: auto;
+  }
+  @media (max-width: 760px) {
+    :host([embedded]) aside {
+      height: auto;
+    }
+  }
   * {
     box-sizing: border-box;
   }

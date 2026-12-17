@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.3 — 2026-12-17
+
+- Add a full-width Garden Planner dashboard card with optional section shortcuts ([#23](https://github.com/ClamsyHub/ha-garden-planner/issues/23)).
+- Split AI plant profile requests when a provider rejects the original schema as too complex ([#24](https://github.com/ClamsyHub/ha-garden-planner/issues/24)).
+- Explain OpenAI API access and billing in the AI setup help.
+
 ## 1.0.2 — 2026-12-17
 
 - Use a provider-compatible schema for AI neighbor recommendations, including empty plant catalogs.

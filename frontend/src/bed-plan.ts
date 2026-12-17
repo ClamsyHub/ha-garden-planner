@@ -2259,4 +2259,5 @@ export class BedPlanner extends LitElement {
     }
   `;
 }
-customElements.define("garden-bed-planner", BedPlanner);
+if (!customElements.get("garden-bed-planner"))
+  customElements.define("garden-bed-planner", BedPlanner);

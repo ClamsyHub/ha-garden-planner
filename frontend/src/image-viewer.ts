@@ -237,4 +237,5 @@ export class ImageViewer extends LitElement {
     </dialog>`;
   }
 }
-customElements.define("garden-image-viewer", ImageViewer);
+if (!customElements.get("garden-image-viewer"))
+  customElements.define("garden-image-viewer", ImageViewer);
