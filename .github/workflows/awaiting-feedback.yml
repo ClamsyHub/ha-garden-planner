@@ -1,0 +1,27 @@
+name: Close issues awaiting feedback
+
+on:
+  schedule:
+    - cron: "0 10 * * *"
+      timezone: Europe/Berlin
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: close-awaiting-feedback
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Check issue label dates and replies
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -m scripts.close_awaiting_feedback
