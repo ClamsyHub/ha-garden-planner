@@ -4,6 +4,7 @@
 
 - Use a provider-compatible schema for AI neighbor recommendations, including empty plant catalogs.
 - Clarify AI Task setup and OpenAI API billing.
+- Update the Vite development dependency to 8.3.7 to address a security advisory.
 
 ## 1.0.1 — 2026-12-13
 
