@@ -65,7 +65,9 @@ neighbor claims are retained as notes instead of automatic categorical relations
 Provider knowledge and evidence labels still require human review; no automatic web
 research or independent citation verification is performed.
 
-Widersprüchliche numerische Stammdaten werden einmal gezielt zur Korrektur an die KI gegeben. Ein weiterhin ungültiges Ergebnis wird verworfen. Diese zusätzliche Abfrage kann weitere API-Kosten verursachen; Provider- oder Verbindungsfehler werden nicht automatisch wiederholt.
+Widersprüchliche numerische Stammdaten werden einmal gezielt zur Korrektur an die KI gegeben. Ein weiterhin ungültiges Ergebnis wird verworfen. Diese zusätzliche Abfrage kann weitere API-Kosten verursachen; Bei einer ausdrücklichen Ablehnung wegen eines zu komplexen Profilschemas wird das Profil in zwei kleineren Abfragen vorbereitet. Kontingent-, Zugangs- und Verbindungsfehler lösen keine Wiederholung aus.
+
+If the provider explicitly rejects the profile schema as too complex, Garden Planner requests the descriptive and numeric fields separately. Quota, authentication, and connection failures do not trigger this fallback.
 
 ### Kalender und Bilder
 

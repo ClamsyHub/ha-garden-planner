@@ -64,6 +64,26 @@ Eine vorhandene Custom-Repository-Installation muss nicht neu eingerichtet werde
 Gartendaten und Einstellungen bleiben bei einem normalen Update erhalten.
 Vor Updates die HA-Konfiguration sichern, anschließend HA neu starten und die Panel-Seite neu laden.
 
+### Garden Planner als Dashboard-Ansicht
+
+1. Öffne in Home Assistant **Einstellungen → Dashboards → Ressourcen**. Falls
+   **Ressourcen** fehlt, aktiviere den erweiterten Modus in deinem Benutzerprofil.
+2. Füge einmalig `/garden_planner_static/garden-planner.js` als **JavaScript-Modul** hinzu.
+3. Bearbeite dein bestehendes Dashboard und lege eine neue Ansicht des Typs
+   **Panel (eine Karte)** an. Wähle **Garden Planner** im Kartenmenü oder füge
+   die Karte über den YAML-Editor hinzu.
+
+```yaml
+type: custom:garden-planner-card
+```
+
+Mit der optionalen Kartenoption `start_page` kannst du eine Ansicht direkt in einem Bereich öffnen. Gültige Werte sind `overview`, `cultures`, `plants` und `history`.
+
+Die Karte nutzt die angemeldete Home-Assistant-Sitzung und die vorhandenen
+Garden-Planner-Rechte. Die Dashboard-Ansicht eignet sich auch für ein Wallpanel im Kiosk-Modus.
+
+![Garten-Dashboard mit Schnellzugriff, Kennzahlen und Wochenagenda](../screenshots/marketplace-dashboard.png)
+
 ### Alternative: benutzerdefiniertes Repository
 
 Falls der Eintrag noch nicht in der lokalen Suche erscheint: Unter **Benutzerdefiniertes

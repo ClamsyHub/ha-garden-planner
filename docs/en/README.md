@@ -197,3 +197,22 @@ not require AI. Tap a photo to open the full-screen viewer, then tap again or
 use × / Escape to return to the same view and scroll position.
 
 From v0.1.23, schema 6 stores the shared category catalog, including unused categories, in JSON/CSV exports and database backups. Back up HA before upgrading; an older integration needs its matching pre-migration database for rollback.
+
+
+## Add Garden Planner to an existing dashboard
+
+1. In Home Assistant, open **Settings → Dashboards → Resources**. If Resources
+   is hidden, enable Advanced Mode in your user profile.
+2. Add `/garden_planner_static/garden-planner.js` as a **JavaScript module**.
+3. Edit your dashboard and add a **Panel (one card)** view. Choose **Garden
+   Planner** in the card picker or use the following card YAML.
+
+```yaml
+type: custom:garden-planner-card
+```
+
+Use the optional `start_page` card setting to open a specific section. The supported values are `overview`, `cultures`, `plants`, and `history`.
+
+The card uses the signed-in Home Assistant session and the user's Garden
+Planner permissions. The panel view gives a kiosk or wall tablet the full
+dashboard width.

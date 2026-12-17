@@ -1,4 +1,4 @@
-"""Register one local custom panel and immutable static assets, not user data."""
+"""Register one local custom panel and shared frontend assets, not user data."""
 
 import hashlib
 from pathlib import Path
@@ -17,7 +17,7 @@ async def async_register_frontend(hass: HomeAssistant) -> None:
     directory = Path(__file__).parent / "www"
     if not hass.data.get(REGISTERED):
         await hass.http.async_register_static_paths(
-            [StaticPathConfig(ASSET_PATH, str(directory), cache_headers=True)]
+            [StaticPathConfig(ASSET_PATH, str(directory), cache_headers=False)]
         )
         hass.data[REGISTERED] = True
     digest = await hass.async_add_executor_job(

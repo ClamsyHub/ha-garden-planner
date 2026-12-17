@@ -48,6 +48,16 @@ See what you can sow, plant, tend, or harvest this month and which jobs are due 
 
 ![Personal reminder choices by plant and activity](docs/screenshots/marketplace-reminders.png)
 
+## Use Garden Planner in a dashboard
+
+Add Garden Planner to an existing Home Assistant dashboard, including a wall tablet. The card uses your signed-in session and Garden Planner permissions.
+
+1. Under **Settings → Dashboards → Resources**, add `/garden_planner_static/garden-planner.js` as a **JavaScript module**. Enable Advanced Mode in your profile if Resources is hidden.
+2. Add a **Panel (one card)** view to the existing dashboard.
+3. Choose **Garden Planner** in the card picker or enter `type: custom:garden-planner-card` in the YAML editor.
+
+![Garden dashboard with quick links, plant counts, and a weekly agenda](docs/screenshots/marketplace-dashboard.png)
+
 ## Get started with guided tours
 
 The overview tour introduces the dashboard the first time you open it. Separate tours explain the other sections and workflows, including how to add a plant manually or prepare a draft with AI. You can dismiss or hide any tour and turn individual tours or all tours back on under **Settings → Guided tours**.

@@ -865,4 +865,5 @@ class AIPlants extends LitElement {
       <garden-image-viewer .language=${this.language}></garden-image-viewer>`;
   }
 }
-customElements.define("garden-ai-plants", AIPlants);
+if (!customElements.get("garden-ai-plants"))
+  customElements.define("garden-ai-plants", AIPlants);

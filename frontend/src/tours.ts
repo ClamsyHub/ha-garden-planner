@@ -654,4 +654,5 @@ class GardenTour extends LitElement {
     }
   `;
 }
-customElements.define("garden-tour", GardenTour);
+if (!customElements.get("garden-tour"))
+  customElements.define("garden-tour", GardenTour);

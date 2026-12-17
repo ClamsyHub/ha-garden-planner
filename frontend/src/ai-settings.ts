@@ -101,10 +101,10 @@ class AISettings extends LitElement {
         </summary>
         <ol>
           <li>
-            ${tr("Home Assistant → Einstellungen → Geräte & Dienste → Integration hinzufügen → OpenAI. API-Schlüssel eines OpenAI-API-Kontos mit aktiviertem Guthaben hinterlegen.", "Home Assistant → Settings → Devices & services → Add integration → OpenAI. Enter an API key from an OpenAI API account with billing enabled.")}
+            ${tr("In Home Assistant unter Einstellungen → Geräte & Dienste eine KI-Integration wie OpenAI, Google Gemini oder Anthropic hinzufügen.", "In Home Assistant, go to Settings → Devices & services and add an AI integration such as OpenAI, Google Gemini, or Anthropic.")}
           </li>
           <li>
-            ${tr("In der OpenAI-Integration eine KI-Aufgabe (AI Task) hinzufügen und ein Modell für Text / strukturierte Daten auswählen. Ein Conversation Agent allein reicht nicht aus.", "Add an AI Task in the OpenAI integration and choose a model for text / structured data. A conversation agent alone is insufficient.")}
+            ${tr("In der gewählten Integration eine KI-Aufgabe (AI Task) hinzufügen und ein Modell für Text / strukturierte Daten auswählen. Ein Conversation Agent allein reicht nicht aus.", "Add an AI Task in the selected integration and choose a model for text / structured data. A conversation agent alone is insufficient.")}
           </li>
           <li>
             ${tr("Für Bilder optional eine bildfähige AI Task konfigurieren. Die verfügbaren Funktionen hängen von Home-Assistant-Version, Anbieter und Modell ab.", "For images, optionally configure an image-capable AI Task. Available features depend on Home Assistant version, provider and model.")}
@@ -114,7 +114,11 @@ class AISettings extends LitElement {
           </li>
         </ol>
         <p>
-          ${tr("API-Aufrufe und Bilder können Kosten verursachen; ein ChatGPT-Abonnement enthält kein API-Guthaben. Es werden Pflanzenname, Gartenregion und Namen vorhandener Pflanzen an den gewählten Anbieter übertragen, keine Adresse, Benutzer oder Sensorwerte. Vorschläge und Schnittskizzen fachlich prüfen. Ohne KI bleibt die manuelle Anlage verfügbar.", "API calls and images may incur costs; a ChatGPT subscription does not include API credits. The plant name, garden region and existing plant names are sent to the selected provider, without street addresses, users or sensor values. Review suggestions and pruning diagrams. Manual creation remains available without AI.")}
+          <strong>OpenAI Free</strong>
+          ${tr("Ein kostenloses ChatGPT-Konto allein stellt keinen API-Zugang für Home Assistant bereit. Dafür brauchst du einen API-Schlüssel und ein API-Projekt mit verfügbarem Guthaben oder aktiver Abrechnung.", "A free ChatGPT account alone does not provide API access for Home Assistant. You need an API key and an API project with available credits or active billing.")}
+        </p>
+        <p>
+          ${tr("API-Aufrufe und Bilder können Kosten verursachen. Es werden Pflanzenname, Gartenregion und Namen vorhandener Pflanzen an den gewählten Anbieter übertragen, keine Adresse, Benutzer oder Sensorwerte. Vorschläge und Schnittskizzen fachlich prüfen. Ohne KI bleibt die manuelle Anlage verfügbar.", "API calls and images may incur costs. The plant name, garden region and existing plant names are sent to the selected provider, without street addresses, users or sensor values. Review suggestions and pruning diagrams. Manual creation remains available without AI.")}
         </p>
         <a
           href="https://www.home-assistant.io/integrations/openai_conversation/"
@@ -164,4 +168,5 @@ class AISettings extends LitElement {
     </section>`;
   }
 }
-customElements.define("garden-ai-settings", AISettings);
+if (!customElements.get("garden-ai-settings"))
+  customElements.define("garden-ai-settings", AISettings);

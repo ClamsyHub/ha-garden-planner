@@ -614,6 +614,58 @@ class AssistantTests(unittest.IsolatedAsyncioTestCase):
         self.assertIn("Neighbor", result["warnings"])
         self.assertEqual(await self.worker.async_call("list_records", "plants"), [])
 
+    async def test_profile_schema_rejection_retries_with_smaller_groups(self) -> None:
+        stages = stage_responses(["outdoors"])
+        provider_error = AIError("Provider failed", code="ai_provider_error")
+        provider_error.__cause__ = RuntimeError("Home Assistant API error")
+        provider_error.__cause__.__cause__ = RuntimeError("Schema is too complex.")
+        generate = AsyncMock(
+            side_effect=[
+                provider_error,
+                stages[0],
+                {"plant": {"spacing_cm": 25}, "warnings": ""},
+                *stages[1:],
+            ]
+        )
+        with patch.object(self.assistant, "generate", generate):
+            result = await self.assistant.prepare_profile(
+                {"name": "Test chives", "botanical_name": "Allium test"},
+                {},
+                "de",
+                ["outdoors"],
+                [],
+                "writer",
+            )
+        _, description, measurements, *_ = generate.await_args_list
+        groups = [
+            call.args[2]["plant"]["selector"]["object"]["fields"]
+            for call in (description, measurements)
+        ]
+        self.assertIn("name", groups[0])
+        self.assertIn("spacing_cm", groups[1])
+        self.assertFalse(groups[0].keys() & groups[1].keys())
+        self.assertEqual(result["plant"]["spacing_cm"], 25)
+        self.assertEqual(len(result["windows"]), 1)
+
+    async def test_general_provider_error_does_not_repeat_profile_request(self) -> None:
+        provider_error = AIError("Provider failed", code="ai_provider_error")
+        provider_error.__cause__ = RuntimeError("Quota exceeded.")
+        generate = AsyncMock(side_effect=provider_error)
+        with (
+            patch.object(self.assistant, "generate", generate),
+            self.assertRaises(AIError) as failure,
+        ):
+            await self.assistant.prepare_profile(
+                {"name": "Test chives", "botanical_name": "Allium test"},
+                {},
+                "de",
+                ["outdoors"],
+                [],
+                "writer",
+            )
+        self.assertIs(failure.exception, provider_error)
+        generate.assert_awaited_once()
+
     async def test_inconsistent_master_is_corrected_once_before_calendar(self) -> None:
         stages = stage_responses(["outdoors"])
         bad = copy.deepcopy(stages[0])
