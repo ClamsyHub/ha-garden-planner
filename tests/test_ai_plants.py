@@ -527,6 +527,54 @@ class AssistantTests(unittest.IsolatedAsyncioTestCase):
         for call in generate.call_args_list:
             self.assertNotIn('"region_environment"', call.args[0])
 
+    async def test_neighbor_schema_is_portable_with_and_without_catalog(self) -> None:
+        environments = ["outdoors", "greenhouse", "cold_frame", "indoors"]
+        existing = {
+            "id": "plant-1",
+            "name": "Catalog neighbor",
+            "botanical_name": "Example species",
+        }
+        for catalog in ([], [existing]):
+            with self.subTest(catalog=catalog):
+                stages = stage_responses(environments)
+                if catalog:
+                    stages[-1]["recommendations"][0]["catalog_id"] = existing["id"]
+                generate = AsyncMock(side_effect=stages)
+                with patch.object(self.assistant, "generate", generate):
+                    result = await self.assistant.prepare_profile(
+                        {"name": "Test chives", "botanical_name": "Allium test"},
+                        {},
+                        "de",
+                        environments,
+                        catalog,
+                        "writer",
+                    )
+                fields = generate.call_args.args[2]["recommendations"]["selector"][
+                    "object"
+                ]["fields"]
+                self.assertEqual(
+                    fields["catalog_id"], {"selector": {"text": {}}, "required": False}
+                )
+                expected = existing["name"] if catalog else "Neighbor"
+                self.assertEqual(result["neighbors"]["good"], [expected])
+                self.assertEqual(result["neighbors"]["bad"], ["External neighbor"])
+
+    async def test_neighbor_unknown_catalog_id_is_rejected(self) -> None:
+        stages = stage_responses(["outdoors"])
+        stages[-1]["recommendations"][0]["catalog_id"] = "unknown"
+        with (
+            patch.object(self.assistant, "generate", AsyncMock(side_effect=stages)),
+            self.assertRaisesRegex(AIError, "does not match the existing catalog"),
+        ):
+            await self.assistant.prepare_profile(
+                {"name": "Test chives", "botanical_name": "Allium test"},
+                {},
+                "de",
+                ["outdoors"],
+                [],
+                "writer",
+            )
+
     async def test_distinct_seasons_preserved_and_uncertain_neighbors_not_assigned(
         self,
     ) -> None:

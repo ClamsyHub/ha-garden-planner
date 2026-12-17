@@ -643,15 +643,10 @@ class PlantAssistant:
                     f"{report_label(environment, language)}: {result['warnings']}"
                 )
         report(len(environments) + 3, "neighbors")
-        neighbor_structure = copy.deepcopy(NEIGHBOR_STRUCTURE)
-        neighbor_fields = neighbor_structure["recommendations"]["selector"]["object"][
-            "fields"
-        ]
-        neighbor_fields["catalog_id"] = {
-            "selector": {"select": {"options": ["", *[p["id"] for p in catalog]]}}
-        }
+        # Catalog IDs are optional text. An enum with an empty value breaks
+        # structured output for some providers and grows with the catalog.
         result = await self.generate(
-            neighbors_prompt(plant, catalog, language), user, neighbor_structure
+            neighbors_prompt(plant, catalog, language), user, NEIGHBOR_STRUCTURE
         )
         if (
             not isinstance(result, dict)
@@ -697,7 +692,7 @@ class PlantAssistant:
                     "Invalid neighbor explanation.", code="ai_invalid_neighbors"
                 )
             target = item.get("catalog_id")
-            if target:
+            if target is not None and target != "":
                 if not isinstance(target, str) or target not in known:
                     raise AIError(
                         "Neighbor does not match the existing catalog.",
