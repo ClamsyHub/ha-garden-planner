@@ -79,6 +79,16 @@ type: custom:garden-planner-card
 
 Mit der optionalen Kartenoption `start_page` kannst du eine Ansicht direkt in einem Bereich öffnen. Gültige Werte sind `overview`, `cultures`, `plants` und `history`.
 
+Für Kacheln in derselben Dashboard-Ansicht verlinke zum Planer-Tab mit einem
+Parameter wie `/dashboard-garten/planer?garden_page=cultures`. Setze in der
+Garden-Planner-Karte `back_path: /dashboard-garten/uebersicht`, damit
+**Zurück zur Übersicht** von einem Kachelziel zur Dashboard-Übersicht führt.
+Die verfügbaren Ziele entsprechen den Werten für `start_page`.
+
+Die JavaScript-Datei gehört zum Integrationspaket. Beim Update bleibt der
+Ressourceneintrag gültig. Lade das Dashboard nach dem Neustart von Home
+Assistant neu.
+
 Die Karte nutzt die angemeldete Home-Assistant-Sitzung und die vorhandenen
 Garden-Planner-Rechte. Die Dashboard-Ansicht eignet sich auch für ein Wallpanel im Kiosk-Modus.
 
