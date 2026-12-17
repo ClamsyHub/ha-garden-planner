@@ -155,6 +155,7 @@ export class GardenPlannerPanel extends LitElement {
     narrow: { type: Boolean },
     embedded: { type: Boolean, reflect: true },
     initialPage: { attribute: false },
+    dashboardBackPath: { attribute: false },
     monthlyHidden: { state: true },
     monthlyFilter: { state: true },
     monthlySaving: { state: true },
@@ -225,6 +226,7 @@ export class GardenPlannerPanel extends LitElement {
   declare hass?: Hass;
   embedded = false;
   initialPage?: Page;
+  dashboardBackPath = "";
   declare narrow: boolean;
   private monthlyHidden: string[] | null = null;
   private monthlyFilter: "all" | "visible" | "hidden" = "visible";
@@ -820,6 +822,20 @@ export class GardenPlannerPanel extends LitElement {
       void this.loadHostSettings();
     }
   }
+  private async backToOverview(): Promise<void> {
+    await this.navigate("overview");
+    if (this.page === "overview" && this.dashboardBackPath) {
+      window.history.pushState(
+        { from: location.pathname + location.search },
+        "",
+        this.dashboardBackPath,
+      );
+      window.dispatchEvent(
+        new CustomEvent("location-changed", { detail: { replace: false } }),
+      );
+    }
+  }
+
   private plantName(culture: Entity): string {
     const snapshot = culture.data.snapshot;
     if (snapshot && typeof snapshot === "object" && !Array.isArray(snapshot)) {
@@ -5962,7 +5978,7 @@ export class GardenPlannerPanel extends LitElement {
         <main
           class=${this.page === "overview" ? "overview-page" : this.page === "cultures" && this.cultureView === "garden" ? "garden-page" : ""}
         >
-          ${this.page !== "overview" ? html`<div class="back-overview-bar"><button class="back-overview" aria-label=${this.tr("backOverview")} @click=${() => this.navigate("overview")}>← ${this.tr("backOverview")}</button></div>` : nothing}
+          ${this.page !== "overview" ? html`<div class="back-overview-bar"><button class="back-overview" aria-label=${this.tr("backOverview")} @click=${() => this.backToOverview()}>← ${this.tr("backOverview")}</button></div>` : nothing}
           <header class="topbar">
             <div>
               <div class="eyebrow">Garden Planner</div>

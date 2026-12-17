@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.4 — 2026-12-17
+
+- Open dashboard shortcuts in the regular Garden Planner tab, with reliable return navigation and repeated visits to the selected section.
+
 ## 1.0.3 — 2026-12-17
 
 - Add a full-width Garden Planner dashboard card with optional section shortcuts ([#23](https://github.com/ClamsyHub/ha-garden-planner/issues/23)).

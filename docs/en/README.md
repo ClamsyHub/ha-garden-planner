@@ -213,6 +213,15 @@ type: custom:garden-planner-card
 
 Use the optional `start_page` card setting to open a specific section. The supported values are `overview`, `cultures`, `plants`, and `history`.
 
+For dashboard shortcuts, link to the planner view with a parameter such as
+`/dashboard-garden/planer?garden_page=cultures`. Set
+`back_path: /dashboard-garten/uebersicht` on the Garden Planner card to make
+**Back to overview** return to the dashboard overview after opening a
+shortcut. The supported targets match the `start_page` values.
+
+The integration update installs the JavaScript bundle. Keep the existing
+resource entry and reload the dashboard after restarting Home Assistant.
+
 The card uses the signed-in Home Assistant session and the user's Garden
 Planner permissions. The panel view gives a kiosk or wall tablet the full
 dashboard width.

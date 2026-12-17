@@ -50,6 +50,27 @@ test("dashboard card uses the host session and keeps navigation inside the view"
   ).toHaveCount(0);
   await expect(page).toHaveURL(/\?role=reader$/);
 
+  await card.evaluate((element) => {
+    const current = element as HTMLElement & {
+      setConfig(config: { type: string; back_path: string }): void;
+    };
+    current.setConfig({
+      type: "custom:garden-planner-card",
+      back_path: "/?role=reader",
+    });
+  });
+  for (let visit = 0; visit < 2; visit++) {
+    await page.evaluate(() => {
+      history.pushState(null, "", "/?role=reader&garden_page=cultures");
+      window.dispatchEvent(new CustomEvent("location-changed"));
+    });
+    await expect(
+      card.getByRole("heading", { name: "Aktuelle Kulturen", exact: true }),
+    ).toBeVisible();
+    await card.getByRole("button", { name: "Zurück zur Übersicht" }).click();
+    await expect(page).toHaveURL(/\?role=reader$/);
+  }
+
   for (const [startPage, heading] of [
     ["cultures", "Aktuelle Kulturen"],
     ["history", "Aussaat-Historie"],
