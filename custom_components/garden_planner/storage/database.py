@@ -1241,7 +1241,7 @@ class Database:
             progress("relationships", 0, 0)
         current = {t: {r["id"]: r for r in self.list_records(t)} for t in TABLES}
         desired = {t: dict(current[t]) if mode == "merge" else {} for t in TABLES}
-        conflicts = []
+        conflicts: list[dict[str, Any]] = []
         matched_resolutions: set[str] = set()
         inserted = skipped = updated = metadata_skipped = 0
         for table in TABLES:

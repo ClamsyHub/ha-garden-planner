@@ -93,14 +93,14 @@ class ServiceTests(unittest.IsolatedAsyncioTestCase):
             {"id": upload_id, "offset": 0, "chunk": base64.b64encode(payload).decode()},
         )
         plan = await self.call("import_upload_preview", {"id": upload_id})
-        stages = []
+        stages: list[tuple[str, int, int]] = []
         original = self.service.worker.async_call
 
-        async def capture(operation, *args, **kwargs):
+        async def capture(operation: str, *args: Any, **kwargs: Any) -> Any:
             if operation == "apply_uploaded_json":
                 callback = args[-1]
 
-                def report(stage, done, total):
+                def report(stage: str, done: int, total: int) -> None:
                     stages.append((stage, done, total))
                     callback(stage, done, total)
 
