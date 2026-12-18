@@ -1,6 +1,6 @@
 import { LitElement, html, css } from "lit";
 import type { Language } from "./types";
-import { t } from "./i18n";
+import { t, phrase } from "./i18n";
 
 /** A top-layer modal preserves the originating page, dialog and scroll position. */
 export class ImageViewer extends LitElement {
@@ -192,9 +192,8 @@ export class ImageViewer extends LitElement {
     this.positions = [];
   }
   protected render() {
-    const de = this.language === "de";
     return html`<dialog
-      aria-label=${de ? "Bild in Bildschirmgröße" : "Full-screen image"}
+      aria-label=${phrase(this.language, "Bild in Bildschirmgröße", "Full-screen image")}
       @cancel=${(event: Event) => {
         event.preventDefault();
         this.close();
@@ -205,7 +204,7 @@ export class ImageViewer extends LitElement {
       ${this.image ? html`<img src=${this.image} alt=${this.description} />` : html``}
       <button
         type="button"
-        aria-label=${de ? "Bildansicht schließen" : "Close image viewer"}
+        aria-label=${phrase(this.language, "Bildansicht schließen", "Close image viewer")}
         @click=${() => this.close()}
       >
         ×
@@ -229,9 +228,11 @@ export class ImageViewer extends LitElement {
                   >
                     ${t(this.language, "retry")}
                   </button>`
-              : de
-                ? "Zum Zurückkehren erneut auf das Bild tippen oder Escape drücken."
-                : "Tap the image again or press Escape to return."
+              : phrase(
+                  this.language,
+                  "Zum Zurückkehren erneut auf das Bild tippen oder Escape drücken.",
+                  "Tap the image again or press Escape to return.",
+                )
         }
       </p>
     </dialog>`;

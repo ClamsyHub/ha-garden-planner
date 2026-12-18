@@ -1323,7 +1323,7 @@ class FeatureTests(IntegrationHarness):
                 data=large,
             )
             self.assertEqual(response.status, 400)
-            self.assertEqual((await response.json())["code"], "invalid_data")
+            self.assertEqual((await response.json())["code"], "invalid_import")
             response = await client.post(
                 url, headers={"X-Test-User": "owner"}, json={"operation": "export"}
             )

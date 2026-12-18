@@ -344,6 +344,11 @@ class StorageTests(unittest.TestCase):
         changed["tables"]["plants"][0]["data"]["name"] = "Overwrite"
         plan = self.db.preview_import(changed)
         self.assertEqual(len(plan["conflicts"]), 1)
+        conflict = plan["conflicts"][0]
+        self.assertEqual(conflict["table"], "plants")
+        self.assertEqual(conflict["id"], self.plant["id"])
+        self.assertEqual(conflict["differences"][0]["field"], "name")
+        self.assertEqual(conflict["differences"][0]["incoming"], "Overwrite")
         with self.assertRaises(ConflictError):
             self.db.import_data(changed, plan["token"])
         bad = self.db.export_data()
@@ -352,6 +357,97 @@ class StorageTests(unittest.TestCase):
         with self.assertRaises(ValidationError):
             self.db.preview_import(bad, "replace")
         self.assertEqual(self.db.export_data()["tables"], before)
+
+    def test_import_automatically_keeps_identical_content_and_local_metadata(
+        self,
+    ) -> None:
+        payload = self.db.export_data()
+        category = payload["tables"]["plant_categories"][0]
+        original = self.db.get("plant_categories", category["id"])
+        category["revision"] += 1
+        category["updated_at"] = "2026-12-18T12:00:00+00:00"
+        plan = self.db.preview_import(payload)
+        self.assertEqual(plan["conflicts"], [])
+        self.assertEqual(plan["metadata_skipped"], 1)
+        self.assertEqual(plan["updated"], 0)
+        self.db.import_data(payload, plan["token"])
+        self.assertEqual(self.db.get("plant_categories", category["id"]), original)
+        repeated = self.db.preview_import(payload)
+        self.assertEqual(repeated["metadata_skipped"], 1)
+        self.assertEqual(repeated["conflicts"], [])
+
+    def test_merge_conflicts_can_be_resolved_and_token_binds_decisions(self) -> None:
+        payload = self.db.export_data()
+        imported_plant = payload["tables"]["plants"][0]
+        imported_plant["data"]["name"] = "Imported name"
+        category = payload["tables"]["plant_categories"][0]
+        category["revision"] += 1
+        original = self.db.preview_import(payload)
+        decisions = {
+            f"plants/{imported_plant['id']}": "incoming",
+        }
+        plan = self.db.preview_import(
+            payload, resolutions=decisions, previous_token=original["token"]
+        )
+        self.assertEqual(plan["conflicts"], [])
+        self.assertEqual(plan["updated"], 1)
+        self.assertEqual(plan["metadata_skipped"], 1)
+        self.assertEqual(self.db.get("plants", self.plant["id"]), self.plant)
+        with self.assertRaises(ConflictError):
+            self.db.import_data(
+                payload,
+                plan["token"],
+                resolutions={**decisions, f"plants/{imported_plant['id']}": "keep"},
+            )
+        with self.assertRaises(ValidationError):
+            self.db.preview_import(
+                payload, resolutions={**decisions, "plants/unknown": "keep"}
+            )
+        self.db.import_data(payload, plan["token"], resolutions=decisions)
+        saved = self.db.get("plants", self.plant["id"])
+        self.assertEqual(saved["data"]["name"], "Imported name")
+        self.assertGreater(saved["revision"], self.plant["revision"])
+        self.assertEqual(
+            self.db.get("plant_categories", category["id"])["revision"],
+            category["revision"] - 1,
+        )
+        with self.assertRaises(ConflictError):
+            self.db.preview_import(
+                payload, resolutions=decisions, previous_token=original["token"]
+            )
+
+    def test_import_rejects_resolution_that_breaks_reciprocal_neighbors(self) -> None:
+        payload = self.db.export_data()
+        plant = payload["tables"]["plants"][0]
+        plant["data"]["neighbor_good_ids"] = ["new-neighbor"]
+        payload["tables"]["plants"].append(
+            {
+                **plant,
+                "id": "new-neighbor",
+                "data": {"name": "Neighbor", "neighbor_good_ids": [plant["id"]]},
+            }
+        )
+        original = self.db.preview_import(payload)
+        self.assertEqual(len(original["conflicts"]), 1)
+        key = f"plants/{plant['id']}"
+        before = self.db.export_data()["tables"]
+        with self.assertRaisesRegex(ValidationError, "reciprocal"):
+            self.db.preview_import(
+                payload, resolutions={key: "keep"}, previous_token=original["token"]
+            )
+        self.assertEqual(self.db.export_data()["tables"], before)
+        plan = self.db.preview_import(
+            payload, resolutions={key: "incoming"}, previous_token=original["token"]
+        )
+        self.db.import_data(payload, plan["token"], resolutions={key: "incoming"})
+        self.assertEqual(
+            self.db.get("plants", plant["id"])["data"]["neighbor_good_ids"],
+            ["new-neighbor"],
+        )
+        self.assertEqual(
+            self.db.get("plants", "new-neighbor")["data"]["neighbor_good_ids"],
+            [plant["id"]],
+        )
 
     def test_restore_consistent_backup_while_wal_is_active(self) -> None:
         self.culture()

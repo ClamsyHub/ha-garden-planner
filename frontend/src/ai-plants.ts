@@ -7,7 +7,7 @@ import { LitElement, css, html, nothing } from "lit";
 import { styles } from "./styles";
 import { PlannerApi } from "./api";
 import type { Data, Hass, Language } from "./types";
-import { label } from "./i18n";
+import { phrase, label } from "./i18n";
 import { imagePreview } from "./image";
 import "./image-viewer";
 import { aiFailure, aiReviewText } from "./ai-feedback";
@@ -88,7 +88,7 @@ class AIPlants extends LitElement {
     pruning: {},
   };
   private tr(a: string, b: string) {
-    return this.language === "de" ? a : b;
+    return phrase(this.language, a, b);
   }
   private async run(
     task: () => Promise<void>,
@@ -129,7 +129,7 @@ class AIPlants extends LitElement {
       this.editing = false;
       const identified = await this.api!.command<Identification>(
         "ai_identify",
-        { query: this.query },
+        { query: this.query, language: this.language },
       );
       this.identification = identified;
       this.fieldEdits = new Set();
@@ -696,7 +696,7 @@ class AIPlants extends LitElement {
                       @click=${() => this.generatePruningImages()}
                     >
                       ${this.tr("Rückschnittbild/-er erzeugen (API-Kosten)", "Generate pruning image(s) (API costs)")}</button
-                    >${this.imageWork?.kind === "prune" ? html`<p class="notice" role="status" aria-live="polite" data-image-status="prune" style="margin:0">${this.tr("Bild wird gerade erstellt …", "Image is being created …")} ${this.imageWork.total > 1 ? this.tr(`Bild ${this.imageWork.current} von ${this.imageWork.total}`, `Image ${this.imageWork.current} of ${this.imageWork.total}`) : ""}</p>` : nothing}${this.imageErrors.prune ? html`<p class="notice error" role="alert" data-image-error="prune" style="margin:0">${this.imageErrors.prune}</p>` : nothing}
+                    >${this.imageWork?.kind === "prune" ? html`<p class="notice" role="status" aria-live="polite" data-image-status="prune" style="margin:0">${this.tr("Bild wird gerade erstellt …", "Image is being created …")} ${this.imageWork.total > 1 ? phrase(this.language, "Bild {0} von {1}", "Image {0} of {1}", [this.imageWork.current, this.imageWork.total]) : ""}</p>` : nothing}${this.imageErrors.prune ? html`<p class="notice error" role="alert" data-image-error="prune" style="margin:0">${this.imageErrors.prune}</p>` : nothing}
                     <small class="muted"
                       >${this.tr("Beide Bildfunktionen sind optional. Rückschnittbilder werden nur auf Klick für die noch fehlenden Bilder der Rückschnitt-Tätigkeiten erstellt. Pro Bild können API-Kosten entstehen.", "Both image features are optional. Clicking generates missing images for pruning activities only. API costs may apply per image.")}</small
                     >

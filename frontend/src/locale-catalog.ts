@@ -27,6 +27,7 @@ export type Catalog = {
   ui: Record<string, string>;
   host: Record<string, string>;
   bed: Record<string, string>;
+  phrases: Record<string, string>;
 };
 export const catalogs: Record<Language, Catalog> = {
   de,

@@ -35,6 +35,7 @@ OPERATIONS = frozenset(
         "import_data",
         "backup",
         "list_backups",
+        "list_backup_details",
         "preview_restore",
         "restore",
     }

@@ -1,3 +1,5 @@
+import { phrase } from "./i18n";
+import { resolveLanguage } from "./languages";
 import { LitElement, css, html, nothing, type PropertyValues } from "lit";
 
 const tours = {
@@ -488,7 +490,7 @@ class GardenTour extends LitElement {
     super.disconnectedCallback();
   }
   private tr(de: string, en: string) {
-    return this.language === "de" ? de : en;
+    return phrase(resolveLanguage(this.language), de, en);
   }
   private finish(status: Status) {
     write({ ...read(), [this.topic]: status });

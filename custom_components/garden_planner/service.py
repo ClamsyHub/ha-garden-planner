@@ -69,10 +69,10 @@ PARAMETERS: dict[str, tuple[set[str], set[str]]] = {
     **UPLOAD_OPERATIONS,
     "ai_config": (set(), set()),
     "ai_progress": ({"token"}, set()),
-    "ai_identify": ({"query"}, set()),
+    "ai_identify": ({"query"}, {"language"}),
     "ai_prepare": ({"token", "candidate", "environments"}, set()),
     "ai_image": ({"token", "kind"}, {"index", "profile"}),
-    "ai_editor_image": ({"kind"}, {"plant", "plant_id", "window"}),
+    "ai_editor_image": ({"kind"}, {"plant", "plant_id", "window", "language"}),
     "ai_commit": ({"token", "confirm", "images"}, {"profile", "discard_images"}),
     "capabilities": (set(), set()),
     "set_neighbors": ({"plant_id", "revision", "neighbors"}, set()),
@@ -99,10 +99,13 @@ PARAMETERS: dict[str, tuple[set[str], set[str]]] = {
     "summary": (set(), set()),
     "snapshot": (set(), set()),
     "export": (set(), {"format"}),
-    "preview_import": ({"payload"}, {"mode", "format"}),
-    "import": ({"payload", "token"}, {"mode", "format", "confirm"}),
+    "preview_import": (
+        {"payload"},
+        {"mode", "format", "resolutions", "previous_token"},
+    ),
+    "import": ({"payload", "token"}, {"mode", "format", "confirm", "resolutions"}),
     "backup": (set(), set()),
-    "backups": (set(), set()),
+    "backups": (set(), {"details"}),
     "preview_restore": ({"name"}, set()),
     "restore": ({"name", "token", "confirm"}, set()),
 }
@@ -308,17 +311,31 @@ class PlannerService:
                     )
                     mode = params.get("mode", "merge")
                     if operation == "preview_import":
-                        return await call("preview_import", payload, mode)
+                        return await call(
+                            "preview_import",
+                            payload,
+                            mode,
+                            resolutions=params.get("resolutions"),
+                            previous_token=params.get("previous_token"),
+                        )
                     if mode == "replace" and params.get("confirm") is not True:
                         raise ValidationError(
                             "Replace import requires explicit confirmation."
                         )
-                    return await call("import_data", payload, params["token"], mode)
+                    return await call(
+                        "import_data",
+                        payload,
+                        params["token"],
+                        mode,
+                        resolutions=params.get("resolutions"),
+                    )
                 except ValidationError as err:
                     raise ImportValidationError(str(err)) from err
             case "backup":
                 return await call("backup")
             case "backups":
+                if params.get("details") is True:
+                    return await call("list_backup_details")
                 return await call("list_backups")
             case "preview_restore":
                 return await call("preview_restore", params["name"])

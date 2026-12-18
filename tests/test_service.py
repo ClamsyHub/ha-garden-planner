@@ -1,5 +1,8 @@
 """Authorization, confirmation and exchange tests at the application boundary."""
 
+import base64
+import json
+import os
 import tempfile
 import unittest
 from pathlib import Path
@@ -43,6 +46,22 @@ class ServiceTests(unittest.IsolatedAsyncioTestCase):
             operation, params or {}, actor or self.admin
         )
 
+    async def test_backup_details_use_actual_timestamps_and_hide_partial_files(
+        self,
+    ) -> None:
+        older = await self.call("backup")
+        newer = await self.call("backup")
+        folder = Path(self.temp.name) / "backups"
+        os.utime(folder / older, (1700000000, 1700000000))
+        os.utime(folder / newer, (1700000060, 1700000060))
+        (folder / "interrupted.sqlite3.partial").touch()
+        (folder / "incomplete.sqlite3").touch()
+        (folder / "incomplete.sqlite3-journal").touch()
+        self.assertEqual(set(await self.call("backups")), {older, newer})
+        details = await self.call("backups", {"details": True})
+        self.assertEqual([entry["name"] for entry in details], [newer, older])
+        self.assertEqual(details[0]["created_at"], "2023-11-14T22:14:20+00:00")
+
     async def test_staged_import_permissions_and_invalid_json(self) -> None:
         params = {"size": 2, "mode": "merge"}
         with self.assertRaises(AuthorizationError):
@@ -62,6 +81,81 @@ class ServiceTests(unittest.IsolatedAsyncioTestCase):
         await self.call("import_upload_cancel", {"id": upload_id})
         with self.assertRaises(ConflictError):
             await self.call("import_upload_status", {"id": upload_id})
+
+    async def test_staged_apply_reports_real_processing_and_commit(self) -> None:
+        await self.call("create", {"table": "plants", "data": {"name": "Basil"}})
+        payload = json.dumps(await self.call("export")).encode()
+        upload_id = await self.call(
+            "import_upload_begin", {"size": len(payload), "mode": "replace"}
+        )
+        await self.call(
+            "import_upload_chunk",
+            {"id": upload_id, "offset": 0, "chunk": base64.b64encode(payload).decode()},
+        )
+        plan = await self.call("import_upload_preview", {"id": upload_id})
+        stages = []
+        original = self.service.worker.async_call
+
+        async def capture(operation, *args, **kwargs):
+            if operation == "apply_uploaded_json":
+                callback = args[-1]
+
+                def report(stage, done, total):
+                    stages.append((stage, done, total))
+                    callback(stage, done, total)
+
+                args = (*args[:-1], report)
+            return await original(operation, *args, **kwargs)
+
+        from unittest.mock import patch
+
+        with patch.object(self.service.worker, "async_call", side_effect=capture):
+            await self.call(
+                "import_upload_apply",
+                {"id": upload_id, "token": plan["token"], "confirm": True},
+            )
+        total = sum(len(records) for records in json.loads(payload)["tables"].values())
+        self.assertIn(("apply_backup", 0, 0), stages)
+        self.assertIn(("apply_records", 0, total), stages)
+        self.assertIn(("apply_records", total, total), stages)
+        self.assertEqual(stages[-1], ("apply_commit", total, total))
+
+    async def test_staged_import_conflict_decisions(self) -> None:
+        plant = await self.call(
+            "create", {"table": "plants", "data": {"name": "Basil"}}
+        )
+        payload = await self.call("export")
+        payload["tables"]["plants"][0]["data"]["name"] = "New basil"
+        encoded = json.dumps(payload).encode()
+        upload_id = await self.call(
+            "import_upload_begin", {"size": len(encoded), "mode": "merge"}
+        )
+        await self.call(
+            "import_upload_chunk",
+            {"id": upload_id, "offset": 0, "chunk": base64.b64encode(encoded).decode()},
+        )
+        original = await self.call("import_upload_preview", {"id": upload_id})
+        decisions = {f"plants/{plant['id']}": "keep"}
+        plan = await self.call(
+            "import_upload_preview",
+            {
+                "id": upload_id,
+                "resolutions": decisions,
+                "previous_token": original["token"],
+            },
+        )
+        self.assertEqual(plan["conflicts"], [])
+        with self.assertRaises(ConflictError):
+            await self.call(
+                "import_upload_apply",
+                {"id": upload_id, "token": original["token"], "confirm": False},
+            )
+        await self.call(
+            "import_upload_apply",
+            {"id": upload_id, "token": plan["token"], "confirm": False},
+        )
+        saved = await self.call("get", {"table": "plants", "id": plant["id"]})
+        self.assertEqual(saved, plant)
 
     async def test_import_error_identifies_failing_plant(self) -> None:
         await self.call("create", {"table": "plants", "data": {"name": "Basil"}})

@@ -12,10 +12,10 @@ from .storage.worker import PlannerWorker
 
 LARGE_JSON_LIMIT = 256 * 1024 * 1024
 CHUNK_BYTES = 192 * 1024
-UPLOAD_OPERATIONS = {
+UPLOAD_OPERATIONS: dict[str, tuple[set[str], set[str]]] = {
     "import_upload_begin": ({"size", "mode"}, set()),
     "import_upload_chunk": ({"id", "offset", "chunk"}, set()),
-    "import_upload_preview": ({"id"}, set()),
+    "import_upload_preview": ({"id"}, {"resolutions", "previous_token"}),
     "import_upload_status": ({"id"}, set()),
     "import_upload_apply": ({"id", "token", "confirm"}, set()),
     "import_upload_cancel": ({"id"}, set()),
@@ -38,6 +38,7 @@ class ImportUpload:
         self.expiry: asyncio.TimerHandle | None = None
         self.progress: tuple[str, int, int] | None = None
         self.preview_token: str | None = None
+        self.resolutions: dict[str, str] | None = None
 
     def _expire(self) -> None:
         if self.lock.locked():
@@ -93,6 +94,7 @@ class ImportUpload:
                 self.size, self.mode, self.received = size, mode, 0
                 self.digest = hashlib.sha256()
                 self.preview_token = self.progress = None
+                self.resolutions = None
                 self._touch()
                 return self.upload_id
 
@@ -140,15 +142,14 @@ class ImportUpload:
 
             if self.received != self.size:
                 raise ValidationError("The import file has not been fully uploaded.")
+            loop = asyncio.get_running_loop()
+
+            def report(table: str, done: int, total: int) -> None:
+                loop.call_soon_threadsafe(
+                    setattr, self, "progress", (table, done, total)
+                )
+
             if operation == "import_upload_preview":
-                loop = asyncio.get_running_loop()
-
-                def report(table: str, done: int, total: int) -> None:
-                    loop.call_soon_threadsafe(
-                        setattr, self, "progress", (table, done, total)
-                    )
-
-                self.preview_token = None
                 self.progress = None
                 plan = await self.worker.async_call(
                     "preview_uploaded_json",
@@ -156,20 +157,26 @@ class ImportUpload:
                     self.mode,
                     self.digest.hexdigest(),
                     report,
+                    resolutions=params.get("resolutions"),
+                    previous_token=params.get("previous_token"),
                 )
                 self.preview_token = plan["token"]
+                self.resolutions = params.get("resolutions")
                 return plan
 
             if params["token"] != self.preview_token or not self.preview_token:
                 raise ConflictError("Import preview expired; preview again.")
             if self.mode == "replace" and params["confirm"] is not True:
                 raise ValidationError("Replace import requires explicit confirmation.")
+            self.progress = ("apply_check", 0, 0)
             result = await self.worker.async_call(
                 "apply_uploaded_json",
                 self.file,
                 self.mode,
                 self.digest.hexdigest(),
                 self.preview_token,
+                report,
+                resolutions=self.resolutions,
             )
             self._close()
             return result
