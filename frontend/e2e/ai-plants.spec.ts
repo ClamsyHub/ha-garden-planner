@@ -187,7 +187,7 @@ test("AI setup adapts country fields and help opens", async ({ page }) => {
     host.getByText(/Ein Conversation Agent allein reicht nicht aus/),
   ).toBeVisible();
   await host.getByLabel("Land", { exact: true }).selectOption("US");
-  await expect(host.getByLabel("ZIP code", { exact: true })).toBeVisible();
+  await expect(host.getByLabel("ZIP-Code", { exact: true })).toBeVisible();
   await expect(
     host.getByLabel("Bundesstaat / Region", { exact: true }),
   ).toBeVisible();
