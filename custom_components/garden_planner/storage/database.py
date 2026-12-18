@@ -4,12 +4,12 @@ import copy
 import hashlib
 import json
 import sqlite3
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from contextlib import closing, contextmanager
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from typing import Any
+from typing import Any, BinaryIO
 from uuid import uuid4
 
 from ..models import (
@@ -26,6 +26,7 @@ from ..models import (
     TABLES,
     ConflictError,
     DuplicatePlantError,
+    ImportValidationError,
     NotFoundError,
     StorageError,
     ValidationError,
@@ -1028,8 +1029,14 @@ class Database:
             "tables": {t: self.list_records(t) for t in TABLES},
         }
 
-    def _read_import(self, payload: Any) -> dict[str, list[dict[str, Any]]]:
-        if len(encode(payload).encode()) > MAX_IMPORT_BYTES:
+    def _read_import(
+        self,
+        payload: Any,
+        *,
+        staged: bool = False,
+        progress: Callable[[str, int, int], None] | None = None,
+    ) -> dict[str, list[dict[str, Any]]]:
+        if not staged and len(encode(payload).encode()) > MAX_IMPORT_BYTES:
             raise ValidationError("Import exceeds 20 MiB.")
         if not isinstance(payload, dict) or set(payload) != {
             "format_version",
@@ -1064,7 +1071,10 @@ class Database:
         for table in TABLES:
             seen: set[str] = set()
             result[table] = []
-            for record in tables[table]:
+            total = len(tables[table])
+            if progress and total:
+                progress(table, 0, total)
+            for index, record in enumerate(tables[table], 1):
                 if not isinstance(record, dict) or set(record) != {
                     "id",
                     "revision",
@@ -1080,9 +1090,21 @@ class Database:
                 positive_revision(record["revision"])
                 timestamp(record["created_at"])
                 timestamp(record["updated_at"])
-                clean = validate_data(
-                    table, clean_master_data(table, record["data"]), internal=True
-                )
+                try:
+                    clean = validate_data(
+                        table, clean_master_data(table, record["data"]), internal=True
+                    )
+                except ValidationError as err:
+                    data = record["data"]
+                    name = (
+                        data.get("name") or data.get("lot_label")
+                        if isinstance(data, dict)
+                        else None
+                    )
+                    context = f" ({name[:120]})" if isinstance(name, str) else ""
+                    raise ImportValidationError(
+                        f"{table}[{index}]{context}: {err}"
+                    ) from err
                 if table == "bed_plantings" and "family_snapshot" not in clean:
                     raise ValidationError("Imported bed planting lacks family history.")
                 if table == "cultivations" and "snapshot" not in clean:
@@ -1090,6 +1112,8 @@ class Database:
                         "Imported culture lacks its historical snapshot."
                     )
                 result[table].append({**record, "data": clean})
+                if progress and (index == total or index % 5 == 0):
+                    progress(table, index, total)
         if payload["schema_version"] < 6:
             from ..categories import canonical_legacy, legacy_categories
 
@@ -1104,150 +1128,331 @@ class Database:
             )
         return result
 
+    @staticmethod
+    def _import_conflict(
+        table: str,
+        previous: dict[str, Any],
+        record: dict[str, Any],
+        current: dict[str, dict[str, dict[str, Any]]],
+    ) -> dict[str, Any]:
+        """Explain conflicting content and metadata without returning image data."""
+        data = previous["data"]
+        title = next(
+            (
+                data[key]
+                for key in ("name", "title", "lot_label")
+                if isinstance(data.get(key), str) and data[key]
+            ),
+            "",
+        )
+        plant_id = data.get("plant_id")
+        if not plant_id and data.get("cultivation_id"):
+            culture = current["cultivations"].get(data["cultivation_id"], {})
+            plant_id = culture.get("data", {}).get("plant_id")
+        plant = current["plants"].get(plant_id, {}).get("data", {}).get("name", "")
+        if plant and plant != title:
+            title = f"{plant} · {title}" if title else plant
+        if data.get("activity"):
+            title = f"{title} · {data['activity']}" if title else data["activity"]
+        if data.get("date"):
+            title = f"{title} · {data['date']}" if title else data["date"]
+
+        differences = []
+
+        def display(value: Any, image: bool) -> str:
+            if image:
+                return str(len(value) if isinstance(value, list) else int(bool(value)))
+            if isinstance(value, str):
+                text = value
+            else:
+                text = encode(value)
+            return text[:240] + ("…" if len(text) > 240 else "")
+
+        for scope, old, new in (
+            ("data", data, record["data"]),
+            ("metadata", previous, record),
+        ):
+            fields = sorted(set(old) | set(new))
+            if scope == "metadata":
+                fields = [key for key in fields if key not in {"id", "data"}]
+            for field in fields:
+                old_present, new_present = field in old, field in new
+                if (
+                    old_present
+                    and new_present
+                    and encode(old[field]) == encode(new[field])
+                ):
+                    continue
+                image = field in {"image_data", "pruning_images"}
+                # Snapshot contents may be large and contain nested image data.
+                nested = isinstance(old.get(field), dict) or isinstance(
+                    new.get(field), dict
+                )
+                differences.append(
+                    {
+                        "field": field,
+                        "scope": scope,
+                        "image": image,
+                        "structured": nested,
+                        "current": display(old[field], image)
+                        if old_present and not nested
+                        else None,
+                        "incoming": display(new[field], image)
+                        if new_present and not nested
+                        else None,
+                    }
+                )
+        return {
+            "table": table,
+            "id": record["id"],
+            "name": title[:240],
+            "differences": differences,
+        }
+
     def _plan(
-        self, payload: Any, mode: str
+        self,
+        payload: Any,
+        mode: str,
+        *,
+        upload_digest: str | None = None,
+        progress: Callable[[str, int, int], None] | None = None,
+        resolutions: dict[str, str] | None = None,
+        previous_token: str | None = None,
     ) -> tuple[dict[str, list[dict[str, Any]]], dict[str, Any]]:
         if mode not in {"merge", "replace"}:
             raise ValidationError("Import mode must be merge or replace.")
-        tables = self._read_import(payload)
+        if resolutions is None:
+            resolutions = {}
+        if (
+            not isinstance(resolutions, dict)
+            or (mode != "merge" and resolutions)
+            or any(
+                not isinstance(key, str)
+                or not isinstance(choice, str)
+                or choice not in {"keep", "incoming"}
+                for key, choice in resolutions.items()
+            )
+        ):
+            raise ValidationError("Invalid import conflict decisions.")
+        tables = self._read_import(
+            payload, staged=upload_digest is not None, progress=progress
+        )
+        if progress:
+            progress("relationships", 0, 0)
         current = {t: {r["id"]: r for r in self.list_records(t)} for t in TABLES}
         desired = {t: dict(current[t]) if mode == "merge" else {} for t in TABLES}
-        conflicts = []
-        inserted = skipped = updated = 0
+        conflicts: list[dict[str, Any]] = []
+        matched_resolutions: set[str] = set()
+        inserted = skipped = updated = metadata_skipped = 0
         for table in TABLES:
             for record in tables[table]:
                 previous = current[table].get(record["id"])
                 if mode == "merge" and previous is not None:
-                    if encode(previous) != encode(record):
-                        conflicts.append({"table": table, "id": record["id"]})
-                    else:
+                    # Revisions and timestamps belong to their own database.
+                    # Identical record content can always retain its local metadata.
+                    if encode(previous["data"]) == encode(record["data"]):
                         skipped += 1
+                        if any(
+                            previous[field] != record[field]
+                            for field in ("revision", "created_at", "updated_at")
+                        ):
+                            metadata_skipped += 1
+                        continue
+                    key = f"{table}/{record['id']}"
+                    choice = resolutions.get(key)
+                    if choice:
+                        matched_resolutions.add(key)
+                    if choice == "keep":
+                        skipped += 1
+                        continue
+                    if choice == "incoming":
+                        updated += 1
+                    else:
+                        # Keep large previews bounded while retaining all IDs.
+                        conflicts.append(
+                            self._import_conflict(table, previous, record, current)
+                            if len(conflicts) < 100
+                            else {"table": table, "id": record["id"]}
+                        )
                 else:
                     inserted += int(previous is None)
                     updated += int(
                         previous is not None and encode(previous) != encode(record)
                     )
                 desired[table][record["id"]] = record
-        for table in TABLES:
-            for record in desired[table].values():
-                data = record["data"]
-                for field, target in PARENTS[table].items():
-                    if (
-                        data.get(field) is not None
-                        and data[field] not in desired[target]
-                    ):
-                        raise ValidationError(
-                            "Import contains a dangling relationship."
-                        )
-                if data.get("variety_id") and desired["varieties"][data["variety_id"]][
-                    "data"
-                ]["plant_id"] != data.get("plant_id"):
-                    raise ValidationError(
-                        "Imported variety belongs to a different plant."
-                    )
-                if table == "cultivation_journal" and data["entry_kind"] == "harvest":
-                    context = data.get("harvest_context")
-                    parent = desired["cultivations"][data["cultivation_id"]]["data"]
-                    if not context or any(
-                        context.get(k) != parent.get(k)
-                        for k in ("plant_id", "variety_id")
-                    ):
-                        raise ValidationError(
-                            "Harvest context disagrees with its culture."
-                        )
-                if table == "tasks" and data.get("cultivation_id"):
-                    parent = desired["cultivations"][data["cultivation_id"]]["data"]
-                    if any(
-                        data.get(k) is not None and data[k] != parent.get(k)
-                        for k in ("plant_id", "location_id")
-                    ):
-                        raise ValidationError("Imported task relationships disagree.")
-        from ..bed_geometry import validate_placement
-
-        locations = [r["data"]["location_id"] for r in desired["bed_layouts"].values()]
-        if len(locations) != len(set(locations)):
-            raise ValidationError("Only one layout per location is supported.")
-        for record in desired["bed_plantings"].values():
-            data = record["data"]
-            layout = desired["bed_layouts"][data["layout_id"]]["data"]
-            try:
-                validate_placement(layout, data)
-            except ValueError as error:
-                raise ValidationError(str(error)) from error
-            if data.get("cultivation_id"):
-                culture = desired["cultivations"][data["cultivation_id"]]["data"]
-                if (
-                    culture["plant_id"] != data["plant_id"]
-                    or culture.get("variety_id") != data.get("variety_id")
-                    or culture.get("location_id") != layout["location_id"]
-                ):
-                    raise ValidationError("Imported planting and culture disagree.")
-        category_values = [
-            r["data"]["category_value"] for r in desired["plant_categories"].values()
-        ]
-        if len(set(category_values)) != len(category_values):
-            raise ValidationError("Imported categories must have unique values.")
-        if any(
-            p["data"].get("category") and p["data"]["category"] not in category_values
-            for p in desired["plants"].values()
-        ):
-            raise ValidationError("Imported plant category is missing.")
-        self._neighbor_graph(desired["plants"])
-        initial_events: dict[str, list[dict[str, Any]]] = {}
-        for event in desired["cultivation_events"].values():
-            if event["data"].get("origin") == "initial":
-                initial_events.setdefault(event["data"]["cultivation_id"], []).append(
-                    event
-                )
-        for culture in desired["cultivations"].values():
-            initial = initial_events.get(culture["id"], [])
-            if (
-                len(initial) != 1
-                or initial[0]["data"]["date"] != culture["data"]["date"]
-                or initial[0]["data"]["status"]
-                != culture["data"].get("initial_status", "sown")
-            ):
-                raise ValidationError(
-                    "Each culture requires one matching initial event."
-                )
         generation = self.db.execute(
             "SELECT value FROM settings WHERE key='generation'"
         ).fetchone()[0]
-        token = hashlib.sha256(
-            encode(
-                {"payload": payload, "mode": mode, "generation": generation}
-            ).encode()
-        ).hexdigest()
+        token_data = {
+            "payload": payload
+            if upload_digest is None
+            else {"upload_digest": upload_digest},
+            "mode": mode,
+            "generation": generation,
+        }
+        original_token = hashlib.sha256(encode(token_data).encode()).hexdigest()
+        if previous_token is not None and previous_token != original_token:
+            raise ConflictError("Import preview expired; preview again.")
+        if set(resolutions) != matched_resolutions:
+            raise ValidationError(
+                "Import conflict decisions no longer match the preview."
+            )
+        if resolutions:
+            token_data["resolutions"] = resolutions
+        token = (
+            hashlib.sha256(encode(token_data).encode()).hexdigest()
+            if resolutions
+            else original_token
+        )
+
+        if not conflicts:
+            for table in TABLES:
+                for record in desired[table].values():
+                    data = record["data"]
+                    for field, target in PARENTS[table].items():
+                        if (
+                            data.get(field) is not None
+                            and data[field] not in desired[target]
+                        ):
+                            raise ValidationError(
+                                f"Import contains a dangling relationship: {table} "
+                                f"record {record['id']} references missing {target} "
+                                f"record {data[field]} via {field}."
+                            )
+                    if data.get("variety_id") and desired["varieties"][
+                        data["variety_id"]
+                    ]["data"]["plant_id"] != data.get("plant_id"):
+                        raise ValidationError(
+                            "Imported variety belongs to a different plant."
+                        )
+                    if (
+                        table == "cultivation_journal"
+                        and data["entry_kind"] == "harvest"
+                    ):
+                        context = data.get("harvest_context")
+                        parent = desired["cultivations"][data["cultivation_id"]]["data"]
+                        if not context or any(
+                            context.get(k) != parent.get(k)
+                            for k in ("plant_id", "variety_id")
+                        ):
+                            raise ValidationError(
+                                "Harvest context disagrees with its culture."
+                            )
+                    if table == "tasks" and data.get("cultivation_id"):
+                        parent = desired["cultivations"][data["cultivation_id"]]["data"]
+                        if any(
+                            data.get(k) is not None and data[k] != parent.get(k)
+                            for k in ("plant_id", "location_id")
+                        ):
+                            raise ValidationError(
+                                "Imported task relationships disagree."
+                            )
+            from ..bed_geometry import validate_placement
+
+            locations = [
+                r["data"]["location_id"] for r in desired["bed_layouts"].values()
+            ]
+            if len(locations) != len(set(locations)):
+                raise ValidationError("Only one layout per location is supported.")
+            for record in desired["bed_plantings"].values():
+                data = record["data"]
+                layout = desired["bed_layouts"][data["layout_id"]]["data"]
+                try:
+                    validate_placement(layout, data)
+                except ValueError as error:
+                    raise ValidationError(str(error)) from error
+                if data.get("cultivation_id"):
+                    culture = desired["cultivations"][data["cultivation_id"]]["data"]
+                    if (
+                        culture["plant_id"] != data["plant_id"]
+                        or culture.get("variety_id") != data.get("variety_id")
+                        or culture.get("location_id") != layout["location_id"]
+                    ):
+                        raise ValidationError("Imported planting and culture disagree.")
+            category_values = [
+                r["data"]["category_value"]
+                for r in desired["plant_categories"].values()
+            ]
+            if len(set(category_values)) != len(category_values):
+                raise ValidationError("Imported categories must have unique values.")
+            if any(
+                p["data"].get("category")
+                and p["data"]["category"] not in category_values
+                for p in desired["plants"].values()
+            ):
+                raise ValidationError("Imported plant category is missing.")
+            self._neighbor_graph(desired["plants"])
+            initial_events: dict[str, list[dict[str, Any]]] = {}
+            for event in desired["cultivation_events"].values():
+                if event["data"].get("origin") == "initial":
+                    initial_events.setdefault(
+                        event["data"]["cultivation_id"], []
+                    ).append(event)
+            for culture in desired["cultivations"].values():
+                initial = initial_events.get(culture["id"], [])
+                if (
+                    len(initial) != 1
+                    or initial[0]["data"]["date"] != culture["data"]["date"]
+                    or initial[0]["data"]["status"]
+                    != culture["data"].get("initial_status", "sown")
+                ):
+                    raise ValidationError(
+                        "Each culture requires one matching initial event."
+                    )
         deleted = sum(len(set(current[t]) - set(desired[t])) for t in TABLES)
         return tables, {
             "token": token,
             "mode": mode,
             "inserted": inserted,
             "skipped": skipped,
+            "metadata_skipped": metadata_skipped,
             "updated": updated,
             "deleted": deleted,
             "conflicts": conflicts,
             "counts": {t: len(desired[t]) for t in TABLES},
         }
 
-    def preview_import(self, payload: Any, mode: str = "merge") -> dict[str, Any]:
-        """Dry-run with no writes; token binds payload, mode and current state."""
-        return self._plan(payload, mode)[1]
+    def preview_import(
+        self,
+        payload: Any,
+        mode: str = "merge",
+        *,
+        resolutions: dict[str, str] | None = None,
+        previous_token: str | None = None,
+    ) -> dict[str, Any]:
+        """Bind an import preview to the payload, decisions and current state."""
+        return self._plan(
+            payload, mode, resolutions=resolutions, previous_token=previous_token
+        )[1]
 
     def import_data(
-        self, payload: Any, token: str, mode: str = "merge"
+        self,
+        payload: Any,
+        token: str,
+        mode: str = "merge",
+        *,
+        upload_digest: str | None = None,
+        progress: Callable[[str, int, int], None] | None = None,
+        resolutions: dict[str, str] | None = None,
     ) -> dict[str, Any]:
-        """Apply a reviewed import atomically; merge never overwrites differences."""
+        """Apply a reviewed import atomically, honoring explicit conflict decisions."""
         with self.transaction():
-            tables, plan = self._plan(payload, mode)
+            if progress:
+                progress("apply_check", 0, 0)
+            tables, plan = self._plan(
+                payload, mode, upload_digest=upload_digest, resolutions=resolutions
+            )
             if token != plan["token"]:
                 raise ConflictError("Import preview expired; preview again.")
             if plan["conflicts"]:
                 raise ConflictError(
                     "Merge would overwrite existing records; resolve conflicts first."
                 )
-            if mode == "replace":
+            if mode == "replace" or plan["updated"]:
+                if progress:
+                    progress("apply_backup", 0, 0)
                 self.backup("before-replace", in_transaction=True)
+            if mode == "replace":
                 for table in reversed(TABLES):
                     self.db.execute(f"DELETE FROM {table}")
             generation = int(
@@ -1256,8 +1461,14 @@ class Database:
                 ).fetchone()[0]
             )
             highest_revision = generation
+            total = sum(len(records) for records in tables.values())
+            done = 0
+            if progress:
+                progress("apply_records", 0, total)
             for table in TABLES:
-                existing = {r["id"] for r in self.list_records(table)}
+                existing = {
+                    r["id"]: r for r in self.list_records(table, include_images=False)
+                }
                 for record in tables[table]:
                     if record["id"] not in existing:
                         if mode == "replace":
@@ -1267,8 +1478,76 @@ class Database:
                             }
                         highest_revision = max(highest_revision, record["revision"])
                         self._insert(table, record)
+                    elif (
+                        resolutions
+                        and resolutions.get(f"{table}/{record['id']}") == "incoming"
+                    ):
+                        previous = existing[record["id"]]
+                        try:
+                            self._write(table, previous, record["data"])
+                        except sqlite3.IntegrityError as err:
+                            raise ValidationError(
+                                "Selected import record conflicts with a stored "
+                                f"relationship: {table}/{record['id']}."
+                            ) from err
+                        highest_revision = max(
+                            highest_revision, previous["revision"] + 1
+                        )
+                    done += 1
+                    if progress and (done == total or done % 5 == 0):
+                        progress("apply_records", done, total)
             self._touch(highest_revision)
+            if progress:
+                progress("apply_commit", total, total)
         return plan
+
+    @staticmethod
+    def _read_uploaded_json(file: BinaryIO) -> Any:
+        file.seek(0)
+        try:
+            return json.load(file)
+        except (ValueError, RecursionError) as err:
+            raise ImportValidationError("The uploaded file is not valid JSON.") from err
+
+    def preview_uploaded_json(
+        self,
+        file: BinaryIO,
+        mode: str,
+        digest: str,
+        progress: Callable[[str, int, int], None],
+        *,
+        resolutions: dict[str, str] | None = None,
+        previous_token: str | None = None,
+    ) -> dict[str, Any]:
+        return self._plan(
+            self._read_uploaded_json(file),
+            mode,
+            upload_digest=digest,
+            progress=progress,
+            resolutions=resolutions,
+            previous_token=previous_token,
+        )[1]
+
+    def apply_uploaded_json(
+        self,
+        file: BinaryIO,
+        mode: str,
+        digest: str,
+        token: str,
+        progress: Callable[[str, int, int], None] | None = None,
+        *,
+        resolutions: dict[str, str] | None = None,
+    ) -> dict[str, Any]:
+        if progress:
+            progress("apply_check", 0, 0)
+        return self.import_data(
+            self._read_uploaded_json(file),
+            token,
+            mode,
+            upload_digest=digest,
+            progress=progress,
+            resolutions=resolutions,
+        )
 
     def backup(self, reason: str = "manual", *, in_transaction: bool = False) -> str:
         """Create a standalone consistent backup, never copy an active WAL file."""
@@ -1278,6 +1557,7 @@ class Database:
             raise ValidationError("Unknown backup reason.")
         name = f"{reason}-{uuid4().hex}.sqlite3"
         target = folder / name
+        partial = target.with_suffix(".sqlite3.partial")
         # A second read connection sees the committed pre-transaction state.
         source = (
             sqlite3.connect(f"{self.path.as_uri()}?mode=ro", uri=True)
@@ -1285,9 +1565,10 @@ class Database:
             else self.db
         )
         try:
-            with closing(sqlite3.connect(target)) as destination:
+            with closing(sqlite3.connect(partial)) as destination:
                 source.backup(destination)
-            target.chmod(0o600)
+            partial.chmod(0o600)
+            partial.replace(target)
         finally:
             if in_transaction:
                 source.close()
@@ -1338,8 +1619,24 @@ class Database:
         return sorted(
             p.name
             for p in folder.glob("*.sqlite3")
-            if p.is_file() and not p.is_symlink()
+            if p.is_file()
+            and not p.is_symlink()
+            and not p.with_name(p.name + "-journal").exists()
         )
+
+    def list_backup_details(self) -> list[dict[str, str]]:
+        """Return timestamps for existing and new managed backups, newest first."""
+        folder = self.directory / "backups"
+        details = [
+            {
+                "name": name,
+                "created_at": datetime.fromtimestamp(
+                    (folder / name).stat().st_mtime, UTC
+                ).isoformat(),
+            }
+            for name in self.list_backups()
+        ]
+        return sorted(details, key=lambda backup: backup["created_at"], reverse=True)
 
     def read_backup(self, name: str) -> dict[str, Any]:
         """Validate a managed backup without replacing the live connection."""

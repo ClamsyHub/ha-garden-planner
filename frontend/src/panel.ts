@@ -59,7 +59,7 @@ import {
 } from "./dates";
 import { fieldsFor, formData, initialData } from "./fields";
 import { csvZip, download, MAX_BYTES, readCsvZip } from "./files";
-import { errorText, label, t } from "./i18n";
+import { errorText, label, t, phrase } from "./i18n";
 import { styles } from "./styles";
 import {
   emptyTables,
@@ -79,12 +79,20 @@ import {
 type Editor = { table: Table; record?: Entity; draft: Data };
 type ReminderChange = { plant_id: string; activity: string; enabled: boolean };
 type Selection = { kind: "plant" | "culture" | "window"; id: string };
+type BackupDetails = { name: string; created_at?: string };
+type ImportDecision = "keep" | "incoming";
 type Reviewed = {
   plan: ImportPlan;
+  originalPlan?: ImportPlan;
+  resolutions?: Record<string, ImportDecision>;
+  conflictPage?: number;
   payload?: unknown;
   format?: "json" | "csv";
   backup?: string;
+  upload?: string;
 };
+const maxJsonImportBytes = 256 * 1024 * 1024;
+const importChunkBytes = 192 * 1024;
 const pages: Page[] = [
   "overview",
   "calendar",
@@ -218,6 +226,10 @@ export class GardenPlannerPanel extends LitElement {
     seedFilter: { state: true },
     reviewed: { state: true },
     importMode: { state: true },
+    pendingImport: { state: true },
+    importProgress: { state: true },
+    applyingImport: { state: true },
+    importError: { state: true },
     replaceConfirmed: { state: true },
     backups: { state: true },
     historyYear: { state: true },
@@ -312,9 +324,18 @@ export class GardenPlannerPanel extends LitElement {
   private seedFilter = "";
   private deleting: { table: Table; record: Entity } | null = null;
   private reviewed: Reviewed | null = null;
+  private applyingImport: [string, number, number] | null = null;
+  private pendingImport: File | null = null;
+  private importProgress: {
+    sent: number;
+    size: number;
+    validation?: [string, number, number] | null;
+  } | null = null;
+  private importError = "";
+  private importController?: AbortController;
   private importMode: "merge" | "replace" = "merge";
   private replaceConfirmed = false;
-  private backups: string[] = [];
+  private backups: BackupDetails[] = [];
   private historyYear = "";
   private historyPlant = "";
   private api?: PlannerApi;
@@ -633,6 +654,11 @@ export class GardenPlannerPanel extends LitElement {
     this.cultureScope = "current";
     this.historySuccessOnly = false;
     this.reviewed = null;
+    this.importController?.abort();
+    this.importController = undefined;
+    this.pendingImport = this.importProgress = null;
+    this.applyingImport = null;
+    this.importError = "";
     this.backups = [];
     this.lastTrigger = undefined;
     this.dialogTriggers.clear();
@@ -1481,8 +1507,13 @@ export class GardenPlannerPanel extends LitElement {
       const result = await this.api.command<{ url: string }>(
         "ai_editor_image",
         kind === "plant"
-          ? { kind, plant: draft }
-          : { kind, plant_id: String(draft.plant_id || ""), window: draft },
+          ? { kind, plant: draft, language: this.language }
+          : {
+              kind,
+              plant_id: String(draft.plant_id || ""),
+              window: draft,
+              language: this.language,
+            },
       );
       if (
         !["/api/", "/media/", "/ai_task/"].some((prefix) =>
@@ -1508,13 +1539,17 @@ export class GardenPlannerPanel extends LitElement {
           kind === "plant" ? image : [...images, image],
         );
         const marker =
-          this.language === "de"
-            ? kind === "plant"
-              ? "KI-generiertes Pflanzenbild"
-              : "KI-Rückschnittskizze; Schnittpositionen prüfen"
-            : kind === "plant"
-              ? "AI-generated plant image"
-              : "AI pruning diagram; verify cut positions";
+          kind === "plant"
+            ? phrase(
+                this.language,
+                "KI-generiertes Pflanzenbild",
+                "AI-generated plant image",
+              )
+            : phrase(
+                this.language,
+                "KI-Rückschnittskizze; Schnittpositionen prüfen",
+                "AI pruning diagram; verify cut positions",
+              );
         const source = String(draft.source || "");
         if (!source.includes(marker))
           this.changeField(
@@ -1539,10 +1574,10 @@ export class GardenPlannerPanel extends LitElement {
         @click=${() => this.generateEditorImage(kind)}
       >
         ✧
-        ${this.language === "de" ? (kind === "plant" ? "Pflanzenbild mit KI erzeugen (API-Kosten)" : "Rückschnittskizze mit KI ergänzen (API-Kosten)") : kind === "plant" ? "Generate plant image with AI (API costs)" : "Add AI pruning diagram (API costs)"}</button
+        ${kind === "plant" ? phrase(this.language, "Pflanzenbild mit KI erzeugen (API-Kosten)", "Generate plant image with AI (API costs)") : phrase(this.language, "Rückschnittskizze mit KI ergänzen (API-Kosten)", "Add AI pruning diagram (API costs)")}</button
       ><small class="muted"
-        >${this.language === "de" ? (kind === "plant" ? "Das neue Bild wird als Vorschau angezeigt und ersetzt das bisherige Bild erst beim Speichern." : "Die neue Skizze wird erst mit Speichern übernommen. Vorhandene Schnittskizzen bleiben erhalten; zum Ersetzen zuerst das gewünschte Bild entfernen.") : kind === "plant" ? "The new image is previewed and replaces the existing image only when saved." : "The new diagram is applied only when saved. Existing diagrams are retained; remove an image first to replace it."}</small
-      >${this.editorAiLoading ? html`<p role="status">${this.language === "de" ? "Das KI-Bild wird erzeugt. Bitte warten und das Formular geöffnet lassen." : "Generating the AI image. Please wait and keep the form open."}</p>` : nothing}`;
+        >${kind === "plant" ? phrase(this.language, "Das neue Bild wird als Vorschau angezeigt und ersetzt das bisherige Bild erst beim Speichern.", "The new image is previewed and replaces the existing image only when saved.") : phrase(this.language, "Die neue Skizze wird erst mit Speichern übernommen. Vorhandene Schnittskizzen bleiben erhalten; zum Ersetzen zuerst das gewünschte Bild entfernen.", "The new diagram is applied only when saved. Existing diagrams are retained; remove an image first to replace it.")}</small
+      >${this.editorAiLoading ? html`<p role="status">${phrase(this.language, "Das KI-Bild wird erzeugt. Bitte warten und das Formular geöffnet lassen.", "Generating the AI image. Please wait and keep the form open.")}</p>` : nothing}`;
   }
   private renderPruningImageEditor(): TemplateResult | typeof nothing {
     const editor = this.editor;
@@ -5138,12 +5173,38 @@ export class GardenPlannerPanel extends LitElement {
     const generation = this.connectionGeneration;
     if (!api) return;
     try {
-      const backups = await api.command<string[]>("backups");
+      const backups = await api.command<BackupDetails[]>("backups", {
+        details: true,
+      });
       if (generation === this.connectionGeneration) this.backups = backups;
     } catch (error) {
       if (generation === this.connectionGeneration)
         this.error = errorText(this.language, error);
     }
+  }
+  private backupDate(backup: BackupDetails): string {
+    const date = new Date(backup.created_at || "");
+    if (Number.isNaN(date.getTime())) return "—";
+    return new Intl.DateTimeFormat(dateLocale(this.language), {
+      dateStyle: "medium",
+      timeStyle: "short",
+      timeZone: this.timeZone,
+    }).format(date);
+  }
+  private backupKind(name: string): string {
+    if (name.startsWith("before-replace-"))
+      return phrase(
+        this.language,
+        "Vor Import oder Wiederherstellung",
+        "Before import or restore",
+      );
+    if (name.startsWith("before-migration-"))
+      return phrase(
+        this.language,
+        "Vor Datenbankmigration",
+        "Before database migration",
+      );
+    return phrase(this.language, "Manuelle Sicherung", "Manual backup");
   }
   private async exportFile(format: "json" | "csv"): Promise<void> {
     if (!this.api || this.busy) return;
@@ -5183,12 +5244,29 @@ export class GardenPlannerPanel extends LitElement {
     const input = event.target as HTMLInputElement;
     const file = input.files?.[0];
     if (!file || !this.api || this.busy) return;
+    input.value = "";
+    this.importError = "";
+    this.pendingImport = null;
+    if (file.size > MAX_BYTES) {
+      if (
+        !file.name.toLowerCase().endsWith(".json") ||
+        file.size > maxJsonImportBytes
+      ) {
+        this.importError = phrase(
+          this.language,
+          "Maximale Dateigröße: JSON 256 MiB, ZIP 20 MiB.",
+          "Maximum file size: JSON 256 MiB, ZIP 20 MiB.",
+        );
+        return;
+      }
+      this.pendingImport = file;
+      return;
+    }
     this.busy = true;
     this.error = "";
     const api = this.api;
     const generation = this.connectionGeneration;
     try {
-      if (file.size > MAX_BYTES) throw new Error("invalid_file");
       const bytes = new Uint8Array(await file.arrayBuffer());
       if (generation !== this.connectionGeneration) return;
       const format = bytes[0] === 0x50 && bytes[1] === 0x4b ? "csv" : "json";
@@ -5206,15 +5284,199 @@ export class GardenPlannerPanel extends LitElement {
       this.reviewed = { plan, payload, format };
     } catch (error) {
       if (generation !== this.connectionGeneration) return;
-      this.error =
+      this.importError =
         error instanceof SyntaxError ||
+        error instanceof TypeError ||
         (error instanceof Error && error.message === "invalid_file")
           ? this.tr("invalidFile")
           : errorText(this.language, error);
     } finally {
-      input.value = "";
       if (generation === this.connectionGeneration) this.busy = false;
     }
+  }
+  private async uploadLargeImport(): Promise<void> {
+    const file = this.pendingImport;
+    const api = this.api;
+    if (!file || !api || this.busy) return;
+    const controller = new AbortController();
+    const generation = this.connectionGeneration;
+    const active = () =>
+      generation === this.connectionGeneration && !controller.signal.aborted;
+    this.importController = controller;
+    this.pendingImport = null;
+    this.importError = this.error = "";
+    this.busy = true;
+    this.importProgress = { sent: 0, size: file.size };
+    let id: string | undefined;
+    let timer: ReturnType<typeof setInterval> | undefined;
+    let polling = false;
+    let reviewed = false;
+    try {
+      id = await api.command<string>("import_upload_begin", {
+        size: file.size,
+        mode: this.importMode,
+      });
+      let sent = 0;
+      while (active() && sent < file.size) {
+        const bytes = new Uint8Array(
+          await file.slice(sent, sent + importChunkBytes).arrayBuffer(),
+        );
+        if (!active()) return;
+        let binary = "";
+        for (let offset = 0; offset < bytes.length; offset += 8192) {
+          binary += String.fromCharCode(
+            ...bytes.subarray(offset, offset + 8192),
+          );
+        }
+        const next = await api.command<number>("import_upload_chunk", {
+          id,
+          offset: sent,
+          chunk: btoa(binary),
+        });
+        if (next !== sent + bytes.length)
+          throw new Error("Unexpected import upload position");
+        sent = next;
+        if (active()) this.importProgress = { sent, size: file.size };
+      }
+      if (!active()) return;
+      this.importProgress = { sent, size: file.size, validation: null };
+      timer = setInterval(async () => {
+        if (polling || !active()) return;
+        polling = true;
+        try {
+          const validation = await api.command<[string, number, number] | null>(
+            "import_upload_status",
+            { id },
+          );
+          if (active() && this.importProgress)
+            this.importProgress = { sent, size: file.size, validation };
+        } catch {
+          clearInterval(timer);
+        } finally {
+          polling = false;
+        }
+      }, 500);
+      const plan = await api.command<ImportPlan>("import_upload_preview", {
+        id,
+      });
+      if (!active()) return;
+      this.replaceConfirmed = false;
+      this.reviewed = { plan, upload: id };
+      reviewed = true;
+    } catch (error) {
+      if (active()) this.importError = errorText(this.language, error);
+    } finally {
+      clearInterval(timer);
+      if (id && !reviewed && generation === this.connectionGeneration) {
+        void api.command("import_upload_cancel", { id }).catch(() => undefined);
+      }
+      if (this.importController === controller) {
+        this.importProgress = null;
+        this.importController = undefined;
+        this.busy = false;
+      }
+    }
+  }
+  private renderImportProgress(): TemplateResult {
+    const format = (bytes: number) =>
+      new Intl.NumberFormat(this.language, {
+        maximumFractionDigits: 1,
+      }).format(bytes / (1024 * 1024));
+    const progress = this.importProgress;
+    const validation = progress?.validation;
+    const pending = this.pendingImport;
+    return html`
+      ${
+        pending
+          ? html`<div class="notice">
+              <p>
+                ${phrase(
+                  this.language,
+                  "Große JSON-Sicherung ({0} MiB). Das Hochladen und Prüfen kann einige Minuten dauern. Halte diese Seite geöffnet.",
+                  "Large JSON backup ({0} MiB). Upload and validation may take a few minutes. Keep this page open.",
+                  [format(pending.size)],
+                )}
+              </p>
+              <button
+                class="primary"
+                ?disabled=${this.busy}
+                @click=${this.uploadLargeImport}
+              >
+                ${phrase(this.language, "Upload starten", "Start upload")}
+              </button>
+              <button
+                @click=${() => {
+                  this.pendingImport = null;
+                }}
+              >
+                ${this.tr("cancel")}
+              </button>
+            </div>`
+          : nothing
+      }
+      ${
+        progress
+          ? html`<div class="notice">
+              <p role="status">
+                ${
+                  progress.validation === undefined
+                    ? phrase(
+                        this.language,
+                        "{0} von {1} MiB hochgeladen",
+                        "{0} of {1} MiB uploaded",
+                        [format(progress.sent), format(progress.size)],
+                      )
+                    : validation?.[0] === "plants" && validation[2] > 0
+                      ? phrase(
+                          this.language,
+                          "Prüfe Pflanze {0} von {1}",
+                          "Checking plant {0} of {1}",
+                          [validation[1], validation[2]],
+                        )
+                      : validation?.[2]
+                        ? phrase(
+                            this.language,
+                            "Prüfe Datensatz {0} von {1}",
+                            "Checking record {0} of {1}",
+                            [validation[1], validation[2]],
+                          )
+                        : phrase(
+                            this.language,
+                            "Sicherung wird geprüft …",
+                            "Validating backup …",
+                          )
+                }
+              </p>
+              ${
+                progress.validation === undefined
+                  ? html`<progress
+                      aria-label=${phrase(this.language, "Upload", "Upload")}
+                      .max=${progress.size}
+                      .value=${progress.sent}
+                    ></progress>`
+                  : html`<progress
+                      aria-label=${phrase(this.language, "Prüfung", "Validation")}
+                    ></progress>`
+              }
+              <button
+                ?disabled=${this.importController?.signal.aborted}
+                @click=${() => this.importController?.abort()}
+              >
+                ${this.tr("cancel")}
+              </button>
+            </div>`
+          : nothing
+      }
+      ${this.importError ? html`<p class="notice error break" role="alert">${this.importError}</p>` : nothing}
+    `;
+  }
+  private dismissImportReview(): void {
+    const id = this.reviewed?.upload;
+    this.reviewed = null;
+    if (id)
+      void this.api
+        ?.command("import_upload_cancel", { id })
+        .catch(() => undefined);
   }
   private async previewRestore(name: string): Promise<void> {
     if (!this.api || this.busy) return;
@@ -5236,27 +5498,419 @@ export class GardenPlannerPanel extends LitElement {
       if (generation === this.connectionGeneration) this.busy = false;
     }
   }
+  private selectImportConflict(key: string, value: string): void {
+    const review = this.reviewed;
+    if (!review || this.busy) return;
+    const originalPlan = review.originalPlan || review.plan;
+    const resolutions = { ...review.resolutions };
+    if (value === "keep" || value === "incoming") resolutions[key] = value;
+    else delete resolutions[key];
+    this.error = "";
+    this.reviewed = {
+      ...review,
+      plan: originalPlan,
+      originalPlan,
+      resolutions,
+    };
+  }
+  private selectAllImportConflicts(choice: ImportDecision): void {
+    const review = this.reviewed;
+    if (!review || this.busy) return;
+    const originalPlan = review.originalPlan || review.plan;
+    this.error = "";
+    this.reviewed = {
+      ...review,
+      plan: originalPlan,
+      originalPlan,
+      resolutions: Object.fromEntries(
+        originalPlan.conflicts.map((conflict) => [
+          `${conflict.table}/${conflict.id}`,
+          choice,
+        ]),
+      ),
+    };
+  }
+  private async checkImportDecisions(): Promise<void> {
+    const review = this.reviewed;
+    const api = this.api;
+    if (
+      !review ||
+      !api ||
+      this.busy ||
+      !review.originalPlan ||
+      Object.keys(review.resolutions || {}).length !==
+        review.originalPlan.conflicts.length
+    )
+      return;
+    const generation = this.connectionGeneration;
+    this.busy = true;
+    this.error = "";
+    try {
+      const decisions = {
+        resolutions: review.resolutions,
+        previous_token: review.originalPlan.token,
+      };
+      const plan = await api.command<ImportPlan>(
+        review.upload ? "import_upload_preview" : "preview_import",
+        review.upload
+          ? { id: review.upload, ...decisions }
+          : {
+              payload: review.payload,
+              format: review.format,
+              mode: review.plan.mode,
+              ...decisions,
+            },
+      );
+      if (generation === this.connectionGeneration && this.reviewed === review)
+        this.reviewed = { ...review, plan };
+    } catch (error) {
+      if (generation === this.connectionGeneration)
+        this.error = errorText(this.language, error);
+    } finally {
+      if (generation === this.connectionGeneration) this.busy = false;
+    }
+  }
   private async applyReviewed(): Promise<void> {
     const review = this.reviewed;
-    if (!review || (review.plan.mode === "replace" && !this.replaceConfirmed))
+    const api = this.api;
+    if (
+      !review ||
+      !api ||
+      this.busy ||
+      review.plan.conflicts.length > 0 ||
+      (review.plan.mode === "replace" && !this.replaceConfirmed)
+    )
       return;
-    const result = await this.action<ImportPlan>(
-      review.backup ? "restore" : "import",
-      review.backup
-        ? { name: review.backup, token: review.plan.token, confirm: true }
-        : {
-            payload: review.payload,
-            token: review.plan.token,
-            format: review.format,
-            mode: review.plan.mode,
-            confirm: review.plan.mode === "replace",
-          },
-      review.backup ? "restored" : "importDone",
-    );
-    if (result) {
-      this.reviewed = null;
-      await this.loadBackups();
+    const generation = this.connectionGeneration;
+    this.applyingImport = ["apply_check", 0, 0];
+    let timer: ReturnType<typeof setInterval> | undefined;
+    let polling = false;
+    const active = () =>
+      generation === this.connectionGeneration &&
+      this.reviewed === review &&
+      this.applyingImport !== null;
+    if (review.upload) {
+      timer = setInterval(async () => {
+        if (polling || !active()) return;
+        polling = true;
+        try {
+          const status = await api.command<[string, number, number] | null>(
+            "import_upload_status",
+            { id: review.upload },
+          );
+          if (active() && status?.[0].startsWith("apply_"))
+            this.applyingImport = status;
+        } catch {
+          clearInterval(timer);
+        } finally {
+          polling = false;
+        }
+      }, 500);
     }
+    try {
+      const result = await this.action<ImportPlan>(
+        review.backup
+          ? "restore"
+          : review.upload
+            ? "import_upload_apply"
+            : "import",
+        review.backup
+          ? { name: review.backup, token: review.plan.token, confirm: true }
+          : review.upload
+            ? {
+                id: review.upload,
+                token: review.plan.token,
+                confirm: review.plan.mode === "replace",
+              }
+            : {
+                payload: review.payload,
+                token: review.plan.token,
+                format: review.format,
+                mode: review.plan.mode,
+                confirm: review.plan.mode === "replace",
+                ...(review.resolutions
+                  ? { resolutions: review.resolutions }
+                  : {}),
+              },
+        review.backup ? "restored" : "importDone",
+      );
+      if (result && active()) {
+        this.reviewed = null;
+        await this.loadBackups();
+      }
+    } finally {
+      clearInterval(timer);
+      if (generation === this.connectionGeneration) this.applyingImport = null;
+    }
+  }
+  private renderApplyProgress(): TemplateResult {
+    const status = this.applyingImport;
+    if (!status) return html``;
+    const [stage, done, total] = status;
+    const message =
+      stage === "apply_records" && total
+        ? phrase(
+            this.language,
+            "{0} von {1} Datensätzen verarbeitet",
+            "{0} of {1} records processed",
+            [done, total],
+          )
+        : stage === "apply_backup"
+          ? phrase(
+              this.language,
+              "Sicherung des bisherigen Datenbestands wird erstellt …",
+              "Backing up the existing data …",
+            )
+          : stage === "apply_commit"
+            ? phrase(
+                this.language,
+                "Daten werden gespeichert und die Ansicht aktualisiert …",
+                "Saving data and refreshing the view …",
+              )
+            : phrase(
+                this.language,
+                "Datenübernahme läuft. Prüfung und Vorbereitung …",
+                "Import in progress. Checking and preparing data …",
+              );
+    return html`<div class="notice import-apply-progress" role="status">
+      <strong>${message}</strong>
+      ${
+        stage === "apply_records" && total
+          ? html`<progress
+              aria-label=${phrase(this.language, "Datenübernahme", "Import progress")}
+              .value=${done}
+              .max=${total}
+            ></progress>`
+          : html`<progress
+              aria-label=${phrase(this.language, "Datenübernahme", "Import progress")}
+            ></progress>`
+      }
+      <p>
+        ${phrase(this.language, "Bitte halte diese Seite geöffnet, bis der Import abgeschlossen ist.", "Keep this page open until the import is complete.")}
+      </p>
+    </div>`;
+  }
+  private renderImportConflicts(review: Reviewed): TemplateResult {
+    const plan = review.originalPlan || review.plan;
+    const resolved = review.plan.conflicts.length === 0;
+    const decisions = review.resolutions || {};
+    const selectionCount = Object.keys(decisions).length;
+    const pageSize = 25;
+    const page = review.conflictPage || 0;
+    const pageCount = Math.ceil(plan.conflicts.length / pageSize);
+    const tableLabels: Record<string, string> = {
+      plant_categories: phrase(
+        this.language,
+        "Pflanzenkategorie",
+        "Plant category",
+      ),
+      plants: phrase(this.language, "Pflanze", "Plant"),
+      varieties: phrase(this.language, "Sorte", "Variety"),
+      growing_windows: phrase(
+        this.language,
+        "Tätigkeitszeitraum",
+        "Activity period",
+      ),
+      locations: phrase(this.language, "Beet / Standort", "Bed / location"),
+      cultivations: phrase(this.language, "Kultur", "Culture"),
+      cultivation_events: phrase(
+        this.language,
+        "Kulturereignis",
+        "Culture event",
+      ),
+      cultivation_journal: phrase(
+        this.language,
+        "Gartentagebuch",
+        "Garden journal",
+      ),
+      tasks: phrase(this.language, "Aufgabe", "Task"),
+      seed_lots: phrase(this.language, "Saatgutbestand", "Seed stock"),
+      bed_layouts: phrase(this.language, "Beetform", "Bed layout"),
+      bed_plantings: phrase(this.language, "Beetbelegung", "Bed planting"),
+    };
+    const metaLabels: Record<string, string> = {
+      revision: phrase(this.language, "Datensatzversion", "Record revision"),
+      created_at: phrase(this.language, "Erstellt am", "Created at"),
+      updated_at: phrase(this.language, "Zuletzt geändert", "Last modified"),
+      category_value: phrase(
+        this.language,
+        "Interner Kategorienwert",
+        "Internal category value",
+      ),
+    };
+    const value = (text: string | null, image: boolean) =>
+      text === null
+        ? phrase(this.language, "Nicht angegeben", "Not specified")
+        : image
+          ? phrase(this.language, "{0} Bild(er)", "{0} image(s)", [text])
+          : text;
+    return html`<section class="import-conflicts">
+      <p class="notice ${resolved ? "" : "error"}" role="status">
+        ${
+          resolved
+            ? phrase(
+                this.language,
+                "Alle Entscheidungen sind geprüft. Du kannst den Import jetzt übernehmen.",
+                "All decisions have been checked. You can apply the import now.",
+              )
+            : phrase(
+                this.language,
+                "Wähle für jeden Konflikt, welchen Datensatz du behalten möchtest. Anschließend wird die Auswahl erneut geprüft.",
+                "Choose which record to keep for each conflict, then check the decisions again.",
+              )
+        }
+      </p>
+      <div class="actions" style="justify-content:flex-start">
+        <button
+          ?disabled=${this.busy}
+          @click=${() => this.selectAllImportConflicts("keep")}
+        >
+          ${phrase(this.language, "Alle aktuellen Einträge behalten", "Keep all current records")}
+        </button>
+        <button
+          ?disabled=${this.busy}
+          @click=${() => this.selectAllImportConflicts("incoming")}
+        >
+          ${phrase(this.language, "Alle Einträge aus Importdatei übernehmen", "Use all records from import file")}
+        </button>
+      </div>
+      <p role="status">
+        ${phrase(this.language, "{0} von {1} Konflikten entschieden", "{0} of {1} conflicts decided", [selectionCount, plan.conflicts.length])}
+      </p>
+      <button
+        class="primary"
+        ?disabled=${this.busy || resolved || selectionCount !== plan.conflicts.length}
+        @click=${this.checkImportDecisions}
+      >
+        ${this.busy && !this.applyingImport ? phrase(this.language, "Auswahl wird geprüft …", "Checking decisions …") : phrase(this.language, "Konfliktentscheidungen prüfen", "Check conflict decisions")}
+      </button>
+      ${
+        pageCount > 1
+          ? html`<div class="actions">
+              <button
+                ?disabled=${this.busy || page === 0}
+                @click=${() => {
+                  this.reviewed = { ...review, conflictPage: page - 1 };
+                }}
+              >
+                ‹
+              </button>
+              <span>${page + 1} / ${pageCount}</span>
+              <button
+                ?disabled=${this.busy || page + 1 >= pageCount}
+                @click=${() => {
+                  this.reviewed = { ...review, conflictPage: page + 1 };
+                }}
+              >
+                ›
+              </button>
+            </div>`
+          : nothing
+      }
+      ${plan.conflicts.slice(page * pageSize, (page + 1) * pageSize).map(
+        (conflict) =>
+          html` <details class="import-conflict" ?open=${!resolved}>
+            <summary>
+              <strong
+                >${tableLabels[conflict.table] || conflict.table} ·
+                ${conflict.table === "plant_categories" && ["vegetables", "herbs", "flowers", "fruit", "other"].includes(conflict.name || "") ? this.categoryLabel(conflict.name!) : conflict.name || conflict.id}</strong
+              >
+            </summary>
+            <small class="muted break">ID: ${conflict.id}</small>
+            <label
+              >${phrase(this.language, "Entscheidung", "Decision")}
+              <select
+                aria-label=${phrase(this.language, "Entscheidung", "Decision")}
+                ?disabled=${this.busy}
+                .value=${decisions[`${conflict.table}/${conflict.id}`] || ""}
+                @change=${(event: Event) =>
+                  this.selectImportConflict(
+                    `${conflict.table}/${conflict.id}`,
+                    (event.target as HTMLSelectElement).value,
+                  )}
+              >
+                <option
+                  value=""
+                  .selected=${!decisions[`${conflict.table}/${conflict.id}`]}
+                >
+                  ${phrase(this.language, "Bitte auswählen", "Please select")}
+                </option>
+                <option
+                  value="keep"
+                  .selected=${decisions[`${conflict.table}/${conflict.id}`] === "keep"}
+                >
+                  ${phrase(this.language, "Aktuellen Bestand behalten", "Keep current record")}
+                </option>
+                <option
+                  value="incoming"
+                  .selected=${decisions[`${conflict.table}/${conflict.id}`] === "incoming"}
+                >
+                  ${phrase(this.language, "Importdatei übernehmen", "Use import file")}
+                </option>
+              </select>
+            </label>
+            ${
+              conflict.differences?.length
+                ? html` ${
+                      conflict.differences.every(
+                        (field) => field.scope === "metadata",
+                      )
+                        ? html`<p class="muted">
+                            ${phrase(this.language, "Inhalt identisch. Nur Datensatzversion oder Zeitstempel unterscheiden sich.", "Content is identical. Only record revision or timestamps differ.")}
+                          </p>`
+                        : nothing
+                    }
+                    <table class="import-differences">
+                      <thead>
+                        <tr>
+                          <th>${phrase(this.language, "Feld", "Field")}</th>
+                          <th>
+                            ${phrase(this.language, "Aktueller Bestand", "Current data")}
+                          </th>
+                          <th>
+                            ${phrase(this.language, "Importdatei", "Import file")}
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        ${conflict.differences.map(
+                          (diff) =>
+                            html` <tr>
+                              <th scope="row">
+                                ${metaLabels[diff.field] || this.lab(diff.field)}
+                              </th>
+                              ${
+                                diff.structured
+                                  ? html`<td colspan="2">
+                                      ${phrase(this.language, "Strukturierte Daten unterscheiden sich", "Structured data differs")}
+                                    </td>`
+                                  : html`<td>
+                                        ${value(diff.current, diff.image)}
+                                      </td>
+                                      <td>
+                                        ${value(diff.incoming, diff.image)}
+                                      </td>`
+                              }
+                            </tr>`,
+                        )}
+                      </tbody>
+                    </table>`
+                : nothing
+            }
+          </details>`,
+      )}
+      ${
+        plan.conflicts.length > 100
+          ? html`<p class="muted">
+              ${phrase(
+                this.language,
+                "Für die ersten 100 Konflikte werden Feldunterschiede angezeigt. Weitere Konflikte können über ihre IDs zugeordnet werden.",
+                "Field differences are shown for the first 100 conflicts. Further conflicts can be resolved using their IDs.",
+              )}
+            </p>`
+          : nothing
+      }
+    </section>`;
   }
   private renderReview(): TemplateResult {
     const review = this.reviewed;
@@ -5267,7 +5921,7 @@ export class GardenPlannerPanel extends LitElement {
         if (this.busy) e.preventDefault();
       }}
       @close=${() => {
-        this.reviewed = null;
+        this.dismissImportReview();
       }}
     >
       ${
@@ -5279,7 +5933,7 @@ export class GardenPlannerPanel extends LitElement {
                   ?disabled=${this.busy}
                   aria-label=${this.tr("close")}
                   @click=${() => {
-                    this.reviewed = null;
+                    this.dismissImportReview();
                   }}
                 >
                   ${icon("close")}
@@ -5287,6 +5941,8 @@ export class GardenPlannerPanel extends LitElement {
               </div>
               <div class="dialog-body">
                 ${this.error ? html`<p class="notice error" role="alert">${this.error}</p>` : nothing}
+                ${this.renderApplyProgress()}
+                ${review.backup ? html`<p class="notice"><strong>${this.backupDate(this.backups.find((backup) => backup.name === review.backup) || { name: review.backup })}</strong><br />${this.backupKind(review.backup)}<br /><small class="break">${review.backup}</small></p>` : nothing}
                 <dl>
                   ${(
                     ["inserted", "updated", "skipped", "deleted"] as const
@@ -5301,6 +5957,27 @@ export class GardenPlannerPanel extends LitElement {
                   <dd>${review.plan.conflicts.length}</dd>
                 </dl>
                 ${
+                  review.plan.metadata_skipped
+                    ? html`<p class="notice" role="status">
+                        ${
+                          review.plan.metadata_skipped === 1
+                            ? phrase(
+                                this.language,
+                                "1 Datensatz automatisch als unverändert erkannt. Der aktuelle Bestand bleibt erhalten.",
+                                "1 record automatically recognised as unchanged. Existing data is preserved.",
+                              )
+                            : phrase(
+                                this.language,
+                                "{0} Datensätze automatisch als unverändert erkannt. Die Inhalte stimmen überein; Unterschiede betreffen nur interne Versionen oder Zeitstempel. Der aktuelle Bestand bleibt erhalten.",
+                                "{0} records automatically recognised as unchanged. The content is identical; only internal revisions or timestamps differ. Existing records are preserved.",
+                                [review.plan.metadata_skipped],
+                              )
+                        }
+                      </p>`
+                    : nothing
+                }
+                ${(review.originalPlan || review.plan).conflicts.length ? this.renderImportConflicts(review) : nothing}
+                ${
                   review.plan.mode === "replace"
                     ? html`<p class="notice error">
                           ${this.tr("replaceWarning")}
@@ -5309,6 +5986,7 @@ export class GardenPlannerPanel extends LitElement {
                           ><input
                             type="checkbox"
                             .checked=${this.replaceConfirmed}
+                            ?disabled=${this.busy}
                             @change=${(e: Event) => {
                               this.replaceConfirmed = (
                                 e.target as HTMLInputElement
@@ -5323,7 +6001,7 @@ export class GardenPlannerPanel extends LitElement {
                 <button
                   ?disabled=${this.busy}
                   @click=${() => {
-                    this.reviewed = null;
+                    this.dismissImportReview();
                   }}
                 >
                   ${this.tr("cancel")}</button
@@ -5332,7 +6010,7 @@ export class GardenPlannerPanel extends LitElement {
                   ?disabled=${this.busy || review.plan.conflicts.length > 0 || (review.plan.mode === "replace" && !this.replaceConfirmed)}
                   @click=${this.applyReviewed}
                 >
-                  ${this.tr(review.backup ? "restore" : "applyImport")}
+                  ${this.applyingImport ? phrase(this.language, "Daten werden übernommen …", "Applying import …") : this.tr(review.backup ? "restore" : "applyImport")}
                 </button>
               </div>`
           : nothing
@@ -5925,9 +6603,27 @@ export class GardenPlannerPanel extends LitElement {
                         @change=${this.selectImport}
                     /></label>
                   </div>
-                  <p class="muted">${this.tr("limitedTransport")}</p>
+                  ${this.renderImportProgress()}
+                  <p class="muted">
+                    ${phrase(this.language, "JSON-Sicherungen bis 256 MiB, CSV-ZIP-Dateien bis 20 MiB.", "JSON backups up to 256 MiB, CSV ZIP files up to 20 MiB.")}
+                  </p>
                   <h3>${this.tr("backups")}</h3>
-                  ${this.backups.map((name) => html`<div class="item"><small class="item-content break">${name}</small><button ?disabled=${this.busy} @click=${() => this.previewRestore(name)}>${this.tr("restorePreview")}</button></div>`)}`
+                  ${this.backups.map(
+                    (backup) =>
+                      html`<div class="item">
+                        <div class="item-content break">
+                          <strong>${this.backupDate(backup)}</strong>
+                          <div>${this.backupKind(backup.name)}</div>
+                          <small class="muted">${backup.name}</small>
+                        </div>
+                        <button
+                          ?disabled=${this.busy}
+                          @click=${() => this.previewRestore(backup.name)}
+                        >
+                          ${this.tr("restorePreview")}
+                        </button>
+                      </div>`,
+                  )}`
               : html`<p class="notice">${this.tr("adminOnly")}</p>`
           }
         </section>
@@ -6082,7 +6778,7 @@ export class GardenPlannerPanel extends LitElement {
                 </div>`
               : nothing
           }
-          ${this.deleting?.table === "plants" ? html`<p class="notice">${this.language === "de" ? "Eigene Tätigkeitszeiträume, Sorten und Nachbarschaftsverknüpfungen werden mit entfernt. Bei verknüpften Kulturen, Aufgaben, Beetbelegungen oder Saatgutbeständen bleibt das Löschen gesperrt; archiviere die Pflanze, um diese Daten zu erhalten." : "Owned activity periods, varieties and neighbor links are removed too. Linked cultures, tasks, bed placements or seed stock block deletion; archive the plant to preserve those records."}</p>` : nothing}
+          ${this.deleting?.table === "plants" ? html`<p class="notice">${phrase(this.language, "Eigene Tätigkeitszeiträume, Sorten und Nachbarschaftsverknüpfungen werden mit entfernt. Bei verknüpften Kulturen, Aufgaben, Beetbelegungen oder Saatgutbeständen bleibt das Löschen gesperrt; archiviere die Pflanze, um diese Daten zu erhalten.", "Owned activity periods, varieties and neighbor links are removed too. Linked cultures, tasks, bed placements or seed stock block deletion; archive the plant to preserve those records.")}</p>` : nothing}
           ${this.error ? html`<p class="notice error" role="alert">${this.error}</p>` : nothing}
         </div>
         <div class="dialog-foot">

@@ -14,6 +14,7 @@ from .models import (
     MAX_IMPORT_BYTES,
     CategoryInUseError,
     DuplicatePlantError,
+    ImportValidationError,
     PlannerError,
 )
 from .service import WRITE_OPERATIONS, Actor, PlannerService
@@ -69,6 +70,10 @@ class ExchangeView(HomeAssistantView):
         except (ValueError, TypeError, RecursionError):
             return self.json({"code": "invalid_data"}, status_code=400)
         except PlannerError as err:
+            if isinstance(err, ImportValidationError):
+                return self.json(
+                    {"code": err.code, "message": str(err)}, status_code=400
+                )
             if isinstance(err, (DuplicatePlantError, CategoryInUseError)):
                 return self.json(
                     {

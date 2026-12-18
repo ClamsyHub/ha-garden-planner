@@ -411,6 +411,63 @@ class AssistantTests(unittest.IsolatedAsyncioTestCase):
         with self.assertRaises(AIError):
             self.assistant.draft(first["token"], "other")
 
+    async def test_ai_language_is_per_preview_and_cache(self) -> None:
+        self.entry.options["language"] = "de"
+        choice = {
+            "name": "Test chives",
+            "botanical_name": "Allium test",
+            "description": "Synthetic species",
+        }
+        response = {"status": "unique", "candidates": [choice], "message": "Test"}
+        generate = AsyncMock(
+            side_effect=[
+                response,
+                response,
+                *stage_responses(["outdoors"]),
+            ]
+        )
+        with patch.object(self.assistant, "generate", generate):
+            service = PlannerService(self.worker, writers=frozenset({"writer"}))
+            service.host_handler = (
+                lambda operation, params, actor: self.assistant.execute(
+                    operation, params, actor.user_id
+                )
+            )
+            actor = Actor("writer")
+            identified = await service.async_execute(
+                "ai_identify", {"query": "Test chives", "language": "en"}, actor
+            )
+            await service.async_execute(
+                "ai_identify", {"query": "Test chives", "language": "fr"}, actor
+            )
+            draft = await service.async_execute(
+                "ai_prepare",
+                {
+                    "token": identified["token"],
+                    "candidate": 0,
+                    "environments": ["outdoors"],
+                },
+                actor,
+            )
+        prompts = [call.args[0] for call in generate.await_args_list]
+        self.assertIn("Required response language: English (en)", prompts[0])
+        self.assertIn("Required response language: French (fr)", prompts[1])
+        self.assertEqual(len(prompts), 5)
+        for prompt in prompts[2:]:
+            self.assertIn("Required response language: English (en)", prompt)
+        saved = await self.assistant.execute(
+            "ai_commit",
+            {"token": draft["token"], "confirm": True, "images": {}},
+            "writer",
+        )
+        self.assertIn("AI note:", saved["data"]["notes"])
+        self.assertIn("AI suggestion", saved["data"]["source"])
+        self.assertEqual(self.entry.options["language"], "de")
+        with self.assertRaisesRegex(AIError, "Unsupported AI response language"):
+            await self.assistant.execute(
+                "ai_identify", {"query": "Test", "language": "invalid"}, "writer"
+            )
+
     async def test_identification_preview_and_single_use_commit(self) -> None:
         choice = {
             "name": "Test chives",
@@ -689,6 +746,71 @@ class AssistantTests(unittest.IsolatedAsyncioTestCase):
         self.assertIn("QUALITY CORRECTION", generate.call_args_list[1].args[0])
         self.assertEqual(len(result["windows"]), 1)
         self.assertEqual(generate.await_count, 4)
+        self.assertEqual(await self.worker.async_call("list_records", "plants"), [])
+
+    async def test_sweet_potato_profile_recovers_persistently_invalid_optional_values(
+        self,
+    ) -> None:
+        stages = stage_responses(["outdoors"])
+        plant = {
+            "name": "Sweet potato",
+            "botanical_name": "Ipomoea batatas",
+            "category": "Vegetables",
+            "description": "Raised from slips.",
+            "germination_optimal_min_c": 24,
+            "germination_optimal_max_c": 28,
+            "germination_max_c": 28,
+            "germination_days_min": 15,
+            "germination_days_max": 5,
+            "spacing_cm": 30,
+            "depth_cm": -1,
+        }
+        stages[0]["plant"] = plant
+        generate = AsyncMock(side_effect=[copy.deepcopy(stages[0]), *stages])
+        with patch.object(self.assistant, "generate", generate):
+            result = await self.assistant.prepare_profile(
+                {"name": "Sweet potato", "botanical_name": "Ipomoea batatas"},
+                {},
+                "en",
+                ["outdoors"],
+                [],
+                "writer",
+            )
+        saved = result["plant"]
+        self.assertEqual(saved["name"], "Sweet potato")
+        self.assertEqual(saved["category"], "vegetables")
+        self.assertEqual(saved["spacing_cm"], 30)
+        self.assertEqual(saved["germination_optimal_max_c"], 28)
+        for key in (
+            "germination_max_c",
+            "germination_days_min",
+            "germination_days_max",
+            "depth_cm",
+        ):
+            self.assertNotIn(key, saved)
+            self.assertIn(key, result["warnings"])
+        self.assertIn(
+            "Invalid or unsupported values were left blank for review",
+            result["warnings"],
+        )
+        self.assertEqual(generate.await_count, 4)
+        self.assertEqual(await self.worker.async_call("list_records", "plants"), [])
+
+    async def test_invalid_required_identity_cannot_be_recovered(self) -> None:
+        invalid = {"plant": {"name": "Sweet potato"}, "warnings": ""}
+        generate = AsyncMock(side_effect=[invalid, invalid])
+        with (
+            patch.object(self.assistant, "generate", generate),
+            self.assertRaisesRegex(AIError, "botanical name is required"),
+        ):
+            await self.assistant.prepare_profile(
+                {"name": "Sweet potato", "botanical_name": "Ipomoea batatas"},
+                {},
+                "en",
+                ["outdoors"],
+                [],
+                "writer",
+            )
         self.assertEqual(await self.worker.async_call("list_records", "plants"), [])
 
     async def test_failed_calendar_stage_never_creates_partial_plant(self) -> None:

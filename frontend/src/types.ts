@@ -76,14 +76,28 @@ export interface Hass {
     { state: string; attributes: Record<string, unknown> }
   >;
 }
+export interface ImportConflict {
+  table: Table;
+  id: string;
+  name?: string;
+  differences?: {
+    field: string;
+    scope: "data" | "metadata";
+    current: string | null;
+    incoming: string | null;
+    image: boolean;
+    structured: boolean;
+  }[];
+}
 export interface ImportPlan {
   token: string;
   mode: "merge" | "replace";
   inserted: number;
   skipped: number;
+  metadata_skipped?: number;
   updated: number;
   deleted: number;
-  conflicts: { table: Table; id: string }[];
+  conflicts: ImportConflict[];
   counts: Record<Table, number>;
 }
 export interface Field {

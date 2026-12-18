@@ -81,9 +81,14 @@ keep `/config` persistent: code belongs to `custom_components/garden_planner/`,
 private data to `garden_planner/`. Integration updates/removal do not delete data.
 JSON and ZIP-packaged relational CSV preserve IDs, snapshots and relationships.
 Reviewed preview tokens and explicit replacement confirmation protect imports and
-restore. Revisions prevent silent overwrites from stale forms. Large transfers
-use native authenticated HTTP with a bounded envelope; document/uncompressed CSV
-limits are 20 MiB and 50,000 records.
+restore. Revisions prevent silent overwrites from stale forms.
+
+Select a single JSON backup up to 256 MiB or a CSV ZIP up to 20 MiB. JSON
+files over 20 MiB ask for confirmation before transfer. Garden Planner uploads
+them automatically in chunks and shows upload and validation progress. Review
+the preview before applying it. Cancelling leaves your garden data intact.
+Staged uploads expire after 30 minutes of inactivity. Imports are limited to
+50,000 records.
 
 Consistent unencrypted local SQLite backups precede replacement/migration and are
 not automatically pruned. Keep protected external copies and monitor disk space.
@@ -141,7 +146,7 @@ Click one calendar legend activity to select only it, click another to replace i
 
 All main sections offer “Back to overview”. Neighbors also appear in a filterable matrix with pinned row and column names. Cells cycle reciprocally between unassigned, good and unfavorable; external names remain editable through “Edit neighbors”.
 
-Choose a JPEG, PNG or WebP up to 12 MiB in a plant or variety form. Only a local PNG preview (up to 2048 px and 2 MiB for plant and variety photos, further reduced as needed) is stored. Originals and metadata are not retained; convert HEIC to JPEG first. Remove images in the same form. Previews are included in garden backups and JSON/CSV exports; the total JSON/CSV import limit remains 20 MiB. Profiles show stored growing facts, germination bounds and activity periods; missing values are never invented.
+Choose a JPEG, PNG or WebP up to 12 MiB in a plant or variety form. Only a local PNG preview (up to 2048 px and 2 MiB for plant and variety photos, further reduced as needed) is stored. Originals and metadata are not retained; convert HEIC to JPEG first. Remove images in the same form. Previews are included in garden backups and JSON/CSV exports; the import limits are listed above. Profiles show stored growing facts, germination bounds and activity periods; missing values are never invented.
 
 
 ## Seed stock, journal and harvests (v0.1.12)
@@ -154,7 +159,7 @@ Garden mode offers photo, observation, harvest and task actions. Camera availabi
 
 Grams and kilograms combine as kilograms; pieces remain separate. Context labels and bed assignment are captured when recording a harvest. The current plant count is included once per contributing culture/unit/group and can affect historical per-plant calculations. Filter and compare by plant, variety, bed, harvest year or cultivation.
 
-Back up the full HA configuration before updating. Schema 4 adds two tables with an automatic pre-migration SQLite backup and preserves existing records/preferences. JSON/CSV exports contain nine data tables including journal images and harvests; old exports remain importable. Total JSON/CSV import limit remains 20 MiB. Downgrading requires a compatible full backup. Restart HA and reload the panel after updating.
+Back up the full HA configuration before updating. Schema 4 adds two tables with an automatic pre-migration SQLite backup and preserves existing records/preferences. JSON/CSV exports contain nine data tables including journal images and harvests; old exports remain importable. Downgrading requires a compatible full backup. Restart HA and reload the panel after updating.
 
 ## Photos, rescheduling and optional weather hints
 

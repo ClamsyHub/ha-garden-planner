@@ -345,10 +345,16 @@ test("backup and confirmed restore, JSON and CSV downloads", async ({
   await page
     .getByRole("button", { name: "Sicherung erstellen", exact: true })
     .click();
-  await page
+  const backup = page
+    .locator(".item")
+    .filter({ hasText: "Manuelle Sicherung" });
+  await expect(backup.locator("strong")).toHaveText(/\d.*\d:\d{2}/);
+  const backupDate = await backup.locator("strong").innerText();
+  await backup
     .getByRole("button", { name: "Wiederherstellung prüfen", exact: true })
     .click();
   const review = page.getByRole("dialog", { name: "Importvorschau" });
+  await expect(review.getByText(backupDate, { exact: true })).toBeVisible();
   await expect(
     review.getByRole("button", { name: "Geprüfte Sicherung wiederherstellen" }),
   ).toBeDisabled();
@@ -423,6 +429,189 @@ test("JSON and CSV imports require a preview and restore deleted data", async ({
       page.getByText("Import abgeschlossen.", { exact: true }),
     ).toBeVisible();
   }
+});
+
+test("import preview resolves identical metadata and explains content conflicts", async ({
+  page,
+}) => {
+  await open(page, { demo: "1" });
+  await navigate(page, "Einstellungen");
+  const waiting = page.waitForEvent("download");
+  await page
+    .getByRole("button", { name: "JSON exportieren", exact: true })
+    .click();
+  const stream = await (await waiting).createReadStream();
+  const chunks: Buffer[] = [];
+  for await (const chunk of stream) chunks.push(chunk);
+  const payload = JSON.parse(Buffer.concat(chunks).toString("utf8"));
+  const category = payload.tables.plant_categories.find(
+    (c: { id: string }) => c.id === "flowers",
+  );
+  category.revision = 42;
+  const plant = payload.tables.plants[0];
+  const oldName = plant.data.name;
+  plant.data.name = "Changed synthetic plant";
+  await page.getByLabel("Datei importieren").setInputFiles({
+    name: "conflict.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify(payload)),
+  });
+  const review = page.getByRole("dialog", { name: "Importvorschau" });
+  await expect(
+    review.getByText("1 Datensatz automatisch als unverändert erkannt.", {
+      exact: false,
+    }),
+  ).toBeVisible();
+  await expect(review.getByText("Pflanze · " + oldName)).toBeVisible();
+  await expect(
+    review.getByText("Changed synthetic plant", { exact: true }),
+  ).toBeVisible();
+  await expect(
+    review.getByRole("button", { name: "Geprüften Import übernehmen" }),
+  ).toBeDisabled();
+  await review.getByLabel("Entscheidung", { exact: true }).selectOption("keep");
+  await review
+    .getByRole("button", { name: "Konfliktentscheidungen prüfen" })
+    .click();
+  await expect(
+    review.getByText("Alle Entscheidungen sind geprüft.", { exact: false }),
+  ).toBeVisible();
+  await review
+    .getByRole("button", { name: "Geprüften Import übernehmen" })
+    .click();
+  await expect(
+    page.getByText("Import abgeschlossen.", { exact: true }),
+  ).toBeVisible();
+});
+
+test("large JSON uploads are staged and still require an import preview", async ({
+  page,
+}) => {
+  await open(page, { demo: "1" });
+  await navigate(page, "Einstellungen");
+  const waiting = page.waitForEvent("download");
+  await page
+    .getByRole("button", { name: "JSON exportieren", exact: true })
+    .click();
+  const stream = await (await waiting).createReadStream();
+  const chunks: Buffer[] = [];
+  for await (const chunk of stream) chunks.push(chunk);
+  await page.getByLabel("Datei importieren").setInputFiles({
+    name: "large.json",
+    mimeType: "application/json",
+    buffer: Buffer.concat([...chunks, Buffer.alloc(20 * 1024 * 1024, 32)]),
+  });
+  const start = page.getByRole("button", { name: "Upload starten" });
+  await expect(start).toBeVisible();
+  const dialog = page.getByRole("dialog", { name: "Importvorschau" });
+  await expect(dialog).not.toBeVisible();
+  await start.click();
+  await expect(page.getByRole("progressbar", { name: "Upload" })).toBeVisible();
+  await expect(dialog).toBeVisible({ timeout: 45_000 });
+  let releaseApply!: () => void;
+  const waitForApply = new Promise<void>((resolve) => {
+    releaseApply = resolve;
+  });
+  let applying = false;
+  await page.route("**/__test_api/**", async (route) => {
+    const operation = route.request().postDataJSON().operation;
+    if (operation === "import_upload_apply") {
+      applying = true;
+      await waitForApply;
+      await route.continue();
+    } else if (operation === "import_upload_status" && applying) {
+      await route.fulfill({ json: ["apply_records", 5, 10] });
+    } else {
+      await route.continue();
+    }
+  });
+  try {
+    await dialog
+      .getByRole("button", { name: "Geprüften Import übernehmen" })
+      .click();
+    await expect(
+      dialog.getByRole("progressbar", { name: "Datenübernahme" }),
+    ).toBeVisible();
+    await expect(
+      dialog.getByText("5 von 10 Datensätzen verarbeitet"),
+    ).toBeVisible();
+    await expect(
+      dialog.getByRole("button", { name: "Abbrechen", exact: true }),
+    ).toBeDisabled();
+  } finally {
+    releaseApply();
+  }
+  await expect(
+    page.getByText("Import abgeschlossen.", { exact: true }),
+  ).toBeVisible();
+});
+
+test("AI identification uses automatic HA language and explicit panel override", async ({
+  page,
+}) => {
+  const requested: unknown[] = [];
+  await page.route("**/__test_api/**", async (route) => {
+    const body = route.request().postDataJSON();
+    if (body.operation === "capabilities") {
+      const response = await route.fetch();
+      await route.fulfill({
+        response,
+        json: { ...(await response.json()), ai_plants: true },
+      });
+    } else if (body.operation === "ai_config") {
+      await route.fulfill({
+        json: {
+          ai_entity: "ai_task.test",
+          region_country: "DE",
+          region_locality: "Test town",
+        },
+      });
+    } else if (body.operation === "ai_identify") {
+      requested.push(body.parameters.language);
+      await route.fulfill({
+        json: {
+          token: "test",
+          status: "unknown",
+          candidates: [],
+          message: "Synthetic answer",
+        },
+      });
+    } else {
+      await route.continue();
+    }
+  });
+  await page.goto(
+    "/?session=ai-lang-" +
+      Math.random().toString(36).slice(2) +
+      "&language=en-GB",
+  );
+  await expect(page.locator("garden-planner-panel")).toHaveAttribute(
+    "lang",
+    "en",
+  );
+  await navigate(page, "My plants");
+  await page
+    .getByRole("button", { name: "Prepare plant with AI", exact: true })
+    .click();
+  let dialog = page.getByRole("dialog");
+  await dialog.getByLabel("Plant name").fill("Basil");
+  await dialog.getByRole("button", { name: "Find plant" }).click();
+  await expect(dialog.getByText("Synthetic answer")).toBeVisible();
+  expect(requested).toEqual(["en"]);
+  await dialog.getByRole("button", { name: "Close", exact: true }).click();
+  await navigate(page, "Settings");
+  await page
+    .getByLabel("Interface language", { exact: true })
+    .selectOption("de");
+  await navigate(page, "Meine Pflanzen");
+  await page
+    .getByRole("button", { name: "Pflanze mit KI vorbereiten", exact: true })
+    .click();
+  dialog = page.getByRole("dialog");
+  await dialog.getByLabel("Pflanzenname").fill("Basilikum");
+  await dialog.getByRole("button", { name: "Pflanze suchen" }).click();
+  await expect(dialog.getByText("Synthetic answer")).toBeVisible();
+  expect(requested).toEqual(["en", "de"]);
 });
 
 test("plant search and categories filter real data and text is never HTML", async ({

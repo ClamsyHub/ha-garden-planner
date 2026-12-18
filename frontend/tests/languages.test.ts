@@ -8,7 +8,7 @@ describe("bundled language catalogs", () => {
   it("ships every key and a nonempty value for every supported language", () => {
     expect(languages).toHaveLength(24);
     for (const lang of languages) {
-      for (const section of ["ui", "host", "bed"] as const) {
+      for (const section of ["ui", "host", "bed", "phrases"] as const) {
         const entries = catalogs[lang][section];
         expect(Object.keys(entries).sort()).toEqual(
           Object.keys(catalogs.en[section]).sort(),
@@ -17,6 +17,13 @@ describe("bundled language catalogs", () => {
           expect(value.trim()).not.toBe("");
           expect(value).not.toMatch(/ZXQ|GP[A-Z]*\d{3}X/);
         }
+      }
+      for (const [source, translated] of Object.entries(
+        catalogs[lang].phrases,
+      )) {
+        expect((translated.match(/\{\d+\}/g) ?? []).sort()).toEqual(
+          (source.match(/\{\d+\}/g) ?? []).sort(),
+        );
       }
       expect(t(lang, "calendar")).toBe(catalogs[lang].ui.calendar);
       expect(t(lang, "reminderLanguage")).toBe(

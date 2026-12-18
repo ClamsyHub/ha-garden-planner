@@ -67,3 +67,19 @@ it("names an existing plant in the duplicate message", () => {
     "A plant named “Galium odoratum” already exists.",
   );
 });
+
+it("explains safe profile validation details and labels omitted fields", () => {
+  const error = {
+    code: "ai_invalid_profile",
+    message: "AI profile validation failed: A botanical name is required.",
+  };
+  expect(aiFailure(error, "en")).toContain(
+    "The botanical name is missing or invalid.",
+  );
+  expect(aiFailure(error, "de")).toContain(
+    "Der botanische Name fehlt oder ist ungültig.",
+  );
+  const warning =
+    "Invalid or unsupported values were left blank for review: germination_max_c.";
+  expect(aiReviewText(warning, "en")).not.toContain("germination_max_c");
+});

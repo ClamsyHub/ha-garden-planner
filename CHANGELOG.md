@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.5 — 2026-12-18
+
+- Support large JSON imports up to 256 MiB with automatic chunking, upload, validation and application progress, detailed conflict review and explicit resolution ([#31](https://github.com/ClamsyHub/ha-garden-planner/pull/31)).
+- Generate AI plant proposals in the selected interface language, including automatic Home Assistant language selection ([#32](https://github.com/ClamsyHub/ha-garden-planner/issues/32)).
+- Expand all 24 bundled language catalogs for AI workflows, tours, import feedback and other interface messages.
+- Improve AI validation recovery, backup timestamps and Marketplace documentation.
+
 ## 1.0.4 — 2026-12-17
 
 - Open dashboard shortcuts in the regular Garden Planner tab, with reliable return navigation and repeated visits to the selected section.

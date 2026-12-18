@@ -1,9 +1,23 @@
 import { css, html, LitElement } from "lit";
 import { keyed } from "lit/directives/keyed.js";
+import { phrase } from "./i18n";
+import { resolveLanguage } from "./languages";
 import type { Hass, Page } from "./types";
 
 const startPages = ["overview", "cultures", "plants", "history"] as const;
 type StartPage = (typeof startPages)[number];
+
+function cardLanguage(hass?: Hass) {
+  let preferred = "";
+  try {
+    preferred = localStorage.getItem("garden-planner-language") || "";
+  } catch {
+    // Browser storage may be unavailable.
+  }
+  return resolveLanguage(
+    preferred || hass?.locale?.language || hass?.language || navigator.language,
+  );
+}
 
 class GardenPlannerCard extends LitElement {
   static properties = {
@@ -52,14 +66,26 @@ class GardenPlannerCard extends LitElement {
     back_path?: string;
   }): void {
     if (config?.type !== "custom:garden-planner-card") {
-      throw new Error("Use type: custom:garden-planner-card");
+      throw new Error(
+        phrase(
+          cardLanguage(this.hass),
+          "Verwende den Kartentyp: {0}",
+          "Use card type: {0}",
+          ["custom:garden-planner-card"],
+        ),
+      );
     }
     const page = startPages.find(
       (candidate) => candidate === (config.start_page ?? "overview"),
     );
     if (!page)
       throw new Error(
-        "start_page must be overview, cultures, plants, or history",
+        phrase(
+          cardLanguage(this.hass),
+          "Zulässige Werte für {0}: {1}",
+          "Allowed values for {0}: {1}",
+          ["start_page", "overview, cultures, plants, history"],
+        ),
       );
     const backPath = config.back_path ?? "";
     if (
@@ -67,7 +93,14 @@ class GardenPlannerCard extends LitElement {
       (!backPath.startsWith("/") ||
         new URL(backPath, location.origin).origin !== location.origin)
     )
-      throw new Error("back_path must be a local dashboard path");
+      throw new Error(
+        phrase(
+          cardLanguage(this.hass),
+          "{0} muss ein lokaler Dashboard-Pfad sein.",
+          "{0} must be a local dashboard path.",
+          ["back_path"],
+        ),
+      );
     this.startPage = page;
     this.backPath = backPath;
   }
@@ -93,6 +126,10 @@ if (!customElements.get("garden-planner-card")) {
   (registry.customCards ??= []).push({
     type: "garden-planner-card",
     name: "Garden Planner",
-    description: "Use Garden Planner in a full-width dashboard view.",
+    description: phrase(
+      cardLanguage(),
+      "Garden Planner in einer Dashboard-Ansicht über die volle Breite verwenden.",
+      "Use Garden Planner in a full-width dashboard view.",
+    ),
   });
 }

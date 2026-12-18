@@ -1,31 +1,24 @@
+import { phrase } from "./i18n";
 import { alphabeticalOptions } from "./select-options";
 import { LitElement, css, html, nothing } from "lit";
 import { styles } from "./styles";
 import type { Hass, HostSettings, Language } from "./types";
 import countries from "./countries.json";
 
-export function addressFields(country: string, de: boolean) {
+export function addressFields(country: string, language: Language) {
   return {
     postal: !["AE", "HK", "MO", "QA"].includes(country),
     postalLabel:
       country === "IE"
-        ? "Eircode (optional)"
+        ? phrase(language, "Eircode (optional)", "Eircode (optional)")
         : country === "US"
-          ? "ZIP code"
-          : de
-            ? "Postleitzahl"
-            : "Postal code",
+          ? phrase(language, "ZIP-Code", "ZIP code")
+          : phrase(language, "Postleitzahl", "Postal code"),
     regionLabel: ["US", "AU", "BR", "IN", "MX"].includes(country)
-      ? de
-        ? "Bundesstaat / Region"
-        : "State / region"
+      ? phrase(language, "Bundesstaat / Region", "State / region")
       : ["CA", "IT", "ES", "ZA"].includes(country)
-        ? de
-          ? "Provinz / Region"
-          : "Province / region"
-        : de
-          ? "Region (optional)"
-          : "Region (optional)",
+        ? phrase(language, "Provinz / Region", "Province / region")
+        : phrase(language, "Region (optional)", "Region (optional)"),
   };
 }
 
@@ -56,12 +49,11 @@ class AISettings extends LitElement {
     );
   }
   protected render() {
-    const de = this.language === "de";
-    const tr = (a: string, b: string) => (de ? a : b);
+    const tr = (a: string, b: string) => phrase(this.language, a, b);
     const draft = this.draft;
     if (!draft) return nothing;
     const display = new Intl.DisplayNames([this.language], { type: "region" });
-    const fields = addressFields(draft.region_country ?? "", de);
+    const fields = addressFields(draft.region_country ?? "", this.language);
     const entities = Object.entries(this.hass?.states ?? {}).filter(([id]) =>
       id.startsWith("ai_task."),
     );

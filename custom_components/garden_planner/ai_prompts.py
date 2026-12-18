@@ -26,6 +26,44 @@ consistency.
 """
 
 
+LANGUAGE_NAMES = {
+    "de": "German",
+    "en": "English",
+    "bg": "Bulgarian",
+    "da": "Danish",
+    "et": "Estonian",
+    "fi": "Finnish",
+    "fr": "French",
+    "el": "Greek",
+    "ga": "Irish",
+    "it": "Italian",
+    "hr": "Croatian",
+    "lv": "Latvian",
+    "lt": "Lithuanian",
+    "mt": "Maltese",
+    "nl": "Dutch",
+    "pl": "Polish",
+    "pt": "Portuguese",
+    "ro": "Romanian",
+    "sv": "Swedish",
+    "sk": "Slovak",
+    "sl": "Slovenian",
+    "es": "Spanish",
+    "cs": "Czech",
+    "hu": "Hungarian",
+}
+
+
+def language_instruction(language: str) -> str:
+    """Explicitly distinguish the output language from the input and region."""
+    return (
+        f"Required response language: {LANGUAGE_NAMES[language]} ({language}). "
+        "Write all generated natural-language content in this language, even if "
+        "the search term, region, existing catalog or examples use another language. "
+        "Preserve Latin botanical names, machine codes and existing catalog names."
+    )
+
+
 def context(species: dict[str, Any], region: dict[str, Any], language: str) -> str:
     return json.dumps(
         {"species": species, "region": region, "language": language}, ensure_ascii=False
@@ -35,13 +73,15 @@ def context(species: dict[str, Any], region: dict[str, Any], language: str) -> s
 def plant_prompt(species: dict[str, Any], region: dict[str, Any], language: str) -> str:
     return (
         COMMON
+        + language_instruction(language)
+        + "\n"
         + """
 STAGE 1 — Thorough plant profile. Focus only on the plant; other calls will
 prepare
 activity periods and neighbors, so do not spend this answer on them.
 Keep name and botanical_name VERBATIM identical to the identified species,
-including any botanical author or infraspecific rank. Do not rename a German
-common name to the Latin name. Botanical
+including any botanical author or infraspecific rank. Do not replace a localized
+common name with the Latin name. Botanical
 family in Latin.
 category MUST be one of vegetables, herbs, flowers, fruit, other (internal
 codes).
@@ -72,6 +112,10 @@ conditions.
 strategy and
   how the duration values below are defined. Useful detail, no duplicated
 filler.
+- Germination data refers to actual seed germination. For normally vegetatively
+propagated crops (such as sweet potatoes grown from slips), distinguish rooting
+or sprouting from seed germination; leave seed germination fields empty if
+they are irrelevant to the described propagation method.
 - germination_min_c/max_c are reliable physiological limits, NOT just the
 ideal range;
   germination_optimal_min_c/max_c define favorable substrate temperatures. If
@@ -112,6 +156,8 @@ def windows_prompt(
 ) -> str:
     return (
         COMMON
+        + language_instruction(language)
+        + "\n"
         + """
 STAGE 2 — Complete annual WORK calendar for ONE growing environment.
 Use the plant profile as context, but critically correct contradictions
@@ -210,6 +256,8 @@ def neighbors_prompt(
 ) -> str:
     return (
         COMMON
+        + language_instruction(language)
+        + "\n"
         + """
 STAGE 3 — Explain good/bad plant neighbors, prioritizing the existing plant
 catalog.

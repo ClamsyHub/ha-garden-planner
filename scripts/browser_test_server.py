@@ -352,7 +352,7 @@ async def main() -> None:
                 result = future.result(timeout=30)
                 status = 200
             except PlannerError as error:
-                result, status = {"code": error.code}, 400
+                result, status = {"code": error.code, "message": str(error)}, 400
                 if error.code == "plant_exists":
                     result["translation_placeholders"] = {
                         "name": getattr(error, "name", "")

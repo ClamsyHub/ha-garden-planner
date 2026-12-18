@@ -174,6 +174,14 @@ Konfiguration und ausschließlich einen lokalen Loopback-Port.
 
 ## Sicherung und Wiederherstellung
 
+Wähle eine einzelne JSON-Sicherung bis 256 MiB oder eine CSV-ZIP-Datei bis
+20 MiB. Bei JSON-Dateien über 20 MiB fragt Garden Planner vor dem Upload nach.
+Die Datei wird automatisch abschnittsweise übertragen. Die Oberfläche zeigt den
+Fortschritt beim Hochladen und Prüfen. Prüfe danach die Vorschau und bestätige
+die Übernahme. Beim Abbrechen bleiben die Gartendaten unverändert. Temporäre
+Uploads verfallen nach 30 Minuten ohne Aktivität. Ein Import kann bis zu
+50.000 Datensätze enthalten.
+
 Die Oberfläche erstellt konsistente SQLite-Sicherungen inklusive bestätigter
 WAL-Daten. Eine einzelne Datei einer laufenden WAL-Datenbank zu kopieren ist keine
 sichere Sicherung. Vor Ersetzungsimport, Restore und Migration entsteht eine
@@ -241,7 +249,7 @@ In der Kalenderlegende eine Tätigkeit anklicken, um ausschließlich diese Täti
 
 Alle Hauptbereiche bieten „Zurück zur Übersicht“. Nachbarn werden zusätzlich als filterbare Matrix mit fixierten Zeilen-/Spaltennamen dargestellt; Zellen wechseln gegenseitig zwischen nicht zugeordnet, gut und ungünstig. Freie Nachbarn bleiben über „Nachbarn bearbeiten“ pflegbar.
 
-Im Pflanzen- oder Sortenformular ein JPEG-, PNG- oder WebP-Bild bis 12 MiB wählen. Gespeichert wird nur eine lokale PNG-Vorschau (für Pflanzen- und Sortenfotos maximal 2048 px und 2 MiB; weitere Verkleinerung je Motiv). Originale und Metadaten werden nicht aufbewahrt; HEIC vorher in JPEG umwandeln. Bilder lassen sich im Formular wieder entfernen und sind in Gartensicherungen und JSON/CSV enthalten. Der gesamte JSON-/CSV-Import ist weiterhin auf 20 MiB begrenzt. Die Detailansicht zeigt vorhandene Kennzahlen, Keimtemperaturen und Tätigkeitszeiträume; fehlende Werte werden nicht ergänzt oder geschätzt.
+Im Pflanzen- oder Sortenformular ein JPEG-, PNG- oder WebP-Bild bis 12 MiB wählen. Gespeichert wird nur eine lokale PNG-Vorschau (für Pflanzen- und Sortenfotos maximal 2048 px und 2 MiB; weitere Verkleinerung je Motiv). Originale und Metadaten werden nicht aufbewahrt; HEIC vorher in JPEG umwandeln. Bilder lassen sich im Formular wieder entfernen und sind in Gartensicherungen und JSON/CSV enthalten. Die Detailansicht zeigt vorhandene Kennzahlen, Keimtemperaturen und Tätigkeitszeiträume; fehlende Werte werden nicht ergänzt oder geschätzt.
 
 
 ## Saatgutbestände, Tagebuch und Ernte (v0.1.12)
@@ -254,7 +262,7 @@ Im Gartenmodus eine Kultur auswählen und Foto, Beobachtung oder Einzelernten er
 
 Einzelernten werden nach Erntedatum summiert: g und kg gemeinsam als kg, Stück separat. Pflanze, Sorte und Beet werden beim Erfassen festgehalten. Die aktuell eingetragene Pflanzenzahl wird je beitragender Kultur nur einmal pro Einheit/Gruppe gezählt und kann Auswertungen rückwirkend ändern. Filter und Gruppierungen erlauben Jahres-, Sorten- und Beetvergleiche.
 
-Vor dem Update die gesamte HA-Konfiguration sichern. Die Migration auf Schema 4 erstellt außerdem eine automatische SQLite-Sicherung und ergänzt zwei Tabellen. Bestehende Pflanzen, Kulturen, Aufgaben und private Erinnerungen bleiben erhalten. JSON/CSV-Exporte enthalten nun neun Datentabellen einschließlich Fotos und Ernten; alte Exporte bleiben importierbar. Gesamtimportgrenze weiterhin 20 MiB. Bei Rückkehr zu einer älteren Integration eine vollständige kompatible Sicherung wiederherstellen. Danach HA neu starten und das Panel neu laden.
+Vor dem Update die gesamte HA-Konfiguration sichern. Die Migration auf Schema 4 erstellt außerdem eine automatische SQLite-Sicherung und ergänzt zwei Tabellen. Bestehende Pflanzen, Kulturen, Aufgaben und private Erinnerungen bleiben erhalten. JSON/CSV-Exporte enthalten nun neun Datentabellen einschließlich Fotos und Ernten; alte Exporte bleiben importierbar. Bei Rückkehr zu einer älteren Integration eine vollständige kompatible Sicherung wiederherstellen. Danach HA neu starten und das Panel neu laden.
 
 ## Fotos, verschobene Aufgaben und Wetterhinweise
 

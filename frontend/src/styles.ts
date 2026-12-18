@@ -494,6 +494,46 @@ export const styles = css`
     font-size: 13px;
     margin: 12px 0;
   }
+  .import-conflicts {
+    display: grid;
+    gap: 12px;
+  }
+  .import-conflict {
+    border: 1px solid var(--gp-border);
+    border-radius: 12px;
+    padding: 12px;
+    min-width: 0;
+  }
+  .import-conflict summary {
+    cursor: pointer;
+    margin-bottom: 6px;
+  }
+  .import-differences {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin-top: 8px;
+  }
+  .import-differences th,
+  .import-differences td {
+    border-bottom: 1px solid var(--gp-border);
+    text-align: left;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+    padding: 6px;
+  }
+  .import-apply-progress progress {
+    display: block;
+    width: 100%;
+    height: 12px;
+    margin: 12px 0;
+    accent-color: var(--gp-accent);
+  }
+  .import-apply-progress p {
+    margin: 0;
+  }
   .error {
     background: color-mix(
       in srgb,
