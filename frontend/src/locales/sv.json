@@ -251,7 +251,9 @@
     "newCategory": "Lägg till kategori",
     "categoryManagementHint": "Kategorier delas. Namnbyte behåller växternas tilldelningar.",
     "categoryUsedHint": "Tilldela först dessa växter, även arkiverade, en annan kategori.",
-    "category_in_use": "Kategorin ”{name}” används av: {plants}. Tilldela dem först en annan kategori."
+    "category_in_use": "Kategorin ”{name}” används av: {plants}. Tilldela dem först en annan kategori.",
+    "imageHint": "JPEG, PNG eller WebP upp till 10 MiB. Originalet sparas lokalt. Miniatyrbilder skapas automatiskt.",
+    "imageInvalid": "Bilden kunde inte bearbetas. Välj en giltig JPEG-, PNG- eller WebP-bild upp till 10 MiB (max 40 megapixel)."
   },
   "host": {
     "postponeTask": "skjuta upp",
@@ -349,10 +351,10 @@
     "backOverview": "Tillbaka till översikten",
     "uploadImage": "Ladda upp bild",
     "imagePreview": "Förhandsgranskning av bild",
-    "imageHint": "JPEG, PNG eller WebP upp till 12 MiB. Sparad lokalt som en liten PNG-förhandsvisning; originalfilen och metadata bevaras inte.",
+    "imageHint": "JPEG, PNG eller WebP upp till 10 MiB. Originalet sparas lokalt. Miniatyrbilder skapas automatiskt.",
     "imageProcessing": "Förbereder bild...",
     "removeImage": "Ta bort bild",
-    "imageInvalid": "Bilden kunde inte bearbetas. Välj en giltig JPEG, PNG eller WebP bild upp till 12 MiB.",
+    "imageInvalid": "Bilden kunde inte bearbetas. Välj en giltig JPEG-, PNG- eller WebP-bild upp till 10 MiB (max 40 megapixel).",
     "plantNeighbors": "Plantgrannar",
     "neighborMatrix": "Grannmatris",
     "matrixFilter": "Filtrera växter i rader och kolumner",
@@ -977,6 +979,22 @@
     "Use card type: {0}": "Användkortstyp: {0}",
     "Allowed values for {0}: {1}": "Tillåtna värden för {0}: {1}",
     "{0} must be a local dashboard path.": "{0} måste vara en lokal dashboardvägen.",
-    "Use Garden Planner in a full-width dashboard view.": "Använd Garden Planner i en full bredd dashboard-visning."
+    "Use Garden Planner in a full-width dashboard view.": "Använd Garden Planner i en full bredd dashboard-visning.",
+    "Resume upload": "Återuppta uppladdning",
+    "Connection interrupted. Automatic retry {0} of 5 …": "Anslutningen bröts. Automatiskt försök {0} av 5 …",
+    "Connection interrupted. Resume the upload when the connection is available.": "Anslutningen bröts. Återuppta uppladdningen när anslutningen är tillgänglig.",
+    "Import file checksum does not match.": "Filens kontrollsumma stämmer inte.",
+    "Export image archive": "Exportera bildarkiv",
+    "Image archives (.gp.zip) up to 4 GiB, JSON up to 256 MiB, CSV ZIP up to 20 MiB.": "Bildarkiv (.gp.zip) upp till 4 GiB, JSON upp till 256 MiB, CSV ZIP upp till 20 MiB.",
+    "Complete backup (ZIP)": "Fullständig säkerhetskopia (ZIP)",
+    "Recommended for backup and migration. Includes all garden data and original images in a single file (.gp.zip).": "Rekommenderas för säkerhetskopiering och flytt. Alla trädgårdsdata och originalbilder i en fil (.gp.zip).",
+    "For data exchange and manual editing. Also includes images as encoded text; files can become very large.": "För datautbyte och manuell redigering. Bilder kodas som text; filerna kan bli mycket stora.",
+    "For spreadsheets such as Excel and custom analysis. Contains garden data in CSV tables, including existing image data.": "För Excel och egna analyser. Innehåller trädgårdsdata och bilder i CSV-tabeller.",
+    "Creates a local SQLite backup on the Home Assistant system, including all original images. Restore it from the list below. Use a Home Assistant backup for the entire HA configuration.": "Skapar en lokal SQLite-säkerhetskopia i Home Assistant med alla originalbilder. Återställ från listan nedan. Använd en Home Assistant-säkerhetskopia för hela HA-konfigurationen.",
+    "Include image data in JSON and CSV exports": "Inkludera bilder i JSON- och CSV-export",
+    "For data exchange and manual editing. Images are optional; photo-only entries without text are omitted when exporting without images.": "För datautbyte och redigering. Bilder är valfria; rena fotoposter utelämnas utan bilder.",
+    "For spreadsheets such as Excel and custom analysis. Images are optional; photo-only entries without text are omitted when exporting without images.": "För Excel och egna analyser. Bilder är valfria; rena fotoposter utelämnas utan bilder.",
+    "This file contains no images. Replacing the garden removes existing images and omitted photo entries.": "Filen innehåller inga bilder. Ersättning tar bort befintliga bilder och utelämnade fotoposter.",
+    "This file contains no images. Merging preserves existing images.": "Filen innehåller inga bilder. Sammanfogning bevarar befintliga bilder."
   }
 }

@@ -113,3 +113,67 @@ def validate_image(value: object, *, photo: bool = False, pruning: bool = False)
         + chunk(b"IEND", b"")
     )
     return PREFIX + base64.b64encode(clean).decode("ascii")
+
+
+# New original images are preserved byte for byte. The legacy PNG validator above
+# remains available for checking historical bounded previews.
+MAX_ORIGINAL_BYTES = 10 * 1024 * 1024
+MAX_ORIGINAL_PIXELS = 40_000_000
+ORIGINAL_TYPES = {"jpeg": "JPEG", "png": "PNG", "webp": "WEBP"}
+
+
+def original_parts(value: object) -> tuple[str, bytes]:
+    """Decode only recognized, bounded raster data URLs and verify their content."""
+    import io
+
+    from PIL import Image, UnidentifiedImageError
+
+    if not isinstance(value, str):
+        raise ValueError("Expected an original image.")
+    prefix, separator, encoded = value.partition(",")
+    kind = prefix.removeprefix("data:image/").removesuffix(";base64")
+    if (
+        not separator
+        or kind not in ORIGINAL_TYPES
+        or prefix != f"data:image/{kind};base64"
+    ):
+        raise ValueError("Expected a JPEG, PNG or WebP image.")
+    if len(encoded) > ((MAX_ORIGINAL_BYTES + 2) // 3) * 4:
+        raise ValueError("Image exceeds 10 MiB.")
+    try:
+        raw = base64.b64decode(encoded, validate=True)
+        if not raw or len(raw) > MAX_ORIGINAL_BYTES:
+            raise ValueError("Image exceeds 10 MiB.")
+        with Image.open(io.BytesIO(raw)) as image:
+            if (
+                image.format != ORIGINAL_TYPES[kind]
+                or image.width * image.height > MAX_ORIGINAL_PIXELS
+                or getattr(image, "n_frames", 1) != 1
+            ):
+                raise ValueError("Unsupported image format or dimensions.")
+            image.verify()
+        with Image.open(io.BytesIO(raw)) as image:
+            image.load()
+    except (
+        OSError,
+        ValueError,
+        UnidentifiedImageError,
+        Image.DecompressionBombError,
+    ) as err:
+        raise ValueError(
+            "Invalid image data or dimensions (maximum 40 megapixels)."
+        ) from err
+    return kind, raw
+
+
+def validate_original(value: object) -> str:
+    """Validate original images or an internal content-addressed image reference."""
+    import re
+
+    if isinstance(value, str) and re.fullmatch(
+        r"gp-image:[0-9a-f]{64}\.(?:jpeg|png|webp)", value
+    ):
+        return value
+    original_parts(value)
+    assert isinstance(value, str)
+    return value

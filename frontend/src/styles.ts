@@ -388,6 +388,23 @@ export const styles = css`
   .item:last-child {
     border-bottom: 0;
   }
+  .backup-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 12px;
+  }
+  .backup-option {
+    border: 1px solid var(--gp-border);
+    border-radius: 12px;
+    padding: 14px;
+    min-width: 0;
+  }
+  .backup-option p {
+    margin: 10px 0 0;
+  }
+  .backup-option button {
+    width: 100%;
+  }
   .item-content {
     flex: 1;
     min-width: 0;

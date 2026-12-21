@@ -1,70 +1,39 @@
 # Garden Planner auf Deutsch
 
+**Dein Garten, vom ersten Saatkorn bis zur Ernte, direkt in Home Assistant.**
+
+Plane deine Gartensaison, sieh auf einen Blick, welche Arbeiten heute anstehen, dokumentiere Pflanzen und Ernten und führe dein persönliches Gartentagebuch. Ob Kräuter auf dem Balkon, Gemüse im Hochbeet oder Obstbäume im Kleingarten – Garden Planner vereint deine Gartenplanung an einem Ort.
+
 [English overview](../../README.md) · [Zur Installation](#installation-über-hacs-oder-marketplace)
-
-**Vom ersten Saatkorn bis zur letzten Ernte. Plane deinen Garten direkt in Home Assistant.**
-
-Auf einen Blick siehst du, was du diesen Monat aussäen, pflegen oder ernten kannst und welche Arbeiten als Nächstes anstehen. Ob Kübel auf dem Balkon, Hochbeet oder mehrere Gartenbeete: Garden Planner verbindet deine Pflanzen, Termine und Erfahrungen aus vergangenen Saisons.
 
 [![Garden Planner in HACS öffnen](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=ClamsyHub&repository=ha-garden-planner&category=integration)
 
-![Übersicht mit Monatsblick und anstehenden Gartenarbeiten](../screenshots/marketplace-overview.png)
+## Alle Funktionen im Überblick
 
-## Was du im Garten planen kannst
+| Funktion | Möglichkeiten |
+| --- | --- |
+| **Übersicht** | Monatsaktivitäten, anstehende Gartenarbeiten, Notizen, Pflanzenzahlen und Schnellzugriffe auf deine Kulturen. Einzelne Monatsaktivitäten ausblenden. |
+| **Gartenkalender** | Jahres-, Monats- und Wochenansichten mit Mehrfachfiltern, Notizen und Pflanzensteckbriefen. Aussaat, Pikieren, Auspflanzen, Pflege, Düngen, Rückschnitt und Ernte planen. |
+| **Interaktiver Beetplan** | Frei geformte Beete mit Aussparungen maßstäblich zeichnen. Pflanzen einzeln oder in Gruppen platzieren, Abstände und Nachbarschaften erkennen sowie Vor- und Nachkulturen und Fruchtfolge planen. |
+| **Pflanzenkatalog** | Eigene Pflanzensteckbriefe, Kategorien, Sorten, Fotos, Standortanforderungen, Keimtemperaturen, Tätigkeitszeiträume und bebilderte Rückschnittanleitungen verwalten. |
+| **Pflanzenanlage mit KI** | Eine in Home Assistant eingerichtete AI-Task nutzen, um Pflanzenprofile, regionale Tätigkeitszeiträume und gute sowie schlechte Nachbarn vorzubereiten. Vorschläge vor dem Speichern prüfen und bearbeiten. Optional Pflanzenfotos und Rückschnittskizzen erzeugen. |
+| **Aktuelle Kulturen und Gartentagebuch** | Aussaat, Wachstum, Ereignisse und Beobachtungen dokumentieren. Fotoverläufe erstellen und im Gartenmodus schnell Einträge auf dem Smartphone erfassen. |
+| **Ernteauswertung** | Einzel- und Gesamternten in Gramm, Kilogramm oder Stück erfassen. Erträge und Ertrag pro Pflanze nach Sorte, Beet und Jahr vergleichen. |
+| **Aufgaben und Erinnerungen** | Persönliche Tätigkeiten in einer Pflanzenmatrix auswählen, Aufgaben erledigen oder verschieben, wiederkehrende Aufgaben und Push- oder E-Mail-Erinnerungen mit Notizen und vollständigen Zeiträumen einstellen. |
+| **Pflanznachbarn** | Gute und ungünstige Nachbarn in einer gegenseitigen Matrix pflegen, auch außerhalb des eigenen Pflanzenkatalogs. |
+| **Saatgut und Einkauf** | Einkaufslisten und Saatgutbestände mit Mengen, Kaufjahr, Haltbarkeit, Keimfähigkeit und Lagerort verwalten. |
+| **Beete und Standorte** | Anbauflächen organisieren, optional Temperatursensoren verknüpfen und Frosthinweise für empfindliche Freilandkulturen erhalten. |
+| **Home-Assistant-Dashboards** | Garden Planner über die Seitenleiste oder als Dashboard-Karte nutzen. Fünf Zählsensoren und eine Kalenderentität in eigene Dashboards einbinden. |
+| **Daten und Zugriff** | Benutzerrechte verwalten, JSON oder CSV exportieren, lokale Sicherungen wiederherstellen und große JSON-Dateien mit Fortschrittsanzeige und Konfliktprüfung importieren. |
+| **Oberfläche und Hilfe** | 24 Sprachen, heller und dunkler Modus, responsive Darstellung und ausführliche Einführungstouren, die sich jederzeit erneut starten lassen. |
 
-**Gartenkalender.** Jahres-, Monats- und Wochenansichten zeigen deine Aussaat-, Pflanz-, Pflege-, Dünge-, Rückschnitt- und Erntefenster. Filtere nach Kategorie oder Tätigkeit. Öffne einen Zeitraum für die Notizen und den zugehörigen Pflanzensteckbrief.
+## Pflanzen mit KI vorbereiten
 
-![Jahreskalender mit farbigen Tätigkeitszeiträumen](../screenshots/marketplace-calendar.png)
+Garden Planner kann eine vorhandene **Home-Assistant-AI-Task** verwenden, um Pflanzeninformationen vorzubereiten. Suche nach einer Pflanze, wähle den passenden botanischen Treffer und die gewünschten Anbauumgebungen. Anschließend kannst du das vorgeschlagene Pflanzenprofil, Tätigkeitszeiträume, Notizen und Nachbarschaften prüfen und bearbeiten. Die Inhalte werden in der ausgewählten Oberflächensprache erstellt, auch wenn diese automatisch aus Home Assistant übernommen wird.
 
-**Beetplan.** Zeichne Beete im Maßstab, auch mit freien Umrissen und Aussparungen. Lege fest, wann Pflanzen das Beet belegen, und verschiebe ganze Gruppen oder einzelne Pflanzen. Der Plan zeigt Abstände und gespeicherte Nachbarschaften. Die Saisonplanung macht Vor- und Nachkulturen sichtbar und hilft bei der Fruchtfolge.
+Bildfähige AI-Tasks können optional über separate Schaltflächen Pflanzenfotos und Rückschnittskizzen erstellen. Die KI-Nutzung ist freiwillig und kann Kosten beim Anbieter verursachen. Richte eine AI-Task unter **Einstellungen → Geräte & Dienste** in Home Assistant ein und wähle sie unter **Garden Planner → Einstellungen → Pflanzenanlage mit KI** aus. Für die OpenAI-API wird ein API-Projekt mit verfügbarem Guthaben oder aktiver Abrechnung benötigt. [KI-Einrichtung und Anbieterinformationen](../ai-plants.md).
 
-![Beetplan mit Pflanzenpositionen und Nachbarschaftslinien](../screenshots/marketplace-bed.png)
-
-**Dein Pflanzenkatalog.** Lege Pflanzen und Sorten mit eigenen Bildern, Kategorien, Keimbedingungen und Pflegehinweisen an. Im Steckbrief siehst du die Tätigkeiten des Jahres. Wenn du bereits einen KI-Dienst in Home Assistant eingerichtet hast, kannst du optional Vorschläge für neue Pflanzen und regionale Zeiträume erstellen und vor dem Speichern prüfen.
-
-![Kompakter Pflanzensteckbrief auf dem Smartphone](../screenshots/plant-summary-mobile.png)
-
-## Was du im Garten festhalten kannst
-
-**Aktuelle Kulturen und Gartentagebuch.** Halte Aussaat, Wachstum, Beobachtungen und Fotos pro Kultur fest. Der Gartenmodus bringt Fotoaufnahme, Notizen und Ernteerfassung näher an den Beetalltag. In der Aussaat-Historie findest du frühere Kulturen und ihre Ergebnisse wieder.
-
-![Karten der aktuellen Kulturen](../screenshots/marketplace-cultures.png)
-
-![Gartentagebuch mit Fotos und Beobachtungen](../screenshots/marketplace-journal.png)
-
-**Ernten vergleichen.** Erfasse auch mehrere Einzel-Ernten in Gramm, Kilogramm oder Stück. Vergleiche die Summen nach Pflanze, Sorte, Beet oder Jahr. Bei gepflegter Pflanzenanzahl kannst du den Ertrag pro Pflanze sehen.
-
-![Ernteauswertung mit Summen und Ertrag pro Pflanze](../screenshots/marketplace-harvest.png)
-
-**Saatgut und Nachbarschaften.** Führe eine Einkaufsliste und pflege Saatgutlose mit Menge, Kaufjahr, Keimfähigkeit und Lagerort. In der Nachbarschaftsmatrix hältst du fest, welche Pflanzen gut zusammenpassen. Diese Zuordnungen erscheinen im Beetplan.
-
-![Saatgutbestände und Einkaufsliste](../screenshots/marketplace-seeds.png)
-
-![Matrix für gute und ungünstige Pflanznachbarn](../screenshots/marketplace-neighbors.png)
-
-**Aufgaben und Erinnerungen.** Wähle pro Pflanze, welche Tätigkeiten auf deiner persönlichen Aufgabenliste erscheinen. Hake Arbeiten ab oder verschiebe sie. Optional erinnert dich Home Assistant per Push oder E-Mail. Vorlauf und Uhrzeit lassen sich einstellen. Du kannst Beeten zusätzlich Temperatursensoren zuordnen und Wetterhinweise für frostempfindliche Kulturen nutzen.
-
-![Persönliche Auswahl der Erinnerungen nach Pflanze und Tätigkeit](../screenshots/marketplace-reminders.png)
-
-## Schritt für Schritt einsteigen
-
-Beim ersten Öffnen zeigt dir eine kurze Tour die Übersicht. Weitere Touren erscheinen beim Wechsel in einen Bereich und in wichtigen Formularen wie **Pflanze anlegen** und **Pflanze mit KI vorbereiten**. Du kannst jede Tour jederzeit beenden oder ausblenden. Unter **Einstellungen → Einführungstouren** kannst du einzelne oder alle Touren erneut aktivieren.
-
-## Installation über HACS oder Marketplace
-
-1. In HACS bzw. Home Assistant Marketplace nach **Garden Planner** suchen.
-2. Den Eintrag öffnen und die aktuelle reguläre Version herunterladen/installieren.
-3. Home Assistant nach der Installation neu starten.
-4. Unter **Einstellungen → Geräte & Dienste → Integration hinzufügen** Garden Planner
-   auswählen und bestätigen. Das Panel erscheint automatisch in der Seitenleiste.
-
-Garden Planner ist im offiziellen Community-Katalog verfügbar.
-Bei einer verzögerten Katalogaktualisierung zunächst die Store-Liste aktualisieren.
-Eine vorhandene Custom-Repository-Installation muss nicht neu eingerichtet werden;
-Gartendaten und Einstellungen bleiben bei einem normalen Update erhalten.
-Vor Updates die HA-Konfiguration sichern, anschließend HA neu starten und die Panel-Seite neu laden.
-
-### Garden Planner als Dashboard-Ansicht
+## Garden Planner im Dashboard verwenden
 
 1. Öffne in Home Assistant **Einstellungen → Dashboards → Ressourcen**. Falls
    **Ressourcen** fehlt, aktiviere den erweiterten Modus in deinem Benutzerprofil.
@@ -92,7 +61,43 @@ Assistant neu.
 Die Karte nutzt die angemeldete Home-Assistant-Sitzung und die vorhandenen
 Garden-Planner-Rechte. Die Dashboard-Ansicht eignet sich auch für ein Wallpanel im Kiosk-Modus.
 
-![Garten-Dashboard mit Schnellzugriff, Kennzahlen und Wochenagenda](../screenshots/marketplace-dashboard.png)
+<a href="../screenshots/marketplace-dashboard.png"><img src="../screenshots/marketplace-dashboard.png" width="640" alt="Garten-Dashboard mit Schnellzugriff, Kennzahlen und Wochenagenda"></a>
+
+## Garden Planner entdecken
+
+Klicke auf einen Screenshot, um ihn in voller Größe anzusehen.
+
+| Übersicht und Kalender | Interaktiver Beetplan |
+| --- | --- |
+| <a href="../screenshots/marketplace-overview.png"><img src="../screenshots/marketplace-overview.png" width="420" alt="Monatsaktivitäten und anstehende Aufgaben"></a><br><a href="../screenshots/marketplace-calendar.png"><img src="../screenshots/marketplace-calendar.png" width="420" alt="Jahreskalender mit farbigen Tätigkeiten"></a> | <a href="../screenshots/marketplace-bed.png"><img src="../screenshots/marketplace-bed.png" width="420" alt="Beetplan mit Nachbarschaftslinien"></a> |
+
+| Pflanzen und aktuelle Kulturen | Gartentagebuch und Ernten |
+| --- | --- |
+| <a href="../screenshots/marketplace-cultures.png"><img src="../screenshots/marketplace-cultures.png" width="420" alt="Karten aktueller Kulturen"></a><br><a href="../screenshots/plant-summary-mobile.png"><img src="../screenshots/plant-summary-mobile.png" width="200" alt="Pflanzensteckbrief auf dem Smartphone"></a> | <a href="../screenshots/marketplace-journal.png"><img src="../screenshots/marketplace-journal.png" width="420" alt="Gartentagebuch mit Fotos und Beobachtungen"></a><br><a href="../screenshots/marketplace-harvest.png"><img src="../screenshots/marketplace-harvest.png" width="420" alt="Gesamternte und Ertrag pro Pflanze"></a> |
+
+| Saatgut und Pflanznachbarn | Persönliche Erinnerungen |
+| --- | --- |
+| <a href="../screenshots/marketplace-seeds.png"><img src="../screenshots/marketplace-seeds.png" width="420" alt="Saatgutbestand und Einkaufsliste"></a><br><a href="../screenshots/marketplace-neighbors.png"><img src="../screenshots/marketplace-neighbors.png" width="420" alt="Nachbarschaftsmatrix"></a> | <a href="../screenshots/marketplace-reminders.png"><img src="../screenshots/marketplace-reminders.png" width="420" alt="Persönliche Erinnerungen nach Pflanze und Tätigkeit"></a> |
+
+## Schritt für Schritt einsteigen
+
+Garden Planner benötigt **Home Assistant 2026.7.0 oder neuer**. Deine Gartendaten werden lokal in deiner Home-Assistant-Installation gespeichert.
+
+Beim ersten Öffnen zeigt dir eine kurze Tour die Übersicht. Weitere Touren erscheinen beim Wechsel in einen Bereich und in wichtigen Formularen wie **Pflanze anlegen** und **Pflanze mit KI vorbereiten**. Du kannst jede Tour jederzeit beenden oder ausblenden. Unter **Einstellungen → Einführungstouren** kannst du einzelne oder alle Touren erneut aktivieren.
+
+## Installation über HACS oder Marketplace
+
+1. In HACS bzw. Home Assistant Marketplace nach **Garden Planner** suchen.
+2. Den Eintrag öffnen und die aktuelle reguläre Version herunterladen/installieren.
+3. Home Assistant nach der Installation neu starten.
+4. Unter **Einstellungen → Geräte & Dienste → Integration hinzufügen** Garden Planner
+   auswählen und bestätigen. Das Panel erscheint automatisch in der Seitenleiste.
+
+Garden Planner ist im offiziellen Community-Katalog verfügbar.
+Bei einer verzögerten Katalogaktualisierung zunächst die Store-Liste aktualisieren.
+Eine vorhandene Custom-Repository-Installation muss nicht neu eingerichtet werden;
+Gartendaten und Einstellungen bleiben bei einem normalen Update erhalten.
+Vor Updates die HA-Konfiguration sichern, anschließend HA neu starten und die Panel-Seite neu laden.
 
 ### Alternative: benutzerdefiniertes Repository
 
@@ -174,8 +179,7 @@ Konfiguration und ausschließlich einen lokalen Loopback-Port.
 
 ## Sicherung und Wiederherstellung
 
-Wähle eine einzelne JSON-Sicherung bis 256 MiB oder eine CSV-ZIP-Datei bis
-20 MiB. Bei JSON-Dateien über 20 MiB fragt Garden Planner vor dem Upload nach.
+Wähle eine vollständige ZIP-Sicherung (`.gp.zip`) bis 4 GiB, eine JSON-Datei bis 256 MiB oder eine CSV-ZIP-Datei bis 20 MiB. Die vollständige ZIP-Sicherung enthält alle Garteninformationen und Originalbilder. JSON/CSV eignen sich für Datenaustausch und Tabellenanalyse; Bilddaten können optional eingeschlossen werden. Beim bildlosen Zusammenführungsimport bleiben vorhandene Bilder erhalten. Bei JSON-Dateien über 20 MiB fragt Garden Planner vor dem Upload nach. Temporäre Verbindungsfehler werden beim authentifizierten HTTP-Upload bis zu fünfmal wiederholt. Ein pausierter Upload lässt sich in der geöffneten Ansicht fortsetzen. Die Prüfsumme der vollständigen Datei wird vor der serverseitigen Hintergrundprüfung verglichen.
 Die Datei wird automatisch abschnittsweise übertragen. Die Oberfläche zeigt den
 Fortschritt beim Hochladen und Prüfen. Prüfe danach die Vorschau und bestätige
 die Übernahme. Beim Abbrechen bleiben die Gartendaten unverändert. Temporäre
@@ -249,7 +253,7 @@ In der Kalenderlegende eine Tätigkeit anklicken, um ausschließlich diese Täti
 
 Alle Hauptbereiche bieten „Zurück zur Übersicht“. Nachbarn werden zusätzlich als filterbare Matrix mit fixierten Zeilen-/Spaltennamen dargestellt; Zellen wechseln gegenseitig zwischen nicht zugeordnet, gut und ungünstig. Freie Nachbarn bleiben über „Nachbarn bearbeiten“ pflegbar.
 
-Im Pflanzen- oder Sortenformular ein JPEG-, PNG- oder WebP-Bild bis 12 MiB wählen. Gespeichert wird nur eine lokale PNG-Vorschau (für Pflanzen- und Sortenfotos maximal 2048 px und 2 MiB; weitere Verkleinerung je Motiv). Originale und Metadaten werden nicht aufbewahrt; HEIC vorher in JPEG umwandeln. Bilder lassen sich im Formular wieder entfernen und sind in Gartensicherungen und JSON/CSV enthalten. Die Detailansicht zeigt vorhandene Kennzahlen, Keimtemperaturen und Tätigkeitszeiträume; fehlende Werte werden nicht ergänzt oder geschätzt.
+JPEG-, PNG- oder WebP-Bilder bis 10 MiB und 40 Megapixel wählen. Garden Planner speichert die Originaldateien einschließlich Metadaten unverändert in einem automatisch angelegten privaten Bildverzeichnis. Kleine WebP-Vorschaubilder werden bei Bedarf erzeugt. Ein Klick öffnet das Original. Die Migration vorhandener Bilder erfolgt automatisch mit Sicherung. Bildarchive (.gp.zip) enthalten JSON-Metadaten und Originaldateien. JSON/CSV-Exporte können Bilder optional enthalten; vollständige ZIP- und lokale SQLite-Sicherungen enthalten sie immer. HEIC vorher in JPEG umwandeln. Die Detailansicht zeigt vorhandene Kennzahlen, Keimtemperaturen und Tätigkeitszeiträume; fehlende Werte werden nicht ergänzt oder geschätzt.
 
 
 ## Saatgutbestände, Tagebuch und Ernte (v0.1.12)
@@ -258,7 +262,7 @@ Unter **Saatgut & Einkauf** auf den Pflanzennamen oder **Bestände öffnen** kli
 
 Unter **Aktuelle Kulturen** zwischen **Kulturen & Aufgaben**, **Gartenmodus** und **Ernte & Auswertung** wechseln. In der Kultur die **Pflanzenanzahl für die Ertragsberechnung** eintragen. Beispiel: 20 Pflanzen und insgesamt 20 kg aus mehreren Ernten ergeben 1 kg pro Pflanze. Die frühere Aussaatmenge wird nicht als tatsächliche Pflanzenzahl interpretiert. Fehlt diese Zahl in einer beteiligten Kultur, bleibt der betreffende Durchschnitt offen. Auswertungen berücksichtigen nur Kulturen mit eingetragenen Ernten; keine Ernteaufzeichnung wird nicht als Nullertrag gewertet.
 
-Im Gartenmodus eine Kultur auswählen und Foto, Beobachtung oder Einzelernten erfassen. **Aufgabe erledigen** führt zu den Gartenarbeiten mit der vorhandenen Sicherheitsfrage. Tagebucheinträge sind auch in den Kulturdetails verfügbar. Pro Eintrag ein Bild, mehrere Einträge ergeben den Fotoverlauf. Die Kamera ist geräte-/browserabhängig; alternativ JPEG/PNG/WebP auswählen. Gespeichert werden kleine lokale PNG-Vorschauen, keine Originalfotos. Einträge ändern den Kulturstatus nicht automatisch.
+Im Gartenmodus eine Kultur auswählen und Foto, Beobachtung oder Einzelernten erfassen. **Aufgabe erledigen** führt zu den Gartenarbeiten mit der vorhandenen Sicherheitsfrage. Tagebucheinträge sind auch in den Kulturdetails verfügbar. Pro Eintrag ein Bild, mehrere Einträge ergeben den Fotoverlauf. Die Kamera ist geräte-/browserabhängig; alternativ JPEG/PNG/WebP auswählen. Gespeichert werden die Originalfotos mit automatisch erzeugten Vorschaubildern. Einträge ändern den Kulturstatus nicht automatisch.
 
 Einzelernten werden nach Erntedatum summiert: g und kg gemeinsam als kg, Stück separat. Pflanze, Sorte und Beet werden beim Erfassen festgehalten. Die aktuell eingetragene Pflanzenzahl wird je beitragender Kultur nur einmal pro Einheit/Gruppe gezählt und kann Auswertungen rückwirkend ändern. Filter und Gruppierungen erlauben Jahres-, Sorten- und Beetvergleiche.
 
@@ -288,7 +292,7 @@ Fotos können auch direkt unter **Aktuelle Kulturen → Ereignis erfassen** hoch
 
 ## Rückschnitt-Beispielbilder
 
-Unter **Meine Pflanzen → Tätigkeitszeiträume → Rückschnitt** können bis zu drei Beispielbilder ergänzt und einzeln entfernt werden. Die Bilder erscheinen in Pflanzen- und Kalenderdetails. JPEG, PNG und WebP werden lokal in begrenzte PNG-Vorschauen umgewandelt; Originaldateien bleiben nicht gespeichert. [Details](../pruning-images.md).
+Unter **Meine Pflanzen → Tätigkeitszeiträume → Rückschnitt** können bis zu drei Beispielbilder ergänzt und einzeln entfernt werden. Die Bilder erscheinen in Pflanzen- und Kalenderdetails. JPEG-, PNG- und WebP-Originale werden lokal gespeichert; Vorschauen werden automatisch erzeugt. [Details](../pruning-images.md).
 
 ## Nächste Gartenarbeiten
 

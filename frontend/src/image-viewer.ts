@@ -118,7 +118,8 @@ export class ImageViewer extends LitElement {
       return;
     const image = path.find((node) => node instanceof HTMLImageElement) as
       HTMLImageElement | undefined;
-    if (!image || !/^data:image\/(png|webp);base64,/.test(image.src)) return;
+    if (!image || !/^data:image\/(png|jpeg|webp);base64,/.test(image.src))
+      return;
     if (event instanceof KeyboardEvent && !["Enter", " "].includes(event.key))
       return;
     event.preventDefault();

@@ -251,7 +251,9 @@
     "newCategory": "Aggiungi categoria",
     "categoryManagementHint": "Le categorie sono condivise. Rinominarle mantiene le assegnazioni.",
     "categoryUsedHint": "Assegna prima queste piante, incluse quelle archiviate, a un’altra categoria.",
-    "category_in_use": "La categoria «{name}» è utilizzata da: {plants}. Assegna prima queste piante a un’altra categoria."
+    "category_in_use": "La categoria «{name}» è utilizzata da: {plants}. Assegna prima queste piante a un’altra categoria.",
+    "imageHint": "JPEG, PNG o WebP fino a 10 MiB. L’originale è salvato localmente. Le miniature sono generate automaticamente.",
+    "imageInvalid": "Impossibile elaborare l’immagine. Scegli un JPEG, PNG o WebP valido fino a 10 MiB (max 40 megapixel)."
   },
   "host": {
     "postponeTask": "Rimandare",
@@ -349,10 +351,10 @@
     "backOverview": "Torna alla panoramica",
     "uploadImage": "Carica immagine",
     "imagePreview": "Anteprima dell'immagine",
-    "imageHint": "JPEG, PNG o WebP fino a 12 MiB. Salvato localmente come piccola anteprima PNG; il file originale e i metadati non vengono conservati.",
+    "imageHint": "JPEG, PNG o WebP fino a 10 MiB. L’originale è salvato localmente. Le miniature sono generate automaticamente.",
     "imageProcessing": "Preparazione dell'immagine...",
     "removeImage": "Rimuovi l'immagine",
-    "imageInvalid": "Impossibile elaborare l'immagine. Scegli un'immagine JPEG, PNG o WebP valida fino a 12 MiB.",
+    "imageInvalid": "Impossibile elaborare l’immagine. Scegli un JPEG, PNG o WebP valido fino a 10 MiB (max 40 megapixel).",
     "plantNeighbors": "Piante vicine",
     "neighborMatrix": "Matrice vicina",
     "matrixFilter": "Filtra le piante in righe e colonne",
@@ -977,6 +979,22 @@
     "Use card type: {0}": "Tipo di carta d'uso: {0}",
     "Allowed values for {0}: {1}": "Valori consentiti per {0}: {1}",
     "{0} must be a local dashboard path.": "{0} deve essere un percorso locale.",
-    "Use Garden Planner in a full-width dashboard view.": "Utilizzare Garden Planner in una visualizzazione a dashboard a larghezza completa."
+    "Use Garden Planner in a full-width dashboard view.": "Utilizzare Garden Planner in una visualizzazione a dashboard a larghezza completa.",
+    "Resume upload": "Riprendi il caricamento",
+    "Connection interrupted. Automatic retry {0} of 5 …": "Connessione interrotta. Tentativo automatico {0} di 5 …",
+    "Connection interrupted. Resume the upload when the connection is available.": "Connessione interrotta. Riprendi il caricamento quando la connessione sarà disponibile.",
+    "Import file checksum does not match.": "Il checksum del file non corrisponde.",
+    "Export image archive": "Esporta archivio immagini",
+    "Image archives (.gp.zip) up to 4 GiB, JSON up to 256 MiB, CSV ZIP up to 20 MiB.": "Archivi immagini (.gp.zip) fino a 4 GiB, JSON fino a 256 MiB, CSV ZIP fino a 20 MiB.",
+    "Complete backup (ZIP)": "Backup completo (ZIP)",
+    "Recommended for backup and migration. Includes all garden data and original images in a single file (.gp.zip).": "Consigliato per backup e migrazione. Tutti i dati e le immagini originali in un file (.gp.zip).",
+    "For data exchange and manual editing. Also includes images as encoded text; files can become very large.": "Per lo scambio e la modifica manuale dei dati. Le immagini sono codificate come testo e i file possono diventare molto grandi.",
+    "For spreadsheets such as Excel and custom analysis. Contains garden data in CSV tables, including existing image data.": "Per fogli di calcolo come Excel e analisi personalizzate. Include dati del giardino e immagini in tabelle CSV.",
+    "Creates a local SQLite backup on the Home Assistant system, including all original images. Restore it from the list below. Use a Home Assistant backup for the entire HA configuration.": "Crea un backup SQLite locale in Home Assistant con tutte le immagini originali. Ripristinalo dall’elenco sottostante. Per l’intera configurazione HA usa un backup di Home Assistant.",
+    "Include image data in JSON and CSV exports": "Includi immagini nelle esportazioni JSON e CSV",
+    "For data exchange and manual editing. Images are optional; photo-only entries without text are omitted when exporting without images.": "Per scambio e modifica dei dati. Le immagini sono facoltative; le voci con sole foto sono omesse senza immagini.",
+    "For spreadsheets such as Excel and custom analysis. Images are optional; photo-only entries without text are omitted when exporting without images.": "Per Excel e analisi. Le immagini sono facoltative; le voci con sole foto sono omesse senza immagini.",
+    "This file contains no images. Replacing the garden removes existing images and omitted photo entries.": "Il file non contiene immagini. La sostituzione rimuove le immagini esistenti e le voci foto omesse.",
+    "This file contains no images. Merging preserves existing images.": "Il file non contiene immagini. L’unione conserva le immagini esistenti."
   }
 }

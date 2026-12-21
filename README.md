@@ -8,6 +8,8 @@ Plan in advance, see what needs doing today, track your plants and harvests, and
 
 <!-- ha-marketplace:exclude-start -->
 [![Open Garden Planner in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=ClamsyHub&repository=ha-garden-planner&category=integration)
+
+**Try the public demo:** [Demo access and login details on GitHub](https://github.com/ClamsyHub/ha-garden-planner/discussions/34).
 <!-- ha-marketplace:exclude-end -->
 
 ## Everything you can do

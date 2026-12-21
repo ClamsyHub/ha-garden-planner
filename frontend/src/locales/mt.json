@@ -251,7 +251,9 @@
     "newCategory": "Żid kategorija",
     "categoryManagementHint": "Il-kategoriji huma komuni. Tibdil fl-isem iżomm l-assenjazzjonijiet.",
     "categoryUsedHint": "L-ewwel assenja dawn il-pjanti, inklużi dawk arkivjati, lil kategorija oħra.",
-    "category_in_use": "Il-kategorija “{name}” tintuża minn: {plants}. L-ewwel assenjahom lil kategorija oħra."
+    "category_in_use": "Il-kategorija “{name}” tintuża minn: {plants}. L-ewwel assenjahom lil kategorija oħra.",
+    "imageHint": "JPEG, PNG jew WebP sa 10 MiB. L-oriġinal jinħażen lokalment. Il-minjaturi jinħolqu awtomatikament.",
+    "imageInvalid": "L-immaġni ma setgħetx tiġi pproċessata. Agħżel JPEG, PNG jew WebP validu sa 10 MiB (mass. 40 megapixel)."
   },
   "host": {
     "postponeTask": "Posponi",
@@ -349,10 +351,10 @@
     "backOverview": "Lura għall-ħarsa ġenerali",
     "uploadImage": "Itella immaġni",
     "imagePreview": "Preview tal-immaġni",
-    "imageHint": "JPEG, PNG jew WebP sa 12 MiB. Issejvjat lokalment bħala preview żgħir PNG; il-fajl oriġinali u l-metadata ma jinżammux.",
+    "imageHint": "JPEG, PNG jew WebP sa 10 MiB. L-oriġinal jinħażen lokalment. Il-minjaturi jinħolqu awtomatikament.",
     "imageProcessing": "Nipprepara immaġini...",
     "removeImage": "Neħħi l-immaġni",
-    "imageInvalid": "L-immaġni ma setgħetx tiġi pproċessata. Agħżel immaġni valida JPEG, PNG jew WebP sa 12 MiB.",
+    "imageInvalid": "L-immaġni ma setgħetx tiġi pproċessata. Agħżel JPEG, PNG jew WebP validu sa 10 MiB (mass. 40 megapixel).",
     "plantNeighbors": "Ġirien tal-pjanti",
     "neighborMatrix": "Matriċi ġirien",
     "matrixFilter": "Iffiltra l-pjanti f'ringieli u kolonni",
@@ -977,6 +979,22 @@
     "Use card type: {0}": "Tip ta' karta ta' użu: {0}",
     "Allowed values for {0}: {1}": "Valuri permessi għal {0}: {1}",
     "{0} must be a local dashboard path.": "{0} għandu jkun it-triq lokali tad-dashboard.",
-    "Use Garden Planner in a full-width dashboard view.": "Uża Garden Planner f' vista tad-dashboard b'wisa' sħiħa."
+    "Use Garden Planner in a full-width dashboard view.": "Uża Garden Planner f' vista tad-dashboard b'wisa' sħiħa.",
+    "Resume upload": "Kompli t-tlugħ",
+    "Connection interrupted. Automatic retry {0} of 5 …": "Il-konnessjoni nqatgħet. Tentattiv awtomatiku {0} minn 5 …",
+    "Connection interrupted. Resume the upload when the connection is available.": "Il-konnessjoni nqatgħet. Kompli t-tlugħ meta l-konnessjoni tkun disponibbli.",
+    "Import file checksum does not match.": "Is-somma ta’ verifika tal-fajl ma taqbilx.",
+    "Export image archive": "Esporta arkivju tal-immaġnijiet",
+    "Image archives (.gp.zip) up to 4 GiB, JSON up to 256 MiB, CSV ZIP up to 20 MiB.": "Arkivji tal-immaġnijiet (.gp.zip) sa 4 GiB, JSON sa 256 MiB, CSV ZIP sa 20 MiB.",
+    "Complete backup (ZIP)": "Backup sħiħ (ZIP)",
+    "Recommended for backup and migration. Includes all garden data and original images in a single file (.gp.zip).": "Rakkomandat għall-backup u l-migrazzjoni. Id-dejta kollha tal-ġnien u l-immaġnijiet oriġinali f’fajl wieħed (.gp.zip).",
+    "For data exchange and manual editing. Also includes images as encoded text; files can become very large.": "Għall-iskambju u l-editjar manwali tad-dejta. L-immaġnijiet huma kkodifikati bħala test; il-fajls jistgħu jsiru kbar ħafna.",
+    "For spreadsheets such as Excel and custom analysis. Contains garden data in CSV tables, including existing image data.": "Għal Excel u analiżi personali. Dejta tal-ġnien u immaġnijiet f’tabelli CSV.",
+    "Creates a local SQLite backup on the Home Assistant system, including all original images. Restore it from the list below. Use a Home Assistant backup for the entire HA configuration.": "Joħloq backup SQLite lokali f’Home Assistant bl-immaġnijiet oriġinali kollha. Irrestawra mil-lista hawn taħt. Uża backup ta’ Home Assistant għall-konfigurazzjoni sħiħa ta’ HA.",
+    "Include image data in JSON and CSV exports": "Inkludi l-immaġnijiet fl-esportazzjonijiet JSON u CSV",
+    "For data exchange and manual editing. Images are optional; photo-only entries without text are omitted when exporting without images.": "Għall-iskambju u l-editjar tad-dejta. L-immaġnijiet huma fakultattivi; l-entrati b’ritratt biss jitħallew barra mingħajr immaġnijiet.",
+    "For spreadsheets such as Excel and custom analysis. Images are optional; photo-only entries without text are omitted when exporting without images.": "Għal Excel u analiżi. L-immaġnijiet huma fakultattivi; l-entrati b’ritratt biss jitħallew barra mingħajr immaġnijiet.",
+    "This file contains no images. Replacing the garden removes existing images and omitted photo entries.": "Il-fajl ma fihx immaġnijiet. Is-sostituzzjoni tneħħi l-immaġnijiet eżistenti u l-entrati tar-ritratti li tħallew barra.",
+    "This file contains no images. Merging preserves existing images.": "Il-fajl ma fihx immaġnijiet. L-għaqda żżomm l-immaġnijiet eżistenti."
   }
 }

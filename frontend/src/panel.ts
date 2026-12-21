@@ -38,7 +38,7 @@ import "./ai-plants";
 import "./ai-settings";
 import { BedPlanner } from "./bed-plan";
 import { harvestRows, type HarvestBy } from "./harvest";
-import { imagePreview } from "./image";
+import { imagePreview, isImage } from "./image";
 import { aiFailure } from "./ai-feedback";
 import { PlannerApi } from "./api";
 import {
@@ -60,6 +60,13 @@ import {
 import { fieldsFor, formData, initialData } from "./fields";
 import { csvZip, download, MAX_BYTES, readCsvZip } from "./files";
 import { errorText, label, t, phrase } from "./i18n";
+import {
+  importChecksum,
+  importPause,
+  newImportRequest,
+  retryableImportError,
+  retryImport,
+} from "./import-transfer";
 import { styles } from "./styles";
 import {
   emptyTables,
@@ -79,7 +86,7 @@ import {
 type Editor = { table: Table; record?: Entity; draft: Data };
 type ReminderChange = { plant_id: string; activity: string; enabled: boolean };
 type Selection = { kind: "plant" | "culture" | "window"; id: string };
-type BackupDetails = { name: string; created_at?: string };
+type BackupDetails = { name: string; created_at?: string; size_bytes?: number };
 type ImportDecision = "keep" | "incoming";
 type Reviewed = {
   plan: ImportPlan;
@@ -92,7 +99,7 @@ type Reviewed = {
   upload?: string;
 };
 const maxJsonImportBytes = 256 * 1024 * 1024;
-const importChunkBytes = 192 * 1024;
+const importChunkBytes = 1536 * 1024;
 const pages: Page[] = [
   "overview",
   "calendar",
@@ -226,6 +233,7 @@ export class GardenPlannerPanel extends LitElement {
     seedFilter: { state: true },
     reviewed: { state: true },
     importMode: { state: true },
+    exportImages: { state: true },
     pendingImport: { state: true },
     importProgress: { state: true },
     applyingImport: { state: true },
@@ -330,10 +338,15 @@ export class GardenPlannerPanel extends LitElement {
     sent: number;
     size: number;
     validation?: [string, number, number] | null;
+    retry?: number;
   } | null = null;
   private importError = "";
   private importController?: AbortController;
+  private uploadRequest?: string;
+  private pendingArchive = false;
+  private uploadId?: string;
   private importMode: "merge" | "replace" = "merge";
+  private exportImages = false;
   private replaceConfirmed = false;
   private backups: BackupDetails[] = [];
   private historyYear = "";
@@ -657,9 +670,11 @@ export class GardenPlannerPanel extends LitElement {
     this.importController?.abort();
     this.importController = undefined;
     this.pendingImport = this.importProgress = null;
+    this.uploadRequest = this.uploadId = undefined;
     this.applyingImport = null;
     this.importError = "";
     this.backups = [];
+    this.exportImages = false;
     this.lastTrigger = undefined;
     this.dialogTriggers.clear();
     this.error = "";
@@ -1341,9 +1356,7 @@ export class GardenPlannerPanel extends LitElement {
       }
     | undefined {
     const hasImage = (e: Entity | undefined): boolean =>
-      !!e &&
-      (!!e.image_present ||
-        text(e, "image_data").startsWith("data:image/png;base64,"));
+      !!e && (!!e.image_present || isImage(text(e, "image_data")));
     const journalPhoto = this.tables.cultivation_journal
       .filter((e) => text(e, "cultivation_id") === culture.id && hasImage(e))
       .sort(
@@ -1405,7 +1418,7 @@ export class GardenPlannerPanel extends LitElement {
         .language=${this.language}
       ></garden-journal-photo>`;
     const image = text(record, "image_data");
-    return image.startsWith("data:image/png;base64,")
+    return isImage(image)
       ? html`<img
           role="button"
           tabindex="0"
@@ -5191,6 +5204,17 @@ export class GardenPlannerPanel extends LitElement {
       timeZone: this.timeZone,
     }).format(date);
   }
+  private backupSize(backup: BackupDetails): string {
+    const bytes = backup.size_bytes;
+    if (typeof bytes !== "number" || !Number.isFinite(bytes) || bytes < 0)
+      return "";
+    const units = ["B", "KiB", "MiB", "GiB", "TiB"];
+    const exponent = Math.min(
+      units.length - 1,
+      bytes > 0 ? Math.floor(Math.log(bytes) / Math.log(1024)) : 0,
+    );
+    return `${new Intl.NumberFormat(this.language, { maximumFractionDigits: exponent === 0 ? 0 : 1 }).format(bytes / 1024 ** exponent)} ${units[exponent]}`;
+  }
   private backupKind(name: string): string {
     if (name.startsWith("before-replace-"))
       return phrase(
@@ -5206,15 +5230,26 @@ export class GardenPlannerPanel extends LitElement {
       );
     return phrase(this.language, "Manuelle Sicherung", "Manual backup");
   }
-  private async exportFile(format: "json" | "csv"): Promise<void> {
+  private async exportFile(format: "json" | "csv" | "archive"): Promise<void> {
     if (!this.api || this.busy) return;
     this.busy = true;
     this.error = "";
     const api = this.api;
     const generation = this.connectionGeneration;
     try {
-      if (format === "json") {
-        const data = await api.command<Json>("export", { format });
+      if (format === "archive") {
+        const blob = await api.exportArchive();
+        if (generation !== this.connectionGeneration) return;
+        download(
+          blob,
+          `garden-planner-${this.today}.gp.zip`,
+          "application/zip",
+        );
+      } else if (format === "json") {
+        const data = await api.command<Json>("export", {
+          format,
+          include_images: this.exportImages,
+        });
         if (generation !== this.connectionGeneration) return;
         download(
           JSON.stringify(data, null, 2),
@@ -5224,6 +5259,7 @@ export class GardenPlannerPanel extends LitElement {
       } else {
         const data = await api.command<Record<string, string>>("export", {
           format,
+          include_images: this.exportImages,
         });
         if (generation !== this.connectionGeneration) return;
         const zipped = csvZip(data);
@@ -5247,15 +5283,27 @@ export class GardenPlannerPanel extends LitElement {
     input.value = "";
     this.importError = "";
     this.pendingImport = null;
-    if (file.size > MAX_BYTES) {
+    this.uploadRequest = this.uploadId = undefined;
+    const header = new Uint8Array(await file.slice(0, 128).arrayBuffer());
+    const archive =
+      file.name.toLowerCase().endsWith(".gp.zip") ||
+      (header[0] === 0x50 &&
+        header[1] === 0x4b &&
+        new TextDecoder()
+          .decode(header.slice(30, 49))
+          .startsWith("garden-planner.json"));
+    this.pendingArchive = archive;
+    if (archive || file.size > MAX_BYTES) {
       if (
-        !file.name.toLowerCase().endsWith(".json") ||
-        file.size > maxJsonImportBytes
+        archive
+          ? file.size > 4 * 1024 ** 3
+          : !file.name.toLowerCase().endsWith(".json") ||
+            file.size > maxJsonImportBytes
       ) {
         this.importError = phrase(
           this.language,
-          "Maximale Dateigröße: JSON 256 MiB, ZIP 20 MiB.",
-          "Maximum file size: JSON 256 MiB, ZIP 20 MiB.",
+          "Bildarchive (.gp.zip) bis 4 GiB, JSON bis 256 MiB, CSV-ZIP bis 20 MiB.",
+          "Image archives (.gp.zip) up to 4 GiB, JSON up to 256 MiB, CSV ZIP up to 20 MiB.",
         );
         return;
       }
@@ -5307,76 +5355,116 @@ export class GardenPlannerPanel extends LitElement {
     this.importError = this.error = "";
     this.busy = true;
     this.importProgress = { sent: 0, size: file.size };
-    let id: string | undefined;
-    let timer: ReturnType<typeof setInterval> | undefined;
-    let polling = false;
+    this.uploadRequest ??= newImportRequest();
+    let id = this.uploadId;
     let reviewed = false;
+    let resumable = false;
+    const command = <T>(
+      operation: string,
+      parameters: Record<string, unknown>,
+    ) =>
+      retryImport<T>(api, operation, parameters, controller.signal, (retry) => {
+        if (active() && this.importProgress)
+          this.importProgress = { ...this.importProgress, retry };
+      });
     try {
-      id = await api.command<string>("import_upload_begin", {
+      id = await command<string>("import_upload_begin", {
         size: file.size,
         mode: this.importMode,
+        request_id: this.uploadRequest,
+        ...(this.pendingArchive ? { format: "archive" } : {}),
       });
+      this.uploadId = id;
+      const received = await command<number>("import_upload_position", { id });
+      if (
+        received < 0 ||
+        received > file.size ||
+        (received !== file.size && received % importChunkBytes !== 0)
+      )
+        throw new Error("Unexpected import upload position");
       let sent = 0;
+      let checksum = 0;
       while (active() && sent < file.size) {
         const bytes = new Uint8Array(
           await file.slice(sent, sent + importChunkBytes).arrayBuffer(),
         );
         if (!active()) return;
-        let binary = "";
-        for (let offset = 0; offset < bytes.length; offset += 8192) {
-          binary += String.fromCharCode(
-            ...bytes.subarray(offset, offset + 8192),
-          );
+        checksum = importChecksum(bytes, checksum);
+        if (sent >= received) {
+          let binary = "";
+          for (let offset = 0; offset < bytes.length; offset += 8192) {
+            binary += String.fromCharCode(
+              ...bytes.subarray(offset, offset + 8192),
+            );
+          }
+          const next = await command<number>("import_upload_chunk", {
+            id,
+            offset: sent,
+            chunk: btoa(binary),
+          });
+          if (next !== sent + bytes.length)
+            throw new Error("Unexpected import upload position");
         }
-        const next = await api.command<number>("import_upload_chunk", {
-          id,
-          offset: sent,
-          chunk: btoa(binary),
-        });
-        if (next !== sent + bytes.length)
-          throw new Error("Unexpected import upload position");
-        sent = next;
-        if (active()) this.importProgress = { sent, size: file.size };
+        sent += bytes.length;
+        if (active())
+          this.importProgress = {
+            sent: Math.max(sent, received),
+            size: file.size,
+          };
       }
       if (!active()) return;
       this.importProgress = { sent, size: file.size, validation: null };
-      timer = setInterval(async () => {
-        if (polling || !active()) return;
-        polling = true;
-        try {
-          const validation = await api.command<[string, number, number] | null>(
-            "import_upload_status",
-            { id },
-          );
-          if (active() && this.importProgress)
-            this.importProgress = { sent, size: file.size, validation };
-        } catch {
-          clearInterval(timer);
-        } finally {
-          polling = false;
+      await command("import_upload_prepare", { id, checksum });
+      while (active()) {
+        const result = await command<{
+          done: boolean;
+          progress?: [string, number, number] | null;
+          plan?: ImportPlan;
+        }>("import_upload_result", { id });
+        if (!active()) return;
+        if (result.done && result.plan) {
+          this.replaceConfirmed = false;
+          this.reviewed = { plan: result.plan, upload: id };
+          reviewed = true;
+          break;
         }
-      }, 500);
-      const plan = await api.command<ImportPlan>("import_upload_preview", {
-        id,
-      });
-      if (!active()) return;
-      this.replaceConfirmed = false;
-      this.reviewed = { plan, upload: id };
-      reviewed = true;
+        this.importProgress = {
+          sent,
+          size: file.size,
+          validation: result.progress ?? null,
+        };
+        await importPause(500, controller.signal);
+      }
     } catch (error) {
-      if (active()) this.importError = errorText(this.language, error);
+      if (active()) {
+        resumable = retryableImportError(error);
+        this.importError = resumable
+          ? phrase(
+              this.language,
+              "Verbindung unterbrochen. Setze den Upload fort, sobald die Verbindung wieder verfügbar ist.",
+              "Connection interrupted. Resume the upload when the connection is available.",
+            )
+          : errorText(this.language, error);
+        if (resumable) this.pendingImport = file;
+      }
     } finally {
-      clearInterval(timer);
-      if (id && !reviewed && generation === this.connectionGeneration) {
+      if (
+        id &&
+        !reviewed &&
+        !resumable &&
+        generation === this.connectionGeneration
+      ) {
         void api.command("import_upload_cancel", { id }).catch(() => undefined);
       }
       if (this.importController === controller) {
+        if (!resumable) this.uploadRequest = this.uploadId = undefined;
         this.importProgress = null;
         this.importController = undefined;
         this.busy = false;
       }
     }
   }
+
   private renderImportProgress(): TemplateResult {
     const format = (bytes: number) =>
       new Intl.NumberFormat(this.language, {
@@ -5390,23 +5478,32 @@ export class GardenPlannerPanel extends LitElement {
         pending
           ? html`<div class="notice">
               <p>
-                ${phrase(
-                  this.language,
-                  "Große JSON-Sicherung ({0} MiB). Das Hochladen und Prüfen kann einige Minuten dauern. Halte diese Seite geöffnet.",
-                  "Large JSON backup ({0} MiB). Upload and validation may take a few minutes. Keep this page open.",
-                  [format(pending.size)],
-                )}
+                ${
+                  this.pendingArchive
+                    ? `${pending.name} (${format(pending.size)} MiB)`
+                    : phrase(
+                        this.language,
+                        "Große JSON-Sicherung ({0} MiB). Das Hochladen und Prüfen kann einige Minuten dauern. Halte diese Seite geöffnet.",
+                        "Large JSON backup ({0} MiB). Upload and validation may take a few minutes. Keep this page open.",
+                        [format(pending.size)],
+                      )
+                }
               </p>
               <button
                 class="primary"
                 ?disabled=${this.busy}
                 @click=${this.uploadLargeImport}
               >
-                ${phrase(this.language, "Upload starten", "Start upload")}
+                ${this.uploadRequest ? phrase(this.language, "Upload fortsetzen", "Resume upload") : phrase(this.language, "Upload starten", "Start upload")}
               </button>
               <button
                 @click=${() => {
                   this.pendingImport = null;
+                  if (this.uploadId)
+                    void this.api
+                      ?.command("import_upload_cancel", { id: this.uploadId })
+                      .catch(() => undefined);
+                  this.uploadRequest = this.uploadId = undefined;
                 }}
               >
                 ${this.tr("cancel")}
@@ -5417,6 +5514,7 @@ export class GardenPlannerPanel extends LitElement {
       ${
         progress
           ? html`<div class="notice">
+              ${progress.retry ? html`<p role="status">${phrase(this.language, "Verbindung unterbrochen. Automatischer Wiederholungsversuch {0} von 5 …", "Connection interrupted. Automatic retry {0} of 5 …", [progress.retry])}</p>` : nothing}
               <p role="status">
                 ${
                   progress.validation === undefined
@@ -5942,6 +6040,7 @@ export class GardenPlannerPanel extends LitElement {
               <div class="dialog-body">
                 ${this.error ? html`<p class="notice error" role="alert">${this.error}</p>` : nothing}
                 ${this.renderApplyProgress()}
+                ${review.plan.images_included === false ? html`<p class="notice">${review.plan.mode === "replace" ? phrase(this.language, "Diese Datei enthält keine Bilder. Beim Ersetzen werden vorhandene Bilder und nicht enthaltene Fotoeinträge entfernt.", "This file contains no images. Replacing the garden removes existing images and omitted photo entries.") : phrase(this.language, "Diese Datei enthält keine Bilder. Beim Zusammenführen bleiben vorhandene Bilder erhalten.", "This file contains no images. Merging preserves existing images.")}</p>` : nothing}
                 ${review.backup ? html`<p class="notice"><strong>${this.backupDate(this.backups.find((backup) => backup.name === review.backup) || { name: review.backup })}</strong><br />${this.backupKind(review.backup)}<br /><small class="break">${review.backup}</small></p>` : nothing}
                 <dl>
                   ${(
@@ -6543,34 +6642,84 @@ export class GardenPlannerPanel extends LitElement {
           <p class="muted">${this.tr("dataSafetyBody")}</p>
           ${
             this.admin
-              ? html`<div class="actions" style="justify-content:flex-start">
-                    <button
+              ? html`<label class="check" style="margin-bottom: 12px"
+                    ><input
+                      type="checkbox"
+                      .checked=${this.exportImages}
                       ?disabled=${this.busy}
-                      @click=${() => this.exportFile("json")}
-                    >
-                      ${this.tr("exportJson")}</button
-                    ><button
-                      ?disabled=${this.busy}
-                      @click=${() => this.exportFile("csv")}
-                    >
-                      ${this.tr("exportCsv")}</button
-                    ><button
-                      ?disabled=${this.busy}
-                      @click=${async () => {
-                        const name = await this.action<string>(
-                          "backup",
-                          {},
-                          "backupSaved",
-                        );
-                        if (name) await this.loadBackups();
+                      @change=${(event: Event) => {
+                        this.exportImages = (
+                          event.target as HTMLInputElement
+                        ).checked;
                       }}
-                    >
-                      ${this.tr("backup")}
-                    </button>
+                    />${phrase(this.language, "Bilddaten in JSON- und CSV-Export einschließen", "Include image data in JSON and CSV exports")}</label
+                  >
+                  <div class="backup-options">
+                    <div class="backup-option">
+                      <div>
+                        <button
+                          class="primary"
+                          ?disabled=${this.busy}
+                          @click=${() => this.exportFile("archive")}
+                        >
+                          ${phrase(this.language, "Komplettsicherung (ZIP)", "Complete backup (ZIP)")}
+                        </button>
+                      </div>
+                      <p class="muted">
+                        ${phrase(this.language, "Empfohlen für Datensicherung und Umzug. Enthält alle Gartendaten und Originalbilder in einer einzigen Datei (.gp.zip).", "Recommended for backup and migration. Includes all garden data and original images in a single file (.gp.zip).")}
+                      </p>
+                    </div>
+                    <div class="backup-option">
+                      <div>
+                        <button
+                          ?disabled=${this.busy}
+                          @click=${() => this.exportFile("json")}
+                        >
+                          ${this.tr("exportJson")}
+                        </button>
+                      </div>
+                      <p class="muted">
+                        ${phrase(this.language, "Für Datenaustausch und manuelle Bearbeitung. Bilddaten sind optional; reine Fotoeinträge ohne Text entfallen beim Export ohne Bilder.", "For data exchange and manual editing. Images are optional; photo-only entries without text are omitted when exporting without images.")}
+                      </p>
+                    </div>
+                    <div class="backup-option">
+                      <div>
+                        <button
+                          ?disabled=${this.busy}
+                          @click=${() => this.exportFile("csv")}
+                        >
+                          ${this.tr("exportCsv")}
+                        </button>
+                      </div>
+                      <p class="muted">
+                        ${phrase(this.language, "Für Tabellenprogramme wie Excel und eigene Auswertungen. Bilddaten sind optional; reine Fotoeinträge ohne Text entfallen beim Export ohne Bilder.", "For spreadsheets such as Excel and custom analysis. Images are optional; photo-only entries without text are omitted when exporting without images.")}
+                      </p>
+                    </div>
+                    <div class="backup-option">
+                      <div>
+                        <button
+                          ?disabled=${this.busy}
+                          @click=${async () => {
+                            const name = await this.action<string>(
+                              "backup",
+                              {},
+                              "backupSaved",
+                            );
+                            if (name) await this.loadBackups();
+                          }}
+                        >
+                          ${this.tr("backup")}
+                        </button>
+                      </div>
+                      <p class="muted">
+                        ${phrase(this.language, "Erstellt eine lokale SQLite-Sicherung auf dem Home-Assistant-System, inklusive aller Originalbilder. Wiederherstellung über die Liste unten. Für die gesamte Home-Assistant-Konfiguration verwende eine HA-Sicherung.", "Creates a local SQLite backup on the Home Assistant system, including all original images. Restore it from the list below. Use a Home Assistant backup for the entire HA configuration.")}
+                      </p>
+                    </div>
                   </div>
                   <div class="filters" style="margin-top:20px">
                     <label
                       >${this.tr("importMode")}<select
+                        ?disabled=${this.busy || !!this.uploadRequest}
                         @change=${(e: Event) => {
                           this.importMode = (e.target as HTMLSelectElement)
                             .value as "merge" | "replace";
@@ -6605,7 +6754,7 @@ export class GardenPlannerPanel extends LitElement {
                   </div>
                   ${this.renderImportProgress()}
                   <p class="muted">
-                    ${phrase(this.language, "JSON-Sicherungen bis 256 MiB, CSV-ZIP-Dateien bis 20 MiB.", "JSON backups up to 256 MiB, CSV ZIP files up to 20 MiB.")}
+                    ${phrase(this.language, "Bildarchive (.gp.zip) bis 4 GiB, JSON bis 256 MiB, CSV-ZIP bis 20 MiB.", "Image archives (.gp.zip) up to 4 GiB, JSON up to 256 MiB, CSV ZIP up to 20 MiB.")}
                   </p>
                   <h3>${this.tr("backups")}</h3>
                   ${this.backups.map(
@@ -6613,7 +6762,9 @@ export class GardenPlannerPanel extends LitElement {
                       html`<div class="item">
                         <div class="item-content break">
                           <strong>${this.backupDate(backup)}</strong>
-                          <div>${this.backupKind(backup.name)}</div>
+                          <div>
+                            ${this.backupKind(backup.name)}${this.backupSize(backup) ? html` · ${this.backupSize(backup)}` : nothing}
+                          </div>
                           <small class="muted">${backup.name}</small>
                         </div>
                         <button

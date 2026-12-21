@@ -81,7 +81,7 @@ class ImageTests(unittest.TestCase):
                     {"notes": "Edited notes"},
                     event["revision"],
                 )
-                self.assertEqual(event["data"]["image_data"], png())
+                self.assertEqual(event["data"]["image_data"], png(metadata=True))
                 data = db.export_data()
                 self.assertEqual(import_csv(export_csv(data))["tables"], data["tables"])
                 # A pre-feature CSV omits the optional image column.
@@ -101,7 +101,7 @@ class ImageTests(unittest.TestCase):
                 db.open()
                 self.assertEqual(
                     db.get("cultivation_events", event["id"])["data"]["image_data"],
-                    png(),
+                    png(metadata=True),
                 )
                 event = db.update(
                     "cultivation_events",
@@ -263,7 +263,8 @@ class ImageTests(unittest.TestCase):
                 plan = db.preview_restore(backup)
                 db.restore(backup, plan["token"])
                 self.assertEqual(
-                    db.get("plants", plant["id"])["data"]["image_data"], png()
+                    db.get("plants", plant["id"])["data"]["image_data"],
+                    png(metadata=True),
                 )
             finally:
                 db.close()

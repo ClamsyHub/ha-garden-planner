@@ -505,7 +505,7 @@ for (const { fail, pruning } of [
   });
 }
 
-test("plant photos and pruning diagrams retain high resolution with bounded sizes", async ({
+test("all image types preserve the original bytes and resolution", async ({
   page,
 }) => {
   await page.goto("/");
@@ -514,35 +514,37 @@ test("plant photos and pruning diagrams retain high resolution with bounded size
       /* @vite-ignore */ String("/src/image.ts")
     );
     const canvas = document.createElement("canvas");
-    canvas.width = 2048;
-    canvas.height = 1536;
+    canvas.width = 3000;
+    canvas.height = 1500;
     const context = canvas.getContext("2d")!;
     context.fillStyle = "#387549";
-    context.fillRect(0, 0, 2048, 1536);
+    context.fillRect(0, 0, canvas.width, canvas.height);
     const blob = await new Promise<Blob>((resolve) =>
-      canvas.toBlob((b) => resolve(b!), "image/png"),
+      canvas.toBlob((b) => resolve(b!), "image/jpeg"),
     );
-    const file = new File([blob], "synthetic-photo.png", { type: "image/png" });
-    const dimensions = async (kind: "photo" | "pruning" | "preview") => {
+    const file = new File([blob], "synthetic-photo.jpg", {
+      type: "image/jpeg",
+    });
+    const expected = new Uint8Array(await blob.arrayBuffer());
+    const result = [];
+    for (const kind of ["photo", "pruning", "preview"] as const) {
       const data = await imagePreview(file, kind);
       const image = new Image();
       image.src = data;
       await image.decode();
-      return [image.naturalWidth, image.naturalHeight, data.length];
-    };
-    return {
-      photo: await dimensions("photo"),
-      diagram: await dimensions("pruning"),
-      journal: await dimensions("preview"),
-    };
+      const actual = new Uint8Array(await (await fetch(data)).arrayBuffer());
+      result.push({
+        width: image.naturalWidth,
+        height: image.naturalHeight,
+        unchanged:
+          actual.length === expected.length &&
+          actual.every((value, index) => value === expected[index]),
+        jpeg: data.startsWith("data:image/jpeg;base64,"),
+      });
+    }
+    return result;
   });
-  expect(sizes.photo.slice(0, 2)).toEqual([2048, 1536]);
-  expect(sizes.diagram.slice(0, 2)).toEqual([2048, 1536]);
-  expect(sizes.journal.slice(0, 2)).toEqual([512, 384]);
-  expect(sizes.photo[2]).toBeLessThanOrEqual(
-    22 + Math.ceil((2 * 1024 * 1024) / 3) * 4,
-  );
-  expect(sizes.diagram[2]).toBeLessThanOrEqual(
-    22 + Math.ceil((768 * 1024) / 3) * 4,
+  expect(sizes).toEqual(
+    Array(3).fill({ width: 3000, height: 1500, unchanged: true, jpeg: true }),
   );
 });

@@ -90,6 +90,7 @@ export interface ImportConflict {
   }[];
 }
 export interface ImportPlan {
+  images_included?: boolean;
   token: string;
   mode: "merge" | "replace";
   inserted: number;

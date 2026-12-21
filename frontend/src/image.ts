@@ -1,13 +1,16 @@
-/** Decode locally and retain only a bounded PNG preview, never a remote URL. */
+/** Preserve the original raster bytes. Previews are derived by the server. */
 export type ImageKind = "preview" | "photo" | "pruning";
-
+export function isImage(value: string): boolean {
+  return /^data:image\/(?:jpeg|png|webp);base64,/.test(value);
+}
 export async function imagePreview(
   file: File,
-  kind: ImageKind = "preview",
+  _kind: ImageKind = "preview",
 ): Promise<string> {
   if (
     !["image/jpeg", "image/png", "image/webp"].includes(file.type) ||
-    file.size > 12 * 1024 * 1024
+    !file.size ||
+    file.size > 10 * 1024 * 1024
   )
     throw new Error("invalid_image");
   const url = URL.createObjectURL(file);
@@ -18,42 +21,18 @@ export async function imagePreview(
     if (
       !image.naturalWidth ||
       !image.naturalHeight ||
-      image.naturalWidth * image.naturalHeight > 40000000
+      image.naturalWidth * image.naturalHeight > 40_000_000
     )
       throw new Error("invalid_image");
-    let edge = Math.max(
-      64,
-      Math.min(
-        kind === "preview" ? 512 : 2048,
-        Math.max(image.naturalWidth, image.naturalHeight),
-      ),
-    );
-    const maxBytes =
-      (kind === "photo" ? 2048 : kind === "pruning" ? 768 : 80) * 1024;
-    const maxLength =
-      "data:image/png;base64,".length + Math.ceil(maxBytes / 3) * 4;
-    while (edge >= 64) {
-      const ratio = Math.min(
-        1,
-        edge / Math.max(image.naturalWidth, image.naturalHeight),
-      );
-      const canvas = document.createElement("canvas");
-      canvas.width = Math.max(1, Math.round(image.naturalWidth * ratio));
-      canvas.height = Math.max(1, Math.round(image.naturalHeight * ratio));
-      const context = canvas.getContext("2d");
-      if (!context) throw new Error("invalid_image");
-      context.imageSmoothingEnabled = true;
-      context.imageSmoothingQuality = "high";
-      context.drawImage(image, 0, 0, canvas.width, canvas.height);
-      const result = canvas.toDataURL("image/png");
-      if (
-        result.startsWith("data:image/png;base64,") &&
-        result.length <= maxLength
-      )
-        return result;
-      edge = Math.floor(edge * 0.8);
-    }
-    throw new Error("invalid_image");
+    return await new Promise<string>((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () =>
+        typeof reader.result === "string" && isImage(reader.result)
+          ? resolve(reader.result)
+          : reject(new Error("invalid_image"));
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
   } finally {
     URL.revokeObjectURL(url);
   }

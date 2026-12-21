@@ -251,7 +251,9 @@
     "newCategory": "Pievienot kategoriju",
     "categoryManagementHint": "Kategorijas ir kopīgas. Pārdēvēšana saglabā augu piesaisti.",
     "categoryUsedHint": "Vispirms piešķiriet šos augus, arī arhivētos, citai kategorijai.",
-    "category_in_use": "Kategoriju „{name}“ izmanto: {plants}. Vispirms piešķiriet tos citai kategorijai."
+    "category_in_use": "Kategoriju „{name}“ izmanto: {plants}. Vispirms piešķiriet tos citai kategorijai.",
+    "imageHint": "JPEG, PNG vai WebP līdz 10 MiB. Oriģināls tiek glabāts lokāli. Sīktēli tiek veidoti automātiski.",
+    "imageInvalid": "Attēlu nevarēja apstrādāt. Izvēlieties derīgu JPEG, PNG vai WebP attēlu līdz 10 MiB (maks. 40 megapikseļi)."
   },
   "host": {
     "postponeTask": "Atlikt",
@@ -349,10 +351,10 @@
     "backOverview": "Atpakaļ uz pārskatu",
     "uploadImage": "Augšupielādēt attēlu",
     "imagePreview": "Attēla priekšskatījums",
-    "imageHint": "JPEG, PNG vai WebP līdz 12 MiB. Saglabāts lokāli kā neliels PNG priekšskatījums; oriģinālais fails un metadati netiek saglabāti.",
+    "imageHint": "JPEG, PNG vai WebP līdz 10 MiB. Oriģināls tiek glabāts lokāli. Sīktēli tiek veidoti automātiski.",
     "imageProcessing": "Notiek attēla sagatavošana…",
     "removeImage": "Noņemt attēlu",
-    "imageInvalid": "Attēlu nevarēja apstrādāt. Izvēlieties derīgu JPEG, PNG vai WebP attēlu līdz 12 MiB.",
+    "imageInvalid": "Attēlu nevarēja apstrādāt. Izvēlieties derīgu JPEG, PNG vai WebP attēlu līdz 10 MiB (maks. 40 megapikseļi).",
     "plantNeighbors": "Augu kaimiņi",
     "neighborMatrix": "Kaimiņu matrica",
     "matrixFilter": "Filtrējiet augus rindās un kolonnās",
@@ -977,6 +979,22 @@
     "Use card type: {0}": "Papildu tipa: {0}",
     "Allowed values for {0}: {1}": "Pieļaujamās vērtības {0}: {1}",
     "{0} must be a local dashboard path.": "{0} ir vietējais vadības paneļa ceļš.",
-    "Use Garden Planner in a full-width dashboard view.": "Pievienojiet Garden Planner pilnas platuma instrumentēšanas paneļa attēla."
+    "Use Garden Planner in a full-width dashboard view.": "Pievienojiet Garden Planner pilnas platuma instrumentēšanas paneļa attēla.",
+    "Resume upload": "Turpināt augšupielādi",
+    "Connection interrupted. Automatic retry {0} of 5 …": "Savienojums pārtraukts. Automātisks mēģinājums {0} no 5 …",
+    "Connection interrupted. Resume the upload when the connection is available.": "Savienojums pārtraukts. Turpiniet augšupielādi, kad savienojums ir atjaunots.",
+    "Import file checksum does not match.": "Faila kontrolsumma neatbilst.",
+    "Export image archive": "Eksportēt attēlu arhīvu",
+    "Image archives (.gp.zip) up to 4 GiB, JSON up to 256 MiB, CSV ZIP up to 20 MiB.": "Attēlu arhīvi (.gp.zip) līdz 4 GiB, JSON līdz 256 MiB, CSV ZIP līdz 20 MiB.",
+    "Complete backup (ZIP)": "Pilna dublējumkopija (ZIP)",
+    "Recommended for backup and migration. Includes all garden data and original images in a single file (.gp.zip).": "Ieteicams dublēšanai un pārvietošanai. Visi dārza dati un oriģinālie attēli vienā failā (.gp.zip).",
+    "For data exchange and manual editing. Also includes images as encoded text; files can become very large.": "Datu apmaiņai un manuālai rediģēšanai. Attēli tiek kodēti kā teksts; faili var kļūt ļoti lieli.",
+    "For spreadsheets such as Excel and custom analysis. Contains garden data in CSV tables, including existing image data.": "Excel un pašu analīzēm. Dārza dati un attēli CSV tabulās.",
+    "Creates a local SQLite backup on the Home Assistant system, including all original images. Restore it from the list below. Use a Home Assistant backup for the entire HA configuration.": "Izveido lokālu SQLite dublējumkopiju Home Assistant ar visiem oriģinālajiem attēliem. Atjaunojiet no zemāk esošā saraksta. Visai HA konfigurācijai izmantojiet Home Assistant dublējumkopiju.",
+    "Include image data in JSON and CSV exports": "Iekļaut attēlus JSON un CSV eksportā",
+    "For data exchange and manual editing. Images are optional; photo-only entries without text are omitted when exporting without images.": "Datu apmaiņai un rediģēšanai. Attēli ir izvēles; ieraksti tikai ar foto tiek izlaisti bez attēliem.",
+    "For spreadsheets such as Excel and custom analysis. Images are optional; photo-only entries without text are omitted when exporting without images.": "Excel un analīzēm. Attēli ir izvēles; ieraksti tikai ar foto tiek izlaisti bez attēliem.",
+    "This file contains no images. Replacing the garden removes existing images and omitted photo entries.": "Failā nav attēlu. Aizstāšana dzēš esošos attēlus un izlaistos fotoierakstus.",
+    "This file contains no images. Merging preserves existing images.": "Failā nav attēlu. Apvienošana saglabā esošos attēlus."
   }
 }

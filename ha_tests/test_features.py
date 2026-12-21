@@ -1,17 +1,20 @@
 """Real HA HTTP app, calendar entities, options, sensors and durable reminders."""
 
 import asyncio
+import base64
 import hashlib
 import io
 import json
 import unittest
+import zipfile
+import zlib
 from collections.abc import Awaitable, Callable
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from typing import Any
 from unittest.mock import AsyncMock, patch
 
-from aiohttp import web
+from aiohttp import ClientResponse, web
 from aiohttp.test_utils import TestClient, TestServer
 from homeassistant.auth.const import GROUP_ID_ADMIN
 from homeassistant.components.frontend import DATA_PANELS
@@ -1330,6 +1333,86 @@ class FeatureTests(IntegrationHarness):
             self.assertEqual(response.status, 200)
             self.assertEqual(response.headers["Cache-Control"], "no-store")
             self.assertIn("tables", await response.json())
+
+            # Resumable staging uses the authenticated HTTP endpoint as well.
+            async def upload(
+                operation: str, parameters: dict[str, Any], who: str = "owner"
+            ) -> ClientResponse:
+                return await client.post(
+                    url,
+                    headers={"X-Test-User": who},
+                    json={"operation": operation, "parameters": parameters},
+                )
+
+            payload = json.dumps({"invalid": "preview only"}).encode()
+            begin = {"size": len(payload), "mode": "replace", "request_id": "b" * 32}
+            denied = await upload("import_upload_begin", begin, "reader")
+            self.assertEqual(denied.status, 400)
+            self.assertEqual((await denied.json())["code"], "unauthorized")
+            started = await upload("import_upload_begin", begin)
+            self.assertEqual(started.status, 200)
+            upload_id = await started.json()
+            repeated = await upload("import_upload_begin", begin)
+            self.assertEqual(await repeated.json(), upload_id)
+            chunk = {
+                "id": upload_id,
+                "offset": 0,
+                "chunk": base64.b64encode(payload).decode(),
+            }
+            for _ in range(2):
+                sent = await upload("import_upload_chunk", chunk)
+                self.assertEqual(sent.status, 200)
+                self.assertEqual(await sent.json(), len(payload))
+            position = await upload("import_upload_position", {"id": upload_id})
+            self.assertEqual(await position.json(), len(payload))
+            prepared = await upload(
+                "import_upload_prepare",
+                {"id": upload_id, "checksum": zlib.crc32(payload)},
+            )
+            self.assertEqual(prepared.status, 200)
+            for _ in range(100):
+                ready = await upload("import_upload_result", {"id": upload_id})
+                if ready.status != 200:
+                    break
+                await asyncio.sleep(0.01)
+            self.assertEqual(ready.status, 400)
+            self.assertEqual((await ready.json())["code"], "invalid_import")
+            cancelled = await upload("import_upload_cancel", {"id": upload_id})
+            self.assertEqual(cancelled.status, 200)
+            from PIL import Image
+
+            original = io.BytesIO()
+            Image.new("RGB", (3000, 1500), "green").save(
+                original, format="JPEG", dpi=(300, 300)
+            )
+            raw = original.getvalue()
+            data = "data:image/jpeg;base64," + base64.b64encode(raw).decode()
+            denied = await upload("stage_image", {"image": data}, "reader")
+            self.assertEqual(denied.status, 400)
+            staged = await upload("stage_image", {"image": data})
+            self.assertEqual(staged.status, 200)
+            reference = await staged.json()
+            record = (
+                await self.request(
+                    "create",
+                    {
+                        "table": "plants",
+                        "data": {"name": "Original JPEG", "image_data": reference},
+                    },
+                )
+            )["result"]
+            original_response = await upload(
+                "original_image", {"table": "plants", "id": record["id"]}
+            )
+            self.assertEqual((await original_response.json())["image_data"], data)
+            archive_response = await upload("export_archive", {})
+            self.assertEqual(archive_response.status, 200)
+            with zipfile.ZipFile(io.BytesIO(await archive_response.read())) as archive:
+                self.assertEqual(
+                    archive.read("images/" + reference.removeprefix("gp-image:")), raw
+                )
+            denied = await upload("export_archive", {}, "reader")
+            self.assertEqual(denied.status, 400)
             # AI image batches use the same bounded authenticated transport.
             # Domain image validation is tested separately; isolate routing here.
             service = self.hass.data[DOMAIN]

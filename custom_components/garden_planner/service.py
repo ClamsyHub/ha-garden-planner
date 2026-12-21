@@ -11,7 +11,7 @@ from .models import ImportValidationError, NotFoundError, PlannerError, Validati
 from .storage.worker import PlannerWorker
 
 READ_OPERATIONS = frozenset(
-    {"get", "thumbnail", "list", "snapshot", "history", "summary"}
+    {"get", "thumbnail", "original_image", "list", "snapshot", "history", "summary"}
 )
 WRITE_OPERATIONS = frozenset(
     {
@@ -21,6 +21,7 @@ WRITE_OPERATIONS = frozenset(
         "ai_image",
         "ai_editor_image",
         "ai_commit",
+        "stage_image",
         "create",
         "update",
         "delete",
@@ -36,6 +37,7 @@ WRITE_OPERATIONS = frozenset(
 ADMIN_OPERATIONS = frozenset(
     {
         "export",
+        "export_archive",
         "preview_import",
         "import",
         "backup",
@@ -89,6 +91,8 @@ PARAMETERS: dict[str, tuple[set[str], set[str]]] = {
     "set_settings": ({"settings", "confirm"}, set()),
     "reminder_log": (set(), set()),
     "thumbnail": ({"table", "id"}, {"image_index"}),
+    "original_image": ({"table", "id"}, {"image_index"}),
+    "stage_image": ({"image"}, set()),
     "get": ({"table", "id"}, set()),
     "list": ({"table"}, {"filters", "include_images"}),
     "create": ({"table", "data"}, set()),
@@ -98,7 +102,8 @@ PARAMETERS: dict[str, tuple[set[str], set[str]]] = {
     "history": ({"plant_id"}, set()),
     "summary": (set(), set()),
     "snapshot": (set(), set()),
-    "export": (set(), {"format"}),
+    "export": (set(), {"format", "include_images"}),
+    "export_archive": (set(), set()),
     "preview_import": (
         {"payload"},
         {"mode", "format", "resolutions", "previous_token"},
@@ -219,9 +224,11 @@ class PlannerService:
                 )
             case "set_seed_inventory":
                 return await call("set_seed_inventory", params["changes"])
-            case "thumbnail":
+            case "stage_image":
+                return await call("stage_image", params["image"])
+            case "thumbnail" | "original_image":
                 return await call(
-                    "thumbnail",
+                    operation,
                     params["table"],
                     params["id"],
                     params.get("image_index", 0),
@@ -291,10 +298,15 @@ class PlannerService:
                 return await call("history", params["plant_id"])
             case "summary":
                 return await call("summary")
+            case "export_archive":
+                return await call("export_archive")
             case "export":
                 if params.get("format", "json") not in {"json", "csv"}:
                     raise ValidationError("Export format must be json or csv.")
-                payload = await call("export_data")
+                include_images = params.get("include_images", True)
+                if type(include_images) is not bool:
+                    raise ValidationError("Image export option must be boolean.")
+                payload = await call("export_data", include_images)
                 return (
                     await asyncio.to_thread(export_csv, payload)
                     if params.get("format") == "csv"

@@ -17,14 +17,35 @@ MAX_BYTES = 96 * 1024
 CACHE_BYTES = 64 * 1024 * 1024
 
 
-def preview(source: str, directory: Path) -> str:
-    """Generate once per image content, including existing photos."""
-    from PIL import Image, UnidentifiedImageError
+def preview_cache_name(digest: str) -> str:
+    return f"v3-{digest}.webp"
 
-    if not source.startswith("data:image/png;base64,") or len(source) > 3 * 1024 * 1024:
-        raise ValidationError("Image is not available for a preview.")
-    digest = hashlib.sha256(("preview-v1-640-webp85:" + source).encode()).hexdigest()
-    target = directory / (digest + ".webp")
+
+def preview(source: str | Path, directory: Path) -> str:
+    """Use the content-addressed cache without reading full originals on a hit."""
+    from PIL import Image, ImageOps, UnidentifiedImageError
+
+    raw: bytes | None = None
+    if isinstance(source, Path):
+        digest = source.stem
+    else:
+        if (
+            not source.startswith(
+                (
+                    "data:image/png;base64,",
+                    "data:image/jpeg;base64,",
+                    "data:image/webp;base64,",
+                )
+            )
+            or len(source) > 14 * 1024 * 1024
+        ):
+            raise ValidationError("Image is not available for a preview.")
+        try:
+            raw = base64.b64decode(source.split(",", 1)[1], validate=True)
+        except ValueError as err:
+            raise ValidationError("Image preview could not be generated.") from err
+        digest = hashlib.sha256(raw).hexdigest()
+    target = directory / preview_cache_name(digest)
     try:
         with target.open("rb") as handle:
             cached = handle.read(MAX_BYTES + 1)
@@ -39,14 +60,19 @@ def preview(source: str, directory: Path) -> str:
     except OSError:
         pass
     try:
-        raw = base64.b64decode(source.split(",", 1)[1], validate=True)
+        if raw is None:
+            assert isinstance(source, Path)
+            with source.open("rb") as handle:
+                raw = handle.read(10 * 1024 * 1024 + 1)
+            if len(raw) > 10 * 1024 * 1024 or hashlib.sha256(raw).hexdigest() != digest:
+                raise ValueError("Original image checksum mismatch.")
         with Image.open(io.BytesIO(raw)) as original:
             if (
-                original.format != "PNG"
-                or not 1 <= min(original.size) <= max(original.size) <= 2048
+                original.format not in {"PNG", "JPEG", "WEBP"}
+                or original.width * original.height > 40_000_000
             ):
                 raise ValueError("Invalid image dimensions.")
-            image = original.convert("RGBA")
+            image = ImageOps.exif_transpose(original).convert("RGBA")
         image.thumbnail((640, 640), Image.Resampling.LANCZOS)
         output = io.BytesIO()
         for quality in (85, 72, 60):
@@ -56,6 +82,12 @@ def preview(source: str, directory: Path) -> str:
             if output.tell() <= MAX_BYTES:
                 break
         data = output.getvalue()
+        while len(data) > MAX_BYTES and max(image.size) > 64:
+            image.thumbnail((max(image.size) * 3 // 4,) * 2, Image.Resampling.LANCZOS)
+            output.seek(0)
+            output.truncate()
+            image.save(output, format="WEBP", quality=60, method=4)
+            data = output.getvalue()
         if len(data) > MAX_BYTES:
             raise ValueError("Preview is too large.")
     except (

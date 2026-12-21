@@ -44,7 +44,19 @@ for (const kind of ["plant", "prune"] as const)
       };
       panel.hass = {
         ...panel.hass,
-        fetchWithAuth: async () => {
+        fetchWithAuth: async (path, init) => {
+          if (path === "/api/garden_planner/exchange") {
+            const session = new URL(location.href).searchParams.get("session");
+            return fetch(`/__test_api/${session}`, {
+              ...init,
+              body: JSON.stringify({
+                ...JSON.parse(String(init?.body)),
+                role: "admin",
+                demo: true,
+              }),
+            });
+          }
+
           const canvas = document.createElement("canvas");
           canvas.width = canvas.height = 32;
           canvas.getContext("2d")!.fillRect(0, 0, 32, 32);

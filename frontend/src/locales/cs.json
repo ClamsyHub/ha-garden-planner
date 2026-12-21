@@ -251,7 +251,9 @@
     "newCategory": "Přidat kategorii",
     "categoryManagementHint": "Kategorie jsou společné. Přejmenování zachová přiřazení rostlin.",
     "categoryUsedHint": "Nejprve přiřaďte tyto rostliny včetně archivovaných do jiné kategorie.",
-    "category_in_use": "Kategorii „{name}“ používají: {plants}. Nejprve je přiřaďte do jiné kategorie."
+    "category_in_use": "Kategorii „{name}“ používají: {plants}. Nejprve je přiřaďte do jiné kategorie.",
+    "imageHint": "JPEG, PNG nebo WebP do 10 MiB. Originál se ukládá místně. Náhledy se vytvářejí automaticky.",
+    "imageInvalid": "Obrázek nelze zpracovat. Vyberte platný JPEG, PNG nebo WebP do 10 MiB (max. 40 megapixelů)."
   },
   "host": {
     "postponeTask": "Odložit",
@@ -349,10 +351,10 @@
     "backOverview": "Zpět na přehled",
     "uploadImage": "Nahrajte obrázek",
     "imagePreview": "Náhled obrázku",
-    "imageHint": "JPEG, PNG nebo WebP až do 12 MiB. Uloženo lokálně jako malý náhled PNG; původní soubor a metadata nejsou zachovány.",
+    "imageHint": "JPEG, PNG nebo WebP do 10 MiB. Originál se ukládá místně. Náhledy se vytvářejí automaticky.",
     "imageProcessing": "Příprava obrázku…",
     "removeImage": "Odebrat obrázek",
-    "imageInvalid": "Obrázek nelze zpracovat. Vyberte platný obrázek JPEG, PNG nebo WebP až do 12 MiB.",
+    "imageInvalid": "Obrázek nelze zpracovat. Vyberte platný JPEG, PNG nebo WebP do 10 MiB (max. 40 megapixelů).",
     "plantNeighbors": "Rostlinné sousedy",
     "neighborMatrix": "Sousedská matice",
     "matrixFilter": "Filtrujte rostliny v řádcích a sloupcích",
@@ -977,6 +979,22 @@
     "Use card type: {0}": "Typ karty: {0}",
     "Allowed values for {0}: {1}": "Povolená hodnota pro {0}: {1}",
     "{0} must be a local dashboard path.": "{0} musí být místní deskovou cestou.",
-    "Use Garden Planner in a full-width dashboard view.": "Použijte Garden Planner v plnohodnotném zobrazení."
+    "Use Garden Planner in a full-width dashboard view.": "Použijte Garden Planner v plnohodnotném zobrazení.",
+    "Resume upload": "Pokračovat v nahrávání",
+    "Connection interrupted. Automatic retry {0} of 5 …": "Připojení přerušeno. Automatický pokus {0} z 5 …",
+    "Connection interrupted. Resume the upload when the connection is available.": "Připojení přerušeno. Pokračujte v nahrávání po obnovení připojení.",
+    "Import file checksum does not match.": "Kontrolní součet souboru nesouhlasí.",
+    "Export image archive": "Exportovat archiv obrázků",
+    "Image archives (.gp.zip) up to 4 GiB, JSON up to 256 MiB, CSV ZIP up to 20 MiB.": "Archivy obrázků (.gp.zip) do 4 GiB, JSON do 256 MiB, CSV ZIP do 20 MiB.",
+    "Complete backup (ZIP)": "Úplná záloha (ZIP)",
+    "Recommended for backup and migration. Includes all garden data and original images in a single file (.gp.zip).": "Doporučeno pro zálohování a přenos. Všechna data zahrady a původní obrázky v jednom souboru (.gp.zip).",
+    "For data exchange and manual editing. Also includes images as encoded text; files can become very large.": "Pro výměnu dat a ruční úpravy. Obrázky jsou kódované jako text; soubory mohou být velmi velké.",
+    "For spreadsheets such as Excel and custom analysis. Contains garden data in CSV tables, including existing image data.": "Pro Excel a vlastní analýzy. Data zahrady a obrázky v tabulkách CSV.",
+    "Creates a local SQLite backup on the Home Assistant system, including all original images. Restore it from the list below. Use a Home Assistant backup for the entire HA configuration.": "Vytvoří místní zálohu SQLite v Home Assistant včetně všech původních obrázků. Obnovte ze seznamu níže. Pro celou konfiguraci HA použijte zálohu Home Assistant.",
+    "Include image data in JSON and CSV exports": "Zahrnout obrázky do exportů JSON a CSV",
+    "For data exchange and manual editing. Images are optional; photo-only entries without text are omitted when exporting without images.": "Pro výměnu a úpravu dat. Obrázky jsou volitelné; záznamy pouze s fotografiemi se bez obrázků vynechají.",
+    "For spreadsheets such as Excel and custom analysis. Images are optional; photo-only entries without text are omitted when exporting without images.": "Pro Excel a analýzy. Obrázky jsou volitelné; záznamy pouze s fotografiemi se bez obrázků vynechají.",
+    "This file contains no images. Replacing the garden removes existing images and omitted photo entries.": "Soubor neobsahuje obrázky. Nahrazení odstraní existující obrázky a vynechané fotografické záznamy.",
+    "This file contains no images. Merging preserves existing images.": "Soubor neobsahuje obrázky. Sloučení zachová stávající obrázky."
   }
 }

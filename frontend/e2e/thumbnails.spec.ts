@@ -57,7 +57,7 @@ test("small previews cover cards and profiles; full PNG loads only on click", as
   const { preview, operations } = await open(page);
   await expect(preview).toHaveAttribute("src", /^data:image\/webp;base64,/);
   expect(operations).toContain("thumbnail");
-  expect(operations).not.toContain("get");
+  expect(operations).not.toContain("original_image");
   expect(await preview.evaluate((el) => getComputedStyle(el).objectFit)).toBe(
     "cover",
   );
@@ -76,7 +76,7 @@ test("small previews cover cards and profiles; full PNG loads only on click", as
     "src",
     /^data:image\/png;base64,/,
   );
-  expect(operations.filter((op) => op === "get")).toHaveLength(1);
+  expect(operations.filter((op) => op === "original_image")).toHaveLength(1);
   expect(
     await viewer
       .locator("img")
@@ -107,12 +107,13 @@ test("small previews cover cards and profiles; full PNG loads only on click", as
   await page
     .locator("#detail-dialog")
     .screenshot({ path: testInfo.outputPath("profile-preview.png") });
+  expect(operations.filter((op) => op === "original_image")).toHaveLength(1);
   await profile.click();
   await expect(viewer.locator("img")).toHaveAttribute(
     "src",
     /^data:image\/png;base64,/,
   );
-  expect(operations.filter((op) => op === "get")).toHaveLength(1);
+  expect(operations.filter((op) => op === "original_image")).toHaveLength(2);
   await page.keyboard.press("Escape");
   await expect(viewer).not.toBeVisible();
   await expect(page.locator("#detail-dialog")).toBeVisible();
@@ -123,7 +124,7 @@ test("original loading error stays in viewer and retries only on request", async
 }) => {
   const { preview, operations } = await open(page);
   await page.route("**/__test_api/**", async (route) => {
-    if (route.request().postDataJSON().operation === "get")
+    if (route.request().postDataJSON().operation === "original_image")
       await route.fulfill({
         status: 500,
         contentType: "application/json",
@@ -137,7 +138,7 @@ test("original loading error stays in viewer and retries only on request", async
     exact: true,
   });
   await expect(viewer.getByRole("alert")).toBeVisible();
-  expect(operations.filter((op) => op === "get")).toHaveLength(1);
+  expect(operations.filter((op) => op === "original_image")).toHaveLength(1);
   await page.unroute("**/__test_api/**");
   await viewer
     .getByRole("button", { name: "Erneut versuchen", exact: true })
@@ -146,7 +147,7 @@ test("original loading error stays in viewer and retries only on request", async
     "src",
     /^data:image\/png;base64,/,
   );
-  expect(operations.filter((op) => op === "get")).toHaveLength(2);
+  expect(operations.filter((op) => op === "original_image")).toHaveLength(2);
   await viewer.locator("img").click();
   await expect(viewer).not.toBeVisible();
 });
@@ -157,7 +158,7 @@ test("closing during original load never reopens the viewer", async ({
   const { preview } = await open(page);
   let release: (() => void) | undefined;
   await page.route("**/__test_api/**", async (route) => {
-    if (route.request().postDataJSON().operation === "get")
+    if (route.request().postDataJSON().operation === "original_image")
       await new Promise<void>((resolve) => {
         release = resolve;
       });
@@ -176,10 +177,11 @@ test("closing during original load never reopens the viewer", async ({
   const response = page.waitForResponse(
     (r) =>
       r.url().includes("/__test_api/") &&
-      r.request().postDataJSON().operation === "get",
+      r.request().postDataJSON().operation === "original_image",
   );
   release!();
   await response;
+  await page.unroute("**/__test_api/**");
   await expect(viewer).not.toBeVisible();
   await preview.press("Enter");
   await expect(viewer.locator("img")).toHaveAttribute(

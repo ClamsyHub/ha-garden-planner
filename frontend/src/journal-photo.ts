@@ -3,6 +3,7 @@ import type { PlannerApi } from "./api";
 import type { Entity, Language } from "./types";
 import { text } from "./types";
 import { t } from "./i18n";
+import { isImage } from "./image";
 /** Authenticated lazy photos: never load a multi-year photo archive in list calls. */
 export class JournalPhoto extends LitElement {
   static properties = {
@@ -135,16 +136,10 @@ export class JournalPhoto extends LitElement {
       record = this.record,
       generation = this.generation;
     if (!api || !record) throw new Error("missing_image");
-    const full = await api.record(this.table, record);
+    const image = await api.originalImage(this.table, record, this.imageIndex);
     if (api !== this.api || generation !== this.generation || !this.isConnected)
       throw new Error("stale_image");
-    const images = full.data.pruning_images;
-    const image =
-      this.table === "growing_windows" && Array.isArray(images)
-        ? String(images[this.imageIndex] || "")
-        : text(full, "image_data");
-    if (!image.startsWith("data:image/png;base64,"))
-      throw new Error("missing_image");
+    if (!isImage(image)) throw new Error("missing_image");
     return image;
   }
   protected render() {

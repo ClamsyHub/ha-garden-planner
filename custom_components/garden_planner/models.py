@@ -6,12 +6,12 @@ from datetime import date, datetime
 from decimal import Decimal
 from typing import Any
 
-from .images import validate_image
+from .images import validate_original
 
 MAX_TEXT = 20000
 MAX_RECORDS = 50000
 MAX_IMPORT_BYTES = 20 * 1024 * 1024
-SCHEMA_VERSION = 6
+SCHEMA_VERSION = 7
 FORMAT_VERSION = 1
 STATUSES = (
     "planned",
@@ -489,14 +489,12 @@ def validate_data(table: str, data: Any, *, internal: bool = False) -> dict[str,
             if not isinstance(value, list) or len(value) > 3:
                 raise ValidationError("Expected at most three pruning images.")
             try:
-                result[key] = [validate_image(image, pruning=True) for image in value]
+                result[key] = [validate_original(image) for image in value]
             except ValueError as err:
                 raise ValidationError(str(err)) from err
         elif key == "image_data":
             try:
-                result[key] = validate_image(
-                    value, photo=table in {"plants", "varieties"}
-                )
+                result[key] = validate_original(value)
             except ValueError as err:
                 raise ValidationError(str(err)) from err
         elif key in TEXT_FIELDS:

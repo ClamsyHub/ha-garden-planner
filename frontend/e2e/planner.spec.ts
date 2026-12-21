@@ -505,8 +505,25 @@ test("large JSON uploads are staged and still require an import preview", async 
   await expect(start).toBeVisible();
   const dialog = page.getByRole("dialog", { name: "Importvorschau" });
   await expect(dialog).not.toBeVisible();
+  let lostAcknowledgement = false;
+  await page.route("**/__test_api/**", async (route) => {
+    if (
+      !lostAcknowledgement &&
+      route.request().postDataJSON().operation === "import_upload_chunk"
+    ) {
+      lostAcknowledgement = true;
+      // The server accepted the data, but the client never received its response.
+      await route.fetch();
+      await route.abort("failed");
+    } else await route.continue();
+  });
   await start.click();
   await expect(page.getByRole("progressbar", { name: "Upload" })).toBeVisible();
+  await expect(
+    page.getByText(
+      /Verbindung unterbrochen. Automatischer Wiederholungsversuch/,
+    ),
+  ).toBeVisible();
   await expect(dialog).toBeVisible({ timeout: 45_000 });
   let releaseApply!: () => void;
   const waitForApply = new Promise<void>((resolve) => {

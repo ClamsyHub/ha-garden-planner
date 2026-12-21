@@ -43,6 +43,8 @@ export function label(language: Language, value: string): string {
   return t(language, aliases[value] ?? value);
 }
 const importErrorTranslations: Record<string, string> = {
+  "Import file checksum does not match.":
+    "Die Prüfsumme der Importdatei stimmt nicht überein.",
   "Invalid export envelope.": "Ungültige Struktur der Exportdatei.",
   "Unsupported exchange format version.":
     "Nicht unterstützte Version des Austauschformats.",

@@ -1,17 +1,30 @@
 """Transactional SQLite repository. All methods execute on one worker thread."""
 
+import base64
 import copy
 import hashlib
 import json
 import sqlite3
+import zipfile
 from collections.abc import Callable, Iterator
 from contextlib import closing, contextmanager
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
-from tempfile import TemporaryDirectory
+from tempfile import TemporaryDirectory, TemporaryFile
 from typing import Any, BinaryIO
 from uuid import uuid4
 
+from ..image_store import (
+    MAX_ARCHIVE_BYTES,
+    MAX_ARCHIVE_METADATA,
+    REFERENCE,
+    ImageStore,
+    preserve_images,
+    references,
+    transform_images,
+    without_images,
+)
+from ..images import MAX_ORIGINAL_BYTES
 from ..models import (
     FIELDS,
     FORMAT_VERSION,
@@ -65,6 +78,9 @@ class Database:
     def __init__(self, directory: Path) -> None:
         self.directory = directory
         self.path = directory / "garden_planner.sqlite3"
+        self.images = ImageStore(directory / "images")
+        self._removed_images: set[str] = set()
+        self._images_changed = False
         self.connection: sqlite3.Connection | None = None
         self._metadata_stamp: tuple[int, int] | None = None
         self._metadata_cache: dict[str, list[dict[str, Any]]] = {}
@@ -137,6 +153,8 @@ class Database:
                                 )
                         for category in legacy_categories(values, now()):
                             self._insert("plant_categories", category)
+                    if target == 7:
+                        self._migrate_images()
                     conn.execute(
                         "INSERT INTO schema_migrations VALUES (?, ?)", (target, now())
                     )
@@ -155,9 +173,13 @@ class Database:
                     "INSERT OR IGNORE INTO settings VALUES ('generation', ?)",
                     (str(highest),),
                 )
+            if version and version < 7:
+                conn.execute("VACUUM")
+                conn.execute("PRAGMA wal_checkpoint(TRUNCATE)")
             conn.execute("PRAGMA journal_mode=WAL")
             conn.execute("PRAGMA synchronous=FULL")
             self.path.chmod(0o600)
+            self._collect_images()
         except Exception:
             self.close()
             raise
@@ -171,6 +193,8 @@ class Database:
     @contextmanager
     def transaction(self) -> Iterator[None]:
         """Roll back the entire write on validation or constraint failure."""
+        self._removed_images.clear()
+        self._images_changed = False
         self.db.execute("BEGIN IMMEDIATE")
         try:
             yield
@@ -178,6 +202,41 @@ class Database:
         except BaseException:
             self.db.execute("ROLLBACK")
             raise
+        else:
+            if self._images_changed or self._removed_images:
+                self._collect_images(self._removed_images)
+
+    def _migrate_images(self) -> None:
+        for table in TABLES:
+            for row in self.db.execute(f"SELECT id, data FROM {table}"):
+                data = json.loads(row["data"])
+                stored = transform_images(data, self.images.put)
+                if stored != data:
+                    self.db.execute(
+                        f"UPDATE {table} SET data=? WHERE id=?",
+                        (encode(stored), row["id"]),
+                    )
+
+    def _collect_images(self, removed: set[str] | None = None) -> None:
+        used: set[str] = set()
+        for table in TABLES:
+            for row in self.db.execute(
+                f"SELECT data FROM {table} WHERE data LIKE '%gp-image:%'"
+            ):
+                used.update(references(json.loads(row[0])))
+        try:
+            self.images.collect(used, removed)
+        except OSError:
+            pass  # Cleanup can be retried on the next startup.
+
+    def _mark_deleted_images(self, table: str, column: str, value: str) -> None:
+        for row in self.db.execute(
+            f"SELECT data FROM {table} WHERE {column}=?", (value,)
+        ):
+            self._removed_images.update(references(json.loads(row[0])))
+
+    def stage_image(self, image: str) -> str:
+        return self.images.put(image)
 
     def _touch(self, minimum_revision: int = 0) -> None:
         self.db.execute(
@@ -203,8 +262,9 @@ class Database:
             raise NotFoundError("Record not found.")
         return self._record(row)
 
-    @staticmethod
-    def _record(row: sqlite3.Row) -> dict[str, Any]:
+    def _record(
+        self, row: sqlite3.Row, *, include_images: bool = True
+    ) -> dict[str, Any]:
         record = {
             "id": row["id"],
             "revision": row["revision"],
@@ -212,11 +272,22 @@ class Database:
             "updated_at": row["updated_at"],
             "data": json.loads(row["data"]),
         }
+        if include_images:
+            record["data"] = transform_images(record["data"], self.images.get)
         if "image_present" in row.keys():
             record["image_present"] = bool(row["image_present"])
         if "pruning_image_count" in row.keys():
             record["pruning_image_count"] = int(row["pruning_image_count"] or 0)
         return record
+
+    def original_image(
+        self, table: str, record_id: str, image_index: int = 0
+    ) -> dict[str, str]:
+        return {
+            "image_data": self.images.get(
+                self._image_value(table, record_id, image_index)["image"]
+            )
+        }
 
     def thumbnail(
         self, table: str, record_id: str, image_index: int = 0
@@ -224,6 +295,18 @@ class Database:
         """Return a derived preview without exposing the full record."""
         from ..thumbnails import preview
 
+        row = self._image_value(table, record_id, image_index)
+        return {
+            "revision": row["revision"],
+            "image_data": preview(
+                self.images.path(row["image"])
+                if REFERENCE.fullmatch(row["image"])
+                else row["image"],
+                self.directory / "thumbnails",
+            ),
+        }
+
+    def _image_value(self, table: str, record_id: str, image_index: int) -> sqlite3.Row:
         if table not in {
             "plants",
             "varieties",
@@ -245,7 +328,7 @@ class Database:
             if table == "growing_windows"
             else "$.image_data"
         )
-        row = self.db.execute(
+        row: sqlite3.Row | None = self.db.execute(
             f"SELECT revision, json_extract(data, ?) AS image FROM {table} WHERE id=?",
             (field, record_id),
         ).fetchone()
@@ -253,10 +336,7 @@ class Database:
             raise NotFoundError("Record not found.")
         if not isinstance(row["image"], str) or not row["image"]:
             raise NotFoundError("Image not found.")
-        return {
-            "revision": row["revision"],
-            "image_data": preview(row["image"], self.directory / "thumbnails"),
-        }
+        return row
 
     def snapshot(self) -> dict[str, list[dict[str, Any]]]:
         """One worker call for metadata only; full photos stay on demand."""
@@ -270,6 +350,7 @@ class Database:
         filters: dict[str, Any] | None = None,
         *,
         include_images: bool = True,
+        stored_images: bool = False,
     ) -> list[dict[str, Any]]:
         """Return stable records; bounded fields prevent arbitrary SQL filters."""
         table = self._table(table)
@@ -338,7 +419,7 @@ class Database:
                 "json_array_length(data, '$.pruning_images') AS pruning_image_count"
             )
         records = [
-            self._record(row)
+            self._record(row, include_images=include_images and not stored_images)
             for row in self.db.execute(
                 f"SELECT {columns} FROM {table}{where} ORDER BY id", arguments
             )
@@ -551,7 +632,9 @@ class Database:
         }
 
     def _insert(self, table: str, record: dict[str, Any]) -> None:
-        data = record["data"]
+        data = transform_images(record["data"], self.images.put)
+        if references(data):
+            self._images_changed = True
         self._references(table, data)
         columns = [
             "id",
@@ -626,7 +709,7 @@ class Database:
             )
             if existing:
                 raise DuplicatePlantError(existing["data"]["name"])
-            plants = self.list_records("plants")
+            plants = self.list_records("plants", stored_images=True)
             for kind in ("good", "bad"):
                 ids, extra = [], []
                 for name in neighbors[kind]:
@@ -716,6 +799,15 @@ class Database:
         return record
 
     def _write(self, table: str, record: dict[str, Any], data: dict[str, Any]) -> None:
+        old = self.db.execute(
+            f"SELECT data FROM {table} WHERE id=?", (record["id"],)
+        ).fetchone()
+        stored = transform_images(data, self.images.put)
+        if old is not None:
+            self._removed_images.update(
+                references(json.loads(old[0])) - references(stored)
+            )
+        self._images_changed |= bool(references(stored))
         self._references(table, data)
         assignments = [
             "data=?",
@@ -725,7 +817,12 @@ class Database:
         ]
         self.db.execute(
             f"UPDATE {table} SET {','.join(assignments)} WHERE id=?",
-            [encode(data), now(), *(data.get(f) for f in PARENTS[table]), record["id"]],
+            [
+                encode(stored),
+                now(),
+                *(data.get(f) for f in PARENTS[table]),
+                record["id"],
+            ],
         )
 
     def update(
@@ -908,7 +1005,7 @@ class Database:
                 ):
                     raise ConflictError("Initial lifecycle event must be retained.")
                 if table == "plants":
-                    for other in self.list_records("plants"):
+                    for other in self.list_records("plants", stored_images=True):
                         clean = dict(other["data"])
                         changed = False
                         for field in ("neighbor_good_ids", "neighbor_bad_ids"):
@@ -919,6 +1016,8 @@ class Database:
                                 changed = True
                         if changed:
                             self._write("plants", other, clean)
+                    self._mark_deleted_images("growing_windows", "plant_id", record_id)
+                    self._mark_deleted_images("varieties", "plant_id", record_id)
                     self.db.execute(
                         "DELETE FROM growing_windows WHERE plant_id=?", (record_id,)
                     )
@@ -926,10 +1025,14 @@ class Database:
                         "DELETE FROM varieties WHERE plant_id=?", (record_id,)
                     )
                 if table == "cultivations":
+                    self._mark_deleted_images(
+                        "cultivation_events", "cultivation_id", record_id
+                    )
                     self.db.execute(
                         "DELETE FROM cultivation_events WHERE cultivation_id=?",
                         (record_id,),
                     )
+                self._mark_deleted_images(table, "id", record_id)
                 self.db.execute(f"DELETE FROM {table} WHERE id=?", (record_id,))
                 self._touch()
         except sqlite3.IntegrityError as err:
@@ -1020,14 +1123,120 @@ class Database:
             ),
         }
 
-    def export_data(self) -> dict[str, Any]:
-        """Export relational records, IDs, snapshots and revisions losslessly."""
+    def export_data(self, include_images: bool = True) -> dict[str, Any]:
+        """Export all records, optionally omitting original image payloads."""
+        tables = {
+            t: self.list_records(t, stored_images=not include_images) for t in TABLES
+        }
+        if not include_images:
+            tables = without_images(tables)
+            # A journal row with only a photo has no meaningful content in this export.
+            tables["cultivation_journal"] = [
+                record
+                for record in tables["cultivation_journal"]
+                if record["data"].get("entry_kind") == "harvest"
+                or record["data"].get("title")
+                or record["data"].get("notes")
+            ]
         return {
             "format_version": FORMAT_VERSION,
             "schema_version": SCHEMA_VERSION,
             "exported_at": now(),
-            "tables": {t: self.list_records(t) for t in TABLES},
+            "tables": tables,
+            **({} if include_images else {"images_included": False}),
         }
+
+    def export_archive(self) -> BinaryIO:
+        """Produce a portable ZIP with compact metadata and byte-identical originals."""
+        payload = {
+            "format_version": FORMAT_VERSION,
+            "schema_version": SCHEMA_VERSION,
+            "exported_at": now(),
+            "tables": {
+                table: self.list_records(table, stored_images=True) for table in TABLES
+            },
+        }
+        names = references(payload)
+        metadata = encode(payload).encode()
+        total = len(metadata) + sum(
+            self.images.path("gp-image:" + name).stat().st_size for name in names
+        )
+        if len(metadata) > MAX_ARCHIVE_METADATA or total > MAX_ARCHIVE_BYTES:
+            raise ValidationError(
+                "Image archive exceeds 4 GiB or metadata exceeds 64 MiB."
+            )
+        output = TemporaryFile()
+        try:
+            with zipfile.ZipFile(output, "w", allowZip64=True) as archive:
+                archive.writestr(
+                    "garden-planner.json",
+                    metadata,
+                    compress_type=zipfile.ZIP_DEFLATED,
+                )
+                for name in sorted(names):
+                    archive.write(
+                        self.images.path("gp-image:" + name), "images/" + name
+                    )
+            output.seek(0)
+            return output
+        except BaseException:
+            output.close()
+            raise
+
+    def _read_uploaded_archive(self, file: BinaryIO) -> Any:
+        """Verify archive contents without loading all media or extracting paths."""
+        file.seek(0)
+        try:
+            with zipfile.ZipFile(file) as archive:
+                entries = archive.infolist()
+                if len(entries) > MAX_RECORDS * 4 + 1 or len(
+                    {entry.filename for entry in entries}
+                ) != len(entries):
+                    raise ImportValidationError("Invalid image archive entries.")
+                if sum(entry.file_size for entry in entries) > MAX_ARCHIVE_BYTES:
+                    raise ImportValidationError("Image archive exceeds 4 GiB.")
+                metadata = archive.getinfo("garden-planner.json")
+                if metadata.file_size > MAX_ARCHIVE_METADATA:
+                    raise ImportValidationError(
+                        "Image archive metadata exceeds 64 MiB."
+                    )
+                payload = json.loads(archive.read(metadata))
+                names = references(payload)
+                if {entry.filename for entry in entries} != {
+                    "garden-planner.json",
+                    *("images/" + name for name in names),
+                }:
+                    raise ImportValidationError(
+                        "Image archive files do not match its metadata."
+                    )
+                for name in names:
+                    entry = archive.getinfo("images/" + name)
+                    if (
+                        not REFERENCE.fullmatch("gp-image:" + name)
+                        or entry.file_size > MAX_ORIGINAL_BYTES
+                    ):
+                        raise ImportValidationError(
+                            "Invalid original image in archive."
+                        )
+                    raw = archive.read(entry)
+                    if hashlib.sha256(raw).hexdigest() != name.rsplit(".", 1)[0]:
+                        raise ImportValidationError(
+                            "Image archive checksum does not match."
+                        )
+                    kind = name.rsplit(".", 1)[1]
+                    reference = self.images.put(
+                        f"data:image/{kind};base64,"
+                        + base64.b64encode(raw).decode("ascii")
+                    )
+                    if reference != "gp-image:" + name:
+                        raise ImportValidationError(
+                            "Image archive checksum does not match."
+                        )
+                return payload
+        except (OSError, ValueError, KeyError, zipfile.BadZipFile, RuntimeError) as err:
+            raise ImportValidationError(
+                "Invalid Garden Planner image archive."
+            ) from err
 
     def _read_import(
         self,
@@ -1038,12 +1247,20 @@ class Database:
     ) -> dict[str, list[dict[str, Any]]]:
         if not staged and len(encode(payload).encode()) > MAX_IMPORT_BYTES:
             raise ValidationError("Import exceeds 20 MiB.")
-        if not isinstance(payload, dict) or set(payload) != {
-            "format_version",
-            "schema_version",
-            "exported_at",
-            "tables",
-        }:
+        if (
+            not isinstance(payload, dict)
+            or set(payload) - {"images_included"}
+            != {
+                "format_version",
+                "schema_version",
+                "exported_at",
+                "tables",
+            }
+            or (
+                "images_included" in payload
+                and type(payload["images_included"]) is not bool
+            )
+        ):
             raise ValidationError("Invalid export envelope.")
         if (
             type(payload["format_version"]) is not int
@@ -1092,8 +1309,16 @@ class Database:
                 timestamp(record["updated_at"])
                 try:
                     clean = validate_data(
-                        table, clean_master_data(table, record["data"]), internal=True
+                        table,
+                        clean_master_data(
+                            table,
+                            without_images(record["data"])
+                            if payload.get("images_included") is False
+                            else record["data"],
+                        ),
+                        internal=True,
                     )
+                    clean = transform_images(clean, self.images.put)
                 except ValidationError as err:
                     data = record["data"]
                     name = (
@@ -1239,7 +1464,10 @@ class Database:
         )
         if progress:
             progress("relationships", 0, 0)
-        current = {t: {r["id"]: r for r in self.list_records(t)} for t in TABLES}
+        current = {
+            t: {r["id"]: r for r in self.list_records(t, stored_images=True)}
+            for t in TABLES
+        }
         desired = {t: dict(current[t]) if mode == "merge" else {} for t in TABLES}
         conflicts: list[dict[str, Any]] = []
         matched_resolutions: set[str] = set()
@@ -1248,6 +1476,10 @@ class Database:
             for record in tables[table]:
                 previous = current[table].get(record["id"])
                 if mode == "merge" and previous is not None:
+                    if payload.get("images_included") is False:
+                        record["data"] = preserve_images(
+                            record["data"], previous["data"]
+                        )
                     # Revisions and timestamps belong to their own database.
                     # Identical record content can always retain its local metadata.
                     if encode(previous["data"]) == encode(record["data"]):
@@ -1406,6 +1638,11 @@ class Database:
             "inserted": inserted,
             "skipped": skipped,
             "metadata_skipped": metadata_skipped,
+            **(
+                {"images_included": False}
+                if payload.get("images_included") is False
+                else {}
+            ),
             "updated": updated,
             "deleted": deleted,
             "conflicts": conflicts,
@@ -1454,6 +1691,10 @@ class Database:
                 self.backup("before-replace", in_transaction=True)
             if mode == "replace":
                 for table in reversed(TABLES):
+                    for row in self.db.execute(
+                        f"SELECT data FROM {table} WHERE data LIKE '%gp-image:%'"
+                    ):
+                        self._removed_images.update(references(json.loads(row[0])))
                     self.db.execute(f"DELETE FROM {table}")
             generation = int(
                 self.db.execute(
@@ -1518,9 +1759,12 @@ class Database:
         *,
         resolutions: dict[str, str] | None = None,
         previous_token: str | None = None,
+        archive: bool = False,
     ) -> dict[str, Any]:
         return self._plan(
-            self._read_uploaded_json(file),
+            self._read_uploaded_archive(file)
+            if archive
+            else self._read_uploaded_json(file),
             mode,
             upload_digest=digest,
             progress=progress,
@@ -1537,11 +1781,14 @@ class Database:
         progress: Callable[[str, int, int], None] | None = None,
         *,
         resolutions: dict[str, str] | None = None,
+        archive: bool = False,
     ) -> dict[str, Any]:
         if progress:
             progress("apply_check", 0, 0)
         return self.import_data(
-            self._read_uploaded_json(file),
+            self._read_uploaded_archive(file)
+            if archive
+            else self._read_uploaded_json(file),
             token,
             mode,
             upload_digest=digest,
@@ -1567,6 +1814,21 @@ class Database:
         try:
             with closing(sqlite3.connect(partial)) as destination:
                 source.backup(destination)
+                for table in TABLES:
+                    if not destination.execute(
+                        "SELECT 1 FROM sqlite_master WHERE type='table' AND name=?",
+                        (table,),
+                    ).fetchone():
+                        continue
+                    for rid, raw in destination.execute(
+                        f"SELECT id, data FROM {table} WHERE data LIKE '%gp-image:%'"
+                    ):
+                        hydrated = transform_images(json.loads(raw), self.images.get)
+                        destination.execute(
+                            f"UPDATE {table} SET data=? WHERE id=?",
+                            (encode(hydrated), rid),
+                        )
+                destination.commit()
             partial.chmod(0o600)
             partial.replace(target)
         finally:
@@ -1624,18 +1886,21 @@ class Database:
             and not p.with_name(p.name + "-journal").exists()
         )
 
-    def list_backup_details(self) -> list[dict[str, str]]:
-        """Return timestamps for existing and new managed backups, newest first."""
+    def list_backup_details(self) -> list[dict[str, Any]]:
+        """Return timestamps and actual file sizes, newest first."""
         folder = self.directory / "backups"
-        details = [
-            {
-                "name": name,
-                "created_at": datetime.fromtimestamp(
-                    (folder / name).stat().st_mtime, UTC
-                ).isoformat(),
-            }
-            for name in self.list_backups()
-        ]
+        details: list[dict[str, Any]] = []
+        for name in self.list_backups():
+            info = (folder / name).stat()
+            details.append(
+                {
+                    "name": name,
+                    "created_at": datetime.fromtimestamp(
+                        info.st_mtime, UTC
+                    ).isoformat(),
+                    "size_bytes": info.st_size,
+                }
+            )
         return sorted(details, key=lambda backup: backup["created_at"], reverse=True)
 
     def read_backup(self, name: str) -> dict[str, Any]:
