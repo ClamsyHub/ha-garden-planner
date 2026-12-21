@@ -251,7 +251,9 @@
     "newCategory": "Kategória hozzáadása",
     "categoryManagementHint": "A kategóriák közösek. Az átnevezés megőrzi a növények besorolását.",
     "categoryUsedHint": "Először sorold ezeket a növényeket, az archiváltakat is, másik kategóriába.",
-    "category_in_use": "A(z) „{name}“ kategóriát használják: {plants}. Először sorold őket másik kategóriába."
+    "category_in_use": "A(z) „{name}“ kategóriát használják: {plants}. Először sorold őket másik kategóriába.",
+    "imageHint": "JPEG, PNG vagy WebP legfeljebb 10 MiB. Az eredeti helyben tárolódik. A bélyegképek automatikusan készülnek.",
+    "imageInvalid": "A kép nem dolgozható fel. Válasszon érvényes JPEG, PNG vagy WebP képet legfeljebb 10 MiB méretben (max. 40 megapixel)."
   },
   "host": {
     "postponeTask": "Elhalasztani",
@@ -349,10 +351,10 @@
     "backOverview": "Vissza az áttekintéshez",
     "uploadImage": "Kép feltöltése",
     "imagePreview": "Kép előnézete",
-    "imageHint": "JPEG, PNG vagy WebP 12 MiB-ig. Helyileg mentve kis PNG előnézetként; az eredeti fájl és a metaadatok nem maradnak meg.",
+    "imageHint": "JPEG, PNG vagy WebP legfeljebb 10 MiB. Az eredeti helyben tárolódik. A bélyegképek automatikusan készülnek.",
     "imageProcessing": "Kép előkészítése…",
     "removeImage": "Kép eltávolítása",
-    "imageInvalid": "A képet nem sikerült feldolgozni. Válasszon egy érvényes JPEG, PNG vagy WebP képet 12 MiB-ig.",
+    "imageInvalid": "A kép nem dolgozható fel. Válasszon érvényes JPEG, PNG vagy WebP képet legfeljebb 10 MiB méretben (max. 40 megapixel).",
     "plantNeighbors": "Növény szomszédok",
     "neighborMatrix": "Szomszéd mátrix",
     "matrixFilter": "Szűrje a növényeket sorokba és oszlopokba",
@@ -977,6 +979,22 @@
     "Use card type: {0}": "Felhasználói kártyák száma: {0}",
     "Allowed values for {0}: {1}": "Megengedett értékek {0}: {1}",
     "{0} must be a local dashboard path.": "A {0}-es útvonalnak helyi vezetéknek kell lennie.",
-    "Use Garden Planner in a full-width dashboard view.": "Használja a Garden Planner-et a teljes szélességű dashboard megjelenítésben."
+    "Use Garden Planner in a full-width dashboard view.": "Használja a Garden Planner-et a teljes szélességű dashboard megjelenítésben.",
+    "Resume upload": "Feltöltés folytatása",
+    "Connection interrupted. Automatic retry {0} of 5 …": "A kapcsolat megszakadt. Automatikus próbálkozás: {0}/5 …",
+    "Connection interrupted. Resume the upload when the connection is available.": "A kapcsolat megszakadt. Folytassa a feltöltést, ha a kapcsolat helyreállt.",
+    "Import file checksum does not match.": "A fájl ellenőrzőösszege nem egyezik.",
+    "Export image archive": "Képarchívum exportálása",
+    "Image archives (.gp.zip) up to 4 GiB, JSON up to 256 MiB, CSV ZIP up to 20 MiB.": "Képarchívumok (.gp.zip) 4 GiB, JSON 256 MiB, CSV ZIP 20 MiB méretig.",
+    "Complete backup (ZIP)": "Teljes biztonsági mentés (ZIP)",
+    "Recommended for backup and migration. Includes all garden data and original images in a single file (.gp.zip).": "Ajánlott mentéshez és költöztetéshez. Minden kertadat és eredeti kép egy fájlban (.gp.zip).",
+    "For data exchange and manual editing. Also includes images as encoded text; files can become very large.": "Adatcseréhez és kézi szerkesztéshez. A képek szövegként kódolva szerepelnek; a fájlok nagyon nagyok lehetnek.",
+    "For spreadsheets such as Excel and custom analysis. Contains garden data in CSV tables, including existing image data.": "Excelhez és saját elemzésekhez. Kertadatok és képek CSV-táblákban.",
+    "Creates a local SQLite backup on the Home Assistant system, including all original images. Restore it from the list below. Use a Home Assistant backup for the entire HA configuration.": "Helyi SQLite-mentést készít Home Assistantban az összes eredeti képpel. Visszaállítás az alábbi listából. A teljes HA-konfigurációhoz használjon Home Assistant-mentést.",
+    "Include image data in JSON and CSV exports": "Képadatok hozzáadása a JSON- és CSV-exporthoz",
+    "For data exchange and manual editing. Images are optional; photo-only entries without text are omitted when exporting without images.": "Adatcseréhez és szerkesztéshez. A képek opcionálisak; kép nélküli exportban a csak fotóból álló bejegyzések kimaradnak.",
+    "For spreadsheets such as Excel and custom analysis. Images are optional; photo-only entries without text are omitted when exporting without images.": "Excelhez és elemzésekhez. A képek opcionálisak; kép nélküli exportban a csak fotóból álló bejegyzések kimaradnak.",
+    "This file contains no images. Replacing the garden removes existing images and omitted photo entries.": "A fájl nem tartalmaz képeket. A csere eltávolítja a meglévő képeket és a kihagyott fotóbejegyzéseket.",
+    "This file contains no images. Merging preserves existing images.": "A fájl nem tartalmaz képeket. Az egyesítés megőrzi a meglévő képeket."
   }
 }

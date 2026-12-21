@@ -14,6 +14,8 @@ OPERATIONS = frozenset(
     {
         "get",
         "thumbnail",
+        "stage_image",
+        "original_image",
         "claim_reminder",
         "finish_reminder",
         "reminder_log",
@@ -29,6 +31,7 @@ OPERATIONS = frozenset(
         "history",
         "summary",
         "export_data",
+        "export_archive",
         "preview_import",
         "preview_uploaded_json",
         "apply_uploaded_json",

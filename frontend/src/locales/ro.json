@@ -251,7 +251,9 @@
     "newCategory": "Adaugă categorie",
     "categoryManagementHint": "Categoriile sunt comune. Redenumirea păstrează asocierile plantelor.",
     "categoryUsedHint": "Atribuie întâi aceste plante, inclusiv cele arhivate, altei categorii.",
-    "category_in_use": "Categoria „{name}” este utilizată de: {plants}. Atribuie întâi aceste plante altei categorii."
+    "category_in_use": "Categoria „{name}” este utilizată de: {plants}. Atribuie întâi aceste plante altei categorii.",
+    "imageHint": "JPEG, PNG sau WebP până la 10 MiB. Originalul este stocat local. Miniaturile sunt generate automat.",
+    "imageInvalid": "Imaginea nu a putut fi procesată. Alegeți un JPEG, PNG sau WebP valid de până la 10 MiB (max. 40 megapixeli)."
   },
   "host": {
     "postponeTask": "Amână",
@@ -349,10 +351,10 @@
     "backOverview": "Înapoi la prezentare generală",
     "uploadImage": "Încărcați imaginea",
     "imagePreview": "Previzualizare imagine",
-    "imageHint": "JPEG, PNG sau WebP până la 12 MiB. Salvat local ca o mică previzualizare PNG; fișierul original și metadatele nu sunt reținute.",
+    "imageHint": "JPEG, PNG sau WebP până la 10 MiB. Originalul este stocat local. Miniaturile sunt generate automat.",
     "imageProcessing": "Se pregătește imaginea…",
     "removeImage": "Eliminați imaginea",
-    "imageInvalid": "Imaginea nu a putut fi procesată. Alegeți o imagine validă JPEG, PNG sau WebP de până la 12 MiB.",
+    "imageInvalid": "Imaginea nu a putut fi procesată. Alegeți un JPEG, PNG sau WebP valid de până la 10 MiB (max. 40 megapixeli).",
     "plantNeighbors": "Vecini de plante",
     "neighborMatrix": "Matricea vecină",
     "matrixFilter": "Filtrați plantele în rânduri și coloane",
@@ -977,6 +979,22 @@
     "Use card type: {0}": "Tip de card de utilizare: {0}",
     "Allowed values for {0}: {1}": "Valorile permise pentru {0}: {1}",
     "{0} must be a local dashboard path.": "{0} trebuie să fie o cale de bord locală.",
-    "Use Garden Planner in a full-width dashboard view.": "Utilizați Garden Planner într-o viziune de bord cu lățime completă."
+    "Use Garden Planner in a full-width dashboard view.": "Utilizați Garden Planner într-o viziune de bord cu lățime completă.",
+    "Resume upload": "Reia încărcarea",
+    "Connection interrupted. Automatic retry {0} of 5 …": "Conexiune întreruptă. Încercare automată {0} din 5 …",
+    "Connection interrupted. Resume the upload when the connection is available.": "Conexiune întreruptă. Reia încărcarea când conexiunea este disponibilă.",
+    "Import file checksum does not match.": "Suma de control a fișierului nu corespunde.",
+    "Export image archive": "Exportă arhiva de imagini",
+    "Image archives (.gp.zip) up to 4 GiB, JSON up to 256 MiB, CSV ZIP up to 20 MiB.": "Arhive de imagini (.gp.zip) până la 4 GiB, JSON până la 256 MiB, CSV ZIP până la 20 MiB.",
+    "Complete backup (ZIP)": "Copie completă (ZIP)",
+    "Recommended for backup and migration. Includes all garden data and original images in a single file (.gp.zip).": "Recomandat pentru copii și migrare. Toate datele grădinii și imaginile originale într-un fișier (.gp.zip).",
+    "For data exchange and manual editing. Also includes images as encoded text; files can become very large.": "Pentru schimb și editare manuală a datelor. Imaginile sunt codificate ca text; fișierele pot deveni foarte mari.",
+    "For spreadsheets such as Excel and custom analysis. Contains garden data in CSV tables, including existing image data.": "Pentru Excel și analize proprii. Datele grădinii și imaginile în tabele CSV.",
+    "Creates a local SQLite backup on the Home Assistant system, including all original images. Restore it from the list below. Use a Home Assistant backup for the entire HA configuration.": "Creează o copie SQLite locală în Home Assistant cu toate imaginile originale. Restaureaz-o din lista de mai jos. Pentru întreaga configurație HA folosește o copie Home Assistant.",
+    "Include image data in JSON and CSV exports": "Include imagini în exporturile JSON și CSV",
+    "For data exchange and manual editing. Images are optional; photo-only entries without text are omitted when exporting without images.": "Pentru schimb și editare de date. Imaginile sunt opționale; intrările cu doar fotografii sunt omise fără imagini.",
+    "For spreadsheets such as Excel and custom analysis. Images are optional; photo-only entries without text are omitted when exporting without images.": "Pentru Excel și analize. Imaginile sunt opționale; intrările cu doar fotografii sunt omise fără imagini.",
+    "This file contains no images. Replacing the garden removes existing images and omitted photo entries.": "Fișierul nu conține imagini. Înlocuirea elimină imaginile existente și intrările foto omise.",
+    "This file contains no images. Merging preserves existing images.": "Fișierul nu conține imagini. Combinarea păstrează imaginile existente."
   }
 }

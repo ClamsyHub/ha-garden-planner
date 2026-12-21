@@ -62,6 +62,7 @@ def publish(tag: str, commit: str, assets: Path, channel: str = "prerelease") ->
             "--title",
             f"Garden Planner {tag}"
             + (" — development preview" if channel == "prerelease" else ""),
+            "--generate-notes",
             "--notes-file",
             str(ROOT / "docs/releases" / f"{tag}.md"),
         ],

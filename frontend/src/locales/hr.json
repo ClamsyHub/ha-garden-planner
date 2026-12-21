@@ -251,7 +251,9 @@
     "newCategory": "Dodaj kategoriju",
     "categoryManagementHint": "Kategorije su zajedničke. Preimenovanje čuva dodjele biljaka.",
     "categoryUsedHint": "Prvo dodijelite ove biljke, uključujući arhivirane, drugoj kategoriji.",
-    "category_in_use": "Kategoriju „{name}“ koriste: {plants}. Prvo ih dodijelite drugoj kategoriji."
+    "category_in_use": "Kategoriju „{name}“ koriste: {plants}. Prvo ih dodijelite drugoj kategoriji.",
+    "imageHint": "JPEG, PNG ili WebP do 10 MiB. Izvornik se sprema lokalno. Minijature se stvaraju automatski.",
+    "imageInvalid": "Slika nije mogla biti obrađena. Odaberite valjani JPEG, PNG ili WebP do 10 MiB (maks. 40 megapiksela)."
   },
   "host": {
     "postponeTask": "odgoditi",
@@ -349,10 +351,10 @@
     "backOverview": "Povratak na pregled",
     "uploadImage": "Učitaj sliku",
     "imagePreview": "Pregled slike",
-    "imageHint": "JPEG, PNG ili WebP do 12 MiB. Spremljeno lokalno kao mali pregled PNG; izvorna datoteka i metapodaci se ne zadržavaju.",
+    "imageHint": "JPEG, PNG ili WebP do 10 MiB. Izvornik se sprema lokalno. Minijature se stvaraju automatski.",
     "imageProcessing": "Priprema slike...",
     "removeImage": "Ukloni sliku",
-    "imageInvalid": "Slika se ne može obraditi. Odaberite valjanu sliku JPEG, PNG ili WebP do 12 MiB.",
+    "imageInvalid": "Slika nije mogla biti obrađena. Odaberite valjani JPEG, PNG ili WebP do 10 MiB (maks. 40 megapiksela).",
     "plantNeighbors": "Biljni susjedi",
     "neighborMatrix": "Matrica susjeda",
     "matrixFilter": "Filtrirajte biljke u redovima i stupcima",
@@ -977,6 +979,22 @@
     "Use card type: {0}": "Vrsta kartice za upotrebu: {0}",
     "Allowed values for {0}: {1}": "Prihvaćene vrijednosti za {0}: {1}",
     "{0} must be a local dashboard path.": "{0} mora biti lokalni put u raspravnom tablu.",
-    "Use Garden Planner in a full-width dashboard view.": "Koristite Garden Planner u pogledu uređaja za punu širinu."
+    "Use Garden Planner in a full-width dashboard view.": "Koristite Garden Planner u pogledu uređaja za punu širinu.",
+    "Resume upload": "Nastavi prijenos",
+    "Connection interrupted. Automatic retry {0} of 5 …": "Veza je prekinuta. Automatski pokušaj {0} od 5 …",
+    "Connection interrupted. Resume the upload when the connection is available.": "Veza je prekinuta. Nastavite prijenos kada veza bude dostupna.",
+    "Import file checksum does not match.": "Kontrolni zbroj datoteke ne odgovara.",
+    "Export image archive": "Izvezi arhivu slika",
+    "Image archives (.gp.zip) up to 4 GiB, JSON up to 256 MiB, CSV ZIP up to 20 MiB.": "Arhive slika (.gp.zip) do 4 GiB, JSON do 256 MiB, CSV ZIP do 20 MiB.",
+    "Complete backup (ZIP)": "Potpuna sigurnosna kopija (ZIP)",
+    "Recommended for backup and migration. Includes all garden data and original images in a single file (.gp.zip).": "Preporučeno za sigurnosne kopije i migraciju. Svi vrtni podaci i izvorne slike u jednoj datoteci (.gp.zip).",
+    "For data exchange and manual editing. Also includes images as encoded text; files can become very large.": "Za razmjenu i ručno uređivanje podataka. Slike su kodirane kao tekst; datoteke mogu postati vrlo velike.",
+    "For spreadsheets such as Excel and custom analysis. Contains garden data in CSV tables, including existing image data.": "Za Excel i vlastite analize. Vrtni podaci i slike u CSV tablicama.",
+    "Creates a local SQLite backup on the Home Assistant system, including all original images. Restore it from the list below. Use a Home Assistant backup for the entire HA configuration.": "Stvara lokalnu SQLite sigurnosnu kopiju u Home Assistant sa svim izvornim slikama. Vratite je s popisa u nastavku. Za cijelu HA konfiguraciju koristite sigurnosnu kopiju Home Assistant.",
+    "Include image data in JSON and CSV exports": "Uključi slike u JSON i CSV izvoz",
+    "For data exchange and manual editing. Images are optional; photo-only entries without text are omitted when exporting without images.": "Za razmjenu i uređivanje podataka. Slike su opcionalne; unosi samo s fotografijama izostavljaju se bez slika.",
+    "For spreadsheets such as Excel and custom analysis. Images are optional; photo-only entries without text are omitted when exporting without images.": "Za Excel i analize. Slike su opcionalne; unosi samo s fotografijama izostavljaju se bez slika.",
+    "This file contains no images. Replacing the garden removes existing images and omitted photo entries.": "Datoteka ne sadrži slike. Zamjena uklanja postojeće slike i izostavljene foto unose.",
+    "This file contains no images. Merging preserves existing images.": "Datoteka ne sadrži slike. Spajanje zadržava postojeće slike."
   }
 }

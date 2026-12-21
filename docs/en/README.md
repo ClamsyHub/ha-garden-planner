@@ -83,9 +83,9 @@ JSON and ZIP-packaged relational CSV preserve IDs, snapshots and relationships.
 Reviewed preview tokens and explicit replacement confirmation protect imports and
 restore. Revisions prevent silent overwrites from stale forms.
 
-Select a single JSON backup up to 256 MiB or a CSV ZIP up to 20 MiB. JSON
+Select a complete ZIP backup (`.gp.zip`) up to 4 GiB, a JSON file up to 256 MiB or a CSV ZIP up to 20 MiB. Complete ZIP backups include garden records and original images. JSON/CSV are useful for data exchange and spreadsheet analysis, with optional image data. Image-free merge imports preserve existing images. JSON
 files over 20 MiB ask for confirmation before transfer. Garden Planner uploads
-them automatically in chunks and shows upload and validation progress. Review
+them automatically in authenticated HTTP chunks and shows upload and validation progress. Transient connection failures are retried up to five times; a paused transfer can resume in the same open view. The complete file is checked before background validation starts. Review
 the preview before applying it. Cancelling leaves your garden data intact.
 Staged uploads expire after 30 minutes of inactivity. Imports are limited to
 50,000 records.
@@ -146,7 +146,7 @@ Click one calendar legend activity to select only it, click another to replace i
 
 All main sections offer “Back to overview”. Neighbors also appear in a filterable matrix with pinned row and column names. Cells cycle reciprocally between unassigned, good and unfavorable; external names remain editable through “Edit neighbors”.
 
-Choose a JPEG, PNG or WebP up to 12 MiB in a plant or variety form. Only a local PNG preview (up to 2048 px and 2 MiB for plant and variety photos, further reduced as needed) is stored. Originals and metadata are not retained; convert HEIC to JPEG first. Remove images in the same form. Previews are included in garden backups and JSON/CSV exports; the import limits are listed above. Profiles show stored growing facts, germination bounds and activity periods; missing values are never invented.
+Choose a JPEG, PNG or WebP up to 10 MiB and 40 megapixels. The original, including its metadata, is retained byte for byte in the private image directory. Garden Planner creates small WebP thumbnails on demand and opens the original when tapped. The image directory and migration are automatic. Portable image archives (.gp.zip) contain JSON metadata and the original files. JSON/CSV exports can optionally include images; complete ZIP and managed SQLite backups always retain them. Convert HEIC to JPEG first. Profiles show stored growing facts, germination bounds and activity periods; missing values are never invented.
 
 
 ## Seed stock, journal and harvests (v0.1.12)
@@ -155,7 +155,7 @@ In **Seeds & shopping**, click the plant name or **Open stock**. Track separate 
 
 In **Current cultivations**, choose **Cultivations & tasks**, **Garden mode** or **Harvest & analysis**. Set the explicit plant count in each cultivation: 20 plants producing 20 kg over several harvests means 1 kg per plant. Sowing quantity is not substituted. Missing counts leave the corresponding per-plant result blank; cultures without harvest records are not assumed to have zero yield.
 
-Garden mode offers photo, observation, harvest and task actions. Camera availability depends on the device/browser; select JPEG/PNG/WebP as an alternative. A small local PNG preview is saved per entry, never the original. Multiple entries provide a photo timeline. Entries also appear in cultivation details and do not advance lifecycle status automatically. Task completion retains its existing confirmation.
+Garden mode offers photo, observation, harvest and task actions. Camera availability depends on the device/browser; select JPEG/PNG/WebP as an alternative. The original photo is saved per entry, with a small derived thumbnail. Multiple entries provide a photo timeline. Entries also appear in cultivation details and do not advance lifecycle status automatically. Task completion retains its existing confirmation.
 
 Grams and kilograms combine as kilograms; pieces remain separate. Context labels and bed assignment are captured when recording a harvest. The current plant count is included once per contributing culture/unit/group and can affect historical per-plant calculations. Filter and compare by plant, variety, bed, harvest year or cultivation.
 
@@ -185,7 +185,7 @@ Upload or capture an optional photo directly from **Current cultivations → Add
 
 ## Pruning example images
 
-Under **My plants → Activity windows → Pruning**, add up to three example images and remove them individually. Images appear in plant and calendar details. JPEG, PNG and WebP files are converted locally into bounded PNG previews; originals are not retained. Images are included in backup and export. Other activities have no image upload.
+Under **My plants → Activity windows → Pruning**, add up to three example images and remove them individually. Images appear in plant and calendar details. JPEG, PNG and WebP originals are stored locally; smaller thumbnails are generated automatically. Images are included in backup and export. Other activities have no image upload.
 
 ## Upcoming garden work
 

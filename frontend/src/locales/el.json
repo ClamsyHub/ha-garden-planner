@@ -251,7 +251,9 @@
     "newCategory": "Προσθήκη κατηγορίας",
     "categoryManagementHint": "Οι κατηγορίες είναι κοινές. Η μετονομασία διατηρεί τις αντιστοιχίσεις.",
     "categoryUsedHint": "Αντιστοιχίστε πρώτα αυτά τα φυτά, και τα αρχειοθετημένα, σε άλλη κατηγορία.",
-    "category_in_use": "Η κατηγορία «{name}» χρησιμοποιείται από: {plants}. Αντιστοιχίστε τα πρώτα σε άλλη κατηγορία."
+    "category_in_use": "Η κατηγορία «{name}» χρησιμοποιείται από: {plants}. Αντιστοιχίστε τα πρώτα σε άλλη κατηγορία.",
+    "imageHint": "JPEG, PNG ή WebP έως 10 MiB. Το πρωτότυπο αποθηκεύεται τοπικά. Οι μικρογραφίες δημιουργούνται αυτόματα.",
+    "imageInvalid": "Δεν ήταν δυνατή η επεξεργασία της εικόνας. Επιλέξτε έγκυρο JPEG, PNG ή WebP έως 10 MiB (μέγ. 40 megapixel)."
   },
   "host": {
     "postponeTask": "Αναβολή",
@@ -349,10 +351,10 @@
     "backOverview": "Επιστροφή στην επισκόπηση",
     "uploadImage": "Μεταφόρτωση εικόνας",
     "imagePreview": "Προεπισκόπηση εικόνας",
-    "imageHint": "JPEG, PNG ή WebP έως 12 MiB. Αποθηκεύτηκε τοπικά ως μικρή προεπισκόπηση PNG. το αρχικό αρχείο και τα μεταδεδομένα δεν διατηρούνται.",
+    "imageHint": "JPEG, PNG ή WebP έως 10 MiB. Το πρωτότυπο αποθηκεύεται τοπικά. Οι μικρογραφίες δημιουργούνται αυτόματα.",
     "imageProcessing": "Προετοιμασία εικόνας…",
     "removeImage": "Αφαίρεση εικόνας",
-    "imageInvalid": "Δεν ήταν δυνατή η επεξεργασία της εικόνας. Επιλέξτε μια έγκυρη εικόνα JPEG, PNG ή WebP έως 12 MiB.",
+    "imageInvalid": "Δεν ήταν δυνατή η επεξεργασία της εικόνας. Επιλέξτε έγκυρο JPEG, PNG ή WebP έως 10 MiB (μέγ. 40 megapixel).",
     "plantNeighbors": "Φυτό γείτονες",
     "neighborMatrix": "Πίνακας γειτόνων",
     "matrixFilter": "Φιλτράρετε τα φυτά σε σειρές και στήλες",
@@ -977,6 +979,22 @@
     "Use card type: {0}": "Τύπος κάρτας: {0}",
     "Allowed values for {0}: {1}": "Απαγορευμένες τιμές για {0}: {1}",
     "{0} must be a local dashboard path.": "Το {0} πρέπει να είναι τοπικό δίσκο.",
-    "Use Garden Planner in a full-width dashboard view.": "Χρησιμοποιήστε το Garden Planner σε μια πλήρη προβολή πίνακα."
+    "Use Garden Planner in a full-width dashboard view.": "Χρησιμοποιήστε το Garden Planner σε μια πλήρη προβολή πίνακα.",
+    "Resume upload": "Συνέχιση μεταφόρτωσης",
+    "Connection interrupted. Automatic retry {0} of 5 …": "Η σύνδεση διακόπηκε. Αυτόματη προσπάθεια {0} από 5 …",
+    "Connection interrupted. Resume the upload when the connection is available.": "Η σύνδεση διακόπηκε. Συνεχίστε τη μεταφόρτωση όταν αποκατασταθεί η σύνδεση.",
+    "Import file checksum does not match.": "Το άθροισμα ελέγχου του αρχείου δεν ταιριάζει.",
+    "Export image archive": "Εξαγωγή αρχείου εικόνων",
+    "Image archives (.gp.zip) up to 4 GiB, JSON up to 256 MiB, CSV ZIP up to 20 MiB.": "Αρχεία εικόνων (.gp.zip) έως 4 GiB, JSON έως 256 MiB, CSV ZIP έως 20 MiB.",
+    "Complete backup (ZIP)": "Πλήρες αντίγραφο (ZIP)",
+    "Recommended for backup and migration. Includes all garden data and original images in a single file (.gp.zip).": "Συνιστάται για αντίγραφα και μεταφορά. Όλα τα δεδομένα κήπου και οι πρωτότυπες εικόνες σε ένα αρχείο (.gp.zip).",
+    "For data exchange and manual editing. Also includes images as encoded text; files can become very large.": "Για ανταλλαγή και χειροκίνητη επεξεργασία δεδομένων. Οι εικόνες κωδικοποιούνται ως κείμενο· τα αρχεία μπορεί να γίνουν πολύ μεγάλα.",
+    "For spreadsheets such as Excel and custom analysis. Contains garden data in CSV tables, including existing image data.": "Για Excel και προσαρμοσμένες αναλύσεις. Δεδομένα κήπου και εικόνες σε πίνακες CSV.",
+    "Creates a local SQLite backup on the Home Assistant system, including all original images. Restore it from the list below. Use a Home Assistant backup for the entire HA configuration.": "Δημιουργεί τοπικό αντίγραφο SQLite στο Home Assistant με όλες τις πρωτότυπες εικόνες. Επαναφορά από την παρακάτω λίστα. Για ολόκληρη τη διαμόρφωση HA χρησιμοποιήστε αντίγραφο Home Assistant.",
+    "Include image data in JSON and CSV exports": "Συμπερίληψη εικόνων στις εξαγωγές JSON και CSV",
+    "For data exchange and manual editing. Images are optional; photo-only entries without text are omitted when exporting without images.": "Για ανταλλαγή και επεξεργασία δεδομένων. Οι εικόνες είναι προαιρετικές· οι καταχωρίσεις μόνο με φωτογραφίες παραλείπονται χωρίς εικόνες.",
+    "For spreadsheets such as Excel and custom analysis. Images are optional; photo-only entries without text are omitted when exporting without images.": "Για Excel και αναλύσεις. Οι εικόνες είναι προαιρετικές· οι καταχωρίσεις μόνο με φωτογραφίες παραλείπονται χωρίς εικόνες.",
+    "This file contains no images. Replacing the garden removes existing images and omitted photo entries.": "Το αρχείο δεν περιέχει εικόνες. Η αντικατάσταση αφαιρεί τις υπάρχουσες εικόνες και τις παραλειφθείσες καταχωρίσεις φωτογραφιών.",
+    "This file contains no images. Merging preserves existing images.": "Το αρχείο δεν περιέχει εικόνες. Η συγχώνευση διατηρεί τις υπάρχουσες εικόνες."
   }
 }

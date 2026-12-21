@@ -1,0 +1,19 @@
+changelog:
+  exclude:
+    labels:
+      - internal
+  categories:
+    - title: Security
+      labels: [security]
+    - title: New features
+      labels: [enhancement, feature]
+    - title: Bug fixes
+      labels: [bug, fix]
+    - title: Performance
+      labels: [performance]
+    - title: Translations
+      labels: [translation]
+    - title: Documentation and improvements
+      labels: [documentation, improvement]
+    - title: Other changes
+      labels: ["*"]

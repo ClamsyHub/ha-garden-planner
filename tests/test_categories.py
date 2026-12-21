@@ -112,7 +112,7 @@ class CategoryTests(unittest.TestCase):
                 (plant["id"],),
             )
             conn.execute("DROP TABLE plant_categories")
-            conn.execute("DELETE FROM schema_migrations WHERE version=6")
+            conn.execute("DELETE FROM schema_migrations WHERE version>=6")
             conn.execute("PRAGMA user_version=5")
         with patch.dict(
             MIGRATIONS, {6: ["CREATE TABLE broken_category(id)", "INVALID SQL"]}

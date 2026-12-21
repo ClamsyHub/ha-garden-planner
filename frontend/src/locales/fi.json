@@ -251,7 +251,9 @@
     "newCategory": "Lisää luokka",
     "categoryManagementHint": "Luokat ovat yhteisiä. Nimeäminen säilyttää kasvien luokitukset.",
     "categoryUsedHint": "Siirrä nämä kasvit, myös arkistoidut, ensin toiseen luokkaan.",
-    "category_in_use": "Luokkaa ”{name}” käyttävät: {plants}. Siirrä ne ensin toiseen luokkaan."
+    "category_in_use": "Luokkaa ”{name}” käyttävät: {plants}. Siirrä ne ensin toiseen luokkaan.",
+    "imageHint": "JPEG, PNG tai WebP enintään 10 MiB. Alkuperäinen tallennetaan paikallisesti. Pienoiskuvat luodaan automaattisesti.",
+    "imageInvalid": "Kuvaa ei voitu käsitellä. Valitse kelvollinen JPEG-, PNG- tai WebP-kuva, enintään 10 MiB (40 megapikseliä)."
   },
   "host": {
     "postponeTask": "Lykkää",
@@ -349,10 +351,10 @@
     "backOverview": "Takaisin yleiskatsaukseen",
     "uploadImage": "Lataa kuva",
     "imagePreview": "Kuvan esikatselu",
-    "imageHint": "JPEG, PNG tai WebP jopa 12 MiB. Tallennettu paikallisesti pienenä PNG-esikatseluna; alkuperäistä tiedostoa ja metatietoja ei säilytetä.",
+    "imageHint": "JPEG, PNG tai WebP enintään 10 MiB. Alkuperäinen tallennetaan paikallisesti. Pienoiskuvat luodaan automaattisesti.",
     "imageProcessing": "Valmistellaan kuvaa…",
     "removeImage": "Poista kuva",
-    "imageInvalid": "Kuvaa ei voitu käsitellä. Valitse kelvollinen JPEG-, PNG- tai WebP-kuva, enintään 12 MiB.",
+    "imageInvalid": "Kuvaa ei voitu käsitellä. Valitse kelvollinen JPEG-, PNG- tai WebP-kuva, enintään 10 MiB (40 megapikseliä).",
     "plantNeighbors": "Istuta naapurit",
     "neighborMatrix": "Naapuri matriisi",
     "matrixFilter": "Suodata kasvit riveissä ja sarakkeissa",
@@ -977,6 +979,22 @@
     "Use card type: {0}": "Käyttökortti tyyppi: {0}",
     "Allowed values for {0}: {1}": "Sallitut arvot {0}: {1}",
     "{0} must be a local dashboard path.": "{0} on oltava paikallinen paneelipuurin polku.",
-    "Use Garden Planner in a full-width dashboard view.": "Käytä Garden Planner koko leveyden painikortti näkyvissä."
+    "Use Garden Planner in a full-width dashboard view.": "Käytä Garden Planner koko leveyden painikortti näkyvissä.",
+    "Resume upload": "Jatka lähetystä",
+    "Connection interrupted. Automatic retry {0} of 5 …": "Yhteys katkesi. Automaattinen yritys {0}/5 …",
+    "Connection interrupted. Resume the upload when the connection is available.": "Yhteys katkesi. Jatka lähetystä, kun yhteys on käytettävissä.",
+    "Import file checksum does not match.": "Tiedoston tarkistussumma ei täsmää.",
+    "Export image archive": "Vie kuva-arkisto",
+    "Image archives (.gp.zip) up to 4 GiB, JSON up to 256 MiB, CSV ZIP up to 20 MiB.": "Kuva-arkistot (.gp.zip) enintään 4 GiB, JSON 256 MiB, CSV ZIP 20 MiB.",
+    "Complete backup (ZIP)": "Täydellinen varmuuskopio (ZIP)",
+    "Recommended for backup and migration. Includes all garden data and original images in a single file (.gp.zip).": "Suositellaan varmuuskopiointiin ja siirtoon. Kaikki puutarhatiedot ja alkuperäiset kuvat yhdessä tiedostossa (.gp.zip).",
+    "For data exchange and manual editing. Also includes images as encoded text; files can become very large.": "Tietojen vaihtoon ja käsin muokkaukseen. Kuvat koodataan tekstiksi; tiedostot voivat kasvaa suuriksi.",
+    "For spreadsheets such as Excel and custom analysis. Contains garden data in CSV tables, including existing image data.": "Exceliin ja omiin analyyseihin. Puutarhatiedot ja kuvat CSV-taulukoissa.",
+    "Creates a local SQLite backup on the Home Assistant system, including all original images. Restore it from the list below. Use a Home Assistant backup for the entire HA configuration.": "Luo paikallisen SQLite-varmuuskopion Home Assistantissa kaikkine alkuperäiskuvineen. Palauta alla olevasta luettelosta. Käytä koko HA-määritysten varmuuskopiointiin Home Assistantin varmuuskopiota.",
+    "Include image data in JSON and CSV exports": "Sisällytä kuvat JSON- ja CSV-vienteihin",
+    "For data exchange and manual editing. Images are optional; photo-only entries without text are omitted when exporting without images.": "Tietojen vaihtoon ja muokkaukseen. Kuvat ovat valinnaisia; pelkät kuvamerkinnät jäävät pois ilman kuvia.",
+    "For spreadsheets such as Excel and custom analysis. Images are optional; photo-only entries without text are omitted when exporting without images.": "Exceliin ja analyyseihin. Kuvat ovat valinnaisia; pelkät kuvamerkinnät jäävät pois ilman kuvia.",
+    "This file contains no images. Replacing the garden removes existing images and omitted photo entries.": "Tiedostossa ei ole kuvia. Korvaaminen poistaa nykyiset kuvat ja pois jätetyt kuvamerkinnät.",
+    "This file contains no images. Merging preserves existing images.": "Tiedostossa ei ole kuvia. Yhdistäminen säilyttää nykyiset kuvat."
   }
 }

@@ -44,7 +44,7 @@ export class PlannerApi {
     this.closed = true;
     this.clearRecords();
   }
-  private assertSession(hass = this.hass): void {
+  private assertSession(hass = this.hass, allowDisconnected = false): void {
     if (
       this.closed ||
       this.session.blocked ||
@@ -53,13 +53,20 @@ export class PlannerApi {
       hass.connection !== this.connection
     )
       throw authRequired();
-    if (hass.connected === false || this.connection.connected === false)
+    if (
+      !allowDisconnected &&
+      (hass.connected === false || this.connection.connected === false)
+    )
       throw { code: "not_loaded" };
   }
-  private http<T>(task: (hass: Hass) => Promise<T>, host?: Hass): Promise<T> {
+  private http<T>(
+    task: (hass: Hass) => Promise<T>,
+    host?: Hass,
+    allowDisconnected = false,
+  ): Promise<T> {
     const run = this.session.tail.then(async () => {
       const hass = host ?? this.hass;
-      this.assertSession(hass);
+      this.assertSession(hass, allowDisconnected);
       // HA owns tokens. Refresh through its Auth object before near-expiry
       // requests, not after rejected requests. The session queue coalesces this.
       const auth = hass.auth;
@@ -76,7 +83,7 @@ export class PlannerApi {
           throw authRequired();
         }
       }
-      this.assertSession(hass);
+      this.assertSession(hass, allowDisconnected);
       return task(hass);
     });
     this.session.tail = run.then(
@@ -108,38 +115,132 @@ export class PlannerApi {
     operation: string,
     parameters: Record<string, unknown> = {},
   ): Promise<T> {
-    this.assertSession();
+    if (
+      operation === "create" ||
+      operation === "update" ||
+      operation === "ai_commit"
+    ) {
+      parameters = await this.stageImages(operation, parameters);
+    }
+    const staged =
+      operation.startsWith("import_upload_") &&
+      operation !== "import_upload_apply" &&
+      operation !== "import_upload_status" &&
+      operation !== "import_upload_preview";
+    this.assertSession(this.hass, staged && !!this.hass.fetchWithAuth);
     if (
       this.hass.fetchWithAuth &&
-      [
-        "export",
-        "preview_import",
-        "import",
-        "list",
-        "history",
-        "ai_commit",
-        "snapshot",
-      ].includes(operation)
+      (staged ||
+        [
+          "export",
+          "preview_import",
+          "import",
+          "list",
+          "history",
+          "ai_commit",
+          "snapshot",
+          "get",
+          "original_image",
+          "stage_image",
+        ].includes(operation))
     ) {
-      return this.http(async (hass) => {
-        const response = await hass.fetchWithAuth!(
-          "/api/garden_planner/exchange",
-          {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ operation, parameters }),
-          },
-        );
-        this.checkResponse(response);
-        const value: unknown = await response.json();
-        if (!response.ok) throw value;
-        return value as T;
-      });
+      return this.http(
+        async (hass) => {
+          const response = await hass.fetchWithAuth!(
+            "/api/garden_planner/exchange",
+            {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ operation, parameters }),
+              ...(staged ? { signal: AbortSignal.timeout(30_000) } : {}),
+            },
+          );
+          this.checkResponse(response);
+          if (
+            staged &&
+            (response.status >= 500 ||
+              response.status === 429 ||
+              response.status === 408)
+          )
+            throw { code: "import_transport" };
+          const value: unknown = await response.json();
+          if (!response.ok) throw value;
+          return value as T;
+        },
+        undefined,
+        staged,
+      );
     }
     const message = { type: "garden_planner/command", operation, parameters };
     return this.connection.sendMessagePromise
       ? this.connection.sendMessagePromise<T>(message)
       : this.hass.callWS<T>(message);
+  }
+  private async stageImages(
+    operation: string,
+    parameters: Record<string, unknown>,
+  ): Promise<Record<string, unknown>> {
+    const stage = async (value: unknown): Promise<unknown> =>
+      typeof value === "string" &&
+      /^data:image\/(?:png|jpeg|webp);base64,/.test(value)
+        ? this.command<string>("stage_image", { image: value })
+        : value;
+    if (operation === "ai_commit") {
+      const images = parameters.images as
+        { plant?: string; pruning?: Record<string, string> } | undefined;
+      if (!images) return parameters;
+      const pruning: Record<string, unknown> = {};
+      for (const [key, image] of Object.entries(images.pruning ?? {}))
+        pruning[key] = await stage(image);
+      return {
+        ...parameters,
+        images: {
+          ...images,
+          ...(images.plant ? { plant: await stage(images.plant) } : {}),
+          ...(images.pruning ? { pruning } : {}),
+        },
+      };
+    }
+    const data = parameters.data as Record<string, unknown> | undefined;
+    if (!data) return parameters;
+    const next = { ...data };
+    if (typeof data.image_data === "string")
+      next.image_data = await stage(data.image_data);
+    if (Array.isArray(data.pruning_images)) {
+      const images: unknown[] = [];
+      for (const image of data.pruning_images) images.push(await stage(image));
+      next.pruning_images = images;
+    }
+    return { ...parameters, data: next };
+  }
+  async exportArchive(): Promise<Blob> {
+    return this.http(async (hass) => {
+      if (!hass.fetchWithAuth) throw { code: "not_loaded" };
+      const response = await hass.fetchWithAuth(
+        "/api/garden_planner/exchange",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ operation: "export_archive" }),
+        },
+      );
+      this.checkResponse(response);
+      if (!response.ok) throw await response.json();
+      return response.blob();
+    });
+  }
+  async originalImage(
+    table: Table,
+    record: Entity,
+    imageIndex = 0,
+  ): Promise<string> {
+    return (
+      await this.command<{ image_data: string }>("original_image", {
+        table,
+        id: record.id,
+        image_index: imageIndex,
+      })
+    ).image_data;
   }
   load(): Promise<Tables> {
     // Subscription signals and an explicit post-save refresh can coincide.

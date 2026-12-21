@@ -251,7 +251,9 @@
     "newCategory": "Добавяне на категория",
     "categoryManagementHint": "Категориите са общи. Преименуването запазва връзките с растенията.",
     "categoryUsedHint": "Първо преместете тези растения, включително архивираните, в друга категория.",
-    "category_in_use": "Категорията „{name}“ се използва от: {plants}. Първо ги преместете в друга категория."
+    "category_in_use": "Категорията „{name}“ се използва от: {plants}. Първо ги преместете в друга категория.",
+    "imageHint": "JPEG, PNG или WebP до 10 MiB. Оригиналът се съхранява локално. Миниатюрите се създават автоматично.",
+    "imageInvalid": "Изображението не може да бъде обработено. Изберете валиден JPEG, PNG или WebP до 10 MiB (макс. 40 мегапиксела)."
   },
   "host": {
     "postponeTask": "Отложи",
@@ -349,10 +351,10 @@
     "backOverview": "Назад към прегледа",
     "uploadImage": "Качване на изображение",
     "imagePreview": "Визуализация на изображението",
-    "imageHint": "JPEG, PNG или WebP до 12 MiB. Запазен локално като малък преглед на PNG; оригиналният файл и метаданните не се запазват.",
+    "imageHint": "JPEG, PNG или WebP до 10 MiB. Оригиналът се съхранява локално. Миниатюрите се създават автоматично.",
     "imageProcessing": "Изображението се подготвя...",
     "removeImage": "Премахване на изображението",
-    "imageInvalid": "Изображението не можа да бъде обработено. Изберете валидно изображение JPEG, PNG или WebP до 12 MiB.",
+    "imageInvalid": "Изображението не може да бъде обработено. Изберете валиден JPEG, PNG или WebP до 10 MiB (макс. 40 мегапиксела).",
     "plantNeighbors": "Растителни съседи",
     "neighborMatrix": "Матрица на съседите",
     "matrixFilter": "Филтрирайте растенията в редове и колони",
@@ -977,6 +979,22 @@
     "Use card type: {0}": "Тип на потребителска карта: {0}",
     "Allowed values for {0}: {1}": "Допускани стойности за {0}: {1}",
     "{0} must be a local dashboard path.": "{0} трябва да е локален маршрут на таблата.",
-    "Use Garden Planner in a full-width dashboard view.": "Използвайте Garden Planner в изглед на панела с пълна ширина."
+    "Use Garden Planner in a full-width dashboard view.": "Използвайте Garden Planner в изглед на панела с пълна ширина.",
+    "Resume upload": "Продължи качването",
+    "Connection interrupted. Automatic retry {0} of 5 …": "Връзката е прекъсната. Автоматичен опит {0} от 5 …",
+    "Connection interrupted. Resume the upload when the connection is available.": "Връзката е прекъсната. Продължете качването след възстановяване на връзката.",
+    "Import file checksum does not match.": "Контролната сума на файла не съвпада.",
+    "Export image archive": "Експортиране на архив с изображения",
+    "Image archives (.gp.zip) up to 4 GiB, JSON up to 256 MiB, CSV ZIP up to 20 MiB.": "Архиви с изображения (.gp.zip) до 4 GiB, JSON до 256 MiB, CSV ZIP до 20 MiB.",
+    "Complete backup (ZIP)": "Пълен архив (ZIP)",
+    "Recommended for backup and migration. Includes all garden data and original images in a single file (.gp.zip).": "Препоръчва се за архивиране и преместване. Всички данни и оригинални изображения в един файл (.gp.zip).",
+    "For data exchange and manual editing. Also includes images as encoded text; files can become very large.": "За обмен и ръчно редактиране на данни. Изображенията са кодирани като текст; файловете могат да станат много големи.",
+    "For spreadsheets such as Excel and custom analysis. Contains garden data in CSV tables, including existing image data.": "За Excel и собствени анализи. Данни за градината и изображения в CSV таблици.",
+    "Creates a local SQLite backup on the Home Assistant system, including all original images. Restore it from the list below. Use a Home Assistant backup for the entire HA configuration.": "Създава локално SQLite копие в Home Assistant с всички оригинални изображения. Възстановете от списъка по-долу. За цялата HA конфигурация използвайте архив на Home Assistant.",
+    "Include image data in JSON and CSV exports": "Включване на изображенията в JSON и CSV експорта",
+    "For data exchange and manual editing. Images are optional; photo-only entries without text are omitted when exporting without images.": "За обмен и редактиране на данни. Изображенията са по избор; записите само със снимки се пропускат без изображения.",
+    "For spreadsheets such as Excel and custom analysis. Images are optional; photo-only entries without text are omitted when exporting without images.": "За Excel и анализи. Изображенията са по избор; записите само със снимки се пропускат без изображения.",
+    "This file contains no images. Replacing the garden removes existing images and omitted photo entries.": "Файлът не съдържа изображения. Замяната премахва съществуващите изображения и пропуснатите фотозаписи.",
+    "This file contains no images. Merging preserves existing images.": "Файлът не съдържа изображения. Обединяването запазва съществуващите изображения."
   }
 }

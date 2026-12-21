@@ -16,16 +16,58 @@ on:
           - release
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: garden-planner-release
   cancel-in-progress: false
 jobs:
+  prior-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      validation: ${{ steps.check.outputs.validation }}
+      tests: ${{ steps.check.outputs.tests }}
+    steps:
+      - name: Find successful main-branch checks for the exact release commit
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$GITHUB_REF" = refs/heads/main
+          for workflow in validation tests; do
+            file="$workflow.yml"
+            if [ "$workflow" = validation ]; then file=validate.yml; fi
+            result=""
+            for attempt in {1..40}; do
+              run=$(gh api --method GET "repos/$GITHUB_REPOSITORY/actions/workflows/$file/runs" \
+                -f head_sha="$GITHUB_SHA" -f branch=main -f event=push -F per_page=1 \
+                --jq '.workflow_runs[0] | if . == null then "missing" elif .status == "completed" then .conclusion else "pending" end') || break
+              if [ "$run" != pending ]; then
+                result="$run"
+                break
+              fi
+              sleep 15
+            done
+            if [ "$result" = success ]; then
+              echo "$workflow=true" >> "$GITHUB_OUTPUT"
+            else
+              echo "$workflow=false" >> "$GITHUB_OUTPUT"
+            fi
+          done
   validation:
+    needs: prior-checks
+    if: needs.prior-checks.outputs.validation != 'true'
     uses: ./.github/workflows/validate.yml
   tests:
+    needs: prior-checks
+    if: needs.prior-checks.outputs.tests != 'true'
     uses: ./.github/workflows/tests.yml
   package:
-    needs: [validation, tests]
+    needs: [prior-checks, validation, tests]
+    if: >-
+      always() && !cancelled() && needs.prior-checks.result == 'success' &&
+      (needs.validation.result == 'success' || (needs.validation.result == 'skipped' && needs.prior-checks.outputs.validation == 'true')) &&
+      (needs.tests.result == 'success' || (needs.tests.result == 'skipped' && needs.prior-checks.outputs.tests == 'true'))
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -69,3 +111,20 @@ jobs:
           sha256sum --check SHA256SUMS
           cd "$GITHUB_WORKSPACE"
           python -m scripts.publish_release --tag "$CANDIDATE_TAG" --commit "$GITHUB_SHA" --assets "$RUNNER_TEMP/release" --channel "$RELEASE_CHANNEL"
+      - name: Verify published release and downloadable files
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CANDIDATE_TAG: ${{ inputs.tag }}
+          RELEASE_CHANNEL: ${{ inputs.channel }}
+        run: |
+          gh release view "$CANDIDATE_TAG" --json isDraft,isPrerelease,tagName \
+            --jq 'select(.isDraft == false) | [.tagName, .isPrerelease] | @tsv' > "$RUNNER_TEMP/release-state"
+          expected=false
+          if [ "$RELEASE_CHANNEL" = prerelease ]; then expected=true; fi
+          test "$(cat "$RUNNER_TEMP/release-state")" = "$(printf '%s\t%s' "$CANDIDATE_TAG" "$expected")"
+          mkdir "$RUNNER_TEMP/verified-release"
+          gh release download "$CANDIDATE_TAG" --pattern garden_planner.zip \
+            --pattern SHA256SUMS --dir "$RUNNER_TEMP/verified-release"
+          cd "$RUNNER_TEMP/verified-release"
+          sha256sum --check SHA256SUMS
+          cmp SHA256SUMS "$RUNNER_TEMP/release/SHA256SUMS"

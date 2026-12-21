@@ -251,7 +251,9 @@
     "newCategory": "Cuir catagóir leis",
     "categoryManagementHint": "Roinntear catagóirí. Coinníonn athainmniú na naisc leis na plandaí.",
     "categoryUsedHint": "Cuir na plandaí seo, na cinn chartlannaithe san áireamh, i gcatagóir eile ar dtús.",
-    "category_in_use": "Úsáideann na plandaí seo „{name}“: {plants}. Cuir i gcatagóir eile iad ar dtús."
+    "category_in_use": "Úsáideann na plandaí seo „{name}“: {plants}. Cuir i gcatagóir eile iad ar dtús.",
+    "imageHint": "JPEG, PNG nó WebP suas le 10 MiB. Stóráiltear an buníomhá go háitiúil. Cruthaítear mionsamhlacha go huathoibríoch.",
+    "imageInvalid": "Níorbh fhéidir an íomhá a phróiseáil. Roghnaigh JPEG, PNG nó WebP bailí suas le 10 MiB (40 meigiphicteilín ar a mhéad)."
   },
   "host": {
     "postponeTask": "chur siar",
@@ -349,10 +351,10 @@
     "backOverview": "Ar ais go forbhreathnú",
     "uploadImage": "Uaslódáil íomhá",
     "imagePreview": "Réamhamharc ar an íomhá",
-    "imageHint": "JPEG, PNG nó WebP suas le 12 MiB. Sábháilte go háitiúil mar réamhamharc beag GTERM014X; ní choinnítear an bunchomhad agus na meiteashonraí.",
+    "imageHint": "JPEG, PNG nó WebP suas le 10 MiB. Stóráiltear an buníomhá go háitiúil. Cruthaítear mionsamhlacha go huathoibríoch.",
     "imageProcessing": "Íomhá á ullmhú…",
     "removeImage": "Bain íomhá",
-    "imageInvalid": "Níorbh fhéidir an íomhá a phróiseáil. Roghnaigh íomhá bailí JPEG, PNG nó WebP suas go 12 MiB.",
+    "imageInvalid": "Níorbh fhéidir an íomhá a phróiseáil. Roghnaigh JPEG, PNG nó WebP bailí suas le 10 MiB (40 meigiphicteilín ar a mhéad).",
     "plantNeighbors": "Comharsana plandaí",
     "neighborMatrix": "Maitrís chomharsa",
     "matrixFilter": "Scag plandaí i sraitheanna agus colúin",
@@ -977,6 +979,22 @@
     "Use card type: {0}": "Céad cineál cárta úsáide: {0}",
     "Allowed values for {0}: {1}": "Cinntí ceadaithe do {0}: {1}",
     "{0} must be a local dashboard path.": "Ní mór {0} a bheith ina bhealach áitiúil ar bhoscaí.",
-    "Use Garden Planner in a full-width dashboard view.": "Úsáid Garden Planner i bhfianaise tábla rialaithe fad-leitheanta."
+    "Use Garden Planner in a full-width dashboard view.": "Úsáid Garden Planner i bhfianaise tábla rialaithe fad-leitheanta.",
+    "Resume upload": "Lean den uaslódáil",
+    "Connection interrupted. Automatic retry {0} of 5 …": "Briseadh an nasc. Iarracht uathoibríoch {0} as 5 …",
+    "Connection interrupted. Resume the upload when the connection is available.": "Briseadh an nasc. Lean den uaslódáil nuair a bheidh an nasc ar fáil.",
+    "Import file checksum does not match.": "Ní mheaitseálann suim sheiceála an chomhaid.",
+    "Export image archive": "Easpórtáil cartlann íomhánna",
+    "Image archives (.gp.zip) up to 4 GiB, JSON up to 256 MiB, CSV ZIP up to 20 MiB.": "Cartlanna íomhánna (.gp.zip) suas le 4 GiB, JSON suas le 256 MiB, CSV ZIP suas le 20 MiB.",
+    "Complete backup (ZIP)": "Cúltaca iomlán (ZIP)",
+    "Recommended for backup and migration. Includes all garden data and original images in a single file (.gp.zip).": "Molta le haghaidh cúltaca agus aistrithe. Sonraí uile an ghairdín agus na buníomhánna in aon chomhad (.gp.zip).",
+    "For data exchange and manual editing. Also includes images as encoded text; files can become very large.": "Le haghaidh malartú sonraí agus eagarthóireacht láimhe. Códaítear íomhánna mar théacs; is féidir leis na comhaid éirí an-mhór.",
+    "For spreadsheets such as Excel and custom analysis. Contains garden data in CSV tables, including existing image data.": "Le haghaidh Excel agus anailísí pearsanta. Sonraí gairdín agus íomhánna i dtáblaí CSV.",
+    "Creates a local SQLite backup on the Home Assistant system, including all original images. Restore it from the list below. Use a Home Assistant backup for the entire HA configuration.": "Cruthaíonn sé cúltaca SQLite áitiúil in Home Assistant leis na buníomhánna uile. Athchóirigh ón liosta thíos. Úsáid cúltaca Home Assistant don chumraíocht iomlán HA.",
+    "Include image data in JSON and CSV exports": "Cuir íomhánna san áireamh in easpórtálacha JSON agus CSV",
+    "For data exchange and manual editing. Images are optional; photo-only entries without text are omitted when exporting without images.": "Le haghaidh malartú agus eagarthóireacht sonraí. Tá íomhánna roghnach; fágtar iontrálacha grianghraf amháin ar lár gan íomhánna.",
+    "For spreadsheets such as Excel and custom analysis. Images are optional; photo-only entries without text are omitted when exporting without images.": "Le haghaidh Excel agus anailísí. Tá íomhánna roghnach; fágtar iontrálacha grianghraf amháin ar lár gan íomhánna.",
+    "This file contains no images. Replacing the garden removes existing images and omitted photo entries.": "Níl íomhánna sa chomhad. Bainfear na híomhánna reatha agus na hiontrálacha grianghraf atá ar lár le hathsholáthar.",
+    "This file contains no images. Merging preserves existing images.": "Níl íomhánna sa chomhad. Coinníonn cumasc na híomhánna reatha."
   }
 }

@@ -47,6 +47,11 @@ async def command(
     if service is None:
         connection.send_error(msg["id"], "not_loaded", "Garden Planner is not loaded.")
         return
+    if msg["operation"] == "export_archive":
+        connection.send_error(
+            msg["id"], "invalid_data", "Image archive requires HTTP transport."
+        )
+        return
     user = connection.user
     actor = Actor(user_id=user.id, is_admin=user.is_admin, is_active=user.is_active)
     try:
@@ -73,9 +78,8 @@ async def command(
         return
     connection.send_result(msg["id"], result)
     if (
-        msg["operation"] in WRITE_OPERATIONS
-        or msg["operation"] == "postpone_personal_task"
-    ):
+        msg["operation"] in WRITE_OPERATIONS and msg["operation"] != "stage_image"
+    ) or msg["operation"] == "postpone_personal_task":
         async_dispatcher_send(hass, SIGNAL_CHANGED)
 
 

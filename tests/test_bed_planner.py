@@ -214,7 +214,7 @@ class BedPlanTests(unittest.TestCase):
             )
         self.db.open()
         self.assertEqual(self.db.get("plants", self.plant["id"]), self.plant)
-        self.assertEqual(self.db.db.execute("PRAGMA user_version").fetchone()[0], 6)
+        self.assertEqual(self.db.db.execute("PRAGMA user_version").fetchone()[0], 7)
         payload = self.db.export_data()
         old = {
             **payload,
@@ -227,7 +227,7 @@ class BedPlanTests(unittest.TestCase):
         }
         oldfiles = export_csv(payload)
         oldfiles["metadata.json"] = oldfiles["metadata.json"].replace(
-            '"schema_version":6', '"schema_version":4'
+            '"schema_version":7', '"schema_version":4'
         )
         oldfiles.pop("bed_layouts.csv")
         oldfiles.pop("bed_plantings.csv")

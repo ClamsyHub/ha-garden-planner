@@ -251,7 +251,9 @@
     "newCategory": "Lisa kategooria",
     "categoryManagementHint": "Kategooriad on ühised. Ümbernimetamine säilitab taimede seosed.",
     "categoryUsedHint": "Määra need taimed, ka arhiveeritud, esmalt teise kategooriasse.",
-    "category_in_use": "Kategooriat „{name}“ kasutavad: {plants}. Määra need esmalt teise kategooriasse."
+    "category_in_use": "Kategooriat „{name}“ kasutavad: {plants}. Määra need esmalt teise kategooriasse.",
+    "imageHint": "JPEG, PNG või WebP kuni 10 MiB. Originaal salvestatakse kohalikult. Pisipildid luuakse automaatselt.",
+    "imageInvalid": "Pilti ei saanud töödelda. Vali kehtiv JPEG-, PNG- või WebP-pilt kuni 10 MiB (max 40 megapikslit)."
   },
   "host": {
     "postponeTask": "Lükka edasi",
@@ -349,10 +351,10 @@
     "backOverview": "Tagasi ülevaate juurde",
     "uploadImage": "Laadi pilt üles",
     "imagePreview": "Pildi eelvaade",
-    "imageHint": "JPEG, PNG või WebP kuni 12 MiB. Salvestatud kohapeal väikese PNG eelvaatena; algset faili ja metaandmeid ei säilitata.",
+    "imageHint": "JPEG, PNG või WebP kuni 10 MiB. Originaal salvestatakse kohalikult. Pisipildid luuakse automaatselt.",
     "imageProcessing": "Pildi ettevalmistamine…",
     "removeImage": "Eemalda pilt",
-    "imageInvalid": "Pilti ei saanud töödelda. Valige kehtiv JPEG, PNG või WebP pilt suurusega kuni 12 MiB.",
+    "imageInvalid": "Pilti ei saanud töödelda. Vali kehtiv JPEG-, PNG- või WebP-pilt kuni 10 MiB (max 40 megapikslit).",
     "plantNeighbors": "Istutavad naabrid",
     "neighborMatrix": "Naabri maatriks",
     "matrixFilter": "Filtreerige taimi ridade ja veergude kaupa",
@@ -977,6 +979,22 @@
     "Use card type: {0}": "Kasutussüsteemi tüüp: {0}",
     "Allowed values for {0}: {1}": "{0} lubatud väärtused: {1}",
     "{0} must be a local dashboard path.": "{0} peab olema kohalik paneelipüük.",
-    "Use Garden Planner in a full-width dashboard view.": "Kasuta Garden Planner täislähendi paneeripäeva näol."
+    "Use Garden Planner in a full-width dashboard view.": "Kasuta Garden Planner täislähendi paneeripäeva näol.",
+    "Resume upload": "Jätka üleslaadimist",
+    "Connection interrupted. Automatic retry {0} of 5 …": "Ühendus katkes. Automaatne katse {0}/5 …",
+    "Connection interrupted. Resume the upload when the connection is available.": "Ühendus katkes. Jätka üleslaadimist, kui ühendus on taastunud.",
+    "Import file checksum does not match.": "Faili kontrollsumma ei ühti.",
+    "Export image archive": "Ekspordi pildiarhiiv",
+    "Image archives (.gp.zip) up to 4 GiB, JSON up to 256 MiB, CSV ZIP up to 20 MiB.": "Pildiarhiivid (.gp.zip) kuni 4 GiB, JSON kuni 256 MiB, CSV ZIP kuni 20 MiB.",
+    "Complete backup (ZIP)": "Täielik varukoopia (ZIP)",
+    "Recommended for backup and migration. Includes all garden data and original images in a single file (.gp.zip).": "Soovitatav varundamiseks ja üleviimiseks. Kõik aiaandmed ja originaalpildid ühes failis (.gp.zip).",
+    "For data exchange and manual editing. Also includes images as encoded text; files can become very large.": "Andmevahetuseks ja käsitsi muutmiseks. Pildid kodeeritakse tekstina; failid võivad muutuda suureks.",
+    "For spreadsheets such as Excel and custom analysis. Contains garden data in CSV tables, including existing image data.": "Exceli ja oma analüüside jaoks. Aiaandmed ja pildid CSV-tabelites.",
+    "Creates a local SQLite backup on the Home Assistant system, including all original images. Restore it from the list below. Use a Home Assistant backup for the entire HA configuration.": "Loob Home Assistantis kohaliku SQLite-varukoopia koos kõigi originaalpiltidega. Taasta allolevast loendist. Kogu HA seadistuse jaoks kasuta Home Assistanti varukoopiat.",
+    "Include image data in JSON and CSV exports": "Lisa pildiandmed JSON- ja CSV-eksporti",
+    "For data exchange and manual editing. Images are optional; photo-only entries without text are omitted when exporting without images.": "Andmevahetuseks ja muutmiseks. Pildid on valikulised; ainult fotodega kirjed jäetakse piltideta ekspordist välja.",
+    "For spreadsheets such as Excel and custom analysis. Images are optional; photo-only entries without text are omitted when exporting without images.": "Exceli ja analüüside jaoks. Pildid on valikulised; ainult fotodega kirjed jäetakse piltideta ekspordist välja.",
+    "This file contains no images. Replacing the garden removes existing images and omitted photo entries.": "Fail ei sisalda pilte. Asendamine eemaldab olemasolevad pildid ja väljajäetud fotokirjed.",
+    "This file contains no images. Merging preserves existing images.": "Fail ei sisalda pilte. Ühendamine säilitab olemasolevad pildid."
   }
 }

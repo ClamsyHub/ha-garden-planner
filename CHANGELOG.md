@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.6 — 2026-12-21
+
+- Preserve original uploaded and AI-generated photos up to 10 MiB, with smaller WebP previews and automatic migration of existing images ([#33](https://github.com/ClamsyHub/ha-garden-planner/issues/33)). Previously transcoded images retain their available resolution; re-upload originals for full quality.
+- Add complete ZIP backups with original images, optional image data in JSON/CSV exports (disabled by default), backup sizes and clearer explanations. Image-free merge imports retain existing images.
+- Improve large import recovery, including progress and resumable uploads.
+- Update German documentation and improve continuous integration and release automation.
+
 ## 1.0.5 — 2026-12-18
 
 - Support large JSON imports up to 256 MiB with automatic chunking, upload, validation and application progress, detailed conflict review and explicit resolution ([#31](https://github.com/ClamsyHub/ha-garden-planner/pull/31)).

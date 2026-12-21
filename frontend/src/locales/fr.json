@@ -251,7 +251,9 @@
     "newCategory": "Ajouter une catégorie",
     "categoryManagementHint": "Les catégories sont partagées. Les renommer conserve les affectations.",
     "categoryUsedHint": "Affectez d’abord ces plantes, y compris les archivées, à une autre catégorie.",
-    "category_in_use": "La catégorie « {name} » est utilisée par : {plants}. Affectez d’abord ces plantes à une autre catégorie."
+    "category_in_use": "La catégorie « {name} » est utilisée par : {plants}. Affectez d’abord ces plantes à une autre catégorie.",
+    "imageHint": "JPEG, PNG ou WebP jusqu’à 10 MiB. L’original est enregistré localement. Les miniatures sont générées automatiquement.",
+    "imageInvalid": "Impossible de traiter l’image. Choisissez un JPEG, PNG ou WebP valide jusqu’à 10 MiB (max. 40 mégapixels)."
   },
   "host": {
     "postponeTask": "Reporter",
@@ -349,10 +351,10 @@
     "backOverview": "Retour à l'aperçu",
     "uploadImage": "Télécharger une image",
     "imagePreview": "Aperçu de l'image",
-    "imageHint": "JPEG, PNG ou WebP jusqu'à 12 Mio. Enregistré localement en tant que petit aperçu PNG ; le fichier original et les métadonnées ne sont pas conservés.",
+    "imageHint": "JPEG, PNG ou WebP jusqu’à 10 MiB. L’original est enregistré localement. Les miniatures sont générées automatiquement.",
     "imageProcessing": "Préparation de l'image…",
     "removeImage": "Supprimer l'image",
-    "imageInvalid": "L'image n'a pas pu être traitée. Choisissez une image JPEG, PNG ou WebP valide jusqu'à 12 Mio.",
+    "imageInvalid": "Impossible de traiter l’image. Choisissez un JPEG, PNG ou WebP valide jusqu’à 10 MiB (max. 40 mégapixels).",
     "plantNeighbors": "Voisins végétaux",
     "neighborMatrix": "Matrice voisine",
     "matrixFilter": "Filtrer les plantes en lignes et en colonnes",
@@ -977,6 +979,22 @@
     "Use card type: {0}": "Type de carte d'utilisation : {0}",
     "Allowed values for {0}: {1}": "Valeurs autorisées pour {0}: {1}",
     "{0} must be a local dashboard path.": "{0} doit être un parcours de bord local.",
-    "Use Garden Planner in a full-width dashboard view.": "Utilisez Garden Planner dans une vue de tableau à large."
+    "Use Garden Planner in a full-width dashboard view.": "Utilisez Garden Planner dans une vue de tableau à large.",
+    "Resume upload": "Reprendre le téléversement",
+    "Connection interrupted. Automatic retry {0} of 5 …": "Connexion interrompue. Nouvelle tentative automatique {0} sur 5 …",
+    "Connection interrupted. Resume the upload when the connection is available.": "Connexion interrompue. Reprenez le téléversement lorsque la connexion sera rétablie.",
+    "Import file checksum does not match.": "La somme de contrôle du fichier ne correspond pas.",
+    "Export image archive": "Exporter les images",
+    "Image archives (.gp.zip) up to 4 GiB, JSON up to 256 MiB, CSV ZIP up to 20 MiB.": "Archives d’images (.gp.zip) jusqu’à 4 GiB, JSON jusqu’à 256 MiB, CSV ZIP jusqu’à 20 MiB.",
+    "Complete backup (ZIP)": "Sauvegarde complète (ZIP)",
+    "Recommended for backup and migration. Includes all garden data and original images in a single file (.gp.zip).": "Recommandé pour la sauvegarde et la migration. Toutes les données et images originales dans un fichier (.gp.zip).",
+    "For data exchange and manual editing. Also includes images as encoded text; files can become very large.": "Pour échanger et modifier les données. Les images sont encodées en texte, ce qui peut rendre les fichiers volumineux.",
+    "For spreadsheets such as Excel and custom analysis. Contains garden data in CSV tables, including existing image data.": "Pour Excel et les analyses personnalisées. Contient les données du jardin et les images dans des tableaux CSV.",
+    "Creates a local SQLite backup on the Home Assistant system, including all original images. Restore it from the list below. Use a Home Assistant backup for the entire HA configuration.": "Crée une sauvegarde SQLite locale dans Home Assistant avec toutes les images originales. Restaurez-la dans la liste ci-dessous. Pour toute la configuration HA, utilisez une sauvegarde Home Assistant.",
+    "Include image data in JSON and CSV exports": "Inclure les images dans les exports JSON et CSV",
+    "For data exchange and manual editing. Images are optional; photo-only entries without text are omitted when exporting without images.": "Pour échanger et modifier les données. Les images sont facultatives; les entrées contenant uniquement une photo sont omises sans images.",
+    "For spreadsheets such as Excel and custom analysis. Images are optional; photo-only entries without text are omitted when exporting without images.": "Pour Excel et les analyses. Les images sont facultatives; les entrées contenant uniquement une photo sont omises sans images.",
+    "This file contains no images. Replacing the garden removes existing images and omitted photo entries.": "Ce fichier ne contient pas d’images. Le remplacement supprime les images actuelles et les entrées photo omises.",
+    "This file contains no images. Merging preserves existing images.": "Ce fichier ne contient pas d’images. La fusion conserve les images existantes."
   }
 }

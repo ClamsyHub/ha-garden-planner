@@ -1,10 +1,12 @@
 """Authorization, confirmation and exchange tests at the application boundary."""
 
+import asyncio
 import base64
 import json
 import os
 import tempfile
 import unittest
+import zlib
 from pathlib import Path
 from typing import Any
 
@@ -61,6 +63,8 @@ class ServiceTests(unittest.IsolatedAsyncioTestCase):
         details = await self.call("backups", {"details": True})
         self.assertEqual([entry["name"] for entry in details], [newer, older])
         self.assertEqual(details[0]["created_at"], "2023-11-14T22:14:20+00:00")
+        self.assertEqual(details[0]["size_bytes"], (folder / newer).stat().st_size)
+        self.assertEqual(details[1]["size_bytes"], (folder / older).stat().st_size)
 
     async def test_staged_import_permissions_and_invalid_json(self) -> None:
         params = {"size": 2, "mode": "merge"}
@@ -81,6 +85,60 @@ class ServiceTests(unittest.IsolatedAsyncioTestCase):
         await self.call("import_upload_cancel", {"id": upload_id})
         with self.assertRaises(ConflictError):
             await self.call("import_upload_status", {"id": upload_id})
+
+    async def test_resumable_upload_and_background_preview(self) -> None:
+        payload = json.dumps(await self.call("export")).encode()
+        params = {"size": len(payload), "mode": "replace", "request_id": "a" * 32}
+        upload_id = await self.call("import_upload_begin", params)
+        self.assertEqual(await self.call("import_upload_begin", params), upload_id)
+        first = payload[:20]
+        second = payload[20:]
+        request = {
+            "id": upload_id,
+            "offset": 0,
+            "chunk": base64.b64encode(first).decode(),
+        }
+        self.assertEqual(await self.call("import_upload_chunk", request), len(first))
+        # The response was lost after the chunk reached the server.
+        self.assertEqual(await self.call("import_upload_chunk", request), len(first))
+        self.assertEqual(
+            await self.call("import_upload_position", {"id": upload_id}), len(first)
+        )
+        with self.assertRaises(ImportValidationError):
+            await self.call(
+                "import_upload_chunk",
+                {**request, "chunk": base64.b64encode(b"x" * len(first)).decode()},
+            )
+        await self.call(
+            "import_upload_chunk",
+            {
+                "id": upload_id,
+                "offset": len(first),
+                "chunk": base64.b64encode(second).decode(),
+            },
+        )
+        with self.assertRaisesRegex(ImportValidationError, "checksum"):
+            await self.call("import_upload_prepare", {"id": upload_id, "checksum": 0})
+        await self.call(
+            "import_upload_prepare", {"id": upload_id, "checksum": zlib.crc32(payload)}
+        )
+        # Background work completes without keeping the starting request open.
+        job = self.service.import_upload.preview_job
+        assert job is not None
+        await asyncio.shield(job)
+        await self.call(
+            "import_upload_prepare", {"id": upload_id, "checksum": zlib.crc32(payload)}
+        )
+        self.assertIs(self.service.import_upload.preview_job, job)
+        result = await self.call("import_upload_result", {"id": upload_id})
+        self.assertTrue(result["done"])
+        self.assertEqual(result["plan"]["conflicts"], [])
+        with self.assertRaises(AuthorizationError):
+            await self.call("import_upload_result", {"id": upload_id}, self.editor)
+        self.assertEqual(
+            await self.call("import_upload_result", {"id": upload_id}), result
+        )
+        await self.call("import_upload_cancel", {"id": upload_id})
 
     async def test_staged_apply_reports_real_processing_and_commit(self) -> None:
         await self.call("create", {"table": "plants", "data": {"name": "Basil"}})

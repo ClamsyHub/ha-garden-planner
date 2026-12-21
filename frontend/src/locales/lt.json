@@ -251,7 +251,9 @@
     "newCategory": "Pridėti kategoriją",
     "categoryManagementHint": "Kategorijos bendros. Pervadinimas išsaugo augalų priskyrimą.",
     "categoryUsedHint": "Pirmiausia priskirkite šiuos augalus, įskaitant archyvuotus, kitai kategorijai.",
-    "category_in_use": "Kategoriją „{name}“ naudoja: {plants}. Pirmiausia priskirkite juos kitai kategorijai."
+    "category_in_use": "Kategoriją „{name}“ naudoja: {plants}. Pirmiausia priskirkite juos kitai kategorijai.",
+    "imageHint": "JPEG, PNG arba WebP iki 10 MiB. Originalas saugomas vietoje. Miniatiūros kuriamos automatiškai.",
+    "imageInvalid": "Nepavyko apdoroti vaizdo. Pasirinkite tinkamą JPEG, PNG arba WebP iki 10 MiB (maks. 40 megapikselių)."
   },
   "host": {
     "postponeTask": "Atidėti",
@@ -349,10 +351,10 @@
     "backOverview": "Grįžti į apžvalgą",
     "uploadImage": "Įkelti vaizdą",
     "imagePreview": "Vaizdo peržiūra",
-    "imageHint": "JPEG, PNG arba WebP iki 12 MiB. Išsaugota vietoje kaip maža PNG peržiūra; originalus failas ir metaduomenys neišsaugomi.",
+    "imageHint": "JPEG, PNG arba WebP iki 10 MiB. Originalas saugomas vietoje. Miniatiūros kuriamos automatiškai.",
     "imageProcessing": "Ruošiamas vaizdas…",
     "removeImage": "Pašalinti vaizdą",
-    "imageInvalid": "Vaizdo apdoroti nepavyko. Pasirinkite tinkamą JPEG, PNG arba WebP vaizdą iki 12 MiB.",
+    "imageInvalid": "Nepavyko apdoroti vaizdo. Pasirinkite tinkamą JPEG, PNG arba WebP iki 10 MiB (maks. 40 megapikselių).",
     "plantNeighbors": "Augalų kaimynai",
     "neighborMatrix": "Kaimyno matrica",
     "matrixFilter": "Filtruokite augalus eilutėse ir stulpeliuose",
@@ -977,6 +979,22 @@
     "Use card type: {0}": "Naudojimo kortelės tipas: {0}",
     "Allowed values for {0}: {1}": "Priimtos {0} vertės: {1}",
     "{0} must be a local dashboard path.": "{0} turi būti vietinis prietaisų plokštelės kelias.",
-    "Use Garden Planner in a full-width dashboard view.": "Naudokite Garden Planner visą platumą skydiklio vaizdu."
+    "Use Garden Planner in a full-width dashboard view.": "Naudokite Garden Planner visą platumą skydiklio vaizdu.",
+    "Resume upload": "Tęsti įkėlimą",
+    "Connection interrupted. Automatic retry {0} of 5 …": "Ryšys nutrūko. Automatinis bandymas {0} iš 5 …",
+    "Connection interrupted. Resume the upload when the connection is available.": "Ryšys nutrūko. Tęskite įkėlimą, kai ryšys bus atkurtas.",
+    "Import file checksum does not match.": "Failo kontrolinė suma nesutampa.",
+    "Export image archive": "Eksportuoti vaizdų archyvą",
+    "Image archives (.gp.zip) up to 4 GiB, JSON up to 256 MiB, CSV ZIP up to 20 MiB.": "Vaizdų archyvai (.gp.zip) iki 4 GiB, JSON iki 256 MiB, CSV ZIP iki 20 MiB.",
+    "Complete backup (ZIP)": "Visa atsarginė kopija (ZIP)",
+    "Recommended for backup and migration. Includes all garden data and original images in a single file (.gp.zip).": "Rekomenduojama atsarginėms kopijoms ir perkėlimui. Visi sodo duomenys ir originalūs vaizdai viename faile (.gp.zip).",
+    "For data exchange and manual editing. Also includes images as encoded text; files can become very large.": "Duomenų mainams ir rankiniam redagavimui. Vaizdai koduojami kaip tekstas; failai gali būti labai dideli.",
+    "For spreadsheets such as Excel and custom analysis. Contains garden data in CSV tables, including existing image data.": "Excel ir savoms analizėms. Sodo duomenys ir vaizdai CSV lentelėse.",
+    "Creates a local SQLite backup on the Home Assistant system, including all original images. Restore it from the list below. Use a Home Assistant backup for the entire HA configuration.": "Sukuria vietinę SQLite kopiją Home Assistant su visais originaliais vaizdais. Atkurkite iš sąrašo žemiau. Visai HA konfigūracijai naudokite Home Assistant atsarginę kopiją.",
+    "Include image data in JSON and CSV exports": "Įtraukti vaizdus į JSON ir CSV eksportą",
+    "For data exchange and manual editing. Images are optional; photo-only entries without text are omitted when exporting without images.": "Duomenų mainams ir redagavimui. Vaizdai neprivalomi; įrašai vien su nuotraukomis praleidžiami be vaizdų.",
+    "For spreadsheets such as Excel and custom analysis. Images are optional; photo-only entries without text are omitted when exporting without images.": "Excel ir analizėms. Vaizdai neprivalomi; įrašai vien su nuotraukomis praleidžiami be vaizdų.",
+    "This file contains no images. Replacing the garden removes existing images and omitted photo entries.": "Faile nėra vaizdų. Pakeitimas pašalina esamus vaizdus ir praleistus nuotraukų įrašus.",
+    "This file contains no images. Merging preserves existing images.": "Faile nėra vaizdų. Sujungimas išsaugo esamus vaizdus."
   }
 }

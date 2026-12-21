@@ -28,6 +28,7 @@ class PublishingTests(unittest.TestCase):
                 command = run.call_args_list[-1].args[0]
                 self.assertIn(flag, command)
                 self.assertIn("--verify-tag", command)
+                self.assertIn("--generate-notes", command)
                 self.assertNotIn(
                     "--latest" if channel == "prerelease" else "--prerelease", command
                 )

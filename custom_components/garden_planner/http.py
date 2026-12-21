@@ -10,6 +10,7 @@ from homeassistant.helpers.dispatcher import async_dispatcher_send
 from homeassistant.helpers.http import HomeAssistantView
 
 from .const import DOMAIN
+from .import_upload import UPLOAD_OPERATIONS
 from .models import (
     MAX_IMPORT_BYTES,
     CategoryInUseError,
@@ -22,13 +23,17 @@ from .websocket_api import SIGNAL_CHANGED
 
 ALLOWED = {
     "export",
+    "export_archive",
     "preview_import",
     "import",
     "list",
     "history",
     "ai_commit",
     "snapshot",
-}
+    "get",
+    "original_image",
+    "stage_image",
+} | UPLOAD_OPERATIONS.keys()
 MAX_BODY = MAX_IMPORT_BYTES * 2 + 1024 * 1024
 
 
@@ -42,7 +47,7 @@ class ExchangeView(HomeAssistantView):
     def __init__(self, hass: HomeAssistant) -> None:
         self.hass = hass
 
-    async def post(self, request: web.Request) -> web.Response:
+    async def post(self, request: web.Request) -> web.StreamResponse:
         user: User | None = request.get(KEY_HASS_USER)
         if user is None or not user.is_active:
             return self.json({"code": "unauthorized"}, status_code=403)
@@ -90,7 +95,30 @@ class ExchangeView(HomeAssistantView):
                     status_code=400,
                 )
             return self.json({"code": err.code}, status_code=400)
-        if value["operation"] in WRITE_OPERATIONS:
+        if value["operation"] == "export_archive":
+            try:
+                response = web.StreamResponse(
+                    headers={
+                        "Content-Type": "application/zip",
+                        "Cache-Control": "no-store",
+                        "Content-Disposition": (
+                            'attachment; filename="garden-planner.gp.zip"'
+                        ),
+                    }
+                )
+                await response.prepare(request)
+                while chunk := await self.hass.async_add_executor_job(
+                    result.read, 1024 * 1024
+                ):
+                    await response.write(chunk)
+                await response.write_eof()
+                return response
+            finally:
+                result.close()
+        if (
+            value["operation"] in WRITE_OPERATIONS
+            and value["operation"] != "stage_image"
+        ):
             async_dispatcher_send(self.hass, SIGNAL_CHANGED)
         # Encoding large exports belongs outside the event loop too.
         output = await self.hass.async_add_executor_job(json.dumps, result)

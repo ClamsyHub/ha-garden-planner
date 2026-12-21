@@ -110,6 +110,7 @@ def plant_categories() -> list[str]:
 
 
 MIGRATIONS = {
+    7: [],
     6: plant_categories(),
     1: initial_schema(),
     2: performance_indexes(),

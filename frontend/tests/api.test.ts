@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { PlannerApi } from "../src/api";
+import { importChecksum, retryImport } from "../src/import-transfer";
 import type { Hass } from "../src/types";
 
 describe("queued reminder commands", () => {
@@ -253,9 +254,9 @@ it("deduplicates full-photo reads by revision and invalidates after session clos
     revision: 1,
     data: {},
   } as import("../src/types").Entity;
-  const get = vi
-    .mocked(hass.connection.sendMessagePromise!)
-    .mockResolvedValue(record);
+  const get = fetch.mockImplementation(
+    async () => new Response(JSON.stringify(record)),
+  );
   const api = new PlannerApi(hass);
   await Promise.all([
     api.record("plants", record),
@@ -310,4 +311,56 @@ it("deduplicates bounded preview reads separately from full records", async () =
   expect(send).toHaveBeenCalledTimes(calls + 1);
   api.close();
   expect(() => api.thumbnail("plants", record)).toThrow();
+});
+
+describe("resumable import transport", () => {
+  it("calculates an incremental CRC-32 matching the standard test vector", () => {
+    const bytes = new TextEncoder().encode("123456789");
+    expect(importChecksum(bytes)).toBe(0xcbf43926);
+    expect(
+      importChecksum(bytes.slice(4), importChecksum(bytes.slice(0, 4))),
+    ).toBe(0xcbf43926);
+  });
+  it("uses HTTP even during WebSocket reconnect and repeats a transient gateway failure", async () => {
+    vi.useFakeTimers();
+    try {
+      const fetch = vi
+        .fn()
+        .mockResolvedValueOnce(new Response("gateway timeout", { status: 504 }))
+        .mockResolvedValueOnce(new Response("12"));
+      const hass = host(fetch);
+      hass.connected = false;
+      const notice = vi.fn();
+      const result = retryImport<number>(
+        new PlannerApi(hass),
+        "import_upload_chunk",
+        { id: "test", offset: 0, chunk: "YQ==" },
+        new AbortController().signal,
+        notice,
+      );
+      await vi.advanceTimersByTimeAsync(1000);
+      await expect(result).resolves.toBe(12);
+      expect(fetch).toHaveBeenCalledTimes(2);
+      expect(notice.mock.calls).toEqual([[1], [0]]);
+      expect(hass.callWS).not.toHaveBeenCalled();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+  it("never retries denied authentication", async () => {
+    const fetch = vi
+      .fn()
+      .mockResolvedValue(new Response("denied", { status: 401 }));
+    const api = new PlannerApi(host(fetch));
+    await expect(
+      retryImport(
+        api,
+        "import_upload_chunk",
+        {},
+        new AbortController().signal,
+        vi.fn(),
+      ),
+    ).rejects.toMatchObject({ code: "auth_required" });
+    expect(fetch).toHaveBeenCalledTimes(1);
+  });
 });

@@ -3,6 +3,7 @@
 import csv
 import json
 from io import StringIO
+from threading import Lock
 from typing import Any
 
 from .models import (
@@ -16,6 +17,7 @@ from .models import (
 )
 from .storage.database import encode
 
+_CSV_LIMIT_LOCK = Lock()
 META = ("id", "revision", "created_at", "updated_at")
 
 
@@ -57,9 +59,18 @@ def import_csv(files: Any) -> dict[str, Any]:
         )
     if sum(len(v.encode()) for v in files.values()) > MAX_IMPORT_BYTES:
         raise ValidationError("CSV import exceeds 20 MiB.")
+    with _CSV_LIMIT_LOCK:
+        previous_limit = csv.field_size_limit(MAX_IMPORT_BYTES)
+        try:
+            return _parse_csv(files)
+        finally:
+            csv.field_size_limit(previous_limit)
+
+
+def _parse_csv(files: dict[str, str]) -> dict[str, Any]:
     try:
         metadata = json.loads(files["metadata.json"])
-        if not isinstance(metadata, dict) or set(metadata) != {
+        if not isinstance(metadata, dict) or set(metadata) - {"images_included"} != {
             "format_version",
             "schema_version",
             "exported_at",

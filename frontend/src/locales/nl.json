@@ -251,7 +251,9 @@
     "newCategory": "Categorie toevoegen",
     "categoryManagementHint": "Categorieën zijn gedeeld. Hernoemen behoudt de indeling van planten.",
     "categoryUsedHint": "Wijs deze planten, ook gearchiveerde, eerst aan een andere categorie toe.",
-    "category_in_use": "Categorie “{name}” wordt gebruikt door: {plants}. Wijs deze planten eerst aan een andere categorie toe."
+    "category_in_use": "Categorie “{name}” wordt gebruikt door: {plants}. Wijs deze planten eerst aan een andere categorie toe.",
+    "imageHint": "JPEG, PNG of WebP tot 10 MiB. Het origineel wordt lokaal opgeslagen. Miniaturen worden automatisch gemaakt.",
+    "imageInvalid": "De afbeelding kon niet worden verwerkt. Kies een geldig JPEG-, PNG- of WebP-bestand tot 10 MiB (max. 40 megapixel)."
   },
   "host": {
     "postponeTask": "Uitstellen",
@@ -349,10 +351,10 @@
     "backOverview": "Terug naar overzicht",
     "uploadImage": "Afbeelding uploaden",
     "imagePreview": "Afbeeldingsvoorbeeld",
-    "imageHint": "JPEG, PNG of WebP tot 12 MiB. Lokaal opgeslagen als een kleine PNG-preview; het originele bestand en de metadata blijven niet behouden.",
+    "imageHint": "JPEG, PNG of WebP tot 10 MiB. Het origineel wordt lokaal opgeslagen. Miniaturen worden automatisch gemaakt.",
     "imageProcessing": "Afbeelding voorbereiden…",
     "removeImage": "Afbeelding verwijderen",
-    "imageInvalid": "De afbeelding kan niet worden verwerkt. Kies een geldige JPEG-, PNG- of WebP-afbeelding tot 12 MiB.",
+    "imageInvalid": "De afbeelding kon niet worden verwerkt. Kies een geldig JPEG-, PNG- of WebP-bestand tot 10 MiB (max. 40 megapixel).",
     "plantNeighbors": "Buren planten",
     "neighborMatrix": "Buurmatrix",
     "matrixFilter": "Filter planten in rijen en kolommen",
@@ -977,6 +979,22 @@
     "Use card type: {0}": "Gebruikkaart type: {0}",
     "Allowed values for {0}: {1}": "Toegepaste waarden voor {0}: {1}",
     "{0} must be a local dashboard path.": "{0} moet een plaatselijke dashboardpad zijn.",
-    "Use Garden Planner in a full-width dashboard view.": "Gebruik Garden Planner in een volledige dashboard-uitzicht."
+    "Use Garden Planner in a full-width dashboard view.": "Gebruik Garden Planner in een volledige dashboard-uitzicht.",
+    "Resume upload": "Upload hervatten",
+    "Connection interrupted. Automatic retry {0} of 5 …": "Verbinding verbroken. Automatische poging {0} van 5 …",
+    "Connection interrupted. Resume the upload when the connection is available.": "Verbinding verbroken. Hervat de upload zodra de verbinding beschikbaar is.",
+    "Import file checksum does not match.": "De controlesom van het bestand komt niet overeen.",
+    "Export image archive": "Beeldarchief exporteren",
+    "Image archives (.gp.zip) up to 4 GiB, JSON up to 256 MiB, CSV ZIP up to 20 MiB.": "Beeldarchieven (.gp.zip) tot 4 GiB, JSON tot 256 MiB, CSV ZIP tot 20 MiB.",
+    "Complete backup (ZIP)": "Volledige back-up (ZIP)",
+    "Recommended for backup and migration. Includes all garden data and original images in a single file (.gp.zip).": "Aanbevolen voor back-up en migratie. Alle tuingegevens en originele afbeeldingen in één bestand (.gp.zip).",
+    "For data exchange and manual editing. Also includes images as encoded text; files can become very large.": "Voor gegevensuitwisseling en handmatige bewerking. Afbeeldingen worden als tekst gecodeerd; bestanden kunnen erg groot worden.",
+    "For spreadsheets such as Excel and custom analysis. Contains garden data in CSV tables, including existing image data.": "Voor Excel en eigen analyses. Bevat tuingegevens en afbeeldingen in CSV-tabellen.",
+    "Creates a local SQLite backup on the Home Assistant system, including all original images. Restore it from the list below. Use a Home Assistant backup for the entire HA configuration.": "Maakt een lokale SQLite-back-up in Home Assistant inclusief alle originele afbeeldingen. Herstel via de lijst hieronder. Gebruik een Home Assistant-back-up voor de volledige HA-configuratie.",
+    "Include image data in JSON and CSV exports": "Afbeeldingen opnemen in JSON- en CSV-exports",
+    "For data exchange and manual editing. Images are optional; photo-only entries without text are omitted when exporting without images.": "Voor gegevensuitwisseling en bewerking. Afbeeldingen zijn optioneel; vermeldingen met alleen foto’s vervallen zonder afbeeldingen.",
+    "For spreadsheets such as Excel and custom analysis. Images are optional; photo-only entries without text are omitted when exporting without images.": "Voor Excel en eigen analyses. Afbeeldingen zijn optioneel; vermeldingen met alleen foto’s vervallen zonder afbeeldingen.",
+    "This file contains no images. Replacing the garden removes existing images and omitted photo entries.": "Dit bestand bevat geen afbeeldingen. Vervangen verwijdert bestaande afbeeldingen en weggelaten fotogegevens.",
+    "This file contains no images. Merging preserves existing images.": "Dit bestand bevat geen afbeeldingen. Samenvoegen behoudt bestaande afbeeldingen."
   }
 }
