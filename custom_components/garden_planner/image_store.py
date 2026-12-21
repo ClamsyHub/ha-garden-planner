@@ -75,18 +75,18 @@ def preserve_images(incoming: Any, current: Any) -> Any:
     if isinstance(incoming, list) and isinstance(current, list):
         # Historical windows can move or disappear; only reattach to identical
         # image-free entries, never by position alone.
-        result = []
+        items: list[Any] = []
         for value in incoming:
             if not isinstance(value, dict):
-                result.append(value)
+                items.append(value)
                 continue
             matches = [
                 old for old in current if without_images(old) == without_images(value)
             ]
-            result.append(
+            items.append(
                 preserve_images(value, matches[0]) if len(matches) == 1 else value
             )
-        return result
+        return items
     return incoming
 
 

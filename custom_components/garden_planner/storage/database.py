@@ -328,7 +328,7 @@ class Database:
             if table == "growing_windows"
             else "$.image_data"
         )
-        row = self.db.execute(
+        row: sqlite3.Row | None = self.db.execute(
             f"SELECT revision, json_extract(data, ?) AS image FROM {table} WHERE id=?",
             (field, record_id),
         ).fetchone()
