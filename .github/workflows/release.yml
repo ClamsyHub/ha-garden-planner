@@ -90,6 +90,7 @@ jobs:
           retention-days: 14
   publish:
     needs: package
+    if: always() && !cancelled() && needs.package.result == 'success'
     runs-on: ubuntu-latest
     environment: release
     permissions:
@@ -128,3 +129,12 @@ jobs:
           cd "$RUNNER_TEMP/verified-release"
           sha256sum --check SHA256SUMS
           cmp SHA256SUMS "$RUNNER_TEMP/release/SHA256SUMS"
+  publication-result:
+    needs: publish
+    if: always() && !cancelled()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require completed publication
+        env:
+          PUBLISH_RESULT: ${{ needs.publish.result }}
+        run: test "$PUBLISH_RESULT" = success
