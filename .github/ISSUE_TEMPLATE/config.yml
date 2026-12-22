@@ -1,3 +1,11 @@
-{
-  "blank_issues_enabled": false
-}
+blank_issues_enabled: false
+contact_links:
+  - name: "🤔 Questions and Help"
+    url: https://github.com/ClamsyHub/ha-garden-planner/discussions/new?category=q-a
+    about: "Ask questions about setup, configuration, AI providers or using Garden Planner."
+  - name: "🌱 Feature Request"
+    url: https://github.com/ClamsyHub/ha-garden-planner/discussions/new?category=ideas
+    about: "Suggest an improvement. Search existing ideas and upvote the ones you like."
+  - name: "🔒 Report a security vulnerability"
+    url: https://github.com/ClamsyHub/ha-garden-planner/security/advisories/new
+    about: "Privately report a security vulnerability in Garden Planner."
