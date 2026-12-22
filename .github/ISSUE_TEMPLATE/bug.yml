@@ -1,23 +1,108 @@
-name: Bug report / Fehler melden
-description: Report a reproducible Garden Planner problem.
+name: "🐛 Bug Report"
+description: "Report a reproducible problem in Garden Planner."
+title: "[Bug]: "
 labels: [bug]
 body:
   - type: markdown
     attributes:
-      value: "Never attach secrets, private databases or full Home Assistant configuration."
+      value: |
+        ## Before reporting a bug
+
+        Thanks for helping improve Garden Planner! Please check the following first:
+
+        - [Search existing issues](https://github.com/ClamsyHub/ha-garden-planner/issues?q=is%3Aissue) and [discussions](https://github.com/ClamsyHub/ha-garden-planner/discussions) for the same problem.
+        - Check the [latest release](https://github.com/ClamsyHub/ha-garden-planner/releases/latest) and [installation instructions](https://github.com/ClamsyHub/ha-garden-planner#installation).
+        - After installing an update, restart Home Assistant and reload Garden Planner in your browser or Companion app.
+        - For questions about configuration, AI setup or general use, open a [Q&A discussion](https://github.com/ClamsyHub/ha-garden-planner/discussions/new?category=q-a). For new features, use [Ideas](https://github.com/ClamsyHub/ha-garden-planner/discussions/new?category=ideas).
+
+        Please describe the observed behavior and provide reproducible steps. Screenshots are welcome, with private details removed.
   - type: input
-    id: versions
+    id: garden-planner-version
     attributes:
-      label: Garden Planner and Home Assistant versions
+      label: Garden Planner version
+      description: Check the installed version in HACS or Home Assistant Marketplace.
+      placeholder: "e.g. 1.0.6"
+    validations:
+      required: true
+  - type: input
+    id: home-assistant-version
+    attributes:
+      label: Home Assistant Core version
+      description: Find this under Settings → About in Home Assistant.
+      placeholder: "e.g. 2026.12.2"
+    validations:
+      required: true
+  - type: dropdown
+    id: installation
+    attributes:
+      label: Home Assistant installation type
+      options:
+        - Home Assistant OS
+        - Home Assistant Container (Docker)
+        - Home Assistant Supervised
+        - Home Assistant Core
+        - Other / not sure
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the problem and attach an anonymized screenshot if helpful.
+      placeholder: Describe what you saw and in which Garden Planner section.
     validations:
       required: true
   - type: textarea
     id: reproduction
     attributes:
-      label: Steps, expected behavior and actual behavior
+      label: Steps to reproduce
+      description: List the steps needed to reproduce the problem, starting from a known state.
+      placeholder: |
+        1. Open Garden Planner and go to ...
+        2. Click ...
+        3. Enter ...
+        4. Observe ...
     validations:
       required: true
   - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What should have happened instead?
+    validations:
+      required: true
+  - type: input
+    id: client
+    attributes:
+      label: Browser or Companion app
+      description: Include the operating system and browser/app version if relevant.
+      placeholder: "e.g. Safari on macOS, Home Assistant Companion on iOS, Chrome on Android"
+  - type: input
+    id: ai-provider
+    attributes:
+      label: AI provider and model (if relevant)
+      description: For AI-related issues, include the Home Assistant AI Task integration and model.
+      placeholder: "e.g. Google Generative AI, Gemini Flash; OpenAI; Anthropic Claude"
+  - type: textarea
     id: logs
     attributes:
-      label: Redacted relevant logs
+      label: Relevant Home Assistant logs
+      description: |
+        Look under Settings → System → Logs. Copy only relevant entries for Garden Planner or the affected integration. Remove access tokens, API keys, email addresses, private URLs and location data before posting.
+      render: text
+  - type: textarea
+    id: additional-context
+    attributes:
+      label: Additional context
+      description: Include any other relevant details, such as a small anonymized example file for an import problem. Please never attach your full database or Home Assistant configuration.
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched existing issues and discussions for the same problem.
+          required: true
+        - label: I provided the installed versions and steps to reproduce the issue.
+          required: true
+        - label: I removed credentials and private information from my report and attachments.
+          required: true
