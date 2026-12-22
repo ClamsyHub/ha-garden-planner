@@ -6,6 +6,3 @@ contact_links:
   - name: "🌱 Feature Request"
     url: https://github.com/ClamsyHub/ha-garden-planner/discussions/new?category=ideas
     about: "Suggest an improvement. Search existing ideas and upvote the ones you like."
-  - name: "🔒 Report a security vulnerability"
-    url: https://github.com/ClamsyHub/ha-garden-planner/security/advisories/new
-    about: "Privately report a security vulnerability in Garden Planner."
