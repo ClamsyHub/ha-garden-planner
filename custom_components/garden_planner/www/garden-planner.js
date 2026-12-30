@@ -4704,6 +4704,7 @@ var $t = class extends De {
 	static {
 		this.properties = {
 			table: { attribute: !1 },
+			passive: { type: Boolean },
 			imageIndex: { attribute: !1 },
 			api: { attribute: !1 },
 			record: { attribute: !1 },
@@ -4734,6 +4735,9 @@ var $t = class extends De {
       object-fit: var(--gp-photo-fit, contain);
       cursor: zoom-in;
     }
+    :host([passive]) img {
+      cursor: inherit;
+    }
     div {
       padding: 16px;
       font: inherit;
@@ -4751,7 +4755,7 @@ var $t = class extends De {
   `;
 	}
 	constructor() {
-		super(), this.imageIndex = 0, this.image = "", this.failed = !1, this.loading = !1, this.visible = !1, this.generation = 0, this.language = "de", this.table = "cultivation_journal";
+		super(), this.imageIndex = 0, this.passive = !1, this.image = "", this.failed = !1, this.loading = !1, this.visible = !1, this.generation = 0, this.language = "de", this.table = "cultivation_journal";
 	}
 	connectedCallback() {
 		super.connectedCallback(), this.observer = new IntersectionObserver((e) => {
@@ -4790,7 +4794,7 @@ var $t = class extends De {
 		return r;
 	}
 	render() {
-		return this.image ? L`<img
+		return this.passive ? this.image ? L`<img src=${this.image} alt="" />` : L`` : this.image ? L`<img
           role="button"
           tabindex="0"
           src=${this.image}
@@ -4806,7 +4810,7 @@ var en = class extends De {
 	constructor(...e) {
 		super(...e), this.language = "de", this.loading = !1, this.failed = !1, this.generation = 0, this.image = "", this.description = "", this.positions = [], this.activate = (e) => {
 			let t = e.composedPath();
-			if (t.some((e) => e instanceof HTMLElement && e.localName === "garden-image-viewer")) return;
+			if (t.some((e) => e instanceof HTMLElement && (e.localName === "garden-image-viewer" || e.matches("garden-journal-photo[passive], img.task-photo")))) return;
 			let n = t.find((e) => e instanceof HTMLImageElement);
 			if (!n || !/^data:image\/(png|jpeg|webp);base64,/.test(n.src) || e instanceof KeyboardEvent && !["Enter", " "].includes(e.key)) return;
 			e.preventDefault(), e.stopPropagation();
@@ -7611,12 +7615,32 @@ var tn = o`
     margin: 10px 12px;
   }
   .overview-task {
+    --task-tile-height: 51px;
     display: grid;
     grid-template-columns: 49px minmax(0, 1fr);
     gap: 12px;
   }
+  .overview-task.with-task-photo {
+    grid-template-columns: 49px 49px minmax(0, 1fr);
+  }
   .overview-task .date-tile {
-    justify-self: start;
+    grid-area: 1 / 1;
+    align-self: start;
+    block-size: var(--task-tile-height);
+  }
+  .overview-task .task-photo {
+    grid-area: 1 / 2;
+    align-self: start;
+    height: var(--task-tile-height);
+    min-height: 0;
+    width: 100%;
+    aspect-ratio: auto;
+    border-radius: 9px;
+    object-fit: cover;
+    --gp-photo-fit: cover;
+  }
+  .overview-task.with-task-photo .item-content h3 {
+    grid-column: 3;
   }
   .overview-task .item-content,
   .overview-task .task-notes {
@@ -11742,8 +11766,8 @@ function di() {
 }
 var fi = class extends De {
 	constructor(...e) {
-		super(...e), this.embedded = !1, this.dashboardBackPath = "", this.monthlyHidden = null, this.monthlyFilter = "visible", this.monthlySaving = /* @__PURE__ */ new Set(), this.monthlyGeneration = 0, this.personalReminders = null, this.reminderConfirmed = null, this.reminderPending = /* @__PURE__ */ new Map(), this.reminderSaving = !1, this.reminderTasksDirty = !1, this.reminderTaskVersion = 0, this.navigationGeneration = 0, this.reminderQuery = "", this.preferencesGeneration = 0, this.capabilities = null, this.hostSettings = null, this.hostDraftRevision = 0, this.hostDraft = null, this.deliveries = [], this.page = "overview", this.tables = bt(), this.loaded = !1, this.busy = !1, this.error = "", this.toast = "", this.languagePreference = di(), this.query = "", this.category = "", this.method = "", this.sort = "name", this.showArchived = !1, this.calendarMode = "month", this.anchor = "", this.calendarCategories = [], this.calendarActivities = [], this.selected = null, this.editor = null, this.sensorOpen = !1, this.sensorIndex = -1, this.sensorAbove = !1, this.sensorMaxHeight = 240, this.completing = null, this.neighborPlant = "", this.neighborQuery = "", this.neighborEditor = null, this.postponedTask = null, this.postponeDate = "", this.weatherLoading = !1, this.stockPlant = "", this.cultureView = "list", this.gardenCulture = "", this.harvestBy = "plant", this.harvestYear = "", this.harvestPlant = "", this.harvestVariety = "", this.harvestLocation = "", this.imageLoading = !1, this.editorAiLoading = !1, this.imageGeneration = 0, this.matrixQuery = "", this.cultureScope = "current", this.historySuccessOnly = !1, this.layoutNodes = /* @__PURE__ */ new Set(), this.seedSaving = !1, this.seedFailed = !1, this.seedFlight = /* @__PURE__ */ new Map(), this.seedDraft = /* @__PURE__ */ new Map(), this.seedRevisions = /* @__PURE__ */ new Map(), this.seedQuery = "", this.seedFilter = "", this.deleting = null, this.reviewed = null, this.applyingImport = null, this.pendingImport = null, this.importProgress = null, this.importError = "", this.pendingArchive = !1, this.importMode = "merge", this.exportImages = !1, this.replaceConfirmed = !1, this.backups = [], this.historyYear = "", this.historyPlant = "", this.boundUser = "", this.connectionGeneration = 0, this.loadGeneration = 0, this.reconnect = () => {
-			this.refresh();
+		super(...e), this.embedded = !1, this.dashboardBackPath = "", this.monthlyHidden = null, this.monthlyFilter = "visible", this.monthlySaving = /* @__PURE__ */ new Set(), this.monthlyGeneration = 0, this.personalReminders = null, this.reminderConfirmed = null, this.reminderPending = /* @__PURE__ */ new Map(), this.reminderSaving = !1, this.reminderTasksDirty = !1, this.reminderTaskVersion = 0, this.navigationGeneration = 0, this.reminderQuery = "", this.preferencesGeneration = 0, this.capabilities = null, this.hostSettings = null, this.hostDraftRevision = 0, this.hostDraft = null, this.deliveries = [], this.page = "overview", this.tables = bt(), this.loaded = !1, this.busy = !1, this.error = "", this.toast = "", this.languagePreference = di(), this.query = "", this.category = "", this.method = "", this.sort = "name", this.showArchived = !1, this.calendarMode = "month", this.anchor = "", this.calendarCategories = [], this.calendarActivities = [], this.selected = null, this.editor = null, this.sensorOpen = !1, this.sensorIndex = -1, this.sensorAbove = !1, this.sensorMaxHeight = 240, this.completing = null, this.neighborPlant = "", this.neighborQuery = "", this.neighborEditor = null, this.postponedTask = null, this.postponeDate = "", this.weatherLoading = !1, this.stockPlant = "", this.cultureView = "list", this.gardenCulture = "", this.harvestBy = "plant", this.harvestYear = "", this.harvestPlant = "", this.harvestVariety = "", this.harvestLocation = "", this.imageLoading = !1, this.editorAiLoading = !1, this.imageGeneration = 0, this.matrixQuery = "", this.cultureScope = "current", this.historySuccessOnly = !1, this.layoutNodes = /* @__PURE__ */ new Set(), this.seedSaving = !1, this.seedFailed = !1, this.seedFlight = /* @__PURE__ */ new Map(), this.seedDraft = /* @__PURE__ */ new Map(), this.seedRevisions = /* @__PURE__ */ new Map(), this.seedQuery = "", this.seedFilter = "", this.deleting = null, this.reviewed = null, this.applyingImport = null, this.pendingImport = null, this.importProgress = null, this.importError = "", this.pendingArchive = !1, this.importMode = "merge", this.exportImages = !1, this.replaceConfirmed = !1, this.backups = [], this.historyYear = "", this.historyPlant = "", this.boundUser = "", this.connectionGeneration = 0, this.loadGeneration = 0, this.retryCount = 0, this.subscribing = !1, this.reconnect = () => {
+			this.retryCount = 0, this.refresh();
 		}, this.dialogTriggers = /* @__PURE__ */ new Map(), this.rememberTrigger = (e) => {
 			let t = e.composedPath().find((e) => e instanceof HTMLElement && e.matches("button, input, select, a[href]"));
 			t && (this.lastTrigger = t);
@@ -11875,6 +11899,9 @@ var fi = class extends De {
 			historyPlant: { state: !0 }
 		};
 	}
+	get pageStorageKey() {
+		return `garden-planner-page:${this.boundUser}:${location.pathname}`;
+	}
 	get language() {
 		return nt(this.languagePreference || this.hass?.locale?.language || this.hass?.language || "de");
 	}
@@ -11920,10 +11947,10 @@ var fi = class extends De {
 		}, 9e5), document.addEventListener("pointerdown", this.dismissCalendarFilters, !0), document.addEventListener("keydown", this.closeCalendarFilters, !0), document.addEventListener("visibilitychange", this.flushHiddenReminders), window.addEventListener("beforeunload", this.confirmPendingReminders), this.addEventListener("click", this.rememberTrigger, !0), this.renderRoot.addEventListener("close", this.restoreDialogFocus, !0), this.renderRoot.addEventListener("scroll", this.positionSensorOptions, !0), window.addEventListener("resize", this.positionSensorOptions), window.visualViewport?.addEventListener("resize", this.positionSensorOptions), window.visualViewport?.addEventListener("scroll", this.positionSensorOptions), this.hass && this.bind();
 	}
 	disconnectedCallback() {
-		this.weatherTimer && clearInterval(this.weatherTimer), this.flushReminderChanges(), this.saveSeedInventory(), this.layoutObserver?.disconnect(), this.layoutObserver = void 0, this.layoutNodes.clear(), super.disconnectedCallback(), document.removeEventListener("pointerdown", this.dismissCalendarFilters, !0), document.removeEventListener("keydown", this.closeCalendarFilters, !0), document.removeEventListener("visibilitychange", this.flushHiddenReminders), window.removeEventListener("beforeunload", this.confirmPendingReminders), this.removeEventListener("click", this.rememberTrigger, !0), this.renderRoot.removeEventListener("scroll", this.positionSensorOptions, !0), window.removeEventListener("resize", this.positionSensorOptions), window.visualViewport?.removeEventListener("resize", this.positionSensorOptions), window.visualViewport?.removeEventListener("scroll", this.positionSensorOptions), this.renderRoot.removeEventListener("close", this.restoreDialogFocus, !0), this.api?.close(), this.connectionGeneration++, this.loadGeneration++, this.boundConnection?.removeEventListener?.("ready", this.reconnect), this.unsubscribe?.().catch(() => void 0), this.unsubscribe = void 0, this.boundConnection = void 0, this.toastTimer && clearTimeout(this.toastTimer);
+		this.weatherTimer && clearInterval(this.weatherTimer), this.flushReminderChanges(), this.saveSeedInventory(), this.layoutObserver?.disconnect(), this.layoutObserver = void 0, this.layoutNodes.clear(), super.disconnectedCallback(), document.removeEventListener("pointerdown", this.dismissCalendarFilters, !0), document.removeEventListener("keydown", this.closeCalendarFilters, !0), document.removeEventListener("visibilitychange", this.flushHiddenReminders), window.removeEventListener("beforeunload", this.confirmPendingReminders), this.removeEventListener("click", this.rememberTrigger, !0), this.renderRoot.removeEventListener("scroll", this.positionSensorOptions, !0), window.removeEventListener("resize", this.positionSensorOptions), window.visualViewport?.removeEventListener("resize", this.positionSensorOptions), window.visualViewport?.removeEventListener("scroll", this.positionSensorOptions), this.renderRoot.removeEventListener("close", this.restoreDialogFocus, !0), this.api?.close(), clearTimeout(this.retryTimer), this.connectionGeneration++, this.loadGeneration++, this.boundConnection?.removeEventListener?.("ready", this.reconnect), this.unsubscribe?.().catch(() => void 0), this.unsubscribe = void 0, this.boundConnection = void 0, this.toastTimer && clearTimeout(this.toastTimer);
 	}
 	willUpdate(e) {
-		e.has("initialPage") && this.embedded && this.initialPage && this.initialPage !== this.page && this.navigate(this.initialPage), e.has("hass") && this.isConnected && (this.hass?.connection !== this.boundConnection || this.hass?.user?.id !== this.boundUser) ? this.bind() : e.has("hass") && this.hass && this.api?.updateHass(this.hass);
+		e.has("initialPage") && this.embedded && this.initialPage && this.initialPage !== this.page && this.navigate(this.initialPage), e.has("hass") && this.isConnected && (this.hass?.connection !== this.boundConnection || this.hass?.user?.id !== this.boundUser) ? this.bind() : e.has("hass") && this.hass && (this.api?.updateHass(this.hass), e.get("hass")?.connected === !1 && this.hass.connected === !0 && this.isConnected && this.reconnect());
 	}
 	updated() {
 		this.observeOverviewLayout(), this.setAttribute("lang", this.language), this.hass?.themes && this.toggleAttribute("dark", this.hass.themes.darkMode), this.syncDialog("detail-dialog", this.selected !== null), this.syncDialog("editor-dialog", this.editor !== null), this.syncDialog("delete-dialog", this.deleting !== null), this.syncDialog("complete-task-dialog", this.completing !== null), this.syncDialog("postpone-dialog", this.postponedTask !== null), this.syncDialog("neighbors-dialog", this.neighborEditor !== null), this.syncDialog("review-dialog", this.reviewed !== null);
@@ -11937,27 +11964,38 @@ var fi = class extends De {
 		!t && n?.open && n.close();
 	}
 	async bind() {
-		this.flushReminderChanges(), this.saveSeedInventory();
-		let e = ++this.connectionGeneration;
-		if (this.loadGeneration++, this.boundConnection?.removeEventListener?.("ready", this.reconnect), this.unsubscribe?.().catch(() => void 0), this.unsubscribe = void 0, this.api?.close(), this.boundConnection = this.hass?.connection, this.boundUser = this.hass?.user?.id ?? "", this.api = this.hass?.user ? new an(this.hass) : void 0, this.renderRoot.querySelector("garden-image-viewer")?.close(), this.tables = bt(), this.monthlyHidden = null, this.monthlyFilter = "visible", this.monthlySaving = /* @__PURE__ */ new Set(), this.monthlyGeneration++, this.personalReminders = null, this.reminderConfirmed = null, this.reminderPending = /* @__PURE__ */ new Map(), this.reminderFlush = void 0, this.reminderSaving = !1, this.reminderTasksDirty = !1, this.reminderTaskVersion = 0, this.navigationGeneration++, this.preferencesGeneration++, this.capabilities = null, this.hostSettings = null, this.hostDraft = null, this.deliveries = [], this.loaded = !1, this.selected = null, this.editor = null, this.deleting = null, this.completing = null, this.neighborEditor = null, this.neighborPlant = "", this.neighborQuery = "", this.resetSeeds(), this.weather = void 0, this.weatherLoading = !1, this.postponedTask = null, this.stockPlant = "", this.gardenCulture = "", this.cultureView = "list", this.harvestYear = this.harvestPlant = this.harvestVariety = this.harvestLocation = "", this.seedQuery = "", this.seedFilter = "", this.cultureScope = "current", this.historySuccessOnly = !1, this.reviewed = null, this.importController?.abort(), this.importController = void 0, this.pendingImport = this.importProgress = null, this.uploadRequest = this.uploadId = void 0, this.applyingImport = null, this.importError = "", this.backups = [], this.exportImages = !1, this.lastTrigger = void 0, this.dialogTriggers.clear(), this.error = "", this.toast = "", this.busy = !1, this.toastTimer && clearTimeout(this.toastTimer), this.api && this.boundConnection) {
-			this.anchor ||= this.today, this.boundConnection.addEventListener?.("ready", this.reconnect);
-			try {
-				let t = await this.api.subscribe(() => {
-					this.refresh();
-				});
-				if (e !== this.connectionGeneration || !this.isConnected) {
-					await t();
-					return;
-				}
-				this.unsubscribe = t;
-			} catch {
-				e === this.connectionGeneration && (this.error = this.tr("disconnected"));
+		let e = this.boundUser, t = this.hass?.user?.id ?? "", n = !!t && t === e;
+		if (this.flushReminderChanges(), this.saveSeedInventory(), this.connectionGeneration++, clearTimeout(this.retryTimer), this.retryCount = 0, this.subscribing = !1, this.loadGeneration++, this.boundConnection?.removeEventListener?.("ready", this.reconnect), this.unsubscribe?.().catch(() => void 0), this.unsubscribe = void 0, this.api?.close(), this.boundConnection = this.hass?.connection, this.boundUser = t, this.api = this.hass?.user ? new an(this.hass) : void 0, n) this.busy = !1;
+		else if (this.renderRoot.querySelector("garden-image-viewer")?.close(), this.tables = bt(), this.monthlyHidden = null, this.monthlyFilter = "visible", this.monthlySaving = /* @__PURE__ */ new Set(), this.monthlyGeneration++, this.personalReminders = null, this.reminderConfirmed = null, this.reminderPending = /* @__PURE__ */ new Map(), this.reminderFlush = void 0, this.reminderSaving = !1, this.reminderTasksDirty = !1, this.reminderTaskVersion = 0, this.navigationGeneration++, this.preferencesGeneration++, this.capabilities = null, this.hostSettings = null, this.hostDraft = null, this.deliveries = [], this.loaded = !1, this.selected = null, this.editor = null, this.deleting = null, this.completing = null, this.neighborEditor = null, this.neighborPlant = "", this.neighborQuery = "", this.resetSeeds(), this.weather = void 0, this.weatherLoading = !1, this.postponedTask = null, this.stockPlant = "", this.gardenCulture = "", this.cultureView = "list", this.harvestYear = this.harvestPlant = this.harvestVariety = this.harvestLocation = "", this.seedQuery = "", this.seedFilter = "", this.cultureScope = "current", this.historySuccessOnly = !1, this.reviewed = null, this.importController?.abort(), this.importController = void 0, this.pendingImport = this.importProgress = null, this.uploadRequest = this.uploadId = void 0, this.applyingImport = null, this.importError = "", this.backups = [], this.exportImages = !1, this.lastTrigger = void 0, this.dialogTriggers.clear(), this.error = "", this.toast = "", this.busy = !1, this.toastTimer && clearTimeout(this.toastTimer), !this.embedded && (this.page = "overview", t)) try {
+			let e = sessionStorage.getItem(this.pageStorageKey);
+			this.page = ci.find((t) => t === e) ?? "overview";
+		} catch {}
+		this.api && this.boundConnection && (this.anchor ||= this.today, this.boundConnection.addEventListener?.("ready", this.reconnect), await this.refresh());
+	}
+	async subscribeToChanges() {
+		if (!this.api || this.unsubscribe || this.subscribing) return;
+		let e = this.connectionGeneration;
+		this.subscribing = !0;
+		try {
+			let t = await this.api.subscribe(() => {
+				this.refresh();
+			});
+			if (e !== this.connectionGeneration || !this.isConnected) {
+				await t();
+				return;
 			}
-			e === this.connectionGeneration && await this.refresh();
+			this.unsubscribe = t;
+		} catch {
+			e === this.connectionGeneration && this.isConnected && this.scheduleRefresh();
+		} finally {
+			e === this.connectionGeneration && (this.subscribing = !1);
 		}
 	}
+	scheduleRefresh() {
+		this.retryCount >= 4 || this.hass?.connection.connected === !1 || (clearTimeout(this.retryTimer), this.retryTimer = setTimeout(() => void this.refresh(), 1e3 * 2 ** this.retryCount++));
+	}
 	refresh() {
-		return this.refreshPending = !0, this.refreshing ||= (async () => {
+		return clearTimeout(this.retryTimer), this.refreshPending = !0, this.refreshing ||= (async () => {
 			do
 				this.refreshPending = !1, await this.refreshOnce();
 			while (this.refreshPending && this.isConnected);
@@ -11971,9 +12009,12 @@ var fi = class extends De {
 		try {
 			let [t, n] = await Promise.all([this.api.load(), this.api.command("capabilities")]);
 			if (e !== this.loadGeneration || !this.isConnected) return;
-			this.tables = t, this.capabilities = n, n.can_edit || (this.neighborEditor = null, this.postponedTask && !this.postponedTask.data.personal_generated && (this.postponedTask = null), this.resetSeeds(), this.completing && !this.completing.data.personal_generated && (this.completing = null)), this.loaded = !0, this.capabilities?.weather && this.loadWeather(), this.error = "", this.page === "overview" && this.loadMonthlyVisibility(), this.page === "reminders" && await this.loadPersonalReminders();
+			this.tables = t, this.capabilities = n, n.can_edit || (this.neighborEditor = null, this.postponedTask && !this.postponedTask.data.personal_generated && (this.postponedTask = null), this.resetSeeds(), this.completing && !this.completing.data.personal_generated && (this.completing = null)), this.loaded = !0, this.unsubscribe && (this.retryCount = 0), this.subscribeToChanges(), this.page === "settings" && this.admin && this.hostSettings === null && (this.loadBackups(), this.loadHostSettings()), this.capabilities?.weather && this.loadWeather(), this.error = "", this.page === "overview" && this.loadMonthlyVisibility(), this.page === "reminders" && await this.loadPersonalReminders();
 		} catch (t) {
-			e === this.loadGeneration && (this.error = U(this.language, t), t && typeof t == "object" && "code" in t && t.code === "unauthorized" && (this.renderRoot.querySelector("garden-image-viewer")?.close(), this.api?.clearRecords(), this.tables = bt(), this.monthlyHidden = null, this.monthlyGeneration++, this.personalReminders = null, this.completing = null, this.neighborEditor = null, this.resetSeeds(), this.preferencesGeneration++, this.capabilities = null, this.selected = null, this.postponedTask = null, this.weather = void 0, this.editor = null, this.loaded = !0));
+			if (e === this.loadGeneration) {
+				if (((t && typeof t == "object" && "code" in t ? t.code : void 0) === "not_loaded" || this.hass?.connection.connected === !1) && (this.scheduleRefresh(), this.loaded || this.retryCount < 4 || this.hass?.connection.connected === !1)) return;
+				this.error = U(this.language, t), t && typeof t == "object" && "code" in t && t.code === "unauthorized" && (this.renderRoot.querySelector("garden-image-viewer")?.close(), this.api?.clearRecords(), this.tables = bt(), this.monthlyHidden = null, this.monthlyGeneration++, this.personalReminders = null, this.completing = null, this.neighborEditor = null, this.resetSeeds(), this.preferencesGeneration++, this.capabilities = null, this.selected = null, this.postponedTask = null, this.weather = void 0, this.editor = null, this.loaded = !0);
+			}
 		}
 	}
 	announce(e) {
@@ -12003,7 +12044,12 @@ var fi = class extends De {
 				if (!await this.flushReminderChanges() || n !== this.connectionGeneration || t !== this.navigationGeneration || !this.isConnected || this.reminderTasksDirty && !await this.refreshReminderTasks()) return;
 			while (this.reminderPending.size || this.reminderSaving || this.reminderTasksDirty);
 			else if (this.page === "reminders" && e === "reminders") return;
-			n === this.connectionGeneration && t === this.navigationGeneration && (this.page = e, e === "overview" && this.loadMonthlyVisibility(), e === "cultures" && (this.cultureScope = "current", this.cultureView = "list"), e === "history" && (this.historySuccessOnly = !1), this.error = "", e === "reminders" && (this.personalReminders = null, this.loadPersonalReminders()), e === "settings" && this.admin && (this.loadBackups(), this.loadHostSettings()));
+			if (n === this.connectionGeneration && t === this.navigationGeneration) {
+				if (this.page = e, !this.embedded && this.boundUser) try {
+					sessionStorage.setItem(this.pageStorageKey, e);
+				} catch {}
+				e === "overview" && this.loadMonthlyVisibility(), e === "cultures" && (this.cultureScope = "current", this.cultureView = "list"), e === "history" && (this.historySuccessOnly = !1), this.error = "", e === "reminders" && (this.personalReminders = null, this.loadPersonalReminders()), e === "settings" && this.admin && (this.loadBackups(), this.loadHostSettings());
+			}
 		}
 	}
 	async backToOverview() {
@@ -12930,7 +12976,7 @@ var fi = class extends De {
                     ${this.monthlySaving.size ? this.tr("saving") : z}
                   </p>
                 </div>` : z}
-          ${this.capabilities?.monthly_visibility && this.monthlyHidden === null ? L`<p role="status">${this.tr("loading")}</p>` : n.length ? n.map((e) => L`<div
+          ${this.capabilities?.monthly_visibility && this.monthlyHidden === null ? this.error ? z : L`<p role="status">${this.tr("loading")}</p>` : n.length ? n.map((e) => L`<div
                         class=${`item activity overview-window ${G(e, "activity")} ${t.has(e.id) ? "monthly-is-hidden" : ""}`}
                       >
                         <span class="plant-symbol">${$("plants")}</span>
@@ -13796,32 +13842,50 @@ var fi = class extends De {
 	}
 	renderTasks(e = !0) {
 		let t = this.tables.tasks.filter((t) => e || !t.data.completed).sort((e, t) => G(e, "date").localeCompare(G(t, "date")));
-		return L`${t.length ? (e ? t : t.slice(0, 6)).map((t) => L`<article
-                class=${`item task-card ${e ? "" : "overview-task"}`}
-                id=${`task-${t.id}`}
-                tabindex="-1"
-              >
-                <div class="date-tile">
-                  <strong>${G(t, "date").slice(8)}</strong
-                  ><small
-                    >${It(Number(G(t, "date").slice(0, 4)), Number(G(t, "date").slice(5, 7)), this.language, !0)}</small
-                  >
-                </div>
-                <div class="item-content">
-                  <h3>
-                    ${e ? G(t, "title") : this.overviewTaskTitle(t)}
-                  </h3>
-                  <small
-                    >${this.lab(G(t, "activity"))} ·
-                    ${Ft(t, this.language)}</small
-                  >${e && G(t, "notes") ? L`<p>${G(t, "notes")}</p>` : z}${t.data.completed ? L`<span class="badge">${this.tr("completed")}</span>` : z}
-                </div>
-                ${!e && G(t, "notes").trim() ? L`<details class="window-notes task-notes">
-                        <summary>${this.tr("notes")}</summary>
-                        <p>${G(t, "notes")}</p>
-                      </details>` : z}
-                ${e ? this.renderTaskActions(t) : L`<div class="task-actions">${this.renderTaskActions(t)}</div>`}
-              </article>`) : L`<p class="empty">${this.tr("noTasks")}</p>`}`;
+		return L`${t.length ? (e ? t : t.slice(0, 6)).map((t) => {
+			let n = this.tables.cultivations.find((e) => e.id === G(t, "cultivation_id")), r = G(t, "plant_id") || G(n, "plant_id"), i = e ? void 0 : this.tables.plants.find((e) => e.id === r), a = !e && G(t, "activity") === "prune" ? this.tables.growing_windows.find((e) => e.id === G(t, "source_window_id")) : void 0, o = a ? this.pruningGallery(a) : z, s = G(t, "notes").trim(), c = G(i, "image_data"), l = i?.image_present || Zt(c);
+			return L`<article
+              class=${`item task-card ${e ? "" : "overview-task"}${l ? " with-task-photo" : ""}`}
+              id=${`task-${t.id}`}
+              tabindex="-1"
+            >
+              <div class="date-tile">
+                <strong>${G(t, "date").slice(8)}</strong
+                ><small
+                  >${It(Number(G(t, "date").slice(0, 4)), Number(G(t, "date").slice(5, 7)), this.language, !0)}</small
+                >
+              </div>
+              ${i?.image_present ? L`<garden-journal-photo
+                      class="task-photo"
+                      passive
+                      .api=${this.api}
+                      .record=${i}
+                      .table=${"plants"}
+                      .language=${this.language}
+                    ></garden-journal-photo>` : l ? L`<img
+                        class="task-photo"
+                        src=${c}
+                        alt=""
+                        loading="lazy"
+                      />` : z}
+              <div class="item-content">
+                <h3>
+                  ${e ? G(t, "title") : this.overviewTaskTitle(t)}
+                </h3>
+                <small
+                  >${this.lab(G(t, "activity"))} ·
+                  ${Ft(t, this.language)}</small
+                >${e && G(t, "notes") ? L`<p>${G(t, "notes")}</p>` : z}${t.data.completed ? L`<span class="badge">${this.tr("completed")}</span>` : z}
+              </div>
+              ${!e && (s || o !== z) ? L`<details class="window-notes task-notes">
+                      <summary>
+                        ${this.tr(s ? "notes" : "pruningImages")}
+                      </summary>
+                      ${s ? L`<p>${s}</p>` : z} ${o}
+                    </details>` : z}
+              ${e ? this.renderTaskActions(t) : L`<div class="task-actions">${this.renderTaskActions(t)}</div>`}
+            </article>`;
+		}) : L`<p class="empty">${this.tr("noTasks")}</p>`}`;
 	}
 	renderTaskActions(e) {
 		return L`${!e.data.completed && (e.data.personal_generated || this.editable) ? L`<button aria-label=${`${this.tr("postponeTask")}: ${G(e, "title")}`} ?disabled=${this.busy} @click=${() => this.openPostpone(e)}>${this.tr("postponeTask")}</button>` : z}

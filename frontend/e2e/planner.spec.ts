@@ -299,7 +299,7 @@ test("language, dark theme, responsiveness and accessibility", async ({
   ).toBeVisible();
   await page.reload();
   await expect(
-    page.getByRole("heading", { name: "Overview", exact: true }),
+    page.getByRole("heading", { name: "Settings", exact: true }),
   ).toBeVisible();
 });
 
@@ -4858,4 +4858,120 @@ test("upcoming garden work notes expand across the whole entry below the period"
   );
   await toggle();
   await expect(details.locator("p")).not.toBeVisible();
+});
+
+test("a reconnect preserves the open section and unsaved plant editor", async ({
+  page,
+}) => {
+  await open(page, { demo: "1" });
+  await navigate(page, "Meine Pflanzen");
+  await page
+    .getByRole("button", { name: "Pflanze anlegen", exact: true })
+    .click();
+  const draft = page
+    .locator("#editor-dialog")
+    .getByLabel("Name *", { exact: true });
+  await draft.fill("Ungespeicherter Entwurf");
+  const panel = page.locator("garden-planner-panel");
+  await panel.evaluate((element) => {
+    const node = element as HTMLElement & { hass: Hass };
+    node.hass = {
+      ...node.hass,
+      connected: false,
+      connection: { ...node.hass.connection },
+    };
+  });
+  await expect(draft).toHaveValue("Ungespeicherter Entwurf");
+  await panel.evaluate((element) => {
+    const node = element as HTMLElement & { hass: Hass };
+    node.hass = { ...node.hass, connected: true };
+  });
+  await expect(draft).toHaveValue("Ungespeicherter Entwurf");
+  await page.reload();
+  await expect(
+    page.getByRole("heading", { name: "Meine Pflanzen", exact: true }),
+  ).toBeVisible();
+  await expect(page.locator("#editor-dialog")).not.toBeVisible();
+});
+
+test("initial snapshot recovers when the integration is temporarily unavailable", async ({
+  page,
+}) => {
+  let unavailable = true;
+  await page.route("**/__test_api/**", async (route) => {
+    if (
+      unavailable &&
+      route.request().postDataJSON().operation === "snapshot"
+    ) {
+      unavailable = false;
+      await route.fulfill({ status: 503, json: { code: "not_loaded" } });
+    } else await route.continue();
+  });
+  await open(page, { demo: "1" });
+  await expect(page.getByRole("alert")).toHaveCount(0);
+  expect(unavailable).toBe(false);
+});
+
+test("upcoming pruning shows a passive plant photo and opens its sketch fullscreen", async ({
+  page,
+}) => {
+  const png =
+    "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jR7sAAAAASUVORK5CYII=";
+  await open(page, { demo: "1" });
+  await page.locator("garden-planner-panel").evaluate((element, image) => {
+    const panel = element as HTMLElement & {
+      tables: Record<string, unknown[]>;
+      api: {
+        thumbnail: () => Promise<string>;
+        originalImage: () => Promise<string>;
+      };
+    };
+    const webp = document.createElement("canvas").toDataURL("image/webp");
+    panel.api.thumbnail = async () =>
+      webp.startsWith("data:image/webp")
+        ? webp
+        : "data:image/webp;base64,UklGRhoAAABXRUJQVlA4TA0AAAAvAAAAAAfQ//73v/+BiOh/AAA=";
+    panel.api.originalImage = async () => image;
+    panel.tables = {
+      ...panel.tables,
+      plants: [{ id: "kiwi", data: { name: "Kiwi" }, image_present: true }],
+      tasks: [
+        {
+          id: "kiwi-task",
+          data: {
+            title: "Kiwi: Rückschnitt",
+            date: "2026-11-06",
+            activity: "prune",
+            plant_id: "kiwi",
+            source_window_id: "kiwi-prune",
+          },
+        },
+      ],
+      growing_windows: [
+        {
+          id: "kiwi-prune",
+          data: { plant_id: "kiwi", activity: "prune" },
+          pruning_image_count: 1,
+        },
+      ],
+    };
+  }, png);
+  const task = page.locator("#task-kiwi-task");
+  await task.scrollIntoViewIfNeeded();
+  const photo = task.locator(".task-photo img");
+  await expect(photo).toBeVisible();
+  expect(await photo.getAttribute("tabindex")).toBeNull();
+  const tileBox = (await task.locator(".date-tile").boundingBox())!;
+  const photoBox = (await photo.boundingBox())!;
+  expect(photoBox.width).toBe(tileBox.width);
+  expect(photoBox.height).toBe(tileBox.height);
+  await photo.click();
+  const viewer = page.getByRole("dialog", { name: "Bild in Bildschirmgröße" });
+  await expect(viewer).not.toBeVisible();
+  await task.locator("summary").click();
+  await task.locator(".pruning-gallery img").click();
+  await expect(viewer.locator("img")).toHaveAttribute("src", png);
+  await viewer.locator("img").click();
+  await expect(viewer).not.toBeVisible();
+  await expect(task.locator("details")).toHaveAttribute("open", "");
 });

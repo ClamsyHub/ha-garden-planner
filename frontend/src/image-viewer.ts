@@ -112,7 +112,8 @@ export class ImageViewer extends LitElement {
       path.some(
         (node) =>
           node instanceof HTMLElement &&
-          node.localName === "garden-image-viewer",
+          (node.localName === "garden-image-viewer" ||
+            node.matches("garden-journal-photo[passive], img.task-photo")),
       )
     )
       return;

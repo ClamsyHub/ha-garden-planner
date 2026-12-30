@@ -8,6 +8,7 @@ import { isImage } from "./image";
 export class JournalPhoto extends LitElement {
   static properties = {
     table: { attribute: false },
+    passive: { type: Boolean },
     imageIndex: { attribute: false },
     api: { attribute: false },
     record: { attribute: false },
@@ -24,6 +25,7 @@ export class JournalPhoto extends LitElement {
     | "cultivation_events"
     | "growing_windows";
   imageIndex = 0;
+  passive = false;
   declare api?: PlannerApi;
   declare record?: Entity;
   declare language: Language;
@@ -52,6 +54,9 @@ export class JournalPhoto extends LitElement {
       height: 100%;
       object-fit: var(--gp-photo-fit, contain);
       cursor: zoom-in;
+    }
+    :host([passive]) img {
+      cursor: inherit;
     }
     div {
       padding: 16px;
@@ -143,6 +148,8 @@ export class JournalPhoto extends LitElement {
     return image;
   }
   protected render() {
+    if (this.passive)
+      return this.image ? html`<img src=${this.image} alt="" />` : html``;
     return this.image
       ? html`<img
           role="button"
