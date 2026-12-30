@@ -299,7 +299,7 @@ test("language, dark theme, responsiveness and accessibility", async ({
   ).toBeVisible();
   await page.reload();
   await expect(
-    page.getByRole("heading", { name: "Overview", exact: true }),
+    page.getByRole("heading", { name: "Settings", exact: true }),
   ).toBeVisible();
 });
 
