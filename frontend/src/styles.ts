@@ -2641,12 +2641,32 @@ export const styles = css`
     margin: 10px 12px;
   }
   .overview-task {
+    --task-tile-height: 51px;
     display: grid;
     grid-template-columns: 49px minmax(0, 1fr);
     gap: 12px;
   }
+  .overview-task.with-task-photo {
+    grid-template-columns: 49px 49px minmax(0, 1fr);
+  }
   .overview-task .date-tile {
-    justify-self: start;
+    grid-area: 1 / 1;
+    align-self: start;
+    block-size: var(--task-tile-height);
+  }
+  .overview-task .task-photo {
+    grid-area: 1 / 2;
+    align-self: start;
+    height: var(--task-tile-height);
+    min-height: 0;
+    width: 100%;
+    aspect-ratio: auto;
+    border-radius: 9px;
+    object-fit: cover;
+    --gp-photo-fit: cover;
+  }
+  .overview-task.with-task-photo .item-content h3 {
+    grid-column: 3;
   }
   .overview-task .item-content,
   .overview-task .task-notes {

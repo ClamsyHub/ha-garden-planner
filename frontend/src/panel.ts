@@ -358,9 +358,16 @@ export class GardenPlannerPanel extends LitElement {
   private connectionGeneration = 0;
   private loadGeneration = 0;
   private toastTimer?: ReturnType<typeof setTimeout>;
+  private retryTimer?: ReturnType<typeof setTimeout>;
+  private retryCount = 0;
+  private subscribing = false;
   private reconnect = () => {
+    this.retryCount = 0;
     void this.refresh();
   };
+  private get pageStorageKey(): string {
+    return `garden-planner-page:${this.boundUser}:${location.pathname}`;
+  }
 
   private get language(): Language {
     return resolveLanguage(
@@ -559,6 +566,7 @@ export class GardenPlannerPanel extends LitElement {
     );
     this.renderRoot.removeEventListener("close", this.restoreDialogFocus, true);
     this.api?.close();
+    clearTimeout(this.retryTimer);
     this.connectionGeneration++;
     this.loadGeneration++;
     this.boundConnection?.removeEventListener?.("ready", this.reconnect);
@@ -582,7 +590,15 @@ export class GardenPlannerPanel extends LitElement {
         this.hass?.user?.id !== this.boundUser)
     )
       void this.bind();
-    else if (changed.has("hass") && this.hass) this.api?.updateHass(this.hass);
+    else if (changed.has("hass") && this.hass) {
+      this.api?.updateHass(this.hass);
+      if (
+        (changed.get("hass") as Hass | undefined)?.connected === false &&
+        this.hass.connected === true &&
+        this.isConnected
+      )
+        this.reconnect();
+    }
   }
   protected updated(): void {
     this.observeOverviewLayout();
@@ -612,78 +628,107 @@ export class GardenPlannerPanel extends LitElement {
     if (!open && dialog?.open) dialog.close();
   }
   private async bind(): Promise<void> {
+    const previousUser = this.boundUser;
+    const user = this.hass?.user?.id ?? "";
+    const sameUser = !!user && user === previousUser;
     void this.flushReminderChanges();
     void this.saveSeedInventory();
-    const generation = ++this.connectionGeneration;
+    this.connectionGeneration++;
+    clearTimeout(this.retryTimer);
+    this.retryCount = 0;
+    this.subscribing = false;
     this.loadGeneration++;
     this.boundConnection?.removeEventListener?.("ready", this.reconnect);
     void this.unsubscribe?.().catch(() => undefined);
     this.unsubscribe = undefined;
     this.api?.close();
     this.boundConnection = this.hass?.connection;
-    this.boundUser = this.hass?.user?.id ?? "";
+    this.boundUser = user;
     this.api = this.hass?.user ? new PlannerApi(this.hass) : undefined;
-    this.renderRoot.querySelector<ImageViewer>("garden-image-viewer")?.close();
-    this.tables = emptyTables();
-    this.monthlyHidden = null;
-    this.monthlyFilter = "visible";
-    this.monthlySaving = new Set();
-    this.monthlyGeneration++;
-    this.personalReminders = null;
-    this.reminderConfirmed = null;
-    this.reminderPending = new Map();
-    this.reminderFlush = undefined;
-    this.reminderSaving = false;
-    this.reminderTasksDirty = false;
-    this.reminderTaskVersion = 0;
-    this.navigationGeneration++;
-    this.preferencesGeneration++;
-    this.capabilities = null;
-    this.hostSettings = null;
-    this.hostDraft = null;
-    this.deliveries = [];
-    this.loaded = false;
-    this.selected = null;
-    this.editor = null;
-    this.deleting = null;
-    this.completing = null;
-    this.neighborEditor = null;
-    this.neighborPlant = "";
-    this.neighborQuery = "";
-    this.resetSeeds();
-    this.weather = undefined;
-    this.weatherLoading = false;
-    this.postponedTask = null;
-    this.stockPlant = "";
-    this.gardenCulture = "";
-    this.cultureView = "list";
-    this.harvestYear =
-      this.harvestPlant =
-      this.harvestVariety =
-      this.harvestLocation =
-        "";
-    this.seedQuery = "";
-    this.seedFilter = "";
-    this.cultureScope = "current";
-    this.historySuccessOnly = false;
-    this.reviewed = null;
-    this.importController?.abort();
-    this.importController = undefined;
-    this.pendingImport = this.importProgress = null;
-    this.uploadRequest = this.uploadId = undefined;
-    this.applyingImport = null;
-    this.importError = "";
-    this.backups = [];
-    this.exportImages = false;
-    this.lastTrigger = undefined;
-    this.dialogTriggers.clear();
-    this.error = "";
-    this.toast = "";
-    this.busy = false;
-    if (this.toastTimer) clearTimeout(this.toastTimer);
+    if (sameUser) {
+      this.busy = false;
+    } else {
+      this.renderRoot
+        .querySelector<ImageViewer>("garden-image-viewer")
+        ?.close();
+      this.tables = emptyTables();
+      this.monthlyHidden = null;
+      this.monthlyFilter = "visible";
+      this.monthlySaving = new Set();
+      this.monthlyGeneration++;
+      this.personalReminders = null;
+      this.reminderConfirmed = null;
+      this.reminderPending = new Map();
+      this.reminderFlush = undefined;
+      this.reminderSaving = false;
+      this.reminderTasksDirty = false;
+      this.reminderTaskVersion = 0;
+      this.navigationGeneration++;
+      this.preferencesGeneration++;
+      this.capabilities = null;
+      this.hostSettings = null;
+      this.hostDraft = null;
+      this.deliveries = [];
+      this.loaded = false;
+      this.selected = null;
+      this.editor = null;
+      this.deleting = null;
+      this.completing = null;
+      this.neighborEditor = null;
+      this.neighborPlant = "";
+      this.neighborQuery = "";
+      this.resetSeeds();
+      this.weather = undefined;
+      this.weatherLoading = false;
+      this.postponedTask = null;
+      this.stockPlant = "";
+      this.gardenCulture = "";
+      this.cultureView = "list";
+      this.harvestYear =
+        this.harvestPlant =
+        this.harvestVariety =
+        this.harvestLocation =
+          "";
+      this.seedQuery = "";
+      this.seedFilter = "";
+      this.cultureScope = "current";
+      this.historySuccessOnly = false;
+      this.reviewed = null;
+      this.importController?.abort();
+      this.importController = undefined;
+      this.pendingImport = this.importProgress = null;
+      this.uploadRequest = this.uploadId = undefined;
+      this.applyingImport = null;
+      this.importError = "";
+      this.backups = [];
+      this.exportImages = false;
+      this.lastTrigger = undefined;
+      this.dialogTriggers.clear();
+      this.error = "";
+      this.toast = "";
+      this.busy = false;
+      if (this.toastTimer) clearTimeout(this.toastTimer);
+      if (!this.embedded) {
+        this.page = "overview";
+        if (user) {
+          try {
+            const saved = sessionStorage.getItem(this.pageStorageKey);
+            this.page = pages.find((page) => page === saved) ?? "overview";
+          } catch {
+            // Session storage is optional.
+          }
+        }
+      }
+    }
     if (!this.api || !this.boundConnection) return;
     if (!this.anchor) this.anchor = this.today;
     this.boundConnection.addEventListener?.("ready", this.reconnect);
+    await this.refresh();
+  }
+  private async subscribeToChanges(): Promise<void> {
+    if (!this.api || this.unsubscribe || this.subscribing) return;
+    const generation = this.connectionGeneration;
+    this.subscribing = true;
     try {
       const unsubscribe = await this.api.subscribe(() => {
         void this.refresh();
@@ -694,14 +739,25 @@ export class GardenPlannerPanel extends LitElement {
       }
       this.unsubscribe = unsubscribe;
     } catch {
-      if (generation === this.connectionGeneration)
-        this.error = this.tr("disconnected");
+      if (generation === this.connectionGeneration && this.isConnected)
+        this.scheduleRefresh();
+    } finally {
+      if (generation === this.connectionGeneration) this.subscribing = false;
     }
-    if (generation === this.connectionGeneration) await this.refresh();
   }
   private refreshing?: Promise<void>;
   private refreshPending = false;
+  private scheduleRefresh(): void {
+    if (this.retryCount >= 4 || this.hass?.connection.connected === false)
+      return;
+    clearTimeout(this.retryTimer);
+    this.retryTimer = setTimeout(
+      () => void this.refresh(),
+      1000 * 2 ** this.retryCount++,
+    );
+  }
   private refresh(): Promise<void> {
+    clearTimeout(this.retryTimer);
     this.refreshPending = true;
     if (!this.refreshing)
       this.refreshing = (async () => {
@@ -734,12 +790,38 @@ export class GardenPlannerPanel extends LitElement {
           this.completing = null;
       }
       this.loaded = true;
+      if (this.unsubscribe) this.retryCount = 0;
+      void this.subscribeToChanges();
+      if (
+        this.page === "settings" &&
+        this.admin &&
+        this.hostSettings === null
+      ) {
+        void this.loadBackups();
+        void this.loadHostSettings();
+      }
       if (this.capabilities?.weather) void this.loadWeather();
       this.error = "";
       if (this.page === "overview") void this.loadMonthlyVisibility();
       if (this.page === "reminders") await this.loadPersonalReminders();
     } catch (error) {
       if (generation === this.loadGeneration) {
+        const code =
+          error && typeof error === "object" && "code" in error
+            ? error.code
+            : undefined;
+        if (
+          code === "not_loaded" ||
+          this.hass?.connection.connected === false
+        ) {
+          this.scheduleRefresh();
+          if (
+            this.loaded ||
+            this.retryCount < 4 ||
+            this.hass?.connection.connected === false
+          )
+            return;
+        }
         this.error = errorText(this.language, error);
         if (
           error &&
@@ -847,6 +929,13 @@ export class GardenPlannerPanel extends LitElement {
     )
       return;
     this.page = page;
+    if (!this.embedded && this.boundUser) {
+      try {
+        sessionStorage.setItem(this.pageStorageKey, page);
+      } catch {
+        // Session storage is optional.
+      }
+    }
     if (page === "overview") void this.loadMonthlyVisibility();
     if (page === "cultures") {
       this.cultureScope = "current";
@@ -2378,7 +2467,9 @@ export class GardenPlannerPanel extends LitElement {
           }
           ${
             this.capabilities?.monthly_visibility && this.monthlyHidden === null
-              ? html`<p role="status">${this.tr("loading")}</p>`
+              ? this.error
+                ? nothing
+                : html`<p role="status">${this.tr("loading")}</p>`
               : visibleWindows.length
                 ? visibleWindows.map(
                     (w) =>
@@ -3578,39 +3669,76 @@ export class GardenPlannerPanel extends LitElement {
       .sort((a, b) => text(a, "date").localeCompare(text(b, "date")));
     return html`${
       tasks.length
-        ? (all ? tasks : tasks.slice(0, 6)).map(
-            (task) =>
-              html`<article
-                class=${`item task-card ${all ? "" : "overview-task"}`}
-                id=${`task-${task.id}`}
-                tabindex="-1"
-              >
-                <div class="date-tile">
-                  <strong>${text(task, "date").slice(8)}</strong
-                  ><small
-                    >${monthLabel(Number(text(task, "date").slice(0, 4)), Number(text(task, "date").slice(5, 7)), this.language, true)}</small
-                  >
-                </div>
-                <div class="item-content">
-                  <h3>
-                    ${all ? text(task, "title") : this.overviewTaskTitle(task)}
-                  </h3>
-                  <small
-                    >${this.lab(text(task, "activity"))} ·
-                    ${taskDateLabel(task, this.language)}</small
-                  >${all && text(task, "notes") ? html`<p>${text(task, "notes")}</p>` : nothing}${task.data.completed ? html`<span class="badge">${this.tr("completed")}</span>` : nothing}
-                </div>
-                ${
-                  !all && text(task, "notes").trim()
-                    ? html`<details class="window-notes task-notes">
-                        <summary>${this.tr("notes")}</summary>
-                        <p>${text(task, "notes")}</p>
-                      </details>`
+        ? (all ? tasks : tasks.slice(0, 6)).map((task) => {
+            const culture = this.tables.cultivations.find(
+              (record) => record.id === text(task, "cultivation_id"),
+            );
+            const plantId = text(task, "plant_id") || text(culture, "plant_id");
+            const plant = all
+              ? undefined
+              : this.tables.plants.find((record) => record.id === plantId);
+            const window =
+              !all && text(task, "activity") === "prune"
+                ? this.tables.growing_windows.find(
+                    (record) => record.id === text(task, "source_window_id"),
+                  )
+                : undefined;
+            const gallery = window ? this.pruningGallery(window) : nothing;
+            const notes = text(task, "notes").trim();
+            const legacyImage = text(plant, "image_data");
+            const photo = plant?.image_present || isImage(legacyImage);
+            return html`<article
+              class=${`item task-card ${all ? "" : "overview-task"}${photo ? " with-task-photo" : ""}`}
+              id=${`task-${task.id}`}
+              tabindex="-1"
+            >
+              <div class="date-tile">
+                <strong>${text(task, "date").slice(8)}</strong
+                ><small
+                  >${monthLabel(Number(text(task, "date").slice(0, 4)), Number(text(task, "date").slice(5, 7)), this.language, true)}</small
+                >
+              </div>
+              ${
+                plant?.image_present
+                  ? html`<garden-journal-photo
+                      class="task-photo"
+                      passive
+                      .api=${this.api}
+                      .record=${plant}
+                      .table=${"plants"}
+                      .language=${this.language}
+                    ></garden-journal-photo>`
+                  : photo
+                    ? html`<img
+                        class="task-photo"
+                        src=${legacyImage}
+                        alt=""
+                        loading="lazy"
+                      />`
                     : nothing
-                }
-                ${all ? this.renderTaskActions(task) : html`<div class="task-actions">${this.renderTaskActions(task)}</div>`}
-              </article>`,
-          )
+              }
+              <div class="item-content">
+                <h3>
+                  ${all ? text(task, "title") : this.overviewTaskTitle(task)}
+                </h3>
+                <small
+                  >${this.lab(text(task, "activity"))} ·
+                  ${taskDateLabel(task, this.language)}</small
+                >${all && text(task, "notes") ? html`<p>${text(task, "notes")}</p>` : nothing}${task.data.completed ? html`<span class="badge">${this.tr("completed")}</span>` : nothing}
+              </div>
+              ${
+                !all && (notes || gallery !== nothing)
+                  ? html`<details class="window-notes task-notes">
+                      <summary>
+                        ${this.tr(notes ? "notes" : "pruningImages")}
+                      </summary>
+                      ${notes ? html`<p>${notes}</p>` : nothing} ${gallery}
+                    </details>`
+                  : nothing
+              }
+              ${all ? this.renderTaskActions(task) : html`<div class="task-actions">${this.renderTaskActions(task)}</div>`}
+            </article>`;
+          })
         : html`<p class="empty">${this.tr("noTasks")}</p>`
     }`;
   }

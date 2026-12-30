@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.7 — 2026-12-30
+
+- Preserve the open Garden Planner section and in-progress edits across temporary Home Assistant reconnects ([#39](https://github.com/ClamsyHub/ha-garden-planner/issues/39)).
+- Show plant thumbnails by the date and fullscreen pruning sketches in expandable notes on upcoming garden tasks.
+
 ## 1.0.6 — 2026-12-21
 
 - Preserve original uploaded and AI-generated photos up to 10 MiB, with smaller WebP previews and automatic migration of existing images ([#33](https://github.com/ClamsyHub/ha-garden-planner/issues/33)). Previously transcoded images retain their available resolution; re-upload originals for full quality.
