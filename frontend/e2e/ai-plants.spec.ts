@@ -10,7 +10,8 @@ test("AI plant identification, review, and explicit commit", async ({
     const commit = { resolve: () => {} };
     const element = document.createElement(
       "garden-ai-plants",
-    ) as HTMLElement & { api: unknown; hass: unknown };
+    ) as HTMLElement & { api: unknown; hass: unknown; draftKey: string };
+    element.draftKey = "ai-form-test";
     const choices = [
       {
         name: "Test plant A",
@@ -134,6 +135,28 @@ test("AI plant identification, review, and explicit commit", async ({
   await expect(
     dialog.getByRole("heading", { name: "Reviewed test plant", exact: true }),
   ).toBeVisible();
+  await host.evaluate((node) => {
+    const current = node as HTMLElement & {
+      api: unknown;
+      hass: unknown;
+      draftKey: string;
+    };
+    const next = document.createElement("garden-ai-plants") as typeof current;
+    next.api = current.api;
+    next.hass = current.hass;
+    next.draftKey = current.draftKey;
+    current.replaceWith(next);
+  });
+  await expect(
+    dialog.getByRole("heading", { name: "Reviewed test plant", exact: true }),
+  ).toBeVisible();
+  expect(
+    await page.evaluate(() =>
+      (window as unknown as { aiCalls: string[] }).aiCalls.filter(
+        (call) => call === "ai_prepare",
+      ),
+    ),
+  ).toHaveLength(1);
   await dialog.screenshot({
     path: test.info().outputPath("ai-preview.png"),
   });

@@ -1,5 +1,8 @@
 {
   "ui": {
+    "appearance": "Megjelenés",
+    "dataManagement": "Biztonsági mentések és importálás",
+    "fontSize": "Betűméret",
     "overview": "Áttekintés",
     "calendar": "Kerti naptár",
     "bedplan": "Ágyásterv",

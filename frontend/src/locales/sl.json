@@ -1,5 +1,8 @@
 {
   "ui": {
+    "appearance": "Videz",
+    "dataManagement": "Varnostne kopije in uvoz",
+    "fontSize": "Velikost pisave",
     "overview": "Pregled",
     "calendar": "Vrtni koledar",
     "bedplan": "Načrt gred",

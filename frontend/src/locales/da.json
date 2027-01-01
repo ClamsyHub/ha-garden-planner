@@ -1,5 +1,8 @@
 {
   "ui": {
+    "appearance": "Udseende",
+    "dataManagement": "Sikkerhedskopiering og import",
+    "fontSize": "Skriftstørrelse",
     "overview": "Oversigt",
     "calendar": "Havekalender",
     "bedplan": "Bedplan",

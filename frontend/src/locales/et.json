@@ -1,5 +1,8 @@
 {
   "ui": {
+    "appearance": "Välimus",
+    "dataManagement": "Varukoopiad ja import",
+    "fontSize": "Fondi suurus",
     "overview": "Ülevaade",
     "calendar": "Aiakalender",
     "bedplan": "Peenraplaan",

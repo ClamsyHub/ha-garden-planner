@@ -1,5 +1,8 @@
 {
   "ui": {
+    "appearance": "Aspect",
+    "dataManagement": "Copii de rezervă și import",
+    "fontSize": "Dimensiunea fontului",
     "overview": "Prezentare generală",
     "calendar": "Calendar de gradina",
     "bedplan": "Planul straturilor",

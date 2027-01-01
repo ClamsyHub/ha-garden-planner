@@ -1,5 +1,8 @@
 {
   "ui": {
+    "appearance": "Dehra",
+    "dataManagement": "Kopji ta’ riżerva u importazzjoni",
+    "fontSize": "Daqs tat-tipa",
     "overview": "Ħarsa ġenerali",
     "calendar": "Kalendarju tal-ġnien",
     "bedplan": "Pjan tal-ġnien",

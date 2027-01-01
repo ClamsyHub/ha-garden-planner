@@ -1,5 +1,8 @@
 {
   "ui": {
+    "appearance": "Cuma",
+    "dataManagement": "Cúltacaí agus iompórtáil",
+    "fontSize": "Méid an chló",
     "overview": "Forbhreathnú",
     "calendar": "Féilire gairdín",
     "bedplan": "Plean na gceapach",

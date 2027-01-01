@@ -1,5 +1,8 @@
 {
   "ui": {
+    "appearance": "Darstellung",
+    "dataManagement": "Datensicherung & Import",
+    "fontSize": "Schriftgröße",
     "days": "Tage",
     "rangeTo": "bis",
     "growRemember": "WACHSEN & ERINNERN",

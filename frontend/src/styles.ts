@@ -4,7 +4,7 @@ export const styles = css`
     display: block;
     color: var(--primary-text-color, #263b30);
     background: var(--primary-background-color, #f5f7f3);
-    font: 15px/1.55
+    font: calc(15px * var(--gp-font-scale, 1))/1.55
       var(
         --paper-font-body1_-_font-family,
         system-ui,
@@ -144,12 +144,12 @@ export const styles = css`
     min-width: 0;
   }
   .brand strong {
-    font-size: 18px;
+    font-size: calc(18px * var(--gp-font-scale, 1));
     letter-spacing: -0.5px;
   }
   .brand small {
     display: block;
-    font-size: 10px;
+    font-size: calc(10px * var(--gp-font-scale, 1));
     overflow-wrap: anywhere;
     letter-spacing: 2.8px;
     text-transform: uppercase;
@@ -163,7 +163,7 @@ export const styles = css`
     background: transparent;
     border-color: transparent;
     justify-content: flex-start;
-    font-size: 14px;
+    font-size: calc(14px * var(--gp-font-scale, 1));
     padding: 12px;
     color: var(--gp-muted);
     font-weight: 500;
@@ -184,7 +184,7 @@ export const styles = css`
     margin-top: auto;
     padding: 15px 10px;
     border-top: 1px solid var(--gp-border);
-    font-size: 12px;
+    font-size: calc(12px * var(--gp-font-scale, 1));
     color: var(--gp-muted);
   }
   main {
@@ -211,25 +211,25 @@ export const styles = css`
   }
   .eyebrow {
     text-transform: uppercase;
-    font-size: 11px;
+    font-size: calc(11px * var(--gp-font-scale, 1));
     font-weight: 700;
     letter-spacing: 1.6px;
     color: var(--gp-muted);
   }
   h1 {
-    font-size: clamp(25px, 3vw, 35px);
+    font-size: calc(clamp(25px, 3vw, 35px) * var(--gp-font-scale, 1));
     font-weight: 650;
     letter-spacing: -1.2px;
     line-height: 1.25;
     margin: 7px 0;
   }
   h2 {
-    font-size: 18px;
+    font-size: calc(18px * var(--gp-font-scale, 1));
     letter-spacing: -0.3px;
     margin: 0;
   }
   h3 {
-    font-size: 16px;
+    font-size: calc(16px * var(--gp-font-scale, 1));
     margin: 0 0 7px;
   }
   p {
@@ -240,7 +240,7 @@ export const styles = css`
     color: var(--gp-muted);
   }
   .topbar p {
-    font-size: 14px;
+    font-size: calc(14px * var(--gp-font-scale, 1));
   }
   .hero {
     border-radius: 20px;
@@ -259,13 +259,13 @@ export const styles = css`
     color: #c5dccb;
   }
   .hero h2 {
-    font-size: clamp(25px, 3vw, 36px);
+    font-size: calc(clamp(25px, 3vw, 36px) * var(--gp-font-scale, 1));
     letter-spacing: -1px;
   }
   .hero p {
     max-width: 620px;
     color: #dce9df;
-    font-size: 14px;
+    font-size: calc(14px * var(--gp-font-scale, 1));
   }
   .hero .art svg {
     width: 100%;
@@ -291,13 +291,13 @@ export const styles = css`
   }
   .stat strong {
     display: block;
-    font-size: 27px;
+    font-size: calc(27px * var(--gp-font-scale, 1));
     font-weight: 650;
     line-height: 1.4;
   }
   .stat span {
     display: block;
-    font-size: 12px;
+    font-size: calc(12px * var(--gp-font-scale, 1));
     color: var(--gp-muted);
   }
   .columns {
@@ -317,11 +317,24 @@ export const styles = css`
     margin-bottom: 18px;
   }
   .section-head p {
-    font-size: 12px;
+    font-size: calc(12px * var(--gp-font-scale, 1));
+  }
+  .grid,
+  .month-list {
+    display: grid;
+    grid-template-columns: repeat(
+      auto-fill,
+      minmax(
+        min(
+          100%,
+          max(180px, calc(var(--gp-card-width) * var(--gp-font-scale, 1)))
+        ),
+        1fr
+      )
+    );
   }
   .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    --gp-card-width: 240px;
     gap: 16px;
   }
   .plant {
@@ -350,7 +363,7 @@ export const styles = css`
     flex-shrink: 0;
   }
   .plant p {
-    font-size: 13px;
+    font-size: calc(13px * var(--gp-font-scale, 1));
     overflow-wrap: anywhere;
   }
   .plant .actions {
@@ -363,7 +376,7 @@ export const styles = css`
     background: var(--gp-soft);
     color: var(--gp-green);
     padding: 3px 8px;
-    font-size: 11px;
+    font-size: calc(11px * var(--gp-font-scale, 1));
     font-weight: 650;
   }
   .badge.failed {
@@ -410,10 +423,10 @@ export const styles = css`
     min-width: 0;
   }
   .item p {
-    font-size: 13px;
+    font-size: calc(13px * var(--gp-font-scale, 1));
   }
   .item .link {
-    font-size: 14px;
+    font-size: calc(14px * var(--gp-font-scale, 1));
   }
   .date-tile {
     text-align: center;
@@ -426,10 +439,10 @@ export const styles = css`
   }
   .date-tile strong {
     display: block;
-    font-size: 19px;
+    font-size: calc(19px * var(--gp-font-scale, 1));
   }
   .date-tile small {
-    font-size: 10px;
+    font-size: calc(10px * var(--gp-font-scale, 1));
   }
   .filters {
     display: flex;
@@ -447,7 +460,7 @@ export const styles = css`
     display: flex;
     flex-direction: column;
     gap: 6px;
-    font-size: 12px;
+    font-size: calc(12px * var(--gp-font-scale, 1));
     font-weight: 600;
   }
   input,
@@ -460,7 +473,7 @@ export const styles = css`
     border: 1px solid var(--gp-border);
     border-radius: 9px;
     padding: 9px 11px;
-    font-size: 14px;
+    font-size: calc(14px * var(--gp-font-scale, 1));
   }
   input:focus,
   select:focus,
@@ -482,7 +495,7 @@ export const styles = css`
     flex-direction: row;
     align-items: center;
     min-height: 44px;
-    font-size: 13px;
+    font-size: calc(13px * var(--gp-font-scale, 1));
   }
   .empty {
     padding: 45px 20px;
@@ -502,13 +515,13 @@ export const styles = css`
   .empty p {
     max-width: 480px;
     margin: 8px auto 20px;
-    font-size: 14px;
+    font-size: calc(14px * var(--gp-font-scale, 1));
   }
   .notice {
     border-radius: 10px;
     background: var(--gp-soft);
     padding: 12px 15px;
-    font-size: 13px;
+    font-size: calc(13px * var(--gp-font-scale, 1));
     margin: 12px 0;
   }
   .import-conflicts {
@@ -529,7 +542,7 @@ export const styles = css`
     width: 100%;
     table-layout: fixed;
     border-collapse: collapse;
-    font-size: 13px;
+    font-size: calc(13px * var(--gp-font-scale, 1));
     margin-top: 8px;
   }
   .import-differences th,
@@ -585,7 +598,7 @@ export const styles = css`
     border: 0;
     min-height: 38px;
     background: transparent;
-    font-size: 13px;
+    font-size: calc(13px * var(--gp-font-scale, 1));
     padding: 7px 13px;
   }
   .segmented button[aria-pressed="true"] {
@@ -596,7 +609,7 @@ export const styles = css`
     display: flex;
     flex-wrap: wrap;
     gap: 14px;
-    font-size: 12px;
+    font-size: calc(12px * var(--gp-font-scale, 1));
     margin: 16px 0;
   }
   .dot {
@@ -738,7 +751,7 @@ export const styles = css`
     grid-row: 1;
   }
   .filter-label {
-    font-size: 12px;
+    font-size: calc(12px * var(--gp-font-scale, 1));
     font-weight: 600;
   }
   .multi-filter {
@@ -754,7 +767,7 @@ export const styles = css`
   .multi-filter legend {
     font-weight: 600;
     margin-bottom: 8px;
-    font-size: 13px;
+    font-size: calc(13px * var(--gp-font-scale, 1));
   }
   .multi-filter details {
     position: relative;
@@ -797,7 +810,7 @@ export const styles = css`
   }
   .multi-filter-options p {
     margin-top: 0;
-    font-size: 12px;
+    font-size: calc(12px * var(--gp-font-scale, 1));
   }
   .task-card {
     scroll-margin-top: 130px;
@@ -808,7 +821,7 @@ export const styles = css`
   .reminder-save-status {
     min-height: 20px;
     margin: 8px 0;
-    font-size: 12px;
+    font-size: calc(12px * var(--gp-font-scale, 1));
     color: var(--gp-muted);
   }
   .matrix-scroll-hint {
@@ -904,7 +917,7 @@ export const styles = css`
     z-index: 3;
     text-align: center;
     background: var(--gp-soft);
-    font-size: 11px;
+    font-size: calc(11px * var(--gp-font-scale, 1));
     font-weight: 600;
     padding-top: 16px;
   }
@@ -915,7 +928,7 @@ export const styles = css`
   .year-grid .row-title {
     justify-content: flex-start;
     text-align: left;
-    font-size: 12px;
+    font-size: calc(12px * var(--gp-font-scale, 1));
     position: sticky;
     left: 0;
     z-index: 1;
@@ -924,7 +937,7 @@ export const styles = css`
   }
   .row-title small {
     display: block;
-    font-size: 10px;
+    font-size: calc(10px * var(--gp-font-scale, 1));
   }
   .year-cell {
     position: relative;
@@ -955,7 +968,7 @@ export const styles = css`
     gap: 8px;
   }
   .month-event-title {
-    font-size: 16px;
+    font-size: calc(16px * var(--gp-font-scale, 1));
   }
   .month-region-note {
     white-space: pre-wrap;
@@ -973,7 +986,7 @@ export const styles = css`
     background: color-mix(in srgb, var(--bar-color) 5%, var(--gp-card));
   }
   .calendar-window-card .calendar-window-dates {
-    font-size: 21px;
+    font-size: calc(21px * var(--gp-font-scale, 1));
     margin: 5px 0 10px;
   }
   .calendar-window-badges {
@@ -985,7 +998,7 @@ export const styles = css`
     margin: 16px 0;
   }
   .calendar-window-note h3 {
-    font-size: 13px;
+    font-size: calc(13px * var(--gp-font-scale, 1));
     color: var(--gp-muted);
   }
   .calendar-window-note p {
@@ -1004,8 +1017,7 @@ export const styles = css`
     margin-bottom: 0;
   }
   .month-list {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    --gp-card-width: 250px;
     gap: 12px;
   }
   .week-windows {
@@ -1032,15 +1044,15 @@ export const styles = css`
   }
   .week-window span span,
   .week-window small {
-    font-size: 12px;
+    font-size: calc(12px * var(--gp-font-scale, 1));
     font-weight: 400;
   }
   .week-heading {
     margin: 20px 0 12px;
-    font-size: 17px;
+    font-size: calc(17px * var(--gp-font-scale, 1));
   }
   .week-empty {
-    font-size: 12px;
+    font-size: calc(12px * var(--gp-font-scale, 1));
     margin-top: 10px;
   }
   .sensor-field {
@@ -1094,14 +1106,14 @@ export const styles = css`
     overflow-wrap: anywhere;
   }
   .sensor-options strong {
-    font-size: 13px;
+    font-size: calc(13px * var(--gp-font-scale, 1));
   }
   .sensor-options small {
-    font-size: 11px;
+    font-size: calc(11px * var(--gp-font-scale, 1));
     font-weight: 400;
   }
   .sensor-empty {
-    font-size: 12px;
+    font-size: calc(12px * var(--gp-font-scale, 1));
     padding: 10px;
   }
   .week-grid {
@@ -1120,12 +1132,12 @@ export const styles = css`
     border: 2px solid var(--gp-green);
   }
   .week-day h3 {
-    font-size: 12px;
+    font-size: calc(12px * var(--gp-font-scale, 1));
   }
   .week-event {
     width: 100%;
     justify-content: flex-start;
-    font-size: 12px;
+    font-size: calc(12px * var(--gp-font-scale, 1));
     text-align: left;
     margin: 6px 0;
     padding: 10px;
@@ -1140,7 +1152,7 @@ export const styles = css`
   table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 13px;
+    font-size: calc(13px * var(--gp-font-scale, 1));
     text-align: left;
   }
   th,
@@ -1150,7 +1162,7 @@ export const styles = css`
     vertical-align: top;
   }
   th {
-    font-size: 11px;
+    font-size: calc(11px * var(--gp-font-scale, 1));
     color: var(--gp-muted);
     font-weight: 600;
   }
@@ -1180,13 +1192,13 @@ export const styles = css`
   .timeline article p {
     white-space: pre-wrap;
     overflow-wrap: anywhere;
-    font-size: 13px;
+    font-size: calc(13px * var(--gp-font-scale, 1));
   }
   dl {
     display: grid;
     grid-template-columns: minmax(110px, 1fr) 2fr;
     gap: 8px 15px;
-    font-size: 13px;
+    font-size: calc(13px * var(--gp-font-scale, 1));
   }
   dt {
     color: var(--gp-muted);
@@ -1268,11 +1280,11 @@ export const styles = css`
     gap: 6px;
   }
   .detail-jumps button {
-    font-size: 13px;
+    font-size: calc(13px * var(--gp-font-scale, 1));
     padding: 8px 10px;
   }
   .plant-title h2 {
-    font-size: 16px;
+    font-size: calc(16px * var(--gp-font-scale, 1));
     letter-spacing: normal;
     margin: 0 0 7px;
   }
@@ -1298,7 +1310,7 @@ export const styles = css`
     min-width: 0;
   }
   .plant-quick-facts dt {
-    font-size: 12px;
+    font-size: calc(12px * var(--gp-font-scale, 1));
     color: var(--gp-muted);
   }
   .plant-quick-facts dd {
@@ -1314,6 +1326,20 @@ export const styles = css`
   }
   .plant-full-information {
     margin: 12px 0;
+  }
+  .plant-full-information > dl,
+  .profile-conditions {
+    display: block;
+    font-size: calc(15px * var(--gp-font-scale, 1));
+    line-height: 1.5;
+  }
+  :is(.plant-full-information > dl, .profile-conditions) > dt {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+  :is(.plant-full-information > dl, .profile-conditions) > dd {
+    margin: 3px 0 14px;
+    margin-inline-start: 1em;
   }
   .form-grid .wide {
     min-width: 0;
@@ -1336,6 +1362,20 @@ export const styles = css`
   }
   .file-input {
     max-width: 100%;
+  }
+  .settings-menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .settings-menu button[aria-pressed="true"] {
+    background: var(--gp-soft);
+    color: var(--gp-green);
+    border-color: var(--gp-green);
+  }
+  .settings-pane[hidden] {
+    display: none;
   }
   .settings-grid {
     display: grid;
@@ -1364,7 +1404,7 @@ export const styles = css`
       padding: 25px 12px;
     }
     .brand strong {
-      font-size: 16px;
+      font-size: calc(16px * var(--gp-font-scale, 1));
     }
     .columns {
       grid-template-columns: 1fr;
@@ -1372,6 +1412,19 @@ export const styles = css`
     }
     .stats {
       grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 761px) {
+    :host([large-text]) .app {
+      grid-template-columns: fit-content(44%) minmax(0, 1fr);
+    }
+    :host([large-text]) aside {
+      min-width: 200px;
+      overflow-y: auto;
+    }
+    :host([large-text]) :is(.brand small, .aside-footer) {
+      max-inline-size: 15em;
+      overflow-wrap: anywhere;
     }
   }
   @media (max-width: 760px) {
@@ -1397,7 +1450,7 @@ export const styles = css`
       border-radius: 9px;
     }
     .brand strong {
-      font-size: 15px;
+      font-size: calc(15px * var(--gp-font-scale, 1));
     }
     .brand small,
     .aside-footer {
@@ -1413,7 +1466,7 @@ export const styles = css`
       white-space: nowrap;
       min-height: 43px;
       padding: 8px 12px;
-      font-size: 12px;
+      font-size: calc(12px * var(--gp-font-scale, 1));
       flex-shrink: 0;
     }
     nav svg {
@@ -1452,7 +1505,7 @@ export const styles = css`
       padding: 13px;
     }
     .stat strong {
-      font-size: 24px;
+      font-size: calc(24px * var(--gp-font-scale, 1));
     }
     .panel {
       padding: 17px;
@@ -1474,7 +1527,7 @@ export const styles = css`
       min-width: 180px;
     }
     .plant-detail-actions button {
-      font-size: 12px;
+      font-size: calc(12px * var(--gp-font-scale, 1));
       padding: 7px 4px;
       min-width: 0;
     }
@@ -1504,7 +1557,7 @@ export const styles = css`
     .plant-quick-facts dd {
       margin: 0;
       text-align: right;
-      font-size: 13px;
+      font-size: calc(13px * var(--gp-font-scale, 1));
     }
 
     .form-grid {
@@ -1553,7 +1606,7 @@ export const styles = css`
       grid-template-columns: 44px minmax(0, 1fr) 44px;
     }
     .calendar-navigation input {
-      font-size: 16px;
+      font-size: calc(16px * var(--gp-font-scale, 1));
     }
     .calendar-today {
       grid-row: 2;
@@ -1572,7 +1625,7 @@ export const styles = css`
     }
     .matrix-scroll-hint {
       display: block;
-      font-size: 12px;
+      font-size: calc(12px * var(--gp-font-scale, 1));
     }
   }
   .neighbor-grid {
@@ -1729,7 +1782,7 @@ export const styles = css`
   }
   .legend button {
     min-height: 40px;
-    font-size: 12px;
+    font-size: calc(12px * var(--gp-font-scale, 1));
     padding: 6px 9px;
     background: transparent;
     border-color: transparent;
@@ -1741,7 +1794,7 @@ export const styles = css`
   }
   .seed-save-status {
     min-height: 24px;
-    font-size: 12px;
+    font-size: calc(12px * var(--gp-font-scale, 1));
     color: var(--gp-muted);
   }
   .history-success-filter {
@@ -1769,7 +1822,7 @@ export const styles = css`
       display: none;
     }
     .overview-page .topbar h1 {
-      font-size: 25px;
+      font-size: calc(25px * var(--gp-font-scale, 1));
     }
     .overview-page .topbar .actions {
       width: auto;
@@ -1790,11 +1843,11 @@ export const styles = css`
       display: none;
     }
     .overview-page .hero h2 {
-      font-size: 20px;
+      font-size: calc(20px * var(--gp-font-scale, 1));
       margin: 0;
     }
     .overview-page .hero p {
-      font-size: 12px;
+      font-size: calc(12px * var(--gp-font-scale, 1));
       line-height: 1.4;
       margin: 4px 0;
     }
@@ -1816,11 +1869,11 @@ export const styles = css`
       justify-content: center;
     }
     .overview-page .stat strong {
-      font-size: 19px;
+      font-size: calc(19px * var(--gp-font-scale, 1));
       line-height: 1.2;
     }
     .overview-page .stat span {
-      font-size: 10px;
+      font-size: calc(10px * var(--gp-font-scale, 1));
       line-height: 1.2;
       overflow-wrap: anywhere;
     }
@@ -1909,13 +1962,13 @@ export const styles = css`
   }
   .catalog-card-heading h2 {
     margin: 0;
-    font-size: 23px;
+    font-size: calc(23px * var(--gp-font-scale, 1));
     line-height: 1.2;
     overflow-wrap: anywhere;
   }
   .catalog-card-heading i {
     display: block;
-    font-size: 12px;
+    font-size: calc(12px * var(--gp-font-scale, 1));
     color: var(--gp-muted);
     margin: 5px 0;
     overflow-wrap: anywhere;
@@ -1931,7 +1984,7 @@ export const styles = css`
     align-items: center;
     gap: 8px;
     margin: 0;
-    font-size: 13px;
+    font-size: calc(13px * var(--gp-font-scale, 1));
     overflow-wrap: anywhere;
   }
   .catalog-facts svg {
@@ -1945,7 +1998,7 @@ export const styles = css`
     align-items: center;
     border-top: 1px solid var(--gp-border);
     padding-top: 15px;
-    font-size: 13px;
+    font-size: calc(13px * var(--gp-font-scale, 1));
   }
   .catalog-neighbors > span:first-child {
     margin-right: auto;
@@ -2044,7 +2097,7 @@ export const styles = css`
     z-index: 2;
     background: var(--gp-card);
     height: 70px;
-    font-size: 12px;
+    font-size: calc(12px * var(--gp-font-scale, 1));
   }
   .neighbor-matrix tr > :first-child {
     position: sticky;
@@ -2055,7 +2108,7 @@ export const styles = css`
     min-width: 150px;
     max-width: 150px;
     text-align: left;
-    font-size: 13px;
+    font-size: calc(13px * var(--gp-font-scale, 1));
   }
   .neighbor-matrix thead th:first-child {
     z-index: 3;
@@ -2067,7 +2120,7 @@ export const styles = css`
     width: 100%;
     min-height: 46px;
     padding: 5px;
-    font-size: 22px;
+    font-size: calc(22px * var(--gp-font-scale, 1));
     border-color: transparent;
     border-radius: 10px;
   }
@@ -2092,7 +2145,7 @@ export const styles = css`
     display: flex;
     gap: 16px;
     flex-wrap: wrap;
-    font-size: 13px;
+    font-size: calc(13px * var(--gp-font-scale, 1));
   }
   .plant-profile {
     padding-top: 14px;
@@ -2106,23 +2159,24 @@ export const styles = css`
     min-width: 0;
   }
   .profile-heading h3 {
-    font-size: 32px;
+    font-size: calc(32px * var(--gp-font-scale, 1));
     line-height: 1.15;
     margin: 12px 0;
   }
   .profile-heading i {
     color: var(--gp-muted);
   }
-  .profile-condition {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px 12px;
-    font-size: 13px;
-    margin: 10px 0;
+  :host([large-text]) :is(h1, h2, h3, button, .badge, dt) {
+    overflow-wrap: anywhere;
   }
-  .profile-condition strong {
-    color: var(--gp-muted);
-    font-weight: 500;
+  :host([large-text]) :is(.actions, .section-head, .dialog-foot) {
+    flex-wrap: wrap;
+  }
+  :host([large-text]) dialog {
+    overflow-wrap: anywhere;
+  }
+  :host([large-text]) .topbar > div {
+    min-width: 0;
   }
   .profile-description {
     color: var(--gp-muted);
@@ -2144,7 +2198,7 @@ export const styles = css`
     display: flex;
     align-items: center;
     gap: 8px;
-    font-size: 12px;
+    font-size: calc(12px * var(--gp-font-scale, 1));
     color: var(--gp-muted);
   }
   .profile-facts dt svg {
@@ -2155,13 +2209,13 @@ export const styles = css`
   }
   .profile-facts strong {
     display: block;
-    font-size: 24px;
+    font-size: calc(24px * var(--gp-font-scale, 1));
     line-height: 1.25;
     overflow-wrap: anywhere;
   }
   .profile-facts small {
     display: block;
-    font-size: 11px;
+    font-size: calc(11px * var(--gp-font-scale, 1));
     color: var(--gp-muted);
     margin-top: 12px;
   }
@@ -2187,11 +2241,11 @@ export const styles = css`
     display: flex;
     justify-content: space-between;
     gap: 12px;
-    font-size: 12px;
+    font-size: calc(12px * var(--gp-font-scale, 1));
     flex-wrap: wrap;
   }
   .temperature-profile p {
-    font-size: 12px;
+    font-size: calc(12px * var(--gp-font-scale, 1));
   }
   .profile-year-scroll {
     max-width: 100%;
@@ -2206,11 +2260,11 @@ export const styles = css`
   }
   .mini-month {
     text-align: center;
-    font-size: 10px;
+    font-size: calc(10px * var(--gp-font-scale, 1));
     color: var(--gp-muted);
   }
   .mini-title {
-    font-size: 11px;
+    font-size: calc(11px * var(--gp-font-scale, 1));
     min-height: 35px;
     border: 0;
     padding: 5px 0;
@@ -2256,13 +2310,13 @@ export const styles = css`
       gap: 14px;
     }
     .profile-heading h3 {
-      font-size: 25px;
+      font-size: calc(25px * var(--gp-font-scale, 1));
     }
     .profile-facts > div {
       padding: 12px;
     }
     .profile-facts strong {
-      font-size: 19px;
+      font-size: calc(19px * var(--gp-font-scale, 1));
     }
     .image-editor {
       flex-wrap: wrap;
@@ -2304,7 +2358,7 @@ export const styles = css`
     display: grid;
     grid-template-columns: minmax(100px, 1fr) minmax(0, 1.4fr);
     gap: 6px 16px;
-    font-size: 13px;
+    font-size: calc(13px * var(--gp-font-scale, 1));
   }
   .stock-lot dd {
     margin: 0;
@@ -2322,7 +2376,7 @@ export const styles = css`
   }
   .journal-entry time {
     display: block;
-    font-size: 12px;
+    font-size: calc(12px * var(--gp-font-scale, 1));
     color: var(--gp-muted);
     margin-top: 8px;
   }
@@ -2343,7 +2397,7 @@ export const styles = css`
   }
   .single-harvest {
     display: block;
-    font-size: 22px;
+    font-size: calc(22px * var(--gp-font-scale, 1));
     margin: 10px 0;
   }
   .harvest-total {
@@ -2362,7 +2416,7 @@ export const styles = css`
     gap: 12px 24px;
   }
   .harvest-total-values strong {
-    font-size: 24px;
+    font-size: calc(24px * var(--gp-font-scale, 1));
   }
   .garden-actions {
     display: grid;
@@ -2373,7 +2427,7 @@ export const styles = css`
   .garden-actions button {
     min-height: 88px;
     flex-direction: column;
-    font-size: 16px;
+    font-size: calc(16px * var(--gp-font-scale, 1));
     padding: 16px 10px;
   }
   .garden-actions svg {
@@ -2398,7 +2452,7 @@ export const styles = css`
     border-spacing: 0;
     width: 100%;
     min-width: 720px;
-    font-size: 13px;
+    font-size: calc(13px * var(--gp-font-scale, 1));
   }
   .harvest-table th,
   .harvest-table td {
@@ -2436,7 +2490,7 @@ export const styles = css`
     .culture-tools button {
       min-width: 0;
       padding: 8px 4px;
-      font-size: 11px;
+      font-size: calc(11px * var(--gp-font-scale, 1));
     }
     .stock-lot .section-head,
     .journal-entry .section-head {
@@ -2448,7 +2502,7 @@ export const styles = css`
     }
     .garden-actions button {
       min-height: 96px;
-      font-size: 14px;
+      font-size: calc(14px * var(--gp-font-scale, 1));
     }
     .harvest-table tr > :first-child {
       max-width: 130px;
@@ -2461,7 +2515,7 @@ export const styles = css`
       display: none;
     }
     .garden-page .topbar h1 {
-      font-size: 24px;
+      font-size: calc(24px * var(--gp-font-scale, 1));
     }
     .garden-page .topbar {
       margin-bottom: 12px;
@@ -2472,7 +2526,7 @@ export const styles = css`
     }
     .garden-page .garden-mode h3 {
       margin: 10px 0;
-      font-size: 18px;
+      font-size: calc(18px * var(--gp-font-scale, 1));
     }
     .garden-page .garden-actions {
       margin: 12px 0;
@@ -2489,7 +2543,7 @@ export const styles = css`
   .harvest-extra summary {
     cursor: pointer;
     min-height: 36px;
-    font-size: 13px;
+    font-size: calc(13px * var(--gp-font-scale, 1));
     color: var(--gp-muted);
   }
   .harvest-extra {
@@ -2506,16 +2560,16 @@ export const styles = css`
   .culture-image-source {
     display: block;
     margin-top: 6px;
-    font-size: 0.75rem;
+    font-size: calc(0.75rem * var(--gp-font-scale, 1));
     line-height: 1.4;
   }
   .culture-card .catalog-facts dt {
-    font-size: 11px;
+    font-size: calc(11px * var(--gp-font-scale, 1));
     color: var(--gp-muted);
     margin-bottom: 4px;
   }
   .culture-card .catalog-facts dd {
-    font-size: 13px;
+    font-size: calc(13px * var(--gp-font-scale, 1));
   }
   .culture-profile-heading {
     display: flex;
@@ -2524,7 +2578,7 @@ export const styles = css`
     margin: 16px 0;
   }
   .culture-profile-heading h3 {
-    font-size: 25px;
+    font-size: calc(25px * var(--gp-font-scale, 1));
   }
   .seed-table .stock-expanded > td {
     position: static;
@@ -2628,7 +2682,7 @@ export const styles = css`
     border: 1px solid var(--gp-border);
     border-radius: 10px;
     background: var(--gp-bg);
-    font-size: 13px;
+    font-size: calc(13px * var(--gp-font-scale, 1));
     font-weight: 600;
   }
   .window-notes summary:focus-visible {
@@ -2641,18 +2695,23 @@ export const styles = css`
     margin: 10px 12px;
   }
   .overview-task {
-    --task-tile-height: 51px;
+    --task-tile-height: calc(51px * max(1, var(--gp-font-scale, 1)));
+    --task-tile-width: calc(49px * max(1, var(--gp-font-scale, 1)));
     display: grid;
-    grid-template-columns: 49px minmax(0, 1fr);
+    grid-template-columns: min(var(--task-tile-width), 24%) minmax(0, 1fr);
     gap: 12px;
   }
   .overview-task.with-task-photo {
-    grid-template-columns: 49px 49px minmax(0, 1fr);
+    grid-template-columns: repeat(2, min(var(--task-tile-width), 24%)) minmax(
+        0,
+        1fr
+      );
   }
   .overview-task .date-tile {
     grid-area: 1 / 1;
     align-self: start;
     block-size: var(--task-tile-height);
+    overflow-wrap: anywhere;
   }
   .overview-task .task-photo {
     grid-area: 1 / 2;

@@ -259,6 +259,10 @@ test("read-only user can browse but never receives editing controls", async ({
   ).toHaveCount(0);
   await detail.getByRole("button", { name: "Schließen", exact: true }).click();
   await navigate(page, "Einstellungen");
+  await page
+    .locator(".settings-menu")
+    .getByRole("button", { name: "Datensicherung & Import", exact: true })
+    .click();
   await expect(
     page.getByText(
       "Datensicherung und Import sind Administratoren vorbehalten.",
@@ -336,6 +340,10 @@ test("backup and confirmed restore, JSON and CSV downloads", async ({
 }) => {
   await open(page, { demo: "1" });
   await navigate(page, "Einstellungen");
+  await page
+    .locator(".settings-menu")
+    .getByRole("button", { name: "Datensicherung & Import", exact: true })
+    .click();
   for (const name of ["JSON exportieren", "CSV-Tabellen exportieren"]) {
     const downloadPromise = page.waitForEvent("download");
     await page.getByRole("button", { name, exact: true }).click();
@@ -405,6 +413,10 @@ test("JSON and CSV imports require a preview and restore deleted data", async ({
 }) => {
   await open(page, { demo: "1" });
   await navigate(page, "Einstellungen");
+  await page
+    .locator(".settings-menu")
+    .getByRole("button", { name: "Datensicherung & Import", exact: true })
+    .click();
   for (const [exportLabel, extension] of [
     ["JSON exportieren", ".json"],
     ["CSV-Tabellen exportieren", ".zip"],
@@ -436,6 +448,10 @@ test("import preview resolves identical metadata and explains content conflicts"
 }) => {
   await open(page, { demo: "1" });
   await navigate(page, "Einstellungen");
+  await page
+    .locator(".settings-menu")
+    .getByRole("button", { name: "Datensicherung & Import", exact: true })
+    .click();
   const waiting = page.waitForEvent("download");
   await page
     .getByRole("button", { name: "JSON exportieren", exact: true })
@@ -489,6 +505,10 @@ test("large JSON uploads are staged and still require an import preview", async 
 }) => {
   await open(page, { demo: "1" });
   await navigate(page, "Einstellungen");
+  await page
+    .locator(".settings-menu")
+    .getByRole("button", { name: "Datensicherung & Import", exact: true })
+    .click();
   const waiting = page.waitForEvent("download");
   await page
     .getByRole("button", { name: "JSON exportieren", exact: true })
@@ -757,6 +777,10 @@ test("a late export response is discarded after the active user disappears", asy
 }) => {
   await open(page, { demo: "1" });
   await navigate(page, "Einstellungen");
+  await page
+    .locator(".settings-menu")
+    .getByRole("button", { name: "Datensicherung & Import", exact: true })
+    .click();
   let release!: () => void;
   let requested!: () => void;
   const gate = new Promise<void>((resolve) => {
@@ -850,6 +874,10 @@ test("explicit reminder settings and editor grants are editable without YAML", a
 }) => {
   await open(page, { demo: "1", host: "1" });
   await navigate(page, "Einstellungen");
+  await page
+    .locator(".settings-menu")
+    .getByRole("button", { name: "Home-Assistant-Einstellungen", exact: true })
+    .click();
   const enable = page.getByLabel("Erinnerungen ausdrücklich aktivieren", {
     exact: true,
   });
@@ -1234,6 +1262,10 @@ test("user matrix persists separate push and email selections and viewing grants
 }) => {
   await open(page, { host: "1" });
   await navigate(page, "Einstellungen");
+  await page
+    .locator(".settings-menu")
+    .getByRole("button", { name: "Home-Assistant-Einstellungen", exact: true })
+    .click();
   await expect(
     page.getByLabel("Test admin: Garden Planner sehen", { exact: true }),
   ).toBeDisabled();
@@ -3114,7 +3146,7 @@ test("a transient seed autosave error retries only after explicit recovery", asy
 });
 
 test("all sections provide a direct return to overview", async ({ page }) => {
-  await open(page, { demo: "1" });
+  await open(page, { demo: "1", host: "1" });
   for (const name of [
     "Gartenkalender",
     "Meine Pflanzen",
@@ -3128,6 +3160,18 @@ test("all sections provide a direct return to overview", async ({ page }) => {
   ]) {
     await navigate(page, name);
     if (name === "Einstellungen") {
+      await page
+        .locator(".settings-menu")
+        .getByRole("button", {
+          name: "Home-Assistant-Einstellungen",
+          exact: true,
+        })
+        .click();
+      await expect(
+        page.getByLabel("Erinnerungen ausdrücklich aktivieren", {
+          exact: true,
+        }),
+      ).toBeVisible();
       await page.evaluate(() => window.scrollTo(0, 900));
       const bar = page.locator(".back-overview-bar");
       const top = await page
@@ -4891,7 +4935,7 @@ test("a reconnect preserves the open section and unsaved plant editor", async ({
   await expect(
     page.getByRole("heading", { name: "Meine Pflanzen", exact: true }),
   ).toBeVisible();
-  await expect(page.locator("#editor-dialog")).not.toBeVisible();
+  await expect(draft).toHaveValue("Ungespeicherter Entwurf");
 });
 
 test("initial snapshot recovers when the integration is temporarily unavailable", async ({
@@ -4974,4 +5018,345 @@ test("upcoming pruning shows a passive plant photo and opens its sketch fullscre
   await viewer.locator("img").click();
   await expect(viewer).not.toBeVisible();
   await expect(task.locator("details")).toHaveAttribute("open", "");
+});
+
+test("the sidebar restores a plant detail after Home Assistant rebuilds the panel", async ({
+  page,
+}) => {
+  await open(page, { demo: "1" });
+  await navigate(page, "Meine Pflanzen");
+  await page
+    .getByRole("button", { name: "Blattkultur · Beispiel", exact: true })
+    .click();
+  const detail = page.getByRole("dialog", {
+    name: "Blattkultur · Beispiel",
+    exact: true,
+  });
+  await expect(detail).toBeVisible();
+  await page.evaluate(() => {
+    const panel = document.querySelector<HTMLElement & { hass: Hass }>(
+      "garden-planner-panel",
+    )!;
+    // Simulate Home Assistant replacing its panel and normalizing the URL.
+    history.replaceState(null, "", "/garden-planner/" + location.search);
+    const replacement = document.createElement(
+      "garden-planner-panel",
+    ) as typeof panel;
+    replacement.hass = panel.hass;
+    panel.replaceWith(replacement);
+  });
+  await expect(detail).toBeVisible();
+  await expect(
+    page
+      .getByRole("navigation")
+      .getByRole("button", { name: "Meine Pflanzen", exact: true }),
+  ).toHaveAttribute("aria-current", "page");
+  await detail.getByRole("button", { name: "Schließen", exact: true }).click();
+  await page.reload();
+  await expect(
+    page.getByRole("heading", { name: "Meine Pflanzen", exact: true }),
+  ).toBeVisible();
+  await expect(detail).not.toBeVisible();
+});
+
+test("the manual new-plant form restores its draft after reload and clears it on save or cancel", async ({
+  page,
+}) => {
+  await open(page, { demo: "1" });
+  await navigate(page, "Meine Pflanzen");
+  const create = page.getByRole("button", {
+    name: "Pflanze anlegen",
+    exact: true,
+  });
+  const form = page.locator("#editor-dialog");
+  const name = form.getByLabel("Name *", { exact: true });
+  const notes = form.getByLabel("Notizen", { exact: true });
+  await create.click();
+  await name.fill("Entwurf nach Neuladen");
+  await notes.fill("Diese Notizen bleiben erhalten.");
+  await page.reload();
+  await expect(name).toHaveValue("Entwurf nach Neuladen");
+  await expect(notes).toHaveValue("Diese Notizen bleiben erhalten.");
+  await form.getByRole("button", { name: "Speichern", exact: true }).click();
+  await expect(form).not.toBeVisible();
+  await page.reload();
+  await expect(
+    page.getByRole("button", { name: "Entwurf nach Neuladen", exact: true }),
+  ).toBeVisible();
+  await expect(form).not.toBeVisible();
+  await create.click();
+  await name.fill("Verworfener Entwurf");
+  await form.getByRole("button", { name: "Abbrechen", exact: true }).click();
+  await page.reload();
+  await expect(create).toBeEnabled();
+  await expect(form).not.toBeVisible();
+});
+
+test("plant conditions preserve paragraphs and full information adds no indentation", async ({
+  page,
+}) => {
+  await open(page);
+  const fields = {
+    site: "Standort eins\n\nStandort zwei",
+    light: "Licht eins\n\nLicht zwei",
+    water: "Wasser eins\n\nWasser zwei",
+    frost: "Frost eins\n\nFrost zwei",
+  };
+  const session = new URL(page.url()).searchParams.get("session");
+  const result = await page.request.post(`/__test_api/${session}`, {
+    data: {
+      operation: "create",
+      role: "admin",
+      parameters: { table: "plants", data: { name: "Absatztest", ...fields } },
+    },
+  });
+  expect(result.ok()).toBe(true);
+  await page.reload();
+  await navigate(page, "Meine Pflanzen");
+  await page.getByRole("button", { name: "Absatztest", exact: true }).click();
+  const dialog = page.locator("#detail-dialog");
+  const complete = dialog.locator(".plant-full-information");
+  await complete.locator("summary").click();
+  for (const value of Object.values(fields)) {
+    for (const field of [
+      dialog.locator(".profile-conditions dd"),
+      complete.locator("dd"),
+    ]) {
+      const match = field.filter({ hasText: value.split("\n")[0] });
+      await expect(match).toHaveCSS("white-space", "pre-wrap");
+      expect(await match.textContent()).toBe(value);
+      const positions = await match.evaluate((element) => {
+        const label = element.previousElementSibling!.getBoundingClientRect();
+        const body = element.getBoundingClientRect();
+        return {
+          below: body.top >= label.bottom,
+          indented: body.left > label.left,
+        };
+      });
+      expect(positions).toEqual({ below: true, indented: true });
+    }
+  }
+});
+
+test("font scaling applies from 50% to 200% and survives a reload", async ({
+  page,
+}) => {
+  await open(page, { demo: "1" });
+  await navigate(page, "Einstellungen");
+  const size = page.getByLabel("Schriftgröße", { exact: true });
+  const panel = page.locator("garden-planner-panel");
+  await expect(size.locator("option")).toHaveText([
+    "50 %",
+    "75 %",
+    "100 %",
+    "125 %",
+    "150 %",
+    "175 %",
+    "200 %",
+  ]);
+  await expect(size).toHaveValue("100");
+  const sidebar = panel.locator("aside");
+  const defaultWidth = (await sidebar.boundingBox())!.width;
+  await expect(
+    page.getByRole("button", { name: "JSON exportieren", exact: true }),
+  ).not.toBeVisible();
+  await expect(panel).toHaveCSS("font-size", "15px");
+  await size.selectOption("50");
+  await expect(panel).toHaveCSS("font-size", "7.5px");
+  await size.selectOption("200");
+  await page.reload();
+  await expect(size).toHaveValue("200");
+  await expect(panel).toHaveCSS("font-size", "30px");
+  if ((page.viewportSize()?.width ?? 0) > 760) {
+    expect((await sidebar.boundingBox())!.width).toBeGreaterThan(defaultWidth);
+    const calendar = sidebar
+      .getByRole("button", { name: "Gartenkalender", exact: true })
+      .locator(".nav-label");
+    expect(
+      await calendar.evaluate(
+        (label) =>
+          label.clientHeight <=
+          parseFloat(getComputedStyle(label).lineHeight) + 1,
+      ),
+    ).toBe(true);
+  }
+  await page
+    .locator(".settings-menu")
+    .getByRole("button", { name: "Datensicherung & Import", exact: true })
+    .click();
+  await expect(
+    page.getByRole("button", { name: "JSON exportieren", exact: true }),
+  ).toBeVisible();
+  await expect(size).not.toBeVisible();
+  await page.reload();
+  await expect(
+    page.getByRole("button", { name: "JSON exportieren", exact: true }),
+  ).toBeVisible();
+
+  await navigate(page, "Meine Pflanzen");
+  await page
+    .getByRole("button", { name: "Blattkultur · Beispiel", exact: true })
+    .click();
+  const detail = page.getByRole("dialog", {
+    name: "Blattkultur · Beispiel",
+    exact: true,
+  });
+  await expect(detail).toBeVisible();
+  const overflow = await detail.evaluate((element) => {
+    const right = element.getBoundingClientRect().right;
+    return {
+      width: element.scrollWidth - element.clientWidth,
+      elements: [...element.querySelectorAll("*")]
+        .filter(
+          (child) =>
+            child.getBoundingClientRect().right > right + 1 &&
+            !child.closest(".profile-year-scroll"),
+        )
+        .map((child) => `${child.tagName}.${child.getAttribute("class") ?? ""}`)
+        .slice(0, 15),
+    };
+  });
+  expect(overflow.width, JSON.stringify(overflow.elements)).toBeLessThanOrEqual(
+    1,
+  );
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true);
+});
+
+test("plant, monthly calendar, culture and location card grids scale with text", async ({
+  page,
+}) => {
+  await open(page, { demo: "1" });
+  await navigate(page, "Einstellungen");
+  await page.getByLabel("Schriftgröße", { exact: true }).selectOption("200");
+  for (const [section, selector, minimum] of [
+    ["Meine Pflanzen", ".grid", 480],
+    ["Gartenkalender", ".month-list", 500],
+    ["Aktuelle Kulturen", ".grid", 480],
+    ["Beete & Standorte", ".grid", 480],
+  ] as const) {
+    await navigate(page, section);
+    const grid = page.locator(selector);
+    await expect(grid).toBeVisible();
+    const layout = await grid.evaluate((element) => ({
+      width: element.clientWidth,
+      tracks: getComputedStyle(element)
+        .gridTemplateColumns.split(" ")
+        .map(parseFloat),
+    }));
+    expect(layout.tracks[0]).toBeGreaterThanOrEqual(
+      Math.min(layout.width, minimum) - 1,
+    );
+    expect(layout.tracks.every((width) => width <= layout.width + 1)).toBe(
+      true,
+    );
+    if (layout.width < minimum) expect(layout.tracks).toHaveLength(1);
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    ).toBe(true);
+  }
+});
+
+test("activity, variety, sowing, seed and task forms survive reload from their normal entry points", async ({
+  page,
+}) => {
+  await open(page, { demo: "1" });
+  const plant = "Blattkultur · Beispiel";
+  const editor = page.locator("#editor-dialog");
+  const detail = page.getByRole("dialog", { name: plant, exact: true });
+  const checkDraft = async (title: string, button: Locator) => {
+    await button.click();
+    await expect(editor).toBeVisible();
+    const notes = editor.getByLabel("Notizen", { exact: true });
+    await notes.fill(title);
+    await page.reload();
+    await expect(editor).toBeVisible();
+    await expect(notes).toHaveValue(title);
+    await editor
+      .getByRole("button", { name: "Abbrechen", exact: true })
+      .click();
+    await expect(editor).not.toBeVisible();
+  };
+  await navigate(page, "Meine Pflanzen");
+  await page.getByRole("button", { name: plant, exact: true }).click();
+  for (const title of [
+    "Tätigkeitszeitraum hinzufügen",
+    "Sorte hinzufügen",
+    "Aussaat erfassen",
+  ]) {
+    await checkDraft(
+      title,
+      detail.getByRole("button", { name: title, exact: true }),
+    );
+    await expect(detail).toBeVisible();
+  }
+  await detail.getByRole("button", { name: "Schließen", exact: true }).click();
+  await navigate(page, "Aussaat-Historie");
+  await checkDraft(
+    "Aussaat aus der Historie",
+    page.getByRole("button", { name: "Aussaat erfassen", exact: true }),
+  );
+  await navigate(page, "Saatgut & Einkauf");
+  await page
+    .getByRole("button", { name: `Bestände öffnen: ${plant}`, exact: true })
+    .click();
+  await checkDraft(
+    "Saatgutlos",
+    page.getByRole("button", { name: "Saatgutlos hinzufügen", exact: true }),
+  );
+  await navigate(page, "Übersicht");
+  await checkDraft(
+    "Gartenarbeit",
+    page.getByRole("button", { name: "Aufgabe anlegen", exact: true }),
+  );
+});
+
+test("bed placement input survives reloading the planner", async ({ page }) => {
+  await open(page, { demo: "1" });
+  await navigate(page, "Beetplan");
+  const plan = page.locator("garden-bed-planner");
+  await plan
+    .getByRole("button", { name: "Beetform speichern", exact: true })
+    .click();
+  await expect(plan.getByText("Gespeichert.", { exact: true })).toBeVisible();
+  await plan.getByRole("button", { name: /Belegung hinzufügen/ }).click();
+  const date = plan.getByLabel("Belegung bis", { exact: true });
+  await date.fill("2027-10-31");
+  await date.press("Tab");
+  page.once("dialog", (dialog) => void dialog.accept());
+  await page.reload();
+  await expect(date).toBeVisible();
+  await expect(date).toHaveValue("2027-10-31");
+});
+
+test("unsaved Home Assistant settings survive reload without submitting them", async ({
+  page,
+}) => {
+  await open(page, { demo: "1", host: "1" });
+  await navigate(page, "Einstellungen");
+  await page
+    .locator(".settings-menu")
+    .getByRole("button", { name: "Home-Assistant-Einstellungen", exact: true })
+    .click();
+  const enabled = page.getByLabel("Erinnerungen ausdrücklich aktivieren", {
+    exact: true,
+  });
+  await expect(enabled).not.toBeChecked();
+  const saves: string[] = [];
+  page.on("request", (request) => {
+    if (
+      request.url().includes("/__test_api/") &&
+      request.postDataJSON()?.operation === "set_settings"
+    )
+      saves.push(request.url());
+  });
+  await enabled.check();
+  await page.reload();
+  await expect(enabled).toBeChecked();
+  expect(saves).toHaveLength(0);
 });

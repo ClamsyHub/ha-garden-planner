@@ -1,9 +1,10 @@
+import { readFormDraft, storeFormDraft } from "./form-draft-storage";
 import "./tours";
 import { alphabeticalOptions } from "./select-options";
 import { categoryLabel, categoryOptions } from "./categories";
 import type { Entity } from "./types";
 import type { AiProgress } from "./types";
-import { LitElement, css, html, nothing } from "lit";
+import { type PropertyValues, LitElement, css, html, nothing } from "lit";
 import { styles } from "./styles";
 import { PlannerApi } from "./api";
 import type { Data, Hass, Language } from "./types";
@@ -31,10 +32,20 @@ interface Profile {
   warnings: string;
 }
 
+type AIFormDraft = {
+  query: string;
+  environments: string[];
+  identification?: Identification;
+  profile?: Profile;
+  imageProblems: string[];
+  discardedImages: string[];
+};
+
 class AIPlants extends LitElement {
   static properties = {
     categoryRecords: { attribute: false },
     api: { attribute: false },
+    draftKey: { attribute: false },
     hass: { attribute: false },
     language: {},
     environments: { state: true },
@@ -63,6 +74,7 @@ class AIPlants extends LitElement {
     `,
   ];
   api?: PlannerApi;
+  draftKey = "";
   hass?: Hass;
   language: Language = "de";
   private environments = ["outdoors", "greenhouse", "cold_frame", "indoors"];
@@ -112,6 +124,43 @@ class AIPlants extends LitElement {
       this.saving = false;
     }
   }
+  protected updated(changed: PropertyValues): void {
+    if (changed.has("draftKey")) {
+      const saved = readFormDraft<AIFormDraft>(this.draftKey);
+      if (
+        saved &&
+        typeof saved.query === "string" &&
+        Array.isArray(saved.environments)
+      ) {
+        this.query = saved.query;
+        this.environments = saved.environments;
+        this.identification = saved.identification;
+        this.profile = saved.profile;
+        this.imageProblems = saved.imageProblems ?? [];
+        this.discardedImages = saved.discardedImages ?? [];
+        void this.open().catch(() => undefined);
+        return;
+      }
+    }
+    if (!this.renderRoot.querySelector<HTMLDialogElement>("dialog")?.open)
+      return;
+    const draft: AIFormDraft = {
+      query: this.query,
+      environments: this.environments,
+      identification: this.identification,
+      profile: this.profile,
+      imageProblems: [
+        ...new Set([
+          ...this.imageProblems,
+          ...(this.images.plant ? ["plant"] : []),
+          ...Object.keys(this.images.pruning).map((key) => `prune:${key}`),
+        ]),
+      ],
+      discardedImages: this.discardedImages,
+    };
+    storeFormDraft(this.draftKey, draft);
+  }
+
   private async open() {
     this.renderRoot.querySelector<HTMLDialogElement>("dialog")?.showModal();
     await this.run(async () => {
@@ -525,6 +574,7 @@ class AIPlants extends LitElement {
         ✧ ${this.tr("Pflanze mit KI vorbereiten", "Prepare plant with AI")}
       </button>
       <dialog
+        @close=${() => storeFormDraft(this.draftKey)}
         aria-label=${this.tr("Pflanze mit KI vorbereiten", "Prepare plant with AI")}
         @cancel=${(e: Event) => {
           if (this.busy) e.preventDefault();
