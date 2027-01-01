@@ -1,5 +1,8 @@
 {
   "ui": {
+    "appearance": "Appearance",
+    "dataManagement": "Backups & import",
+    "fontSize": "Font size",
     "overview": "Overview",
     "calendar": "Garden calendar",
     "bedplan": "Bed planner",

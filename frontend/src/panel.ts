@@ -70,6 +70,7 @@ import {
 import { styles } from "./styles";
 import {
   emptyTables,
+  TABLES,
   text,
   type Data,
   type Entity,
@@ -84,6 +85,21 @@ import {
 } from "./types";
 
 type Editor = { table: Table; record?: Entity; draft: Data };
+type RecordRef = Pick<Entity, "id" | "revision">;
+type FormDrafts = {
+  editor?: { table: Table; record?: RecordRef; data: Data };
+  postpone?: { task: RecordRef; date: string };
+  neighbors?: {
+    plant: RecordRef;
+    good: string[];
+    bad: string[];
+    goodNames: string;
+    badNames: string;
+  };
+  seed?: { id: string; state: string; revision: number }[];
+  settings?: { base: HostSettings; data: HostSettings };
+};
+const recordRef = ({ id, revision }: Entity): RecordRef => ({ id, revision });
 type ReminderChange = { plant_id: string; activity: string; enabled: boolean };
 type Selection = { kind: "plant" | "culture" | "window"; id: string };
 type BackupDetails = { name: string; created_at?: string; size_bytes?: number };
@@ -163,6 +179,28 @@ function preference(): string {
   }
 }
 
+const settingsSections = [
+  "appearance",
+  "plantCategories",
+  "dataManagement",
+  "integrationSettings",
+  "tours",
+] as const;
+type SettingsSection = (typeof settingsSections)[number];
+
+const fontSizes = [50, 75, 100, 125, 150, 175, 200];
+const fontSizeKey = "garden-planner-font-size";
+
+function readFontSize(): number {
+  try {
+    const saved = Number(localStorage.getItem(fontSizeKey));
+    if (fontSizes.includes(saved)) return saved;
+  } catch {
+    // Browser storage is optional.
+  }
+  return 100;
+}
+
 export class GardenPlannerPanel extends LitElement {
   static styles = styles;
   static properties = {
@@ -188,6 +226,8 @@ export class GardenPlannerPanel extends LitElement {
     error: { state: true },
     toast: { state: true },
     languagePreference: { state: true },
+    fontSize: { state: true },
+    settingsSection: { state: true },
     query: { state: true },
     category: { state: true },
     method: { state: true },
@@ -275,6 +315,8 @@ export class GardenPlannerPanel extends LitElement {
   private error = "";
   private toast = "";
   private languagePreference = preference();
+  private fontSize = readFontSize();
+  private settingsSection: SettingsSection = "appearance";
   private query = "";
   private category = "";
   private method = "";
@@ -365,8 +407,233 @@ export class GardenPlannerPanel extends LitElement {
     this.retryCount = 0;
     void this.refresh();
   };
-  private get pageStorageKey(): string {
-    return `garden-planner-page:${this.boundUser}:${location.pathname}`;
+  private viewStorageKey = "";
+  private pendingSelection: Selection | null = null;
+
+  private pendingDrafts: FormDrafts = {};
+  private pendingHostDraft?: FormDrafts["settings"];
+
+  private editorDraftFields(draft: Data): Data {
+    // Keep form values only. Image files can exceed the browser storage quota.
+    return Object.fromEntries(
+      Object.entries(draft).filter(
+        ([key, value]) =>
+          !["image_data", "pruning_images", "snapshot"].includes(key) &&
+          (value === null ||
+            ["string", "number", "boolean"].includes(typeof value)),
+      ),
+    );
+  }
+
+  private restoreView(user: string): void {
+    this.page = this.embedded ? (this.initialPage ?? "overview") : "overview";
+    this.pendingSelection = null;
+    this.pendingDrafts = {};
+    this.pendingHostDraft = undefined;
+    this.settingsSection = "appearance";
+    const path = location.pathname.replace(/\/+$/, "");
+    const shortcut = new URLSearchParams(location.search).get("garden_page");
+    const context = this.embedded
+      ? [path, this.initialPage, shortcut]
+      : ["sidebar"];
+    this.viewStorageKey = user
+      ? `garden-planner-view:${JSON.stringify([user, ...context])}`
+      : "";
+    if (!this.viewStorageKey) return;
+    try {
+      const saved = JSON.parse(
+        sessionStorage.getItem(this.viewStorageKey) ?? "null",
+      );
+      const legacy = this.embedded
+        ? null
+        : (sessionStorage.getItem(
+            `garden-planner-page:${user}:${location.pathname}`,
+          ) ??
+          sessionStorage.getItem(
+            `garden-planner-page:${user}:/garden-planner`,
+          ));
+      const page = pages.find(
+        (candidate) => candidate === (saved?.page ?? legacy),
+      );
+      if (page) this.page = page;
+      this.stockPlant =
+        typeof saved?.stockPlant === "string" ? saved.stockPlant : "";
+      this.settingsSection =
+        settingsSections.find(
+          (section) => section === saved?.settingsSection,
+        ) ?? "appearance";
+      const selection = saved?.selection;
+      if (
+        ["plant", "culture", "window"].includes(selection?.kind) &&
+        typeof selection.id === "string"
+      )
+        this.pendingSelection = selection;
+      if (saved?.drafts && typeof saved.drafts === "object") {
+        this.pendingDrafts = saved.drafts;
+        this.pendingHostDraft = this.pendingDrafts.settings;
+      } else if (saved?.plantDraft && typeof saved.plantDraft === "object") {
+        this.pendingDrafts.editor = { table: "plants", data: saved.plantDraft };
+      }
+    } catch {
+      // The view is still usable if session storage is disabled or corrupt.
+    }
+  }
+
+  private formDrafts(): FormDrafts {
+    const editor = this.editor;
+    const neighbors = this.neighborEditor;
+    const host = this.hostSettings?.settings;
+    return {
+      editor:
+        editor && this.editable
+          ? {
+              table: editor.table,
+              record: editor.record && recordRef(editor.record),
+              data: this.editorDraftFields(editor.draft),
+            }
+          : undefined,
+      postpone: this.postponedTask
+        ? {
+            task: recordRef(this.postponedTask),
+            date: this.postponeDate,
+          }
+        : undefined,
+      neighbors:
+        neighbors && this.editable
+          ? {
+              plant: recordRef(neighbors.plant),
+              good: [...neighbors.good],
+              bad: [...neighbors.bad],
+              goodNames: neighbors.goodNames,
+              badNames: neighbors.badNames,
+            }
+          : undefined,
+      seed: this.editable
+        ? [
+            ...new Map([
+              ...this.seedFlight,
+              ...Array.from(
+                this.seedDraft,
+                ([id, state]) =>
+                  [
+                    id,
+                    {
+                      state,
+                      revision: this.seedRevisions.get(id) ?? 0,
+                    },
+                  ] as const,
+              ),
+            ]),
+          ].map(([id, entry]) => ({ id, ...entry }))
+        : undefined,
+      settings:
+        this.admin &&
+        host &&
+        this.hostDraft &&
+        JSON.stringify(host) !== JSON.stringify(this.hostDraft)
+          ? { base: host, data: this.hostDraft }
+          : this.pendingHostDraft,
+    };
+  }
+
+  private restoreFormDrafts(tables: Tables, capabilities: Capabilities): void {
+    const drafts = this.pendingDrafts;
+    this.pendingDrafts = {};
+    const reopenRecord = (table: Table, ref: RecordRef): Entity | undefined => {
+      const current = tables[table].find((record) => record.id === ref.id);
+      if (!current || !Number.isInteger(ref.revision)) return;
+      return { ...current, revision: ref.revision };
+    };
+    if (capabilities.can_edit && Array.isArray(drafts.seed)) {
+      for (const change of drafts.seed) {
+        const plant = tables.plants.find((record) => record.id === change.id);
+        if (
+          !plant ||
+          !["unplanned", "available", "buy", "unneeded"].includes(
+            change.state,
+          ) ||
+          !Number.isInteger(change.revision) ||
+          change.revision < 1 ||
+          (text(plant, "seed_state") || "unplanned") === change.state
+        )
+          continue;
+        this.seedDraft.set(change.id, change.state);
+        this.seedRevisions.set(change.id, change.revision);
+      }
+      if (this.seedDraft.size) this.seedFailed = true;
+    }
+    const editor = drafts.editor;
+    if (
+      editor &&
+      capabilities.can_edit &&
+      !this.editor &&
+      TABLES.includes(editor.table) &&
+      editor.data &&
+      typeof editor.data === "object"
+    ) {
+      const record = editor.record && reopenRecord(editor.table, editor.record);
+      if (!editor.record || record) {
+        this.editor = {
+          table: editor.table,
+          record,
+          draft: { ...record?.data, ...this.editorDraftFields(editor.data) },
+        };
+      }
+    }
+    const postpone = drafts.postpone;
+    if (
+      postpone?.task &&
+      typeof postpone.date === "string" &&
+      !this.postponedTask
+    ) {
+      const task = reopenRecord("tasks", postpone.task);
+      if (
+        task &&
+        !task.data.completed &&
+        (capabilities.can_edit || task.data.personal_generated)
+      ) {
+        this.postponedTask = task;
+        this.postponeDate = postpone.date;
+      }
+    }
+    const neighbors = drafts.neighbors;
+    if (
+      neighbors?.plant &&
+      capabilities.can_edit &&
+      !this.neighborEditor &&
+      Array.isArray(neighbors.good) &&
+      Array.isArray(neighbors.bad) &&
+      typeof neighbors.goodNames === "string" &&
+      typeof neighbors.badNames === "string"
+    ) {
+      const plant = reopenRecord("plants", neighbors.plant);
+      if (plant)
+        this.neighborEditor = {
+          plant,
+          good: new Set(neighbors.good),
+          bad: new Set(neighbors.bad),
+          goodNames: neighbors.goodNames,
+          badNames: neighbors.badNames,
+        };
+    }
+  }
+
+  private rememberView(): void {
+    if (!this.viewStorageKey || !this.capabilities) return;
+    try {
+      sessionStorage.setItem(
+        this.viewStorageKey,
+        JSON.stringify({
+          page: this.page,
+          settingsSection: this.settingsSection,
+          stockPlant: this.stockPlant,
+          selection: this.selected,
+          drafts: this.formDrafts(),
+        }),
+      );
+    } catch {
+      // Session storage is optional.
+    }
   }
 
   private get language(): Language {
@@ -577,13 +844,6 @@ export class GardenPlannerPanel extends LitElement {
   }
   protected willUpdate(changed: PropertyValues): void {
     if (
-      changed.has("initialPage") &&
-      this.embedded &&
-      this.initialPage &&
-      this.initialPage !== this.page
-    )
-      void this.navigate(this.initialPage);
-    if (
       changed.has("hass") &&
       this.isConnected &&
       (this.hass?.connection !== this.boundConnection ||
@@ -600,7 +860,26 @@ export class GardenPlannerPanel extends LitElement {
         this.reconnect();
     }
   }
-  protected updated(): void {
+  protected updated(changed: PropertyValues): void {
+    if (changed.has("fontSize")) {
+      this.style.setProperty("--gp-font-scale", String(this.fontSize / 100));
+      this.toggleAttribute("large-text", this.fontSize > 100);
+    }
+    if (
+      changed.has("page") ||
+      changed.has("selected") ||
+      changed.has("loaded") ||
+      changed.has("editor") ||
+      changed.has("postponedTask") ||
+      changed.has("postponeDate") ||
+      changed.has("stockPlant") ||
+      changed.has("seedSaving") ||
+      changed.has("seedFailed") ||
+      changed.has("neighborEditor") ||
+      changed.has("hostDraft") ||
+      changed.has("settingsSection")
+    )
+      this.rememberView();
     this.observeOverviewLayout();
     this.setAttribute("lang", this.language);
     if (this.hass?.themes)
@@ -708,17 +987,7 @@ export class GardenPlannerPanel extends LitElement {
       this.toast = "";
       this.busy = false;
       if (this.toastTimer) clearTimeout(this.toastTimer);
-      if (!this.embedded) {
-        this.page = "overview";
-        if (user) {
-          try {
-            const saved = sessionStorage.getItem(this.pageStorageKey);
-            this.page = pages.find((page) => page === saved) ?? "overview";
-          } catch {
-            // Session storage is optional.
-          }
-        }
-      }
+      this.restoreView(user);
     }
     if (!this.api || !this.boundConnection) return;
     if (!this.anchor) this.anchor = this.today;
@@ -781,6 +1050,19 @@ export class GardenPlannerPanel extends LitElement {
       if (generation !== this.loadGeneration || !this.isConnected) return;
       this.tables = tables;
       this.capabilities = capabilities;
+      if (this.pendingSelection) {
+        const { kind, id } = this.pendingSelection;
+        const table =
+          kind === "plant"
+            ? "plants"
+            : kind === "culture"
+              ? "cultivations"
+              : "growing_windows";
+        if (tables[table].some((record) => record.id === id))
+          this.selected = this.pendingSelection;
+        this.pendingSelection = null;
+      }
+      this.restoreFormDrafts(tables, capabilities);
       if (!capabilities.can_edit) {
         this.neighborEditor = null;
         if (this.postponedTask && !this.postponedTask.data.personal_generated)
@@ -832,6 +1114,9 @@ export class GardenPlannerPanel extends LitElement {
           this.renderRoot
             .querySelector<ImageViewer>("garden-image-viewer")
             ?.close();
+          this.pendingSelection = null;
+          this.pendingDrafts = {};
+          this.pendingHostDraft = undefined;
           this.api?.clearRecords();
           this.tables = emptyTables();
           this.monthlyHidden = null;
@@ -883,14 +1168,13 @@ export class GardenPlannerPanel extends LitElement {
     }
   }
   private async navigate(page: Page): Promise<void> {
-    if (
-      this.page === "bedplan" &&
-      page !== "bedplan" &&
-      this.renderRoot.querySelector<BedPlanner>("garden-bed-planner")
-        ?.hasUnsavedChanges &&
-      !window.confirm(this.tr("discardBedPlan"))
-    )
-      return;
+    if (this.page === "bedplan" && page !== "bedplan") {
+      const bed =
+        this.renderRoot.querySelector<BedPlanner>("garden-bed-planner");
+      if (bed?.hasUnsavedChanges && !window.confirm(this.tr("discardBedPlan")))
+        return;
+      bed?.discardStoredDraft();
+    }
     const navigation = ++this.navigationGeneration;
     const connection = this.connectionGeneration;
     if (
@@ -929,13 +1213,6 @@ export class GardenPlannerPanel extends LitElement {
     )
       return;
     this.page = page;
-    if (!this.embedded && this.boundUser) {
-      try {
-        sessionStorage.setItem(this.pageStorageKey, page);
-      } catch {
-        // Session storage is optional.
-      }
-    }
     if (page === "overview") void this.loadMonthlyVisibility();
     if (page === "cultures") {
       this.cultureScope = "current";
@@ -955,6 +1232,12 @@ export class GardenPlannerPanel extends LitElement {
   private async backToOverview(): Promise<void> {
     await this.navigate("overview");
     if (this.page === "overview" && this.dashboardBackPath) {
+      await this.updateComplete;
+      try {
+        sessionStorage.removeItem(this.viewStorageKey);
+      } catch {
+        // Session storage is optional.
+      }
       window.history.pushState(
         { from: location.pathname + location.search },
         "",
@@ -3015,6 +3298,7 @@ export class GardenPlannerPanel extends LitElement {
     this.seedFailed = false;
     this.error = "";
     this.seedSaving = !!(this.seedDraft.size || this.seedFlight.size);
+    this.rememberView();
     this.requestUpdate();
     if (this.seedTimer) clearTimeout(this.seedTimer);
     if (!this.seedFlush && this.seedDraft.size)
@@ -4653,13 +4937,34 @@ export class GardenPlannerPanel extends LitElement {
             !key.endsWith("_id") &&
             typeof value !== "object",
         )
-        .map(
-          ([key, value]) =>
-            html`<dt>${this.tr(key)}</dt>
-              <dd>
-                ${key === "category" ? this.categoryLabel(String(value)) : ["method", "environment", "initial_status", "result", "germination_result", "harvest_result", "measurement_kind"].includes(key) ? this.lab(String(value)) : typeof value === "boolean" ? (value ? "✓" : "—") : ["best_before", "opened_on", "germination_tested_on"].includes(key) ? formatDate(String(value), this.language) : String(value)}
-              </dd>`,
-        )}
+        .map(([key, value]) => {
+          const formatted =
+            key === "category"
+              ? this.categoryLabel(String(value))
+              : [
+                    "method",
+                    "environment",
+                    "initial_status",
+                    "result",
+                    "germination_result",
+                    "harvest_result",
+                    "measurement_kind",
+                  ].includes(key)
+                ? this.lab(String(value))
+                : typeof value === "boolean"
+                  ? value
+                    ? "✓"
+                    : "—"
+                  : [
+                        "best_before",
+                        "opened_on",
+                        "germination_tested_on",
+                      ].includes(key)
+                    ? formatDate(String(value), this.language)
+                    : String(value);
+          return html`<dt>${this.tr(key)}</dt>
+            <dd>${formatted}</dd>`;
+        })}
     </dl>`;
   }
   private windowTooltip(window: Entity): string {
@@ -4977,6 +5282,9 @@ export class GardenPlannerPanel extends LitElement {
     const width = hasScale
       ? ((Number(b) - Number(a)) / (Number(high) - Number(low))) * 100
       : 0;
+    const conditions = ["site", "light", "water", "frost"]
+      .map((key) => [key, text(plant, key)] as const)
+      .filter(([, value]) => value.trim());
     return html`<section class="plant-profile">
       <div class="profile-heading">
         ${this.plantImage(plant, "profile-photo")}
@@ -4986,9 +5294,19 @@ export class GardenPlannerPanel extends LitElement {
           >
           <h3>${text(plant, "name")}</h3>
           <i>${text(plant, "botanical_name")}</i>
-          ${["site", "light", "water", "frost"].filter((k) => text(plant, k)).map((k) => html`<p class="profile-condition"><strong>${this.tr(k)}</strong><span>${text(plant, k)}</span></p>`)}
         </div>
       </div>
+      ${
+        conditions.length
+          ? html`<dl class="profile-conditions">
+              ${conditions.map(
+                ([key, value]) =>
+                  html`<dt>${this.tr(key)}</dt>
+                    <dd>${value}</dd>`,
+              )}
+            </dl>`
+          : nothing
+      }
       ${text(plant, "description") ? html`<p class="profile-description">${text(plant, "description")}</p>` : nothing}
       <h3>${this.tr("growingAtGlance")}</h3>
       <dl class="profile-facts">
@@ -6257,9 +6575,17 @@ export class GardenPlannerPanel extends LitElement {
         ),
       ]);
       if (generation !== this.connectionGeneration) return;
+      const saved = this.formDrafts().settings;
       this.hostSettings = settings;
-      if (draftRevision === this.hostDraftRevision)
-        this.hostDraft = structuredClone(settings.settings);
+      if (draftRevision === this.hostDraftRevision) {
+        this.pendingHostDraft = undefined;
+        this.hostDraft = structuredClone(
+          saved &&
+            JSON.stringify(saved.base) === JSON.stringify(settings.settings)
+            ? saved.data
+            : settings.settings,
+        );
+      }
       this.deliveries = log;
     } catch (error) {
       if (generation === this.connectionGeneration)
@@ -6679,12 +7005,30 @@ export class GardenPlannerPanel extends LitElement {
     </section>`;
   }
   private renderSettings(): TemplateResult {
-    return html`<garden-tour
-        management
-        .language=${this.language}
-      ></garden-tour>
+    return html` <div
+        class="settings-menu"
+        role="group"
+        aria-label=${this.tr("settings")}
+      >
+        ${settingsSections.map(
+          (section) =>
+            html`<button
+              type="button"
+              aria-pressed=${String(this.settingsSection === section)}
+              @click=${() => {
+                this.settingsSection = section;
+              }}
+            >
+              ${section === "tours" ? phrase(this.language, "Einführungstouren", "Guided tours") : this.tr(section)}
+            </button>`,
+        )}
+      </div>
       <div class="settings-grid">
-        <section class="panel" aria-labelledby="categories-title">
+        <section
+          class="panel settings-pane"
+          ?hidden=${this.settingsSection !== "plantCategories"}
+          aria-labelledby="categories-title"
+        >
           <div class="section-head">
             <h2 id="categories-title">${this.tr("plantCategories")}</h2>
             ${this.editable ? html`<button @click=${() => this.startEditor("plant_categories")}>${icon("plus")}${this.tr("newCategory")}</button>` : nothing}
@@ -6731,8 +7075,11 @@ export class GardenPlannerPanel extends LitElement {
             },
           )}
         </section>
-        <section class="panel">
-          <h2>${this.tr("language")}</h2>
+        <section
+          class="panel settings-pane"
+          ?hidden=${this.settingsSection !== "appearance"}
+        >
+          <h2>${this.tr("appearance")}</h2>
           <p class="muted">${this.tr("languageHint")}</p>
           <label
             >${this.tr("language")}<select
@@ -6760,13 +7107,33 @@ export class GardenPlannerPanel extends LitElement {
               )}
             </select></label
           >
+          <label>
+            ${this.tr("fontSize")}<select
+              aria-label=${this.tr("fontSize")}
+              @change=${(event: Event) => {
+                const size = Number((event.target as HTMLSelectElement).value);
+                if (!fontSizes.includes(size)) return;
+                this.fontSize = size;
+                try {
+                  localStorage.setItem(fontSizeKey, String(size));
+                } catch {
+                  // The current panel still uses the selected size.
+                }
+              }}
+            >
+              ${fontSizes.map((size) => html`<option value=${size} .selected=${this.fontSize === size}>${size} %</option>`)}
+            </select>
+          </label>
           <dl>
             <dt>${this.tr("timezone")}</dt>
             <dd>${this.timeZone}</dd>
           </dl>
         </section>
-        <section class="panel">
-          <h2>${this.tr("dataSafety")}</h2>
+        <section
+          class="panel settings-pane"
+          ?hidden=${this.settingsSection !== "dataManagement"}
+        >
+          <h2>${this.tr("dataManagement")}</h2>
           <p class="muted">${this.tr("dataSafetyBody")}</p>
           ${
             this.admin
@@ -6906,11 +7273,28 @@ export class GardenPlannerPanel extends LitElement {
               : html`<p class="notice">${this.tr("adminOnly")}</p>`
           }
         </section>
-        ${this.renderHostSettings()}
-        <section class="panel" ?hidden=${this.capabilities?.reminders === true}>
-          <h2>${this.tr("notifications")}</h2>
-          <p class="muted">${this.tr("notificationsHint")}</p>
-        </section>
+        <div
+          class="settings-pane"
+          ?hidden=${this.settingsSection !== "integrationSettings"}
+        >
+          ${this.renderHostSettings()}
+          ${
+            !this.capabilities?.reminders
+              ? html`<section class="panel">
+                  <h2>${this.tr("notifications")}</h2>
+                  <p class="muted">${this.tr("notificationsHint")}</p>
+                </section>`
+              : !this.admin
+                ? html`<section class="panel">
+                    <h2>${this.tr("integrationSettings")}</h2>
+                    <p class="notice">${this.tr("readOnly")}</p>
+                  </section>`
+                : nothing
+          }
+        </div>
+        <div class="settings-pane" ?hidden=${this.settingsSection !== "tours"}>
+          <garden-tour management .language=${this.language}></garden-tour>
+        </div>
       </div>`;
   }
   protected render(): TemplateResult {
@@ -6987,13 +7371,14 @@ export class GardenPlannerPanel extends LitElement {
                     ? html`<garden-bed-planner
                         .api=${this.api}
                         .tables=${this.tables}
+                        .draftKey=${this.viewStorageKey ? this.viewStorageKey + ":bed" : ""}
                         .editable=${this.editable}
                         .language=${this.language}
                         .today=${todayInZone(this.timeZone)}
                         @planner-changed=${() => this.refresh()}
                       ></garden-bed-planner>`
                     : this.page === "plants"
-                      ? html`${this.editable && this.capabilities?.ai_plants ? html`<garden-ai-plants .api=${this.api} .hass=${this.hass} .categoryRecords=${this.tables.plant_categories} .language=${this.language} @planner-changed=${() => this.refresh()}></garden-ai-plants>` : nothing}${this.renderFilters()}${
+                      ? html`${this.editable && this.capabilities?.ai_plants ? html`<garden-ai-plants .draftKey=${this.viewStorageKey ? this.viewStorageKey + ":ai" : ""} .api=${this.api} .hass=${this.hass} .categoryRecords=${this.tables.plant_categories} .language=${this.language} @planner-changed=${() => this.refresh()}></garden-ai-plants>` : nothing}${this.renderFilters()}${
                           !this.tables.plants.length
                             ? this.empty(
                                 "emptyPlants",

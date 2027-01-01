@@ -1,5 +1,8 @@
 {
   "ui": {
+    "appearance": "Ulkoasu",
+    "dataManagement": "Varmuuskopiot ja tuonti",
+    "fontSize": "Fonttikoko",
     "overview": "Yleiskatsaus",
     "calendar": "Puutarhan kalenteri",
     "bedplan": "Kasvimaan suunnitelma",

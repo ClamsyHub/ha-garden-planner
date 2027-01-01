@@ -400,6 +400,10 @@ test("tours can be paused, hidden and selectively re-enabled", async ({
     .click();
   await expect(tour).toHaveCount(0);
   await nav.getByRole("button", { name: "Einstellungen", exact: true }).click();
+  await page
+    .locator(".settings-menu")
+    .getByRole("button", { name: "Einführungstouren", exact: true })
+    .click();
   await page.getByText("Einzelne Touren verwalten", { exact: true }).click();
   await page
     .locator("garden-tour[management] li")

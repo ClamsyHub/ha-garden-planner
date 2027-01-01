@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.0.8 — 2027-01-01
+
+- Scale card widths with the font setting in the plant catalog, monthly calendar, current crops, and beds and locations.
+
+- Let the desktop sidebar grow for larger text and organize settings into five sections.
+
+- Add a browser-local interface font size setting from 50% to 200%.
+
+- Put plant field labels above uniformly indented text, preserve paragraphs, and improve readability ([discussion #40](https://github.com/ClamsyHub/ha-garden-planner/discussions/40)).
+
+- Restore unsaved editor forms, task postponements, neighbor changes, seed choices, integration settings, bed-plan edits, and AI form inputs when the current browser tab reloads or recreates the panel. Images and selected import files need to be provided again.
+
+- Restore the active section and open details when Home Assistant recreates the sidebar panel or embedded dashboard card ([#39](https://github.com/ClamsyHub/ha-garden-planner/issues/39)).
+
 ## 1.0.7 — 2026-12-30
 
 - Preserve the open Garden Planner section and in-progress edits across temporary Home Assistant reconnects ([#39](https://github.com/ClamsyHub/ha-garden-planner/issues/39)).

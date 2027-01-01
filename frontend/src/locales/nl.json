@@ -1,5 +1,8 @@
 {
   "ui": {
+    "appearance": "Weergave",
+    "dataManagement": "Back-ups en importeren",
+    "fontSize": "Lettergrootte",
     "overview": "Overzicht",
     "calendar": "Tuinkalender",
     "bedplan": "Beddenplan",

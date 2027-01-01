@@ -107,7 +107,7 @@ class GardenPlannerCard extends LitElement {
 
   protected render() {
     return keyed(
-      this.shortcutPage,
+      `${this.startPage}:${this.shortcutPage ?? ""}`,
       html`<garden-planner-panel
         embedded
         .hass=${this.hass}

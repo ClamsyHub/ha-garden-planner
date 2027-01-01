@@ -1,5 +1,8 @@
 {
   "ui": {
+    "appearance": "Izskats",
+    "dataManagement": "Dublējumi un importēšana",
+    "fontSize": "Fonta lielums",
     "overview": "Pārskats",
     "calendar": "Dārza kalendārs",
     "bedplan": "Dobju plāns",

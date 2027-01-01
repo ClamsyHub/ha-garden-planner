@@ -1,5 +1,8 @@
 {
   "ui": {
+    "appearance": "Izgled",
+    "dataManagement": "Sigurnosne kopije i uvoz",
+    "fontSize": "Veličina fonta",
     "overview": "Pregled",
     "calendar": "Vrtni kalendar",
     "bedplan": "Plan gredica",

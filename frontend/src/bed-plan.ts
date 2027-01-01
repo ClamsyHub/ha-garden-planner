@@ -1,3 +1,4 @@
+import { readFormDraft, storeFormDraft } from "./form-draft-storage";
 import { alphabeticalOptions } from "./select-options";
 import deCatalog from "./locales/de.json" with { type: "json" };
 import enCatalog from "./locales/en.json" with { type: "json" };
@@ -45,11 +46,28 @@ import {
 } from "./bed-geometry";
 
 const de = deCatalog.bed;
+type BedDraft = {
+  bed: string;
+  year: number;
+  month: number;
+  layout?: Layout;
+  layoutBase?: Entity;
+  planting?: Planting;
+  editingRecord?: Entity;
+  dialogOpen: boolean;
+  dialogReturn?: Planting;
+  draftDirty: boolean;
+  periodChoice: number;
+  periodTouched: boolean;
+  tool: Tool;
+  drawing: Point[];
+};
 const en = enCatalog.bed;
 type Tool = "select" | "outline" | "freehand" | "hole" | "place" | "pan";
 export class BedPlanner extends LitElement {
   static properties = {
     api: { attribute: false },
+    draftKey: { attribute: false },
     tables: { attribute: false },
     editable: { type: Boolean },
     language: { attribute: false },
@@ -76,6 +94,7 @@ export class BedPlanner extends LitElement {
     viewportWidth: { state: true },
   };
   declare api?: PlannerApi;
+  draftKey = "";
   declare tables: Tables;
   declare editable: boolean;
   declare language: Language;
@@ -192,7 +211,73 @@ export class BedPlanner extends LitElement {
     this.draftDirty = true;
     this.periodTouched = true;
   }
+  discardStoredDraft(): void {
+    storeFormDraft(this.draftKey);
+  }
+
+  private restoreBedDraft(): void {
+    const saved = readFormDraft<BedDraft>(this.draftKey);
+    if (
+      !saved ||
+      !this.editable ||
+      !this.tables.locations.some((record) => record.id === saved.bed)
+    )
+      return;
+    this.bed = saved.bed;
+    this.year = saved.year;
+    this.month = saved.month;
+    this.tool = saved.tool;
+    this.drawing = saved.drawing;
+    if (
+      !saved.layoutBase ||
+      this.tables.bed_layouts.some(
+        (record) => record.id === saved.layoutBase?.id,
+      )
+    ) {
+      this.layoutDraft = saved.layout;
+      this.layoutBase = saved.layoutBase;
+      this.layoutDirty = !!saved.layout;
+    }
+    if (
+      !saved.editingRecord ||
+      this.tables.bed_plantings.some(
+        (record) => record.id === saved.editingRecord?.id,
+      )
+    ) {
+      this.draft = saved.planting;
+      this.editingRecord = saved.editingRecord;
+      this.selected = saved.editingRecord?.id ?? "";
+      this.dialogOpen = saved.dialogOpen;
+      this.dialogReturn = saved.dialogReturn;
+      this.draftDirty = saved.draftDirty;
+      this.periodChoice = saved.periodChoice;
+      this.periodTouched = saved.periodTouched;
+    }
+  }
+
   protected updated(): void {
+    if (this.editable) {
+      const draft: BedDraft | undefined =
+        this.layoutDirty || this.draft || this.drawing.length
+          ? {
+              bed: this.bed,
+              year: this.year,
+              month: this.month,
+              layout: this.layoutDraft,
+              layoutBase: this.layoutDraft ? this.layoutBase : undefined,
+              planting: this.draft,
+              editingRecord: this.draft ? this.editingRecord : undefined,
+              dialogOpen: this.dialogOpen,
+              dialogReturn: this.dialogReturn,
+              draftDirty: this.draftDirty,
+              periodChoice: this.periodChoice,
+              periodTouched: this.periodTouched,
+              tool: this.tool,
+              drawing: this.drawing,
+            }
+          : undefined;
+      storeFormDraft(this.draftKey, draft);
+    }
     const viewport = this.renderRoot.querySelector<HTMLElement>(".viewport");
     if (viewport && !this.viewportResize) {
       this.viewportResize = new ResizeObserver(([entry]) => {
@@ -321,7 +406,11 @@ export class BedPlanner extends LitElement {
     return p.start_date <= end && p.end_date >= start;
   }
   protected willUpdate(changed: PropertyValues): void {
-    if (changed.has("api") || (!this.editable && changed.has("editable"))) {
+    if (
+      changed.has("api") ||
+      changed.has("draftKey") ||
+      changed.has("editable")
+    ) {
       this.generation++;
       this.draft = undefined;
       this.dialogOpen = false;
@@ -330,6 +419,7 @@ export class BedPlanner extends LitElement {
       this.drawing = [];
       this.busy = false;
       this.tool = "select";
+      this.restoreBedDraft();
     }
     if (!this.year && this.today)
       this.year =
@@ -1923,7 +2013,7 @@ export class BedPlanner extends LitElement {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 8px;
-      font-size: 13px;
+      font-size: calc(13px * var(--gp-font-scale, 1));
     }
     .plant-facts dt {
       color: var(--secondary-text-color, #68776a);
@@ -1952,7 +2042,7 @@ export class BedPlanner extends LitElement {
     }
     .mini-year span {
       text-align: center;
-      font-size: 11px;
+      font-size: calc(11px * var(--gp-font-scale, 1));
       min-height: 16px;
     }
     .mini-year .active {
@@ -1970,7 +2060,7 @@ export class BedPlanner extends LitElement {
     }
     .period-suggestions p {
       margin: 6px 0;
-      font-size: 13px;
+      font-size: calc(13px * var(--gp-font-scale, 1));
     }
 
     .placement-controls {
@@ -2010,7 +2100,7 @@ export class BedPlanner extends LitElement {
       border-color: #32834b;
     }
     .neighbor-legend {
-      font-size: 13px;
+      font-size: calc(13px * var(--gp-font-scale, 1));
       color: var(--secondary-text-color, #68776a);
     }
     .workspace {

@@ -68,7 +68,7 @@ export class ImageViewer extends LitElement {
       border: 1px solid #fff9;
       background: #152019dd;
       color: #fff;
-      font-size: 30px;
+      font-size: calc(30px * var(--gp-font-scale, 1));
       cursor: pointer;
     }
     button.retry {
@@ -78,14 +78,14 @@ export class ImageViewer extends LitElement {
       min-height: 44px;
       margin-left: 12px;
       padding: 8px 14px;
-      font-size: 14px;
+      font-size: calc(14px * var(--gp-font-scale, 1));
     }
     button:focus-visible {
       outline: 3px solid #a6dfb4;
       outline-offset: 3px;
     }
     p {
-      font: 14px/1.5 system-ui;
+      font: calc(14px * var(--gp-font-scale, 1))/1.5 system-ui;
       margin: 0;
       padding: 8px 16px max(8px, env(safe-area-inset-bottom));
       text-align: center;

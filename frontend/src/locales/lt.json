@@ -1,5 +1,8 @@
 {
   "ui": {
+    "appearance": "Išvaizda",
+    "dataManagement": "Atsarginės kopijos ir importavimas",
+    "fontSize": "Šrifto dydis",
     "overview": "Apžvalga",
     "calendar": "Sodo kalendorius",
     "bedplan": "Lysvių planas",

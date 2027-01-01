@@ -52,6 +52,22 @@ test("dashboard card uses the host session and keeps navigation inside the view"
 
   await card.evaluate((element) => {
     const current = element as HTMLElement & {
+      hass: Hass;
+      setConfig(config: { type: string }): void;
+    };
+    const replacement = document.createElement(
+      "garden-planner-card",
+    ) as typeof current;
+    replacement.setConfig({ type: "custom:garden-planner-card" });
+    replacement.hass = current.hass;
+    current.replaceWith(replacement);
+  });
+  await expect(
+    card.getByRole("heading", { name: "Meine Pflanzen", exact: true }),
+  ).toBeVisible();
+
+  await card.evaluate((element) => {
+    const current = element as HTMLElement & {
       setConfig(config: { type: string; back_path: string }): void;
     };
     current.setConfig({
@@ -71,6 +87,10 @@ test("dashboard card uses the host session and keeps navigation inside the view"
     await expect(page).toHaveURL(/\?role=reader$/);
   }
 
+  // Test configured defaults in a different dashboard view without a saved section.
+  await page.evaluate(() =>
+    history.replaceState(null, "", "/other-view?role=reader"),
+  );
   for (const [startPage, heading] of [
     ["cultures", "Aktuelle Kulturen"],
     ["history", "Aussaat-Historie"],

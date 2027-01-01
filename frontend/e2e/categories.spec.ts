@@ -30,6 +30,10 @@ async function settings(page: Page) {
     .getByRole("navigation")
     .getByRole("button", { name: "Einstellungen", exact: true })
     .click();
+  await page
+    .locator(".settings-menu")
+    .getByRole("button", { name: "Pflanzenkategorien", exact: true })
+    .click();
   return page.getByRole("region", { name: "Pflanzenkategorien", exact: true });
 }
 

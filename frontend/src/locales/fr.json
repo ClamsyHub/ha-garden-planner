@@ -1,5 +1,8 @@
 {
   "ui": {
+    "appearance": "Apparence",
+    "dataManagement": "Sauvegardes et importation",
+    "fontSize": "Taille du texte",
     "overview": "Aperçu",
     "calendar": "Calendrier du jardin",
     "bedplan": "Plan des parcelles",

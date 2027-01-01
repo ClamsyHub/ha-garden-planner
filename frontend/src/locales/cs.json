@@ -1,5 +1,8 @@
 {
   "ui": {
+    "appearance": "Vzhled",
+    "dataManagement": "Zálohy a import",
+    "fontSize": "Velikost písma",
     "overview": "Přehled",
     "calendar": "Zahradní kalendář",
     "bedplan": "Plán záhonů",

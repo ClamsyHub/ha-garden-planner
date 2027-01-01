@@ -1,5 +1,8 @@
 {
   "ui": {
+    "appearance": "Utseende",
+    "dataManagement": "Säkerhetskopior och import",
+    "fontSize": "Textstorlek",
     "overview": "Översikt",
     "calendar": "Trädgårdskalender",
     "bedplan": "Odlingsplan",

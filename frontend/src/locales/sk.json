@@ -1,5 +1,8 @@
 {
   "ui": {
+    "appearance": "Vzhľad",
+    "dataManagement": "Zálohy a import",
+    "fontSize": "Veľkosť písma",
     "overview": "Prehľad",
     "calendar": "Záhradný kalendár",
     "bedplan": "Plán záhonov",
