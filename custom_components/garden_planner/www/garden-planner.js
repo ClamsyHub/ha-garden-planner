@@ -6160,6 +6160,20 @@ var rn = o`
     }
   }
   @media (max-width: 760px) {
+    :host([large-text]) .app {
+      overflow-x: clip;
+    }
+    :host([large-text]) :is(.plant, .panel, .filters, .actions) > * {
+      max-inline-size: 100%;
+    }
+    :host([large-text]) .catalog-card-heading {
+      flex-wrap: wrap;
+    }
+    :host([large-text]) .catalog-card-heading > div {
+      flex-basis: 100%;
+    }
+  }
+  @media (max-width: 760px) {
     .app {
       display: block;
     }
