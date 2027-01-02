@@ -1374,6 +1374,15 @@ export const styles = css`
     color: var(--gp-green);
     border-color: var(--gp-green);
   }
+  .font-size-setting {
+    margin-top: 12px;
+    max-inline-size: 360px;
+  }
+  .font-size-setting input {
+    min-height: 44px;
+    padding: 0;
+    accent-color: var(--gp-green);
+  }
   .settings-pane[hidden] {
     display: none;
   }

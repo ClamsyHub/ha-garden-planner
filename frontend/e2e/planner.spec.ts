@@ -5145,15 +5145,9 @@ test("font scaling applies from 50% to 200% and survives a reload", async ({
   await navigate(page, "Einstellungen");
   const size = page.getByLabel("Schriftgröße", { exact: true });
   const panel = page.locator("garden-planner-panel");
-  await expect(size.locator("option")).toHaveText([
-    "50 %",
-    "75 %",
-    "100 %",
-    "125 %",
-    "150 %",
-    "175 %",
-    "200 %",
-  ]);
+  await expect(size).toHaveAttribute("min", "50");
+  await expect(size).toHaveAttribute("max", "200");
+  await expect(size).toHaveAttribute("step", "5");
   await expect(size).toHaveValue("100");
   const sidebar = panel.locator("aside");
   const defaultWidth = (await sidebar.boundingBox())!.width;
@@ -5161,9 +5155,17 @@ test("font scaling applies from 50% to 200% and survives a reload", async ({
     page.getByRole("button", { name: "JSON exportieren", exact: true }),
   ).not.toBeVisible();
   await expect(panel).toHaveCSS("font-size", "15px");
-  await size.selectOption("50");
+  await size.evaluate((element) => {
+    (element as HTMLInputElement).value = "115";
+    element.dispatchEvent(new Event("input", { bubbles: true }));
+  });
+  await expect(size).toHaveAttribute("aria-valuetext", "115 %");
+  await expect(panel).toHaveCSS("font-size", "15px");
+  await size.dispatchEvent("change");
+  await expect(panel).toHaveCSS("font-size", "17.25px");
+  await size.press("Home");
   await expect(panel).toHaveCSS("font-size", "7.5px");
-  await size.selectOption("200");
+  await size.press("End");
   await page.reload();
   await expect(size).toHaveValue("200");
   await expect(panel).toHaveCSS("font-size", "30px");
@@ -5231,7 +5233,7 @@ test("plant, monthly calendar, culture and location card grids scale with text",
 }) => {
   await open(page, { demo: "1" });
   await navigate(page, "Einstellungen");
-  await page.getByLabel("Schriftgröße", { exact: true }).selectOption("200");
+  await page.getByLabel("Schriftgröße", { exact: true }).press("End");
   for (const [section, selector, minimum] of [
     ["Meine Pflanzen", ".grid", 480],
     ["Gartenkalender", ".month-list", 500],
