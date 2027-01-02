@@ -188,13 +188,19 @@ const settingsSections = [
 ] as const;
 type SettingsSection = (typeof settingsSections)[number];
 
-const fontSizes = [50, 75, 100, 125, 150, 175, 200];
+const fontSizeMin = 50;
+const fontSizeMax = 200;
+const fontSizeStep = 5;
+const validFontSize = (size: number) =>
+  size >= fontSizeMin &&
+  size <= fontSizeMax &&
+  (size - fontSizeMin) % fontSizeStep === 0;
 const fontSizeKey = "garden-planner-font-size";
 
 function readFontSize(): number {
   try {
     const saved = Number(localStorage.getItem(fontSizeKey));
-    if (fontSizes.includes(saved)) return saved;
+    if (validFontSize(saved)) return saved;
   } catch {
     // Browser storage is optional.
   }
@@ -227,6 +233,7 @@ export class GardenPlannerPanel extends LitElement {
     toast: { state: true },
     languagePreference: { state: true },
     fontSize: { state: true },
+    fontSizePreview: { state: true },
     settingsSection: { state: true },
     query: { state: true },
     category: { state: true },
@@ -316,6 +323,7 @@ export class GardenPlannerPanel extends LitElement {
   private toast = "";
   private languagePreference = preference();
   private fontSize = readFontSize();
+  private fontSizePreview = this.fontSize;
   private settingsSection: SettingsSection = "appearance";
   private query = "";
   private category = "";
@@ -7107,22 +7115,37 @@ export class GardenPlannerPanel extends LitElement {
               )}
             </select></label
           >
-          <label>
-            ${this.tr("fontSize")}<select
+          <label class="font-size-setting">
+            <span
+              >${this.tr("fontSize")}
+              <strong aria-hidden="true"
+                >${this.fontSizePreview} %</strong
+              ></span
+            >
+            <input
+              type="range"
+              min=${fontSizeMin}
+              max=${fontSizeMax}
+              step=${fontSizeStep}
               aria-label=${this.tr("fontSize")}
+              aria-valuetext=${`${this.fontSizePreview} %`}
+              .value=${String(this.fontSizePreview)}
+              @input=${(event: Event) => {
+                this.fontSizePreview = (
+                  event.target as HTMLInputElement
+                ).valueAsNumber;
+              }}
               @change=${(event: Event) => {
-                const size = Number((event.target as HTMLSelectElement).value);
-                if (!fontSizes.includes(size)) return;
-                this.fontSize = size;
+                const size = (event.target as HTMLInputElement).valueAsNumber;
+                if (!validFontSize(size)) return;
+                this.fontSize = this.fontSizePreview = size;
                 try {
                   localStorage.setItem(fontSizeKey, String(size));
                 } catch {
                   // The current panel still uses the selected size.
                 }
               }}
-            >
-              ${fontSizes.map((size) => html`<option value=${size} .selected=${this.fontSize === size}>${size} %</option>`)}
-            </select>
+            />
           </label>
           <dl>
             <dt>${this.tr("timezone")}</dt>

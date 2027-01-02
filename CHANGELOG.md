@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.9 — 2027-01-02
+
+- Adjust browser-local font size from 50% to 200% in 5-point steps using a slider. The new scale applies when the change is committed ([discussion #40](https://github.com/ClamsyHub/ha-garden-planner/discussions/40)).
+
 ## 1.0.8 — 2027-01-01
 
 - Scale card widths with the font setting in the plant catalog, monthly calendar, current crops, and beds and locations.

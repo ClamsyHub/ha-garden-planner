@@ -6106,6 +6106,15 @@ var rn = o`
     color: var(--gp-green);
     border-color: var(--gp-green);
   }
+  .font-size-setting {
+    margin-top: 12px;
+    max-inline-size: 360px;
+  }
+  .font-size-setting input {
+    min-height: 44px;
+    padding: 0;
+    accent-color: var(--gp-green);
+  }
   .settings-pane[hidden] {
     display: none;
   }
@@ -11656,25 +11665,17 @@ var hi = [
 	"dataManagement",
 	"integrationSettings",
 	"tours"
-], gi = [
-	50,
-	75,
-	100,
-	125,
-	150,
-	175,
-	200
-], _i = "garden-planner-font-size";
-function vi() {
+], gi = 50, _i = 200, vi = 5, yi = (e) => e >= gi && e <= _i && (e - gi) % vi === 0, bi = "garden-planner-font-size";
+function xi() {
 	try {
-		let e = Number(localStorage.getItem(_i));
-		if (gi.includes(e)) return e;
+		let e = Number(localStorage.getItem(bi));
+		if (yi(e)) return e;
 	} catch {}
 	return 100;
 }
-var yi = class extends De {
+var Si = class extends De {
 	constructor(...e) {
-		super(...e), this.embedded = !1, this.dashboardBackPath = "", this.monthlyHidden = null, this.monthlyFilter = "visible", this.monthlySaving = /* @__PURE__ */ new Set(), this.monthlyGeneration = 0, this.personalReminders = null, this.reminderConfirmed = null, this.reminderPending = /* @__PURE__ */ new Map(), this.reminderSaving = !1, this.reminderTasksDirty = !1, this.reminderTaskVersion = 0, this.navigationGeneration = 0, this.reminderQuery = "", this.preferencesGeneration = 0, this.capabilities = null, this.hostSettings = null, this.hostDraftRevision = 0, this.hostDraft = null, this.deliveries = [], this.page = "overview", this.tables = bt(), this.loaded = !1, this.busy = !1, this.error = "", this.toast = "", this.languagePreference = mi(), this.fontSize = vi(), this.settingsSection = "appearance", this.query = "", this.category = "", this.method = "", this.sort = "name", this.showArchived = !1, this.calendarMode = "month", this.anchor = "", this.calendarCategories = [], this.calendarActivities = [], this.selected = null, this.editor = null, this.sensorOpen = !1, this.sensorIndex = -1, this.sensorAbove = !1, this.sensorMaxHeight = 240, this.completing = null, this.neighborPlant = "", this.neighborQuery = "", this.neighborEditor = null, this.postponedTask = null, this.postponeDate = "", this.weatherLoading = !1, this.stockPlant = "", this.cultureView = "list", this.gardenCulture = "", this.harvestBy = "plant", this.harvestYear = "", this.harvestPlant = "", this.harvestVariety = "", this.harvestLocation = "", this.imageLoading = !1, this.editorAiLoading = !1, this.imageGeneration = 0, this.matrixQuery = "", this.cultureScope = "current", this.historySuccessOnly = !1, this.layoutNodes = /* @__PURE__ */ new Set(), this.seedSaving = !1, this.seedFailed = !1, this.seedFlight = /* @__PURE__ */ new Map(), this.seedDraft = /* @__PURE__ */ new Map(), this.seedRevisions = /* @__PURE__ */ new Map(), this.seedQuery = "", this.seedFilter = "", this.deleting = null, this.reviewed = null, this.applyingImport = null, this.pendingImport = null, this.importProgress = null, this.importError = "", this.pendingArchive = !1, this.importMode = "merge", this.exportImages = !1, this.replaceConfirmed = !1, this.backups = [], this.historyYear = "", this.historyPlant = "", this.boundUser = "", this.connectionGeneration = 0, this.loadGeneration = 0, this.retryCount = 0, this.subscribing = !1, this.reconnect = () => {
+		super(...e), this.embedded = !1, this.dashboardBackPath = "", this.monthlyHidden = null, this.monthlyFilter = "visible", this.monthlySaving = /* @__PURE__ */ new Set(), this.monthlyGeneration = 0, this.personalReminders = null, this.reminderConfirmed = null, this.reminderPending = /* @__PURE__ */ new Map(), this.reminderSaving = !1, this.reminderTasksDirty = !1, this.reminderTaskVersion = 0, this.navigationGeneration = 0, this.reminderQuery = "", this.preferencesGeneration = 0, this.capabilities = null, this.hostSettings = null, this.hostDraftRevision = 0, this.hostDraft = null, this.deliveries = [], this.page = "overview", this.tables = bt(), this.loaded = !1, this.busy = !1, this.error = "", this.toast = "", this.languagePreference = mi(), this.fontSize = xi(), this.fontSizePreview = this.fontSize, this.settingsSection = "appearance", this.query = "", this.category = "", this.method = "", this.sort = "name", this.showArchived = !1, this.calendarMode = "month", this.anchor = "", this.calendarCategories = [], this.calendarActivities = [], this.selected = null, this.editor = null, this.sensorOpen = !1, this.sensorIndex = -1, this.sensorAbove = !1, this.sensorMaxHeight = 240, this.completing = null, this.neighborPlant = "", this.neighborQuery = "", this.neighborEditor = null, this.postponedTask = null, this.postponeDate = "", this.weatherLoading = !1, this.stockPlant = "", this.cultureView = "list", this.gardenCulture = "", this.harvestBy = "plant", this.harvestYear = "", this.harvestPlant = "", this.harvestVariety = "", this.harvestLocation = "", this.imageLoading = !1, this.editorAiLoading = !1, this.imageGeneration = 0, this.matrixQuery = "", this.cultureScope = "current", this.historySuccessOnly = !1, this.layoutNodes = /* @__PURE__ */ new Set(), this.seedSaving = !1, this.seedFailed = !1, this.seedFlight = /* @__PURE__ */ new Map(), this.seedDraft = /* @__PURE__ */ new Map(), this.seedRevisions = /* @__PURE__ */ new Map(), this.seedQuery = "", this.seedFilter = "", this.deleting = null, this.reviewed = null, this.applyingImport = null, this.pendingImport = null, this.importProgress = null, this.importError = "", this.pendingArchive = !1, this.importMode = "merge", this.exportImages = !1, this.replaceConfirmed = !1, this.backups = [], this.historyYear = "", this.historyPlant = "", this.boundUser = "", this.connectionGeneration = 0, this.loadGeneration = 0, this.retryCount = 0, this.subscribing = !1, this.reconnect = () => {
 			this.retryCount = 0, this.refresh();
 		}, this.viewStorageKey = "", this.pendingSelection = null, this.pendingDrafts = {}, this.dialogTriggers = /* @__PURE__ */ new Map(), this.rememberTrigger = (e) => {
 			let t = e.composedPath().find((e) => e instanceof HTMLElement && e.matches("button, input, select, a[href]"));
@@ -11752,6 +11753,7 @@ var yi = class extends De {
 			toast: { state: !0 },
 			languagePreference: { state: !0 },
 			fontSize: { state: !0 },
+			fontSizePreview: { state: !0 },
 			settingsSection: { state: !0 },
 			query: { state: !0 },
 			category: { state: !0 },
@@ -16045,21 +16047,34 @@ var yi = class extends De {
                 `, this.language)}
             </select></label
           >
-          <label>
-            ${this.tr("fontSize")}<select
+          <label class="font-size-setting">
+            <span
+              >${this.tr("fontSize")}
+              <strong aria-hidden="true"
+                >${this.fontSizePreview} %</strong
+              ></span
+            >
+            <input
+              type="range"
+              min=${gi}
+              max=${_i}
+              step=${vi}
               aria-label=${this.tr("fontSize")}
+              aria-valuetext=${`${this.fontSizePreview} %`}
+              .value=${String(this.fontSizePreview)}
+              @input=${(e) => {
+			this.fontSizePreview = e.target.valueAsNumber;
+		}}
               @change=${(e) => {
-			let t = Number(e.target.value);
-			if (gi.includes(t)) {
-				this.fontSize = t;
+			let t = e.target.valueAsNumber;
+			if (yi(t)) {
+				this.fontSize = this.fontSizePreview = t;
 				try {
-					localStorage.setItem(_i, String(t));
+					localStorage.setItem(bi, String(t));
 				} catch {}
 			}
 		}}
-            >
-              ${gi.map((e) => L`<option value=${e} .selected=${this.fontSize === e}>${e} %</option>`)}
-            </select>
+            />
           </label>
           <dl>
             <dt>${this.tr("timezone")}</dt>
@@ -16338,5 +16353,5 @@ var yi = class extends De {
       </div>`;
 	}
 };
-customElements.get("garden-planner-panel") || customElements.define("garden-planner-panel", yi);
-export { yi as GardenPlannerPanel };
+customElements.get("garden-planner-panel") || customElements.define("garden-planner-panel", Si);
+export { Si as GardenPlannerPanel };
